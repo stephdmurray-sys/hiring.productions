@@ -22,7 +22,7 @@ function researchSections() {
   const rows = framework.research
     .map(
       (r) =>
-        `<tr><td><b>${esc(r.finding)}</b><br><a href="${esc(r.url)}" rel="nofollow noopener" target="_blank" style="font-size:12.5px;color:#5432E0;text-decoration:underline;text-underline-offset:3px;">${esc(r.source)}</a></td><td>${esc(r.usedFor)}</td></tr>`,
+        `<tr><td><b>${esc(r.finding)}</b><br><a href="${esc(r.url)}" rel="nofollow noopener" target="_blank" style="display:inline-block;margin-top:2px;text-wrap:balance;font-size:12.5px;color:#5432E0;text-decoration:underline;text-underline-offset:3px;">${esc(r.source)}</a></td><td>${esc(r.usedFor)}</td></tr>`,
     )
     .join('')
   const li = (xs: string[]) => xs.map((x) => `<li style="margin:0 0 8px 18px;">${esc(x)}</li>`).join('')
@@ -67,7 +67,7 @@ function recommendSection() {
   const research = recFramework.research
     .map(
       (x) =>
-        `<tr><td><b>${esc(x.title)}</b><br><a href="${esc(x.url)}" rel="nofollow noopener" target="_blank" style="font-size:12.5px;color:#5432E0;text-decoration:underline;text-underline-offset:3px;">${esc(x.source)}</a></td><td>${esc(x.finding)} ${esc(x.usedFor)}</td></tr>`,
+        `<tr><td><b>${esc(x.title)}</b><br><a href="${esc(x.url)}" rel="nofollow noopener" target="_blank" style="display:inline-block;margin-top:2px;text-wrap:balance;font-size:12.5px;color:#5432E0;text-decoration:underline;text-underline-offset:3px;">${esc(x.source)}</a></td><td>${esc(x.finding)} ${esc(x.usedFor)}</td></tr>`,
     )
     .join('')
   return `
