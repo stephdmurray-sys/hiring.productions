@@ -17,6 +17,8 @@ export const siteCss = `
   em,i,cite,dfn,var,address{font-style:normal;}
   /* Set on body so every block inherits it, including card text in spans and links; headings keep balance. */
   body{text-wrap-style:pretty;}
+  /* Short labels and titles set in links, bold and buttons balance their lines, so a last word never sits alone. */
+  b,strong,a,button,summary,.pill{text-wrap-style:balance;}
   p,li,dd,dt,summary,label,blockquote,figcaption,a.rec-sit,a.g-card,.g-card span,a.row-title,.rec-sit{text-wrap:pretty;}
   .money{display:block;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--ink-3);margin-top:6px;letter-spacing:0;text-transform:none;}
   :root{

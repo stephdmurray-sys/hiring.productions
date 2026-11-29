@@ -38,7 +38,7 @@ export const boardCss = `
   .board-rank{font-weight:900;font-size:16px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums;}
   .board-name{min-width:0;}
   .board-name b{display:block;font-size:17px;font-weight:800;line-height:1.25;}
-  .board-tag{font-style:normal;font-size:13.5px;font-weight:800;margin-left:10px;}
+  .board-tag{font-style:normal;font-size:13.5px;font-weight:800;margin-left:10px;white-space:nowrap;display:inline-block;}
   .board-seekers .board-tag{color:var(--indigo-text);}
   .board-hiring .board-tag{color:var(--coral-text);}
   .board-bar{height:10px;background:#F0EEF7;border-radius:5px;overflow:hidden;}
