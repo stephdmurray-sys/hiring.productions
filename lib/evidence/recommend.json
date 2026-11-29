@@ -313,7 +313,7 @@
         "id": "training",
         "label": "Our recruiters need training",
         "kind": "no-tool",
-        "why": "A team learns these skills from people who teach them, so start with the training guide.",
+        "why": "A team learns these skills from people who teach them, so start with the training guide. If your recruiters interview for roles outside their specialty, one tool below helps during the interview itself.",
         "guidance": {
           "text": "The recruiter training guide",
           "href": "/guides/best-recruiter-training"

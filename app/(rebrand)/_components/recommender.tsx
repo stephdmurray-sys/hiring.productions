@@ -277,6 +277,12 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
           <KnowList tools={know.tools} side={r.side} />
         </Kit>
       )}
+      {!r.pick && know?.more && (
+        <Kit k={keepLast(know.more.k)} className="kit-know">
+          {know.more.note && <p className="kit-know-note">{keepLast(know.more.note)}</p>}
+          <KnowList tools={know.more.tools} side={r.side} />
+        </Kit>
+      )}
 
       {r.pick && (
         <Kit k="Best match for you" className="kit-best">

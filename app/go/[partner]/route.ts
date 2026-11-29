@@ -32,6 +32,7 @@ const DESTINATIONS: Record<string, string> = {
   'naps-cpc': 'https://naps360.org',
   'linkedin-learning': 'https://www.linkedin.com/learning/',
   skillpanel: 'https://skillpanel.com',
+  hirefoundry: 'https://hirefoundry.ai',
   'shrm-prep': 'https://www.shrm.org/credentials/certification/exam-preparation/shrm-learning-system',
   hrcp: 'https://www.hrcp.com',
   aihr: 'https://www.aihr.com',
