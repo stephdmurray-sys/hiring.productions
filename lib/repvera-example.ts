@@ -112,3 +112,13 @@ export const REPVERA_WORK_EXAMPLE = {
   /** RepVera's own note under the Work tab, with the example name. */
   note: 'Witnessed means a named contributor confirmed they saw this work happen. Awaiting means someone has been asked and has not answered yet. Items shared by Maya without a witness are labeled exactly that.',
 }
+
+/**
+ * RepVera's free plan, word for word from its pricing page (read Nov 29, 2026): "Basic. Free for all.
+ * Free plan $0 / month ... Unlimited uploads. Up to 25 receipts displayed. Sharable RepVera Lite.
+ * Yours forever, across roles & companies. Start for free. No card. No expiry. No catch."
+ */
+export const REPVERA_FREE = {
+  line: 'Unlimited uploads, up to 25 receipts on your profile, no card and no expiry.',
+  src: { label: 'RepVera’s pricing page', url: 'https://www.repvera.com/pricing', date: 'read November 29, 2026' },
+}

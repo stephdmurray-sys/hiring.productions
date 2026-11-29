@@ -104,7 +104,7 @@ export function ShortListPage({ list }: { list: ShortList }) {
             </div>
           </div>
           {s.tools.length > 0 && (
-            <div className={`sl-tools${s.tools.length === 1 ? ' sl-tools-one' : ''}`}>
+            <div className={`sl-tools${s.tools.length === 1 ? ' sl-tools-one' : ''} sl-tools-n${s.tools.length}`}>
               {s.tools.map((t) => (
                 <ShortToolRow t={t} side={list.side} key={t.name} />
               ))}
@@ -180,6 +180,11 @@ export function ShortListPage({ list }: { list: ShortList }) {
 export const slToolCss = pickFaceCss + `
   .sl-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;margin-top:36px;}
   .sl-tools-one{grid-template-columns:minmax(0,560px);}
+  /* Even rows only (Stephanie hates a lone card): two or four tools go two across. */
+  @media(min-width:760px){.sl-tools-n2,.sl-tools-n4{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  /* Three go three across when they fit, and stack below that rather than leave one alone. */
+  .sl-tools-n3{grid-template-columns:minmax(0,1fr);}
+  @media(min-width:1000px){.sl-tools-n3{grid-template-columns:repeat(3,minmax(0,1fr));}}
   .sl-tool{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 24px 22px;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);}
   .sl-top{display:flex;align-items:center;gap:14px;}
   .sl-top .lg{border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);flex-shrink:0;}

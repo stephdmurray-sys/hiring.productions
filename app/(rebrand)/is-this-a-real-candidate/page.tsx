@@ -187,7 +187,7 @@ export default function RealCandidatePage() {
           <div className="fr-stage" key={s.id}>
             <h3 className="fr-stage-h">{s.heading}</h3>
             {s.sub && <p className="fr-stage-sub">{s.sub}</p>}
-            <div className="sl-tools fr-tools">
+            <div className={`sl-tools fr-tools sl-tools-n${s.shown.length}`}>
               {s.shown.map((t) => (
                 <ShortToolRow t={t} side="hiring" key={t.name} />
               ))}
