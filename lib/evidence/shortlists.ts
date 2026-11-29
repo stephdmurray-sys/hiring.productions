@@ -77,8 +77,19 @@ export const FRAUD_TOOLS: ShortList = {
           go: 'tofu',
           name: 'Tofu',
           domain: 'hiretofu.com',
-          label: 'Stephanie’s pick',
+          label: 'Stephanie’s fan favorite',
           line: 'Scans every applicant the moment they apply and flags made-up identities, hidden locations and fraud rings before a recruiter opens the resume. Works inside more than thirty applicant tracking systems, including Greenhouse, Lever, Ashby and Workday. Pricing is by sales call.',
+        },
+        {
+          // Stephanie, Nov 29, 2026: "more than 70% of fake apps use voip phone numbers so companies can run through
+          // https://www.phonevalidator.com/ for free". The number is her own, so it sits in her note. The line is from
+          // phonevalidator.com's own homepage, read Nov 29, 2026 (line type incl. VoIP, carrier, free single lookup).
+          go: 'phone-validator',
+          name: 'Phone Validator',
+          domain: 'phonevalidator.com',
+          kind: 'Free',
+          line: 'Paste in the phone number from an application and it tells you if it’s a cell, a landline or a VoIP number, and which carrier it’s on. A single lookup is free.',
+          note: 'My tip: more than seventy percent of fake applications use VoIP phone numbers. Run the number through here before anyone spends time on the candidate.',
         },
       ],
     },

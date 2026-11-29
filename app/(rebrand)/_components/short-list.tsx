@@ -34,7 +34,7 @@ export function ShortToolRow({ t, side }: { t: ShortTool; side: 'seekers' | 'hir
       {t.label && (
         <span className="sl-label-row">
           <span className={`sl-label sl-label-${side}`}>{t.label}</span>
-          {t.label === 'Stephanie’s pick' && t.go && <PickMark verdict={verdictFor(t.go)} />}
+          {(t.label === 'Stephanie’s pick' || t.label === 'Stephanie’s fan favorite') && t.go && <PickMark verdict={verdictFor(t.go)} />}
         </span>
       )}
       <p className="sl-line">{keepLast(t.line)}</p>

@@ -64,6 +64,8 @@ const DESTINATIONS: Record<string, string> = {
   // Fraud tools to know (lib/evidence/shortlists.ts). Each is the company's own site, confirmed Nov 14, 2026;
   // where the company sells more than this, the link goes to its page for hiring or interviews.
   tofu: 'https://www.hiretofu.com',
+  // Free phone line type check (Stephanie's tip, Nov 29, 2026), the company's own site.
+  'phone-validator': 'https://www.phonevalidator.com',
   'sherlock-ai': 'https://www.withsherlock.ai',
   'polygraf-ai': 'https://www.polygraf.ai/interview-cheating-ai-detector/',
   pindrop: 'https://www.pindrop.com/solution/meetings/hiring-fraud/',
