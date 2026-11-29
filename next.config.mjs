@@ -131,7 +131,6 @@ const GUESSES = [
   ['/employers', '/for-hiring-teams'],
   ['/login', '/'],
   ['/signup', '/'],
-  ['/newsletter', '/what-should-i-use#signup'],
   ['/disclosure', '/advertiser-disclosure'],
   ['/vendors', '/for-vendors'],
   ['/portfolio', '/guides/portfolio-sites'],
