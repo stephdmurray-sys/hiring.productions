@@ -28,7 +28,7 @@ const css = `
   .cph-row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;color:var(--ink);}
   .cph-money{display:flex;align-items:center;gap:6px;}
   .cph-money i{font-style:normal;color:var(--ink-3);font-weight:700;}
-  .cph-money input{width:100%;min-height:44px;border:1.5px solid var(--rule-2);border-radius:var(--r);padding:8px 12px;background:var(--surface);font:inherit;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;}
+  .cph-money input{width:100%;min-height:44px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:8px 12px;background:var(--surface);font:inherit;font-size:16px;text-align:right;font-variant-numeric:tabular-nums;}
   .cph-money input:focus{border-color:var(--coral);outline:none;box-shadow:0 0 0 3px var(--coral-tint);}
   .cph-level{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:14px;font-size:16px;color:var(--ink-2);}
   .cph-level > span{font-weight:700;color:var(--ink);}

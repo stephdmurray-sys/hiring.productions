@@ -38,7 +38,7 @@ export const boardCss = `
   .board-rank{font-weight:900;font-size:16px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums;}
   .board-name{min-width:0;}
   .board-name b{display:block;font-size:17px;font-weight:800;line-height:1.25;}
-  .board-tag{font-style:normal;font-size:13.5px;font-weight:800;margin-left:10px;}
+  .board-tag{font-style:normal;font-size:13.5px;font-weight:800;margin-left:10px;white-space:nowrap;display:inline-block;}
   .board-seekers .board-tag{color:var(--indigo-text);}
   .board-hiring .board-tag{color:var(--coral-text);}
   .board-bar{height:10px;background:#F0EEF7;border-radius:5px;overflow:hidden;}
@@ -85,7 +85,9 @@ export const boardCss = `
     .board-long{display:none;}
     .board-sub .sub-parts{display:none;}
     a.board-row:hover .sub-main{opacity:1;transform:none;}
-    .board-head{padding:16px;}
+    /* Stack the title and the date line so the date wraps instead of running off the card's edge. */
+    .board-head{padding:16px;flex-direction:column;align-items:flex-start;gap:4px;}
+    .board-head span{white-space:normal;}
     .board-foot{padding:12px 16px;}
   }
 `

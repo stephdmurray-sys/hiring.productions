@@ -37,6 +37,9 @@ const NS_CSS = `
   .ns-btn{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:16px 22px;border:3px solid #1A1A22;border-radius:12px;background:#fff;color:#1A1A22;font-weight:900;font-size:17px;line-height:1;box-shadow:4px 4px 0 #1A1A22;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease;}
   .ns-both .ns-btn{background:#6C47FF;color:#fff;}
   .ns-btn:hover,.ns-btn:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 #1A1A22;}
+  /* Keyboard focus ring that shows on the box's color: white on indigo, ink on coral and white. */
+  .ns-seekers :focus-visible{outline:3px solid #fff;outline-offset:4px;}
+  .ns-hiring :focus-visible,.ns-both :focus-visible{outline:3px solid #1A1A22;outline-offset:4px;}
   .ns .memphis{position:absolute;z-index:1;pointer-events:none;overflow:visible;}
   .ns .memphis path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;}
   .ns .m-squig{width:92px;height:28px;top:-18px;right:34px;}

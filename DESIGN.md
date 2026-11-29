@@ -48,7 +48,7 @@ History: Nov 2026 moved from a gradient-heavy first redesign (looked AI-made), t
 - **Comparison page** (`/compare/[pair]`, index at `/compare`): "X or Y?" for every pair of rated tools that compete (checkers with checkers, builders with builders, applicant tracking systems within one team-size tier). Two score cards side by side, "Who wins what" with a colored pill for each winner, "Which one fits you", one video of each, one ask, more comparisons. Every line is computed in `lib/compare.ts` from the same data as the scores; gaps under 0.05 and price gaps under 5% (or $5) are shown as ties. Indigo for job seeker tools, coral for hiring tools.
 - **404 page** (`app/not-found.tsx`): same chrome, one question, one button to the recommender.
 - **Review page** (`reviews/[tool]`): one per tool. Answers "is it worth it", "is it free", the real cost, who else names it, videos, alternatives and an FAQ with schema.
-- **Stance**: words in color. "Agrees with the field" green, "Breaks from the pack" indigo, "Too little evidence" gray italic.
+- **Stance**: words in color. "Agrees with the field" green, "Breaks from the pack" indigo, "Too little evidence" gray (no italics anywhere on the site).
 
 ## Motion: it has to show you something
 

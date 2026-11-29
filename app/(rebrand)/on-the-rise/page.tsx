@@ -64,7 +64,7 @@ export default function OnTheRisePage() {
       </header>
 
       <section className="wrap sec-tight" id="watching">
-        <h2>Tools we&rsquo;re watching</h2>
+        <h2>Tools we&rsquo;re&nbsp;watching</h2>
         <OnTheRise showPicks linkAll={false} />
       </section>
 

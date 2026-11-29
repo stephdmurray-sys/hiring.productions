@@ -22,7 +22,7 @@ const css = `
   .cs-form{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(24px,3.4vw,40px);}
   .cs-form label{display:block;font-weight:800;font-size:15px;color:var(--ink);margin:22px 0 8px;}
   .cs-form label:first-of-type{margin-top:0;}
-  .cs-form input,.cs-form select,.cs-form textarea{width:100%;min-height:52px;border:1.5px solid var(--rule-2);border-radius:var(--r);padding:12px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box;}
+  .cs-form input,.cs-form select,.cs-form textarea{width:100%;min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:12px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box;}
   .cs-form textarea{min-height:120px;resize:vertical;}
   .cs-form input:focus,.cs-form select:focus,.cs-form textarea:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .cs-form ::placeholder{color:var(--ink-3);opacity:1;}

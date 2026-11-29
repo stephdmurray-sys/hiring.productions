@@ -36,7 +36,7 @@ export const html = `<style>
   .badge-live .pulse{width:7px;height:7px;border-radius:50%;background:#12B76A;}
 
   /* Layout: sticky ToC + content */
-  .layout{display:grid;grid-template-columns:230px 1fr;gap:44px;padding:44px 0 0;}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding:44px 0 0;}
   .toc{position:sticky;top:24px;align-self:start;border-right:1px solid var(--border);padding-right:20px;}
   .toc-h{font-family:'Poppins',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-lt);margin-bottom:12px;}
   .toc a{display:block;font-size:13.5px;color:var(--gray);padding:6px 0;border-left:2px solid transparent;padding-left:10px;margin-left:-12px;}
@@ -109,7 +109,7 @@ export const html = `<style>
   @media(max-width:1080px){
   }
   @media(max-width:880px){
-    .layout{grid-template-columns:1fr;}
+    .layout{grid-template-columns:minmax(0,1fr);}
     .toc{display:none;}
     .score-cards,.evidence{grid-template-columns:1fr;}
     .nav-links{display:none;}
