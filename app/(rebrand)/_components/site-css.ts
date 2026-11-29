@@ -13,6 +13,8 @@
 export const siteCss = `
   /* Stephanie's rule: no single word alone on the last line of any block. */
   h1,h2,h3,h4,.display{text-wrap:balance;}
+  /* Stephanie's rule: no italics anywhere, including the browser's default for em, i and cite. */
+  em,i,cite,dfn,var,address{font-style:normal;}
   p,li,dd,dt,summary,label,blockquote,figcaption,a.rec-sit,a.g-card,.g-card span,a.row-title,.rec-sit{text-wrap:pretty;}
   .money{display:block;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--ink-3);margin-top:6px;letter-spacing:0;text-transform:none;}
   :root{
@@ -131,8 +133,12 @@ export const siteCss = `
 
   /* Buttons: one per moment */
   .btn{display:inline-block;font-weight:800;font-size:16px;line-height:1;padding:15px 22px;border-radius:var(--r);background:var(--ink);color:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;}
-  .btn:hover{background:#000;transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+  /* Hover moves the button and its shadow and never changes its colors. A color change on hover is
+     how the white "Help me choose" button went black with black text (Nov 29, 2026). A button with
+     its own colors keeps them in every state unless its own hover rule changes both together. */
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
   .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
+  .btn:disabled{cursor:progress;transform:none;box-shadow:4px 4px 0 var(--ink);}
   @media (prefers-reduced-motion: reduce){.btn,.btn:hover,.btn:active{transition:none;transform:none;}}
   .btn-indigo{background:var(--indigo);}
   .btn-indigo:hover{background:var(--indigo-deep);}
