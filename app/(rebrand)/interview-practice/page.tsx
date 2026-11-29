@@ -80,7 +80,7 @@ const css = `
   .q-levels b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px;}
   .q-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;}
   .q-plan label{display:grid;gap:6px;font-size:14px;font-weight:800;color:var(--ink-2);}
-  .q-plan textarea{min-height:96px;resize:vertical;border:1.5px solid var(--rule-2);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);}
+  .q-plan textarea{min-height:96px;resize:vertical;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);}
   .q-plan textarea:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .ip-src{margin-top:24px;font-size:13px;color:var(--ink-3);line-height:1.6;max-width:860px;}
   .ip-src a{text-decoration:underline;text-underline-offset:3px;}

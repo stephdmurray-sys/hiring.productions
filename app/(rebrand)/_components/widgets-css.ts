@@ -68,7 +68,7 @@ export const captureCss = `
   .cap{display:grid;gap:12px;max-width:760px;padding-top:24px;border-top:1px solid var(--rule);}
   .cap-promise{font-weight:800;font-size:19px;line-height:1.4;color:var(--ink);}
   .cap-fields{display:flex;flex-wrap:wrap;gap:10px;}
-  .cap-fields input,.cap-fields select{flex:1 1 220px;min-height:52px;border:1.5px solid var(--rule-2);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;}
+  .cap-fields input,.cap-fields select{flex:1 1 220px;min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;}
   .cap-fields input:focus,.cap-fields select:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .cap-fields .btn{min-height:52px;}
   .cap-error{font-size:15px;color:var(--coral-text);font-weight:700;}

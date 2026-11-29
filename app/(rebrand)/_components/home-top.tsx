@@ -151,7 +151,7 @@ export const homeTopCss = `
   .ha-tile{--fti-accent:var(--indigo);display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 14px 20px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--indigo);text-align:center;text-decoration:none;transition:transform .14s ease,box-shadow .14s ease;}
   .ha-hiring.ha-tile{--fti-accent:var(--coral);box-shadow:6px 6px 0 var(--coral);}
   .ha-tile:hover,.ha-tile:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
-  .ha-icon{display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--ink);border-radius:18px;background:var(--indigo-tint);}
+  .ha-icon{flex:none;display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--ink);border-radius:18px;background:var(--indigo-tint);}
   .ha-hiring .ha-icon{background:var(--coral-tint);}
   .ha-tile:nth-child(odd) .ha-icon{transform:rotate(-4deg);}
   .ha-tile:nth-child(even) .ha-icon{transform:rotate(3deg);}
@@ -184,7 +184,8 @@ export const homeTopCss = `
     .ha-group-hiring{background:var(--coral-tint);}
   }
   @media(max-width:640px){
-    .ha-claps{grid-template-columns:1fr;gap:64px;padding-top:56px;}
+    /* The tilted stick rises about 50px at its right end, so the stacked cards need room or it overlaps the card above. */
+    .ha-claps{grid-template-columns:1fr;gap:108px;padding-top:72px;}
     .clap-stick{transform:rotate(-6deg);}
     .ha-claps::before{inset:20px -12px -24px -12px;border-radius:32px;}
     .ha-tiles{grid-template-columns:1fr;grid-template-rows:none;}

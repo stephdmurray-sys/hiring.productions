@@ -15,12 +15,16 @@ export const siteCss = `
   h1,h2,h3,h4,.display{text-wrap:balance;}
   /* Stephanie's rule: no italics anywhere, including the browser's default for em, i and cite. */
   em,i,cite,dfn,var,address{font-style:normal;}
+  /* Set on body so every block inherits it, including card text in spans and links; headings keep balance. */
+  body{text-wrap-style:pretty;}
   p,li,dd,dt,summary,label,blockquote,figcaption,a.rec-sit,a.g-card,.g-card span,a.row-title,.rec-sit{text-wrap:pretty;}
   .money{display:block;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--ink-3);margin-top:6px;letter-spacing:0;text-transform:none;}
   :root{
     --paper:#FAF8F3; --paper-2:#F2EEE4; --surface:#FFFFFF; --surface-2:#FCFBFF;
     --ink:#1A1A22; --ink-2:#4A4A5A; --ink-3:#62627A;
     --rule:#E6E2D8; --rule-2:#D3CDBF; --rule-soft:#F1EFE8;
+    /* Form field edges: 3.8 to 1 on paper and 4 to 1 on white, so a box reads as a box (WCAG asks 3 to 1). */
+    --rule-field:#857F70;
     --indigo:#6C47FF; --indigo-text:#5432E0; --indigo-deep:#4B2BD6; --indigo-ink:#211457; --indigo-tint:#EEEAFF; --lavender:#A78BFA;
     --coral:#FF4F6A; --coral-text:#C42E48; --coral-deep:#2A0B14; --coral-tint:#FFE8EC;
     --ok:#157347; --ok-bright:#5EE6A8;
@@ -182,7 +186,7 @@ export const siteCss = `
   /* Forms */
   .field{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--ink);}
   input,select,textarea{font:inherit;font-size:16px;}
-  .input,.signup input,.vf input:not([type=radio]),.vf select,.vf textarea{width:100%;min-height:52px;border:1.5px solid var(--rule-2);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font-weight:400;}
+  .input,.signup input,.vf input:not([type=radio]),.vf select,.vf textarea{width:100%;min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font-weight:400;}
   .signup input:focus,.vf input:focus,.vf select:focus,.vf textarea:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .signup{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;}
   .signup input{flex:1 1 240px;}
