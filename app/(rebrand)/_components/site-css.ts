@@ -106,6 +106,8 @@ export const siteCss = `
   .ph .btn:hover{background:#fff;}
   .ph .rv-seg,.ph .money,.ph .cmp-note{color:inherit;}
   .ph .dot-seekers{background:#fff;}
+  /* A pill the same color as the hero disappears and leaves its text floating, so pills in a hero are white. */
+  .ph .pill{background:#fff;color:var(--ink);border:2px solid var(--ink);}
   .ph .rv-visit{margin-top:24px;}
   .ph .rv-visit .tl{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:800;padding:14px 20px;border:2px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink);}
   .ph .rv-visit .tl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}

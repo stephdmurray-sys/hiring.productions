@@ -6,6 +6,8 @@ export const reviewCss = `
   .rv-h1{font-size:clamp(40px,5.6vw,72px);}
   .rv-score{padding:26px;display:grid;gap:14px;}
   .rv-big{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--rule-soft);}
+  /* When the big score is the card's only content (the ATS reviews), drop the divider so no empty strip sits under it. */
+  .rv-big:last-child{padding-bottom:0;border-bottom:0;}
   .rv-big b{font-size:64px;font-weight:900;letter-spacing:-0.03em;line-height:1;color:var(--indigo);font-variant-numeric:tabular-nums;}
   .rv-big span{font-size:14.5px;color:var(--ink-2);line-height:1.45;}
   .rv-none b{font-size:36px;color:var(--ink);}
