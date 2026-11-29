@@ -27,12 +27,15 @@ export interface CaptureProps {
   /** Optional questions; only ask what the email or follow-up uses. */
   askCompanySize?: boolean
   askRole?: boolean
+  /** Show an unticked "Also send me the monthly email" box. */
+  offerMonthly?: boolean
 }
 
-export function Capture({ source, promise, cta, done, audience, extras, askCompanySize, askRole }: CaptureProps) {
+export function Capture({ source, promise, cta, done, audience, extras, askCompanySize, askRole, offerMonthly }: CaptureProps) {
   const [email, setEmail] = useState('')
   const [size, setSize] = useState('')
   const [role, setRole] = useState('')
+  const [monthly, setMonthly] = useState(false)
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const id = `cap-${source.replace(/[^a-z0-9]+/gi, '-')}`
 
@@ -48,6 +51,7 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
       legacyExtras: {
         ...(extras ?? {}),
         ...(size ? { company_size: size } : {}),
+        ...(offerMonthly && monthly ? { monthly: 'yes' } : {}),
         page: typeof window !== 'undefined' ? window.location.pathname : '',
       },
     })
@@ -107,6 +111,12 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
           {state === 'sending' ? 'Sending…' : cta}
         </button>
       </div>
+      {offerMonthly && (
+        <label className="cap-monthly">
+          <input type="checkbox" checked={monthly} onChange={(e) => setMonthly(e.target.checked)} />
+          <span>Also send me The Call Sheet, one email a month on what changed in hiring tools.</span>
+        </label>
+      )}
       {state === 'error' && (
         <p className="cap-error" role="alert">
           That didn&rsquo;t go through. Check the address and try again.

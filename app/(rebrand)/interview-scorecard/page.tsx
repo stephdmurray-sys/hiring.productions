@@ -317,6 +317,7 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Se
             done="Sent. The PDF and the Excel sheet are in your inbox."
             extras={{ role, ids: ids.join(','), url: share, competencies: chosen.map((c) => c.name).join(', ') }}
             askCompanySize
+            offerMonthly
           />
         </section>
       )}

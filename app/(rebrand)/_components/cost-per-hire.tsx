@@ -141,6 +141,7 @@ export function CostPerHire() {
                     .join('; '),
                 }}
                 askCompanySize
+                offerMonthly
               />
             </div>
           </>

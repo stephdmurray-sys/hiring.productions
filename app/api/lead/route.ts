@@ -6,6 +6,7 @@
  * Sources (used to tailor the welcome email):
  *   - 'modal'              email-unlock modal after anon hits 2 free runs
  *   - 'newsletter'         homepage newsletter signup
+ *   - 'newsletter_page'    the /newsletter page
  *   - 'linkedin_guide'     LinkedIn PDF download form
  *   - 'consulting'         consulting inquiry form
  *   - 'coming_soon:<tool>' waitlist for a not-yet-shipped tool
@@ -22,6 +23,7 @@ import { COOKIE_NAMES } from '@/lib/identity'
 import { logEvent } from '@/lib/event-log'
 import { reviewSiteAttachments, reviewSiteWelcome } from '@/lib/review-welcome'
 import { unsubscribeHeaders, unsubscribeUrl, withUnsubscribeText } from '@/lib/unsubscribe'
+import { MONTHLY_ALSO_LINE, isNewsletterSource, newsletterWelcome, syncToMailchimp, toSide, wantsNewsletter, type Side } from '@/lib/newsletter'
 
 // The scorecard PDF and Excel files are built with Node libraries.
 export const runtime = 'nodejs'
@@ -47,6 +49,8 @@ interface LeadInput {
   firstName?: string
   lastName?: string
   role?: string
+  /** Which side they picked: looking for work ('candidate') or hiring. */
+  side?: Side
   /**
    * Source-specific structured data. Used by welcomeForSource to
    * interpolate context into the welcome email (e.g., calculator
@@ -65,7 +69,11 @@ interface LeadInput {
 function welcomeForSource(
   source: string,
   extras?: Record<string, string>,
+  side: Side = '',
 ): { subject: string; text: string } | null {
+  // The monthly email, written for the side they picked.
+  if (isNewsletterSource(source)) return newsletterWelcome(side)
+
   // Review-site asks (recommender answers, calculators, scorecards, checklists, alerts).
   const review = reviewSiteWelcome(source, extras)
   if (review) return review
@@ -121,65 +129,12 @@ function welcomeForSource(
     return {
       subject: "You're on the waitlist.",
       text: [
-        "You're on the waitlist for " + toolId + ".",
-        '',
-        "I'll email you the moment it goes live — no spam in between.",
+        "You're on the waitlist for " + toolId + ". I'll email you once, when it goes live.",
         '',
         "While you wait, here's where I'd start:",
         '',
-        '1. Does My Resume Read as AI? — https://hiring.productions/resume',
-        "2. What's Breaking Your Job Search — https://hiring.productions/tools/whats-breaking-search",
-        '3. Every Recruiter Insight for $14.99/mo or $99/yr — https://hiring.productions/pricing',
-        '',
-        '— Stephanie',
-        'hiring.productions',
-      ].join('\n'),
-    }
-  }
-
-  if (source === 'linkedin_guide') {
-    return {
-      subject: 'Your LinkedIn guide is in your hands.',
-      text: [
-        "Thanks for grabbing the LinkedIn guide. You should already have the PDF — the download started from the page.",
-        '',
-        "If you want to go deeper, the matching tool runs your profile through what a recruiter would actually paste into LinkedIn Recruiter:",
-        '',
-        'Would a Recruiter Even Find You? — https://hiring.productions/tools/recruiter-find-you',
-        '',
-        "And if your resume needs the same treatment:",
-        '',
-        'Does My Resume Read as AI? — https://hiring.productions/resume',
-        '',
-        '— Stephanie',
-        'hiring.productions',
-      ].join('\n'),
-    }
-  }
-
-  if (source === 'consulting') {
-    return {
-      subject: 'Got it — I will reply personally.',
-      text: [
-        "Got your message — I'll reply personally within one business day.",
-        '',
-        "In the meantime, if it's useful, the public side of how I work shows up across the site — tools, answers, and the Recruiter Insights membership.",
-        '',
-        '— Stephanie',
-        'hiring.productions',
-      ].join('\n'),
-    }
-  }
-
-  // Monthly evidence check signup from the review site (rebrand pages and the recommender).
-  if (source === 'evidence_report' || source === 'recommender' || source === 'resume_guide') {
-    return {
-      subject: "You're on the list for the monthly email",
-      text: [
-        'Thanks for signing up. Once a month, after we check every rating, list and price again, you get one short email: rankings that moved, prices that changed, and new tools worth watching.',
-        '',
-        'While you wait, start with the resume tools guide, including what a year of each tool really costs:',
-        'https://hiring.productions/guides/best-resume-tools',
+        '1. Which tool should I use? Answer a few questions and get one pick: https://hiring.productions/what-should-i-use',
+        '2. The free plans worth using in a job search: https://hiring.productions/free-job-search',
         '',
         'Stephanie',
         'hiring.productions',
@@ -187,40 +142,44 @@ function welcomeForSource(
     }
   }
 
-  if (source === 'newsletter') {
+  if (source === 'linkedin_guide') {
     return {
-      subject: "You're in. First read coming soon.",
+      subject: 'Your LinkedIn guide',
       text: [
-        "Thanks for subscribing. The first read drops soon — direct, specific, recruiter-side.",
+        'Thanks for grabbing the LinkedIn guide. The download started from the page.',
         '',
-        "While you wait, here are the three tools I'd run first if I were back in the search:",
+        'The fastest next step is the Alumni tab, which finds people from your school at the company you want, and what to send them:',
+        'https://hiring.productions/guides/linkedin-alumni-tool',
         '',
-        '1. Does My Resume Read as AI? — https://hiring.productions/resume',
-        "2. What's Breaking Your Job Search — https://hiring.productions/tools/whats-breaking-search",
-        '3. What This Job Actually Is — https://hiring.productions/tools/what-this-job-is',
-        '',
-        '— Stephanie',
+        'Stephanie',
         'hiring.productions',
       ].join('\n'),
     }
   }
 
-  // Default — modal/email-unlock context. Same copy as before.
+  if (source === 'consulting') {
+    return {
+      subject: 'Got it. I will reply personally.',
+      text: [
+        "Got your message. I'll reply personally within one business day.",
+        '',
+        'Stephanie',
+        'hiring.productions',
+      ].join('\n'),
+    }
+  }
+
+  // Anything else (older forms): a plain thank you, with no plans to sell.
   return {
-    subject: "You're in — 8 more free insights unlocked.",
+    subject: "Thanks, you're on the list.",
     text: [
-      "Thanks for dropping your email — you've just unlocked 8 more free insights across hiring.productions.",
+      "Thanks for dropping your email. Here's where I'd start:",
       '',
-      "Here's where I'd start:",
+      '1. Which tool should I use? Answer a few questions and get one pick: https://hiring.productions/what-should-i-use',
+      '2. The free plans worth using in a job search: https://hiring.productions/free-job-search',
+      '3. An interview scorecard for hiring teams: https://hiring.productions/interview-scorecard',
       '',
-      '1. Does My Resume Read as AI? — https://hiring.productions/resume',
-      '2. What This Job Actually Is — https://hiring.productions/tools/what-this-job-is',
-      "3. What's Breaking Your Job Search — https://hiring.productions/tools/whats-breaking-search",
-      '',
-      'When your free insights run out, the whole production — every Recruiter Insight, unlimited — is $14.99/month or $99/year:',
-      'https://hiring.productions/pricing',
-      '',
-      '— Stephanie',
+      'Stephanie',
       'hiring.productions',
     ].join('\n'),
   }
@@ -254,7 +213,11 @@ async function addToResendAudience(input: LeadInput): Promise<void> {
   }
 
   const from = process.env.RESEND_FROM_EMAIL
-  const welcome = welcomeForSource(input.source, input.extras)
+  const welcome = welcomeForSource(input.source, input.extras, input.side)
+  // A tool email whose sender also ticked the monthly box says so in one line.
+  if (welcome && input.extras?.monthly === 'yes' && !isNewsletterSource(input.source)) {
+    welcome.text = welcome.text + '\n\n' + MONTHLY_ALSO_LINE
+  }
   if (!from || !welcome) return
   try {
     // Files the visitor asked for (the interview scorecard as PDF and Excel).
@@ -317,6 +280,8 @@ export async function POST(request: NextRequest) {
     // Record the capture in Redis for our own records. Idempotent —
     // re-submissions overwrite with the latest metadata.
     const audience: string = (body?.audience ?? '').toString().slice(0, 16)
+    const side = toSide(audience)
+    const monthly = wantsNewsletter(source, extras)
     const r = getRedis()
     if (r) {
       // Keep the whole relationship: every source they came through and what they told us,
@@ -335,6 +300,8 @@ export async function POST(request: NextRequest) {
           lastName: lastName || prev.lastName || '',
           role: role || prev.role || '',
           audience: audience || prev.audience || '',
+          // The monthly email: once they ask for it, it stays on until they unsubscribe.
+          monthly: monthly || Boolean(prev.monthly),
           extras: { ...((prev.extras as Record<string, string>) ?? {}), ...(extras ?? {}) },
           firstSeen: prev.firstSeen ?? prev.ts ?? Date.now(),
           ts: Date.now(),
@@ -342,7 +309,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    await addToResendAudience({ email: rawEmail, source, firstName, lastName, role, extras })
+    await addToResendAudience({ email: rawEmail, source, firstName, lastName, role, side, extras })
+
+    // Copy monthly email signups to Mailchimp. Does nothing until its env vars are set.
+    if (monthly) await syncToMailchimp({ email: rawEmail, side, source })
 
     // Feed the admin event log so /api/admin/stats can count captures.
     void logEvent('email_capture', { source })

@@ -219,6 +219,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
             <a href="/about/stephanie">About Stephanie</a>
             <a href="/how-we-review">How we review</a>
             <a href="/on-the-rise">On the rise</a>
+            <a href="/newsletter">The monthly email</a>
             <a href="/compare">Compare two tools</a>
             <a href="/who-to-follow">Who to follow</a>
             <a href="/advertiser-disclosure">Advertiser disclosure</a>

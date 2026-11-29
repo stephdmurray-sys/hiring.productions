@@ -398,6 +398,7 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
             cta="Email me my stack"
             done="Sent. Check your inbox for your stack and its link."
             extras={{ stack: query }}
+            offerMonthly
           />
         </div>
       )}

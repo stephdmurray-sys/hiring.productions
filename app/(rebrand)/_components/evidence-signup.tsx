@@ -4,14 +4,29 @@ import { useState, type FormEvent } from 'react'
 import { OWNERSHIP_DISCLOSURE } from '@/lib/repvera'
 
 /**
- * Monthly evidence email signup. Posts to the site's existing lead
+ * The monthly email signup (The Call Sheet). Posts to the site's lead
  * endpoint with its own source, so the welcome email matches what the
- * visitor signed up for.
+ * visitor signed up for. The optional side picker ("I'm looking" or
+ * "I'm hiring") goes along as `audience`, so the welcome and each issue
+ * lead with the part for their side.
+ *
+ * `page`: a signup for changes to one page, not the monthly email (the button
+ * and the fine print say so, and it has no side picker).
+ * `side`: preset the picker on pages that are already for one side.
  */
-/** `page`: a signup for changes to one page, not the monthly email (the button and the fine print say so). */
-export function EvidenceSignup({ source = 'evidence_report', page = false }: { source?: string; page?: boolean }) {
+export function EvidenceSignup({
+  source = 'evidence_report',
+  page = false,
+  side: preset,
+}: {
+  source?: string
+  page?: boolean
+  side?: 'candidate' | 'hiring'
+}) {
   const [email, setEmail] = useState('')
+  const [side, setSide] = useState<'candidate' | 'hiring' | ''>(preset ?? '')
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const id = `signup-${source}`
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -21,7 +36,7 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({ email, source, ...(side ? { audience: side } : {}) }),
       })
       setState(res.ok ? 'done' : 'error')
     } catch {
@@ -32,18 +47,33 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
   if (state === 'done') {
     return (
       <p className="signup-done" role="status">
-        {page ? 'You’re on the list. You’ll hear from us when this page changes.' : 'You’re on the list. The next one lands in your inbox the first week of the month.'}
+        {page
+          ? 'You’re on the list. You’ll hear from us when this page changes.'
+          : 'You’re on the list. Your welcome email is on its way, and the next issue lands the first week of the month.'}
       </p>
     )
   }
 
   return (
     <form className="signup" onSubmit={submit}>
-      <label htmlFor={`signup-${source}`} className="sr-only">
+      {!page && (
+        <fieldset className="signup-side">
+          <legend>Which side are you on? (optional)</legend>
+          <label>
+            <input type="radio" name={`${id}-side`} value="candidate" checked={side === 'candidate'} onChange={() => setSide('candidate')} />
+            <span>I&rsquo;m looking for work</span>
+          </label>
+          <label>
+            <input type="radio" name={`${id}-side`} value="hiring" checked={side === 'hiring'} onChange={() => setSide('hiring')} />
+            <span>I&rsquo;m hiring</span>
+          </label>
+        </fieldset>
+      )}
+      <label htmlFor={id} className="sr-only">
         Email address
       </label>
       <input
-        id={`signup-${source}`}
+        id={id}
         type="email"
         required
         autoComplete="email"
@@ -60,7 +90,10 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
         </p>
       )}
       <p className="signup-fine">
-        {OWNERSHIP_DISCLOSURE} {page ? 'Only when this page changes.' : 'One email a month.'} Unsubscribe in one click. <a href="/privacy">Privacy</a>
+        {page
+          ? 'Only when this page changes.'
+          : 'One email a month: what changed in the tools, and one thing to try for your side.'}{' '}
+        {OWNERSHIP_DISCLOSURE} Unsubscribe in one click. <a href="/privacy">Privacy</a>
       </p>
     </form>
   )

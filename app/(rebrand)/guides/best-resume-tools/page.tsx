@@ -617,7 +617,7 @@ export default function Page() {
             <h2>Get an email when these rankings change</h2>
             <p className="sublead">One email a month: the tools that moved and the prices that went&nbsp;up.</p>
           </div>
-          <EvidenceSignup source="resume_guide" />
+          <EvidenceSignup source="resume_guide" side="candidate" />
         </div>
       </section>
 

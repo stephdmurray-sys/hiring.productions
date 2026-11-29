@@ -159,7 +159,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
             <h2>Answers change. We&rsquo;ll tell you.</h2>
             <p className="sublead">We re-check every price and score each month. One email when a ranking moves or a price goes up.</p>
           </div>
-          <EvidenceSignup source="recommender" />
+          <EvidenceSignup source="recommender" side={state.side === 'hiring' ? 'hiring' : state.side === 'seekers' ? 'candidate' : undefined} />
         </div>
       </section>
       </>

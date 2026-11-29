@@ -74,6 +74,8 @@ export const captureCss = `
   .cap-error{font-size:15px;color:var(--coral-text);font-weight:700;}
   .cap-fine{font-size:13.5px;color:var(--ink-3);line-height:1.5;}
   .cap-fine a{text-decoration:underline;text-underline-offset:3px;}
+  .cap-monthly{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--ink-2);line-height:1.45;cursor:pointer;}
+  .cap-monthly input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--indigo);}
   .cap-done{border-top:1px solid var(--rule);padding-top:24px;}
   .cap-done p{font-weight:800;font-size:18px;color:var(--ok);}
 `

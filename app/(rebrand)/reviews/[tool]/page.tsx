@@ -416,7 +416,7 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
         <div className="rv-signup">
           <div>
             <h2>Know when {t.name}&rsquo;s price or rank moves</h2>
-            <p className="sublead">One email a month with what changed across every tool we track.</p>
+            <p className="sublead">One email a month with what changed across every tool we track, and one thing to try for your&nbsp;side.</p>
           </div>
           <EvidenceSignup />
         </div>

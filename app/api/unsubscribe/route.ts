@@ -6,12 +6,14 @@
  *        and answers 200 with no page.
  *
  * Unsubscribing marks the contact unsubscribed in the Resend audience (so
- * the monthly email skips them) and records it in Redis.
+ * the monthly email skips them), in Mailchimp when it is set up, and
+ * records it in Redis.
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { Redis } from '@upstash/redis'
 import { hash } from '@/lib/usage'
 import { verifyUnsubscribe } from '@/lib/unsubscribe'
+import { unsubscribeInMailchimp } from '@/lib/newsletter'
 
 export const runtime = 'nodejs'
 
@@ -36,6 +38,7 @@ async function unsubscribe(email: string): Promise<void> {
     })
     if (res && !res.ok) console.error('[api/unsubscribe] resend update failed', res.status, await res.text().catch(() => ''))
   }
+  await unsubscribeInMailchimp(email)
   const r = getRedis()
   if (r) await r.set(`unsub:${await hash(email)}`, String(Date.now())).catch(() => undefined)
 }

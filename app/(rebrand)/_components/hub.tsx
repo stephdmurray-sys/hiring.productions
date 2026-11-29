@@ -173,12 +173,14 @@ export function Hub(props: HubProps) {
       <section className="wrap sec" id="signup">
         <div className="signup-card">
           <div>
-            <h2>Get an email when these rankings change</h2>
+            <h2>One email a month on what changed in these&nbsp;tools</h2>
             <p className="sublead">
-              One email a month: the tools that moved and the prices that went&nbsp;up.
+              {props.side === 'seekers'
+                ? 'The tools that moved in the ratings, the prices that went up, and one thing to try this week to stand out.'
+                : 'The tools that moved in the ratings, the prices that went up, and one thing to try in your next interview loop.'}
             </p>
           </div>
-          <EvidenceSignup />
+          <EvidenceSignup side={props.side === 'seekers' ? 'candidate' : 'hiring'} />
         </div>
       </section>
 
