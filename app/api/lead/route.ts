@@ -21,6 +21,7 @@ import { hash } from '@/lib/usage'
 import { COOKIE_NAMES } from '@/lib/identity'
 import { logEvent } from '@/lib/event-log'
 import { reviewSiteAttachments, reviewSiteWelcome } from '@/lib/review-welcome'
+import { unsubscribeHeaders, unsubscribeUrl, withUnsubscribeText } from '@/lib/unsubscribe'
 
 // The scorecard PDF and Excel files are built with Node libraries.
 export const runtime = 'nodejs'
@@ -261,6 +262,8 @@ async function addToResendAudience(input: LeadInput): Promise<void> {
       console.error('[api/lead] attachment error', err)
       return []
     })
+    // Every email carries a working one-click unsubscribe (Nov 29, 2026).
+    const unsub = await unsubscribeUrl(input.email)
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -271,7 +274,8 @@ async function addToResendAudience(input: LeadInput): Promise<void> {
         from,
         to: input.email,
         subject: welcome.subject,
-        text: welcome.text,
+        text: withUnsubscribeText(welcome.text, unsub),
+        headers: unsubscribeHeaders(unsub),
         ...(attachments.length ? { attachments } : {}),
       }),
     })
