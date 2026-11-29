@@ -60,7 +60,7 @@ export function KnowList({ tools, side }: { tools: KnowTool[]; side: 'seekers' |
 export const knowCss = `
   .know{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px;}
   /* Even rows only (Stephanie hates a lone card): two or four go two across, three go three across or stack. */
-  .know-n2,.know-n3,.know-n4{grid-template-columns:1fr;}
+  .know-n1,.know-n2,.know-n3,.know-n4{grid-template-columns:1fr;}
   @media(min-width:700px){.know-n2,.know-n4{grid-template-columns:repeat(2,minmax(0,1fr));}}
   @media(min-width:900px){.know-n3{grid-template-columns:repeat(3,minmax(0,1fr));}}
   .know-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);}

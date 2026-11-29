@@ -33,6 +33,8 @@ export interface KnowSet {
   /** One line under the heading. */
   note?: string
   tools: KnowTool[]
+  /** A second, smaller set shown under the first, for a narrower case. */
+  more?: { k: string; note?: string; tools: KnowTool[] }
 }
 
 const READ = 'read November 16, 2026'
@@ -389,6 +391,24 @@ const TRAINING: KnowTool[] = [
   },
 ]
 
+/**
+ * Interview help for recruiters who cover every kind of role, common at startups
+ * (added at Stephanie's ask, Nov 29, 2026). Facts from HireFoundry's own pages.
+ */
+const OUTSIDE_SPECIALTY: KnowTool[] = [
+  {
+    go: 'hirefoundry',
+    name: 'HireFoundry',
+    domain: 'hirefoundry.ai',
+    tag: 'From Fusemachines',
+    line: 'Built to help recruiters take on roles outside their specialty. The recruiter runs the interview, and it suggests follow-up questions that only the interviewer sees, then sorts what the candidate said by skill, with the transcript as evidence.',
+    free: 'A 30-day trial.',
+    paid: '$99 a month on Starter, with 1,000 interview minutes a month, or $999 a month on Premium. Enterprise is quote only.',
+    watch: 'After the trial, plans are yearly contracts billed up front.',
+    src: { label: 'HireFoundry pricing', url: 'https://hirefoundry.ai/pricing', date: 'read November 29, 2026' },
+  },
+]
+
 /** By picker problem id. */
 export { PRACTICE, MOCKS }
 
@@ -412,6 +432,11 @@ export const TOOLS_TO_KNOW: Record<string, KnowSet> = {
     k: 'The top programs from our training guide',
     note: 'Ranked in the guide by our practitioner score. Here’s what each costs, from their own pages.',
     tools: TRAINING,
+    more: {
+      k: 'If your recruiters cover every kind of role',
+      note: 'Common at startups, where one recruiter hires engineers one week and sales the next. Training still comes first. This one helps during the interview itself. Too few public reviews to score it yet.',
+      tools: OUTSIDE_SPECIALTY,
+    },
   },
   'cant-find-people': {
     k: 'Sourcing tools to know',
