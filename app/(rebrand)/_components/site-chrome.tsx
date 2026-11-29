@@ -61,6 +61,8 @@ export const chromeCss = `
     table.tbl-stack td:last-child{border-bottom:0 !important;}
     table.tbl-stack td[data-label]::before{content:attr(data-label);flex:none;max-width:48%;text-align:left;font-weight:800;font-size:13.5px;line-height:1.35;color:var(--ink-2,#4A4A5A);}
     table.tbl-stack td[data-label=""]::before{display:none;}
+    /* A cell with no column name reads as plain text: left aligned, its own line breaks kept. */
+    table.tbl-stack td[data-label=""]{display:block !important;text-align:left !important;}
     table.tbl-stack td.tbl-title{justify-content:flex-start;text-align:left !important;font-size:18px !important;font-weight:900;padding-top:12px !important;}
     table.tbl-stack td.tbl-rank{position:absolute;top:10px;right:14px;border:0 !important;padding:0 !important;font-weight:900;color:var(--ink-3,#62627A);}
     table.tbl-stack td.tbl-span{justify-content:flex-start;text-align:left !important;}
