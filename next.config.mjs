@@ -94,6 +94,8 @@ const RENAMED = [
   { source: '/consulting', destination: '/hiring-stack', permanent: true },
   // The fake candidates answer became a short list (Nov 14, 2026): its section on applicant tracking systems answers the old question.
   { source: '/what-should-i-use/stop-fake-candidates', destination: '/guides/hiring-fraud-tools#ats', permanent: true },
+  // The LinkedIn alumni guide still had search traffic but fell into the /q catch-all (Nov 29, 2026). It has its own page again.
+  { source: '/q/how-to-use-linkedin-alumni-tool', destination: '/guides/linkedin-alumni-tool', permanent: true },
 ]
 // Addresses people type or guess (journey pass, Nov 15, 2026): each goes to the page they're looking for, never a 404.
 const GUESSES = [

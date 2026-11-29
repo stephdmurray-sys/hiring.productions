@@ -19,6 +19,7 @@ import { Redis } from '@upstash/redis'
 import { hash } from '@/lib/usage'
 import { logEvent } from '@/lib/event-log'
 import { OWNERSHIP_DISCLOSURE } from '@/lib/repvera'
+import { unsubscribeHeaders, unsubscribeUrl, withUnsubscribeHtml } from '@/lib/unsubscribe'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -134,6 +135,8 @@ export async function POST(request: NextRequest) {
         }),
       }).catch(() => undefined)
 
+      // Every email to a visitor carries a working one-click unsubscribe (Nov 29, 2026).
+      const unsub = await unsubscribeUrl(email)
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${resendApiKey}` },
@@ -141,7 +144,8 @@ export async function POST(request: NextRequest) {
           from: fromAddress,
           to: [email],
           subject: 'Your hiring stack recommendation is in the works',
-          html: `<div style="font-family:sans-serif;font-size:14px;color:#1A1A22;line-height:1.7;"><p>Hi ${esc(name)},</p><p>Got your request. Your recommendation lands within two business days: a named stack for ${esc(company)}, the reasoning behind each pick, and a straight answer on whether you need anything beyond the tools.</p><p>Every pick comes from the same scoring we publish on the site. Vendors cannot pay for placement, rankings, or scores.</p><p>Stephanie Murray<br>Founder, hiring.productions</p><p style="font-size:12px;color:#6B7280;">${esc(OWNERSHIP_DISCLOSURE)}</p></div>`,
+          headers: unsubscribeHeaders(unsub),
+          html: withUnsubscribeHtml(`<div style="font-family:sans-serif;font-size:14px;color:#1A1A22;line-height:1.7;"><p>Hi ${esc(name)},</p><p>Got your request. Your recommendation lands within two business days: a named stack for ${esc(company)}, the reasoning behind each pick, and a straight answer on whether you need anything beyond the tools.</p><p>Every pick comes from the same scoring we publish on the site. Vendors cannot pay for placement, rankings, or scores.</p><p>Stephanie Murray<br>Founder, hiring.productions</p><p style="font-size:12px;color:#6B7280;">${esc(OWNERSHIP_DISCLOSURE)}</p></div>`, unsub),
         }),
       }).catch(() => undefined)
     }

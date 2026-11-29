@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Short lists (no scores yet) and the job seeker scam checklist
     { path: '/guides/hiring-fraud-tools', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/guides/portfolio-sites', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/guides/linkedin-alumni-tool', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/free-job-search', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/how-ats-actually-works', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/professional-value-proposition', priority: 0.9, changeFrequency: 'monthly' },
