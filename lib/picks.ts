@@ -7,7 +7,9 @@
  *
  * PICK_VERDICT is which face each pick gets. Huntr is Love it (Stephanie,
  * Nov 16, 2026: "I love Huntr. It's my up and coming fav."). FlowCV is no
- * longer a pick. The others are drafts until Stephanie confirms them.
+ * longer a pick. Tofu is Love it, shown as her fan favorite (Stephanie, Nov 29,
+ * 2026: "make sure Tofu is my fan favorite choice"). Juicebox is a draft until
+ * Stephanie confirms it.
  */
 export type Verdict = 'solid' | 'worth' | 'love'
 
@@ -20,7 +22,7 @@ export const VERDICTS: Record<Verdict, { label: string; face: string; alt: strin
 export const PICK_VERDICT: Record<string, Verdict> = {
   huntr: 'love',
   juicebox: 'solid',
-  tofu: 'worth',
+  tofu: 'love',
 }
 
 export const verdictFor = (toolId: string): Verdict => PICK_VERDICT[toolId] ?? 'solid'
