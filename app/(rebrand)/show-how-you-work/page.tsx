@@ -69,7 +69,7 @@ export default function Page() {
         <StepHead n={2} title="Add your work, if people can see it" sub="Designs, writing or code. No work samples? Skip this step. Step one is your proof." />
         <p className="pk-rv-work">{keepLast(PROOF.repveraWork)}</p>
         <RepveraWork k={PROOF.workTabK} note={PROOF.workTabNote} />
-        <div className="sl-tools pk-sites">
+        <div className={`sl-tools pk-sites sl-tools-n${PORTFOLIO_PICKS.length}`}>
           {PORTFOLIO_PICKS.map((t) => (
             <ShortToolRow t={t} side="seekers" key={t.name} />
           ))}

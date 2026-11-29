@@ -170,7 +170,7 @@ export default async function TrapPage({ params }: { params: Promise<Params> }) 
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="free">
         <StepHead title="Free alternatives with a free version you can keep using" sub="Scored with the same data as every tool we rate." />
-        <div className="sl-tools">
+        <div className={`sl-tools sl-tools-n${alts.length}`}>
           {alts.map((a) => (
             <div className="sl-tool sl-tool-seekers" key={a.id}>
               <div className="sl-top">

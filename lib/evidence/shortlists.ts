@@ -214,6 +214,16 @@ export const PORTFOLIO_SITES: ShortList = {
         { go: 'carrd', name: 'Carrd', domain: 'carrd.co', line: 'One-page sites. The Basic plan is free and gives you three sites.' },
         { go: 'canva', name: 'Canva', domain: 'canva.com', line: 'Start from a portfolio template and publish it free on a Canva address. Your own domain needs Canva Pro.' },
         { go: 'notion', name: 'Notion', domain: 'notion.com', line: 'Publish a Notion page as a site, free on a notion.site address. Your own domain costs extra.' },
+        // Stephanie, Nov 29, 2026: offer RepVera here as free too. Facts from repvera.com/pricing and its Work tab, read Nov 29, 2026.
+        {
+          go: null,
+          name: 'RepVera',
+          domain: 'repvera.com',
+          label: 'Stephanie built this one',
+          line: 'Post your work samples on your RepVera, and the people who saw the work happen can witness it. Free for professionals, with unlimited uploads and no card.',
+          note: 'Full disclosure: I built RepVera, so I don’t give it a score. Take a look and decide for yourself.',
+          link: { text: 'See a real RepVera profile', url: 'https://www.repvera.com/u/stephaniemurray' },
+        },
       ],
       also: [
         { go: 'wix', name: 'Wix' },
@@ -231,7 +241,7 @@ export const PORTFOLIO_SITES: ShortList = {
           name: 'RepVera',
           domain: 'repvera.com',
           label: 'Stephanie built this one',
-          line: 'You send a personal link to people you’ve worked with, like managers, teammates and clients. Each of them writes a short receipt about what it was like to work with you, and it’s verified through their work email.',
+          line: 'You send a personal link to people you’ve worked with, like managers, teammates and clients. Each of them writes a short receipt about what it was like to work with you, and it’s verified through their work email. Free for professionals, with no card.',
           note: 'Full disclosure: I built RepVera, so I don’t give it a score. Take a look and decide for yourself.',
           link: { text: 'See a real RepVera profile', url: 'https://www.repvera.com/u/stephaniemurray' },
         },
