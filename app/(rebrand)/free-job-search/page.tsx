@@ -123,35 +123,39 @@ export default function Page() {
       {/* Stephanie, Nov 29, 2026: offer RepVera under the free resume tools, as a way to bring trust onto your resume. */}
       <section className="wrap sec sl-sec sl-sec-seekers" id="receipts">
         <StepHead title="Bring receipts with your resume" sub={RV.lines[0]} />
-        <div className="sl-tools sl-tools-one fj-rv">
-          <div className="sl-tool sl-tool-seekers">
-            <div className="sl-top">
-              <Logo domain="repvera.com" name="RepVera" size={52} />
-              <div>
-                <span className="sl-kind">Proof for any job</span>
-                <h3 className="sl-name">RepVera</h3>
+        <div className="sl-tools fj-rv">
+          <div className="sl-tool sl-tool-seekers fj-rv-card">
+            <div className="fj-rv-l">
+              <div className="sl-top">
+                <Logo domain="repvera.com" name="RepVera" size={52} />
+                <div>
+                  <span className="sl-kind">Proof for any job</span>
+                  <h3 className="sl-name">RepVera</h3>
+                </div>
               </div>
+              <span className="sl-label-row">
+                <span className="sl-label sl-label-seekers">{RV.label}</span>
+              </span>
+              <p className="sl-line">{keepLast(RV.lines[1])}</p>
+              <p className="sl-line fj-free">
+                <b>Free: </b>
+                {keepLast(REPVERA_FREE.line)}
+              </p>
             </div>
-            <span className="sl-label-row">
-              <span className="sl-label sl-label-seekers">{RV.label}</span>
-            </span>
-            <p className="sl-line">{keepLast(RV.lines[1])}</p>
-            <p className="sl-line fj-free">
-              <b>Free: </b>
-              {keepLast(REPVERA_FREE.line)}
-            </p>
-            <p className="sl-line fj-free">
-              <b>Where it goes: </b>
-              {keepLast(PROOF.where.text)}
-            </p>
-            <p className="sl-note">{RV.note}</p>
-            <div className="sl-act fj-rv-act">
-              <TrackedLink href={RV_START} className="btn btn-indigo" event="repvera_profile_click" side="seekers" newTab>
-                Start your free RepVera <span className="arr">&#8599;</span>
-              </TrackedLink>
-              <TrackedLink href={RV.second.url} className="tl" event="repvera_profile_click" side="seekers" newTab>
-                {RV.second.text} <span className="arr">&#8599;</span>
-              </TrackedLink>
+            <div className="fj-rv-r">
+              <p className="sl-line fj-free">
+                <b>Where it goes: </b>
+                {keepLast(PROOF.where.text)}
+              </p>
+              <p className="sl-note">{RV.note}</p>
+              <div className="sl-act fj-rv-act">
+                <TrackedLink href={RV_START} className="btn btn-indigo" event="repvera_profile_click" side="seekers" newTab>
+                  Start your free RepVera <span className="arr">&#8599;</span>
+                </TrackedLink>
+                <TrackedLink href={RV.second.url} className="tl" event="repvera_profile_click" side="seekers" newTab>
+                  {RV.second.text} <span className="arr">&#8599;</span>
+                </TrackedLink>
+              </div>
             </div>
           </div>
         </div>
@@ -186,7 +190,14 @@ export default function Page() {
 }
 
 const fjRvCss = `
-  .fj-rv{max-width:760px;}
+  /* A full-width rectangle (Stephanie, Nov 29, 2026: no dead space): what it is on the left, what's free and the button on the right. */
+  .fj-rv{grid-template-columns:minmax(0,1fr);}
+  .fj-rv-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);column-gap:clamp(28px,4vw,56px);align-items:stretch;}
+  .fj-rv-r .fj-rv-act{margin-top:auto;}
+  .fj-rv-l,.fj-rv-r{display:flex;flex-direction:column;gap:14px;min-width:0;}
+  .fj-rv-r{padding-left:clamp(28px,4vw,56px);border-left:2px dashed var(--rule-2);}
+  .fj-rv-r .sl-line{margin:0;}
+  @media(max-width:760px){.fj-rv-card{grid-template-columns:minmax(0,1fr);row-gap:18px;}.fj-rv-r{padding-left:0;border-left:0;padding-top:18px;border-top:2px dashed var(--rule-2);}}
   .fj-rv-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;}
   .fj-rv-k{margin:56px 0 0;font-size:clamp(22px,2.4vw,26px);font-weight:900;letter-spacing:-0.01em;line-height:1.2;color:var(--ink);}
   .fj-rv-src{margin:22px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
