@@ -137,7 +137,9 @@ export const homeTopCss = `
   .clap-hiring .clap-title mark{transform:rotate(2deg);}
   .clap-line{font-size:17px;line-height:1.5;}
   .clap-go{align-self:flex-start;margin-top:6px;background:#fff;color:var(--ink);}
-  .clap:hover .clap-go{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+  .clap:hover .clap-go,.clap:focus-visible .clap-go{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+  /* Keyboard focus: a thick ink ring set off from the card, so it never blends into the card's own color. */
+  .clap:focus-visible{outline:3px solid var(--ink);outline-offset:6px;}
 
   /* Where are you stuck? */
   .ha-stuck{position:relative;background:linear-gradient(90deg,var(--indigo-tint) 50%,var(--coral-tint) 50%);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:clamp(64px,8vw,104px) 0;}
