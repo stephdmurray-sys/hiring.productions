@@ -196,6 +196,7 @@ export const guidePageCss = pickFaceCss + `
   .quiz-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:18px 26px;background:var(--surface-2);border-radius:0 0 11px 11px;}
   .quiz-foot p{font-size:15px;color:var(--ink-2);font-weight:600;}
 
+  .nw{white-space:nowrap;}
   /* The wall of lists: one lit, the rest dimmed; point at one to see why */
   .wall{margin-top:36px;}
   .wall-tiles{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;}
@@ -232,8 +233,16 @@ export const guidePageCss = pickFaceCss + `
     .quiz-head,.quiz-foot{padding-left:18px;padding-right:18px;}
     .quiz-head{flex-direction:column;gap:4px;align-items:flex-start;}
     .wt-keys{grid-template-columns:1fr;gap:18px;}
-    .wall-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .wall-tiles li:first-child{grid-column:span 2;}
+    .wall-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+    .wall-tiles li:first-child{grid-column:span 3;}
+    .wall-tile{gap:6px;padding:10px 10px 9px;border-radius:10px;}
+    .wall-tile .lg{width:28px!important;height:28px!important;font-size:12px!important;}
+    .wall-name{font-size:13px;}
+    .wall-tiles li:first-child .wall-name{font-size:16px;}
+    .wall-status{font-size:12px;}
+    .wall-tile[aria-pressed="true"],.wall-tile.lit{box-shadow:3px 3px 0 var(--ink);}
+    .wall-tile.lit,.wall-tile.lit[aria-pressed="true"]{box-shadow:3px 3px 0 var(--ok);}
+    .wall-why{font-size:16px;}
     .steph{grid-template-columns:1fr;gap:16px;}
     .steph-face{justify-content:flex-start;}
   }

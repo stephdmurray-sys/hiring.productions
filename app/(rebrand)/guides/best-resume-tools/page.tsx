@@ -447,8 +447,9 @@ export default function Page() {
                 ))}
               </div>
               <p className="dateline">
-                Lists and videos checked {shortDate(checked)} &middot; ratings read {shortDate(ratingsRead)} &middot; next check{' '}
-                {formatMonth(guide.nextCheck)} &middot; <a href="/how-we-review">how we review</a>
+                Lists and videos checked <span className="nw">{shortDate(checked)}</span> &middot; ratings read{' '}
+                <span className="nw">{shortDate(ratingsRead)}</span> &middot; next check{' '}
+                <span className="nw">{formatMonth(guide.nextCheck)}</span> &middot; <a href="/how-we-review">how we review</a>
               </p>
               <p className="disclosure">
                 {PAYS_US.size === 0
@@ -536,7 +537,7 @@ export default function Page() {
             <PickFace verdict={verdictFor(risingPick.tool)} size={88} />
           </div>
           <div className="steph-body">
-            <p className="steph-label">{risingPick.label}</p>
+            <p className="steph-label">{risingPick.label.replace(/'/g, '\u2019')}</p>
             <p className="steph-name">
               <Logo domain={rising.domain} name={rising.name} size={36} />
               {rising.name}
@@ -554,9 +555,19 @@ export default function Page() {
           </div>
           <div className="steph-go">
             <p className="pick-facts">
-              {rising.rawUserScore?.toFixed(1)} from {formatCount(rising.citableReviews)} ratings &middot; #{rising.rank}{' '}
-              {SEGMENT_SINGULAR[rising.segment]}
-              {risingPick.facts && <> &middot; {risingPick.facts}</>}
+              <span className="nw">
+                {rising.rawUserScore?.toFixed(1)} from {formatCount(rising.citableReviews)} ratings
+              </span>{' '}
+              &middot;{' '}
+              <span className="nw">
+                #{rising.rank} {SEGMENT_SINGULAR[rising.segment]}
+              </span>
+              {risingPick.facts && (
+                <>
+                  {' '}
+                  &middot; <span className="nw">{risingPick.facts}</span>
+                </>
+              )}
             </p>
             <a href={`/go/${rising.id}`} className="btn btn-indigo">
               Visit {rising.name} &#8599;
