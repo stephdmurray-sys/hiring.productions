@@ -20,6 +20,13 @@ import { OnTheRise, risingCss } from '@/app/(rebrand)/_components/rising'
 import { calcCss, videoCardCss } from '@/app/(rebrand)/_components/widgets-css'
 import { calcTools } from '@/app/(rebrand)/_components/data'
 import { guidePageCss } from './guide-page-css'
+import { Scoreboard } from '@/app/(rebrand)/_components/scoreboard'
+import { seekerRow } from '@/app/(rebrand)/_components/data'
+import { PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
+import { StartHere, Swash, retroCss } from '@/app/(rebrand)/_components/retro'
+import { NeedPicker, type NeedAnswer } from './need-picker'
+import { TrapQuiz, type QuizItem } from './trap-quiz'
+import { ListWall } from './list-wall'
 import {
   MIN_REVIEWS,
   STANCE_LABEL,
@@ -33,6 +40,8 @@ import {
   guide,
   hasUnverified,
   latestCheck,
+  plansFor,
+  WEIGHTS,
   resumeLists,
   resumeTools,
   risingPick,
@@ -52,8 +61,9 @@ const SEGMENT_LABEL = { checker: 'Checker', builder: 'Builder' } as const
 const SEGMENT_SINGULAR = { checker: 'checker', builder: 'builder' } as const
 
 const ON_THIS_PAGE = [
-  ['short', 'Picks'],
-  ['rankings', 'Rankings'],
+  ['short', 'Scoreboard'],
+  ['rankings', 'How we score'],
+  ['quiz', 'Pop quiz'],
   ['cost', 'What it costs'],
   ['agree', 'Do reviewers agree?'],
   ['videos', 'Videos'],
@@ -310,34 +320,147 @@ export default function Page() {
   const ratingPlatforms = Array.from(new Set(all.flatMap((t) => t.ratings.map((r) => r.platform))))
   const ratingsRead = all.flatMap((t) => t.ratings.map((r) => r.asOf)).sort().slice(-1)[0]
   const rising = byId[risingPick.tool]
+  const teal = byId['teal']
+  const kick = byId['kickresume']
+  const trapTools = all.filter((t) => t.yearCost?.renewsEvery4Weeks)
+  const resumeIo = byId['resume-io']
+  const zety = byId['zety']
+  const flowcv = byId['flowcv']
+  const trialOf = (id: string) => plansFor(id).find((p) => p.trial)
+  const renewalOf = (id: string) => plansFor(id).find((p) => !p.trial && p.days === 28)
+  const yearLine = (t: ToolEvidence) => (t.yearCost ? `${t.yearCost.approx ? 'About ' : ''}${money(t.yearCost.amount)} for a paid year.` : '')
+  const scoreNote = (t: ToolEvidence) =>
+    t.enoughEvidence ? `#${t.rank} ${SEGMENT_SINGULAR[t.segment]}, from ${formatCount(t.citableReviews)} public reviews` : 'Not scored yet: too few public reviews'
+  const toolAnswer = (t: ToolEvidence, cost: string) => ({
+    id: t.id,
+    name: t.name,
+    domain: t.domain,
+    score: t.overall,
+    scoreNote: scoreNote(t),
+    cost,
+    money: moneyLine(t.id),
+  })
+  const needs: NeedAnswer[] = [
+    {
+      id: 'check',
+      ask: 'Check my resume against a job post',
+      href: `/reviews/${teal.id}`,
+      verdict: `Use ${teal.name}.`,
+      why: `The top-rated checker, with a free tier that does real work. ${teal.headlineRating ?? ''}`.trim(),
+      tool: toolAnswer(teal, `Free to start. ${yearLine(teal)}`),
+    },
+    {
+      id: 'build',
+      ask: 'Build a resume that looks sharp',
+      href: `/reviews/${kick.id}`,
+      verdict: `Use ${kick.name}.`,
+      why: `The top-rated builder. ${guide.picks.find((p) => p.tool === kick.id)?.line ?? ''}`.trim(),
+      tool: toolAnswer(kick, `Free basic templates. ${yearLine(kick)}`),
+    },
+    {
+      id: 'track',
+      ask: 'Keep every application in one place',
+      href: `/reviews/${rising.id}`,
+      verdict: `Use ${rising.name}.`,
+      why: `${risingPick.line} It's Stephanie's up-and-coming favorite.`,
+      tool: toolAnswer(rising, `${risingPick.facts ? risingPick.facts.charAt(0).toUpperCase() + risingPick.facts.slice(1) + '.' : ''} ${yearLine(rising)}`.trim()),
+    },
+    {
+      id: 'trap',
+      ask: 'Not get charged every 4 weeks',
+      href: '#cost',
+      verdict: `Skip ${trapTools.map((t) => t.name).join(' and ')}.`,
+      why: `Both start with a trial under ${money(Math.ceil(Math.max(...trapTools.map((t) => trialOf(t.id)?.price ?? 0))))}, then renew every 4 weeks. ${resumeIo.name} costs ${money(resumeIo.yearCost!.amount)} a year if you forget to cancel.`,
+      more: { href: '#cost', label: 'See what your search costs' },
+    },
+  ]
+  const rioTrial = trialOf(resumeIo.id)
+  const rioRenew = renewalOf(resumeIo.id)
+  const zTrial = trialOf(zety.id)
+  const zRenew = renewalOf(zety.id)
+  const quiz: QuizItem[] = [
+    {
+      id: 'rio',
+      statement: `${resumeIo.name}'s ${money(rioTrial!.price)} trial is a one-time charge.`,
+      answer: false,
+      explain: `It renews at ${money(rioRenew!.price)} every 4 weeks, which is 13 charges a year.`,
+    },
+    {
+      id: 'flow',
+      statement: `${flowcv.name} lets you download a PDF with no watermark for free.`,
+      answer: flowcv.freeLevel === 'full',
+      explain: flowcv.freeAnswer.replace(/^(Yes|No)\.\s*/, ''),
+    },
+    {
+      id: 'zety',
+      statement: `${zety.name}'s free download is a PDF you can send to an employer.`,
+      answer: !/\.txt/.test(zety.freeTier),
+      explain: `The free download is a plain .txt file. A PDF needs the ${money(zTrial!.price)} trial, which renews at ${money(zRenew!.price)} every 4 weeks.`,
+    },
+    {
+      id: 'lists',
+      statement: `Most of the ${lists.length} "best resume tool" lists we read pass our source bar.`,
+      answer: counting.length > lists.length / 2,
+      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The rest are out of date, don't say how they tested, or come from a company that sells what it ranks.`,
+    },
+  ]
+  const wall = lists.map((l) => ({
+    id: l.id,
+    publication: l.publication,
+    domain: PUBLISHER_DOMAINS[l.publication] ?? '',
+    counts: l.status === 'counts',
+    status: STATUS_LABEL[l.status],
+    reason: l.reason,
+  }))
+  const unscored = (seg: 'checker' | 'builder') => all.filter((t) => t.segment === seg && !t.enoughEvidence)
+  const boardRows = (tools: ToolEvidence[]) =>
+    tools
+      .filter((t) => t.enoughEvidence)
+      .map((t) => ({ ...seekerRow(t), tag: guide.picks.find((p) => p.tool === t.id)?.label }))
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + risingCss + calcCss + videoCardCss + guidePageCss + repveraNoteCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + risingCss + calcCss + videoCardCss + retroCss + guidePageCss + repveraNoteCss }} />
       <JsonLd data={graph(resumeRankingLd(), ...all.map(toolReviewLd))} />
       <HashOpener prefix="evidence-" />
       <SiteNav active="seekers" />
 
-      <header className="ph">
+      <header className="ph rh">
         <div className="wrap">
           <p className="crumbs">
             <a href="/">Home</a> / <a href="/for-job-seekers">For job seekers</a> / Resume tools
           </p>
-          <h1>The best resume tools of 2026</h1>
-          <p className="dek">
-            {all.length} builders and ATS checkers, ranked on public reviews and real prices and checked every month against the {lists.length} other lists
-            you&rsquo;re likely to read.
-          </p>
-          <p className="dateline">
-            Lists and videos checked {shortDate(checked)} &middot; ratings read {shortDate(ratingsRead)} &middot; next check{' '}
-            {formatMonth(guide.nextCheck)} &middot; <a href="/how-we-review">how we review</a>
-          </p>
-          <p className="disclosure">
-            {PAYS_US.size === 0
-              ? 'No link on this page earns us anything right now, and nobody can pay for placement, rankings or scores.'
-              : 'Some links below earn us a commission, and the line under each one says so. Nobody can pay for placement, rankings or scores.'}{' '}
-            <a href="/advertiser-disclosure">Full disclosure</a>
-          </p>
+          <div className="rh-grid">
+            <div className="rh-copy">
+              <h1>
+                The <Swash>best</Swash> resume tools of&nbsp;2026
+              </h1>
+              <p className="dek">
+                {all.length} builders and ATS checkers, ranked on public reviews and real prices and checked every month against the{' '}
+                {lists.length} other lists you&rsquo;re likely to&nbsp;read.
+              </p>
+              <div className="rh-logos" aria-label="Every tool on this page">
+                {all.map((t) => (
+                  <a key={t.id} href={`#evidence-${t.id}`} aria-label={t.name} data-tip={t.overall !== null ? `${t.name} ${t.overall.toFixed(2)}` : `${t.name}: not scored yet`}>
+                    <Logo domain={t.domain} name={t.name} size={44} />
+                  </a>
+                ))}
+              </div>
+              <p className="dateline">
+                Lists and videos checked {shortDate(checked)} &middot; ratings read {shortDate(ratingsRead)} &middot; next check{' '}
+                {formatMonth(guide.nextCheck)} &middot; <a href="/how-we-review">how we review</a>
+              </p>
+              <p className="disclosure">
+                {PAYS_US.size === 0
+                  ? 'No link on this page earns us anything right now, and nobody can pay for placement, rankings or scores.'
+                  : 'Some links below earn us a commission, and the line under each one says so. Nobody can pay for placement, rankings or scores.'}{' '}
+                <a href="/advertiser-disclosure">Full disclosure</a>
+              </p>
+            </div>
+            <StartHere side="seekers">
+              <NeedPicker answers={needs} />
+            </StartHere>
+          </div>
         </div>
       </header>
 
@@ -361,46 +484,64 @@ export default function Page() {
       </nav>
 
       <section className="wrap sec" id="short">
-        <h2>Our picks</h2>
-        <p className="lead">
-          Some builders are free until you download, and some $2 trials renew every 4 weeks. These picks rank on public reviews and real
-          prices.
-        </p>
-        <div className="picks">
-          {guide.picks.map((p) => {
-            const t = byId[p.tool]
-            return (
-              <div className="pick" key={p.tool}>
-                <p className="pick-label">{p.label}</p>
-                <h3 className="pick-name">
-                  <Logo domain={t.domain} name={t.name} size={44} />
-                  {t.name}
-                </h3>
-                <p className="pick-line">
-                  {p.line}
-                  {t.headlineRating ? ` ${t.headlineRating}.` : ''}
-                </p>
-                <p className="pick-facts">
-                  {t.overall?.toFixed(2)} overall &middot; #{t.rank} {SEGMENT_SINGULAR[t.segment]}
-                  {t.yearCost ? ` · ${money(t.yearCost.amount)} a paid year` : ''}
-                </p>
-                <a href={`/go/${t.id}`} className="tl tl-strong">
-                  Visit {t.name} &#8599;
-                </a>
-                <span className="money">{moneyLine(t.id)}</span>
-              </div>
-            )
-          })}
-          <div className="pick pick-rising">
-            <p className="pick-label">{risingPick.label}</p>
-            <h3 className="pick-name">
-              <Logo domain={rising.domain} name={rising.name} size={44} />
+        <h2>This month&rsquo;s&nbsp;scoreboard</h2>
+        <p className="lead">Point at a tool to see what its score is made of. Open it for the full&nbsp;review.</p>
+        <div className="rb-boards">
+          <Scoreboard
+            side="seekers"
+            title="ATS resume checkers"
+            checked={`checked ${shortDate(ratingsRead)}`}
+            rows={boardRows(checkers)}
+            foot={
+              unscored('checker').length > 0 ? (
+                <>
+                  Not scored yet:{' '}
+                  {unscored('checker').map((t, i) => (
+                    <span key={t.id}>
+                      {i > 0 && ', '}
+                      <a className="tl" href={`#evidence-${t.id}`}>
+                        {t.name}
+                      </a>
+                    </span>
+                  ))}
+                  . Too few public reviews.
+                </>
+              ) : undefined
+            }
+          />
+          <Scoreboard
+            side="seekers"
+            title="Resume builders"
+            checked={`checked ${shortDate(ratingsRead)}`}
+            rows={boardRows(builders)}
+            foot={
+              <>
+                Not scored yet:{' '}
+                {unscored('builder').map((t, i) => (
+                  <span key={t.id}>
+                    {i > 0 && ', '}
+                    <a className="tl" href={`#evidence-${t.id}`}>
+                      {t.name}
+                    </a>
+                  </span>
+                ))}
+                . Too few public reviews, so we show their prices and leave the score&nbsp;blank.
+              </>
+            }
+          />
+        </div>
+
+        <aside className="steph" aria-label={risingPick.label}>
+          <div className="steph-face">
+            <PickFace verdict={verdictFor(risingPick.tool)} size={88} />
+          </div>
+          <div className="steph-body">
+            <p className="steph-label">{risingPick.label}</p>
+            <p className="steph-name">
+              <Logo domain={rising.domain} name={rising.name} size={36} />
               {rising.name}
-            </h3>
-            <p className="pick-line">{risingPick.line}</p>
-            <p className="pick-face">
-              <PickFace verdict={verdictFor(risingPick.tool)} size={96} />
             </p>
+            <p className="steph-line">{risingPick.line}</p>
             <p className="pick-by">
               <Image src="/stephanie.jpg" alt="" width={36} height={36} />
               <span>
@@ -410,24 +551,66 @@ export default function Page() {
                 Talent Advisor, 20 years experience
               </span>
             </p>
+          </div>
+          <div className="steph-go">
             <p className="pick-facts">
               {rising.rawUserScore?.toFixed(1)} from {formatCount(rising.citableReviews)} ratings &middot; #{rising.rank}{' '}
               {SEGMENT_SINGULAR[rising.segment]}
               {risingPick.facts && <> &middot; {risingPick.facts}</>}
             </p>
-            <a href={`/go/${rising.id}`} className="tl tl-strong">
+            <a href={`/go/${rising.id}`} className="btn btn-indigo">
               Visit {rising.name} &#8599;
             </a>
             <span className="money">{moneyLine(rising.id)}</span>
           </div>
-        </div>
+        </aside>
       </section>
 
       <section className="wrap sec" id="rankings">
-        <h2>How we ranked them</h2>
+        <h2>How we score&nbsp;them</h2>
         <p className="lead">
-          Tools with fewer than {MIN_REVIEWS} public reviews aren&rsquo;t ranked.
+          Four parts, every one public and dated. Tools with fewer than {MIN_REVIEWS} public reviews aren&rsquo;t&nbsp;scored.
         </p>
+        <div className="wt" role="img" aria-label={`Users ${Math.round(WEIGHTS.user * 100)}%, popularity ${Math.round(WEIGHTS.market * 100)}%, best-of lists ${Math.round(WEIGHTS.critics * 100)}%, value ${Math.round(WEIGHTS.value * 100)}%`}>
+          <span className="wt-bar" aria-hidden="true">
+            <i className="k-u" style={{ flexGrow: WEIGHTS.user }} />
+            <i className="k-m" style={{ flexGrow: WEIGHTS.market }} />
+            <i className="k-c" style={{ flexGrow: WEIGHTS.critics }} />
+            <i className="k-v" style={{ flexGrow: WEIGHTS.value }} />
+          </span>
+        </div>
+        <dl className="wt-keys">
+          <div>
+            <dt>
+              <i className="k-u" />
+              Users <b>{Math.round(WEIGHTS.user * 100)}%</b>
+            </dt>
+            <dd>Star ratings from sources that pass our bar, like app stores and the Chrome Web Store. A handful of ratings can&rsquo;t outrank&nbsp;thousands.</dd>
+          </div>
+          <div>
+            <dt>
+              <i className="k-m" />
+              Popularity <b>{Math.round(WEIGHTS.market * 100)}%</b>
+            </dt>
+            <dd>Web traffic rank, how many people rate the tool, and how fast that number is&nbsp;growing.</dd>
+          </div>
+          <div>
+            <dt>
+              <i className="k-c" />
+              Best-of lists <b>{Math.round(WEIGHTS.critics * 100)}%</b>
+            </dt>
+            <dd>Only lists that are current, say how they tested, and don&rsquo;t sell what they&nbsp;rank.</dd>
+          </div>
+          <div>
+            <dt>
+              <i className="k-v" />
+              Value <b>{Math.round(WEIGHTS.value * 100)}%</b>
+            </dt>
+            <dd>What a paid year costs, whether the free plan is usable, and whether it renews every 4&nbsp;weeks.</dd>
+          </div>
+        </dl>
+        <details className="lists-details rk-fold">
+          <summary>See every number in a table</summary>
         <h3 className="h3">ATS resume checkers</h3>
         <p className="sublead">Tools that read your resume the way applicant tracking software does, before a recruiter ever sees it.</p>
         <RankTable tools={checkers} />
@@ -438,6 +621,13 @@ export default function Page() {
           Ratings read {formatDate(ratingsRead)}. &dagger;n/e: fewer than {MIN_REVIEWS} public reviews, so no score yet.{' '}
           <a href="/how-we-review">How scores work</a>
         </p>
+        </details>
+      </section>
+
+      <section className="wrap sec" id="quiz">
+        <h2>Can you spot the&nbsp;trap?</h2>
+        <p className="lead">Four lines about the tools on this page. Each answer comes from the same dated data as the&nbsp;scores.</p>
+        <TrapQuiz items={quiz} more={{ href: '#cost', label: 'Now see what your search will cost' }} />
       </section>
 
       <section className="wrap sec" id="cost">
@@ -450,7 +640,7 @@ export default function Page() {
           <CostCalculator tools={calcTools()} checked={shortDate(ratingsRead)} />
         </div>
         <p className="boxnote">
-          <b>If you take one thing from this page:</b> never leave a 4-week resume trial running. Resume.io and Zety let you build for free,
+          <b>If you take one thing from this page:</b> never leave a <Swash>4-week</Swash> resume trial running. Resume.io and Zety let you build for free,
           then charge to download anything but plain&nbsp;text.{' '}
           <a className="tl" href="/pricing-traps">
             Which tools keep charging you
@@ -464,6 +654,9 @@ export default function Page() {
           We read {lists.length} other &ldquo;best resume tool&rdquo; lists every month. Only {counting.length} count{counting.length === 1 ? 's' : ''}. Here is where they
           land next to&nbsp;us.
         </p>
+        <ListWall lists={wall} />
+        <details className="lists-details rk-fold">
+          <summary>See where every tool lands</summary>
         <div className="tscroll">
           <table className="ledger agree-grid">
             <thead>
@@ -535,6 +728,7 @@ export default function Page() {
           A position (#1) or &ldquo;Pick&rdquo; means the list names the tool. A question mark means we haven&rsquo;t confirmed the full list
           yet. A dot means the list doesn&rsquo;t cover that kind of tool.
         </p>
+        </details>
 
         {breaks.length > 0 && (
           <>
