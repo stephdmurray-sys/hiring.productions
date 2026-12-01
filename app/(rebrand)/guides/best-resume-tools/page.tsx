@@ -346,7 +346,7 @@ export default function Page() {
       ask: 'Check my resume against a job post',
       href: `/reviews/${teal.id}`,
       verdict: `Use ${teal.name}.`,
-      why: 'The top-rated checker, with a free tier that does real work.',
+      why: 'It’s our top-rated checker, and the free version actually does something useful.',
       tool: toolAnswer(teal, `Free to start. ${yearLine(teal)}`),
     },
     {
@@ -354,7 +354,7 @@ export default function Page() {
       ask: 'Build a resume that looks sharp',
       href: `/reviews/${kick.id}`,
       verdict: `Use ${kick.name}.`,
-      why: `The top-rated builder. ${guide.picks.find((p) => p.tool === kick.id)?.line ?? ''}`.trim(),
+      why: `Our top-rated builder. ${guide.picks.find((p) => p.tool === kick.id)?.line ?? ''}`.trim(),
       tool: toolAnswer(kick, 'Free basic templates.'),
     },
     {
@@ -370,7 +370,7 @@ export default function Page() {
       ask: 'Not get charged every 4 weeks',
       href: '#cost',
       verdict: `Skip ${trapTools.map((t) => t.name).join(' and ')}.`,
-      why: `Both start with a trial under ${money(Math.ceil(Math.max(...trapTools.map((t) => trialOf(t.id)?.price ?? 0))))}, then renew every 4 weeks. That is 13 charges a year, and ${resumeIo.name} charges ${money(renewalOf(resumeIo.id)!.price)} each time.`,
+      why: `Both hook you with a trial under ${money(Math.ceil(Math.max(...trapTools.map((t) => trialOf(t.id)?.price ?? 0))))}, then bill you every 4 weeks. That adds up to 13 charges a year, and ${resumeIo.name} hits you for ${money(renewalOf(resumeIo.id)!.price)} every time.`,
       more: { href: '#cost', label: 'See what your search costs' },
     },
   ]
@@ -383,7 +383,7 @@ export default function Page() {
       id: 'rio',
       statement: `${resumeIo.name}’s ${money(rioTrial!.price)} trial is a one-time charge.`,
       answer: false,
-      explain: `It renews at ${money(rioRenew!.price)} every 4 weeks, which is 13 charges a year.`,
+      explain: `It renews at ${money(rioRenew!.price)} every 4 weeks, which works out to 13 charges a year.`,
     },
     {
       id: 'flow',
@@ -395,13 +395,13 @@ export default function Page() {
       id: 'zety',
       statement: `${zety.name}’s free download is a PDF you can send to an employer.`,
       answer: !/\.txt/.test(zety.freeTier),
-      explain: `The free download is a plain .txt file. A PDF needs the ${money(zTrial!.price)} trial, which renews at ${money(zRenew!.price)} every 4 weeks.`,
+      explain: `The free download is a plain .txt file, which no employer wants. To get a PDF you need the ${money(zTrial!.price)} trial, and that renews at ${money(zRenew!.price)} every 4 weeks.`,
     },
     {
       id: 'lists',
       statement: `Most of the ${lists.length} “best resume tool” lists we read pass our source bar.`,
       answer: counting.length > lists.length / 2,
-      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The rest are out of date, don’t say how they tested, or come from a company that sells what it ranks.`,
+      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The rest are out of date, never say how they tested, or come from a company selling the very tools it ranks.`,
     },
   ]
   const wall = lists.map((l) => ({
@@ -436,8 +436,8 @@ export default function Page() {
                 The <Swash>best</Swash> resume tools of&nbsp;2026
               </h1>
               <p className="dek">
-                {all.length} builders and ATS checkers, ranked on public reviews and real prices and checked every month against the{' '}
-                {lists.length} other lists you&rsquo;re likely to&nbsp;read.
+                We ranked {all.length} builders and ATS checkers on what real users say and what they actually cost, then checked our picks
+                against the {lists.length} other lists you&rsquo;re probably already reading. We redo it every&nbsp;month.
               </p>
               <div className="rh-logos" aria-label="Every tool on this page">
                 {all.map((t) => (
@@ -453,8 +453,8 @@ export default function Page() {
               </p>
               <p className="disclosure">
                 {PAYS_US.size === 0
-                  ? 'No link on this page earns us anything right now, and nobody can pay for placement, rankings or scores.'
-                  : 'Some links below earn us a commission, and the line under each one says so. Nobody can pay for placement, rankings or scores.'}{' '}
+                  ? 'We don’t make a dime off any link on this page right now, and nobody gets to pay their way into a ranking or a score.'
+                  : 'Some links below earn us a commission, and the line under each one tells you which. Nobody gets to pay their way into a ranking or a score.'}{' '}
                 <a href="/advertiser-disclosure">Full disclosure</a>
               </p>
             </div>
@@ -486,7 +486,7 @@ export default function Page() {
 
       <section className="wrap sec" id="short">
         <h2>This month&rsquo;s&nbsp;scoreboard</h2>
-        <p className="lead">Point at a tool to see what its score is made of. Open it for the full&nbsp;review.</p>
+        <p className="lead">Point at a tool to see what went into its score, or open it for the full&nbsp;review.</p>
         <div className="rb-boards">
           <Scoreboard
             side="seekers"
@@ -505,7 +505,7 @@ export default function Page() {
                       </a>
                     </span>
                   ))}
-                  . Too few public reviews.
+                  . Not enough public reviews&nbsp;yet.
                 </>
               ) : undefined
             }
@@ -526,7 +526,7 @@ export default function Page() {
                     </a>
                   </span>
                 ))}
-                . Too few public reviews, so we show their prices and leave the score&nbsp;blank.
+                . Not enough public reviews yet, so we show you their prices and leave the score&nbsp;blank.
               </>
             }
           />
@@ -580,7 +580,8 @@ export default function Page() {
       <section className="wrap sec" id="rankings">
         <h2>How we score&nbsp;them</h2>
         <p className="lead">
-          Four parts, every one public and dated. Tools with fewer than {MIN_REVIEWS} public reviews aren&rsquo;t&nbsp;scored.
+          Every score has 4 parts, and you can see where each one came from and when. If a tool has fewer than {MIN_REVIEWS} public
+          reviews, we don&rsquo;t score it at&nbsp;all.
         </p>
         <div className="wt" role="img" aria-label={`Users ${Math.round(WEIGHTS.user * 100)}%, popularity ${Math.round(WEIGHTS.market * 100)}%, best-of lists ${Math.round(WEIGHTS.critics * 100)}%, value ${Math.round(WEIGHTS.value * 100)}%`}>
           <span className="wt-bar" aria-hidden="true">
@@ -596,28 +597,28 @@ export default function Page() {
               <i className="k-u" />
               Users <b>{Math.round(WEIGHTS.user * 100)}%</b>
             </dt>
-            <dd>Star ratings from sources that pass our bar, like app stores and the Chrome Web Store. A handful of ratings can&rsquo;t outrank&nbsp;thousands.</dd>
+            <dd>Star ratings from places we trust, like the app stores and the Chrome Web Store. A tool with 12 ratings doesn&rsquo;t get to beat one with&nbsp;3,000.</dd>
           </div>
           <div>
             <dt>
               <i className="k-m" />
               Popularity <b>{Math.round(WEIGHTS.market * 100)}%</b>
             </dt>
-            <dd>Web traffic rank, how many people rate the tool, and how fast that number is&nbsp;growing.</dd>
+            <dd>How much traffic the site gets, how many people bother to rate it, and how fast that number is&nbsp;climbing.</dd>
           </div>
           <div>
             <dt>
               <i className="k-c" />
               Best-of lists <b>{Math.round(WEIGHTS.critics * 100)}%</b>
             </dt>
-            <dd>Only lists that are current, say how they tested, and don&rsquo;t sell what they&nbsp;rank.</dd>
+            <dd>We only count lists that are up to date, show how they tested, and don&rsquo;t sell the tools they&rsquo;re&nbsp;ranking.</dd>
           </div>
           <div>
             <dt>
               <i className="k-v" />
               Value <b>{Math.round(WEIGHTS.value * 100)}%</b>
             </dt>
-            <dd>What a paid year costs, whether the free plan is usable, and whether it renews every 4&nbsp;weeks.</dd>
+            <dd>What a full paid year costs you, whether the free plan is worth anything, and whether it sneaks in a charge every 4&nbsp;weeks.</dd>
           </div>
         </dl>
         <details className="lists-details rk-fold">
@@ -637,22 +638,23 @@ export default function Page() {
 
       <section className="wrap sec" id="quiz">
         <h2>Can you spot the&nbsp;trap?</h2>
-        <p className="lead">Four lines about the tools on this page. Each answer comes from the same dated data as the&nbsp;scores.</p>
+        <p className="lead">4 claims about the tools on this page, and a couple are trickier than they look. Every answer comes from the same dated data behind the&nbsp;scores.</p>
         <TrapQuiz items={quiz} more={{ href: '#cost', label: 'Now see what your search will cost' }} />
       </section>
 
       <section className="wrap sec" id="cost">
         <h2>What will your search cost?</h2>
         <p className="lead">
-          The sticker price is the trial. Drag to your timeline: every tool re-sorts by the cheapest published way to pay for it, and shows
-          what the first year costs if you then forget to cancel.
+          That cheap price you see first is usually just the trial. Slide this to however long you think your search will take, and every
+          tool re-sorts by the cheapest way to pay for it. You&rsquo;ll also see what the first year costs if you forget to cancel, which
+          happens to all of&nbsp;us.
         </p>
         <div style={{ marginTop: 36 }}>
           <CostCalculator tools={calcTools()} checked={shortDate(ratingsRead)} />
         </div>
         <p className="boxnote">
-          <b>If you take one thing from this page:</b> never leave a <Swash>4-week</Swash> resume trial running. Resume.io and Zety let you build for free,
-          then charge to download anything but plain&nbsp;text.{' '}
+          <b>If you take one thing from this page:</b> never leave a <Swash>4-week</Swash> resume trial running. Resume.io and Zety let you build your whole
+          resume for free, then make you pay to download anything better than plain&nbsp;text.{' '}
           <a className="tl" href="/pricing-traps">
             Which tools keep charging you
           </a>
@@ -662,8 +664,8 @@ export default function Page() {
       <section className="wrap sec" id="agree">
         <h2>Do the other reviewers agree?</h2>
         <p className="lead">
-          We read {lists.length} other &ldquo;best resume tool&rdquo; lists every month. Only {counting.length} count{counting.length === 1 ? 's' : ''}. Here is where they
-          land next to&nbsp;us.
+          Every month we read {lists.length} other &ldquo;best resume tool&rdquo; lists so you don&rsquo;t have to. Only {counting.length}{' '}
+          {counting.length === 1 ? 'of them is' : 'of them are'} good enough to count, and here&rsquo;s how they all stack up against&nbsp;ours.
         </p>
         <ListWall lists={wall} />
         <details className="lists-details rk-fold">
@@ -765,8 +767,8 @@ export default function Page() {
         <div className="owner">
           <h3 className="h3">Who owns the list you&rsquo;re reading?</h3>
           <p className="lead">
-            BOLD owns MyPerfectResume, LiveCareer and Zety. It also owns FlexJobs and Monster, and both of their &ldquo;best resume
-            builder&rdquo; lists put BOLD brands on top. We show those lists but don&rsquo;t count them.
+            One company, BOLD, owns MyPerfectResume, LiveCareer and Zety. It also owns FlexJobs and Monster, and guess whose brands end up on
+            top of their &ldquo;best resume builder&rdquo; lists? We still show you those lists, we just don&rsquo;t count&nbsp;them.
           </p>
           <p style={{ marginTop: 14 }}>
             <a className="tl" href="/is-this-list-paid-for">
@@ -820,7 +822,7 @@ export default function Page() {
         <div className="g-signup">
           <div>
             <h2>Get an email when these rankings change</h2>
-            <p className="sublead">One email a month: the tools that moved and the prices that went&nbsp;up.</p>
+            <p className="sublead">One email a month with the tools that moved and the prices that crept up, and nothing&nbsp;else.</p>
           </div>
           <EvidenceSignup source="resume_guide" />
         </div>
@@ -829,7 +831,8 @@ export default function Page() {
       <section className="wrap sec" id="videos">
         <h2>Watch before you pay</h2>
         <p className="lead">
-          Each video is labeled: made by the company, or by an independent creator. We add new ones every month.
+          Seeing a tool in action beats any review. We label every video so you know whether the company made it or an independent creator
+          did, and we add new ones every&nbsp;month.
         </p>
         <div className="vid-grid">
           {featured.slice(0, 3).map((v) => {
@@ -884,7 +887,7 @@ export default function Page() {
 
       <section className="wrap sec" id="evidence">
         <h2>Every tool, in detail</h2>
-        <p className="lead">Where each tool&rsquo;s numbers come from, with dates.</p>
+        <p className="lead">Open any tool to see exactly where its numbers came from and when we checked&nbsp;them.</p>
         <div className="efiles">
           {all.map((t) => (
             <EvidenceFile key={t.id} t={t} />
@@ -903,26 +906,27 @@ export default function Page() {
         <h2>Questions job seekers ask</h2>
         <div className="faq">
           <Faq q="Are free resume builders really free?">
-            Usually not. The common pattern is free to build and paid to download anything usable. Here, only FlowCV gives you a
-            watermark-free PDF for nothing, and Teal and Kickresume have free tiers that produce real documents. Everyone else charges at
-            the exit.
+            Most of the time, no. The usual trick is you build for free, then hit a paywall the second you try to download something you can
+            actually send. On this page, only FlowCV gives you a watermark-free PDF for nothing, and Teal and Kickresume have free tiers that
+            make real documents. Everyone else charges you on the way&nbsp;out.
           </Faq>
           <Faq q="Do ATS scores mean anything?">
-            Partly. Keyword and formatting checks catch real problems, and Jobscan&rsquo;s per-job reports are useful. A score is also a
-            sales device: a middling free number with a paid path to a better one. Real applicant tracking systems don&rsquo;t grade you out
-            of 100. Use the checks and ignore the number.
+            Kind of. The keyword and formatting checks catch real problems, and Jobscan&rsquo;s per-job reports are useful. The score itself
+            is mostly a sales move, though: you get a so-so number for free and a paid path to a better one. I&rsquo;ve recruited in a lot
+            of applicant tracking systems, and not one of them graded anybody out of 100. Use the checks and ignore the&nbsp;number.
           </Faq>
           <Faq q="What should a resume tool cost?">
-            $0 covers most people: FlowCV plus Teal&rsquo;s free tier is a complete setup. If you&rsquo;re applying at volume, $79 to $96 a
-            year buys the top paid tools. Anything billed every 4 weeks is priced on the hope that you forget it.
+            For most people, $0. FlowCV plus Teal&rsquo;s free tier covers everything you need. If you&rsquo;re applying to a lot of jobs,
+            $79 to $96 a year gets you the best paid tools. Anything that bills you every 4 weeks is counting on you to forget about&nbsp;it.
           </Faq>
           <Faq q="Why don't you count every “best resume builder” list?">
-            Some of the most visible ones are published by companies that sell resume builders. When a list&rsquo;s owner also owns the tools
-            at the top of it, that list is advertising. We still show every list we checked and say why it does or doesn&rsquo;t count.
+            Because some of the biggest ones are put out by companies that sell resume builders. If the company that owns the list also owns
+            the tools at the top of it, that&rsquo;s an ad, not a review. We still show you every list we checked and tell you why it counts
+            or&nbsp;doesn&rsquo;t.
           </Faq>
           <Faq q="How often does this page change?">
-            Every month. In the first week of each month we check every rating and every list again, pull new demo videos and save each
-            vendor&rsquo;s pricing page to the Internet Archive. If a ranking moves, the details here say why.
+            Every month. In the first week we recheck every rating and every list, pull in new demo videos and save each pricing page to the
+            Internet Archive. If a tool moves up or down, the details on this page tell you&nbsp;why.
           </Faq>
         </div>
       </section>

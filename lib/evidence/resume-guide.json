@@ -28,7 +28,7 @@
     {
       "tool": "kickresume",
       "label": "Top-rated builder",
-      "line": "$96 a year with no surprise renewals, and students get six months free."
+      "line": "You pay $96 a year with no surprise renewals, and students get 6 months free."
     }
   ],
   "risingPick": {
@@ -44,7 +44,7 @@
       "bestFor": "Checker, builder, and tracker in one. Real free tier",
       "call": {
         "stance": "agrees",
-        "line": "Zapier, the one current list that passes our bar, names Teal, and we rank it first among checkers too."
+        "line": "Teal is our top checker, and Zapier (the one outside list good enough to count) named it too, so we’re in good company on this one."
       },
       "verdict": {
         "bestIf": "You want one tool for the whole search: resume builder, per-job keyword matching, and application tracking. The free version is useful, and it rates 4.9 from 3,200 Chrome Web Store ratings.",
@@ -66,7 +66,7 @@
       "bestFor": "Deep per-job match reports",
       "call": {
         "stance": "agrees",
-        "line": "Zapier names Jobscan. It ranks third of the checkers we can score here: its users rate it below Teal's and Huntr's, and a year costs $359.80."
+        "line": "Zapier likes Jobscan, and it’s solid, but it lands third with us. Its users rate it a bit lower than Teal’s and Huntr’s, and a full year runs $359.80, which is a lot for one tool."
       },
       "verdict": null,
       "pricingLine": "5 free scans a month · $49.95/mo or $89.95/quarter",
@@ -83,7 +83,7 @@
       "bestFor": "Instant free score; the fixes cost $49/mo",
       "call": {
         "stance": "thin",
-        "line": "Zapier names it, but it has too few verified public reviews for us to rate it yet."
+        "line": "Zapier names it, but there just aren’t enough verified public reviews yet for us to give it a fair score."
       },
       "verdict": null,
       "pricingLine": "Free score only · $49/mo or $229/yr",
@@ -100,7 +100,7 @@
       "bestFor": "Best paid builder. Templates recruiters read",
       "call": {
         "stance": "agrees",
-        "line": "Zapier names it, and it tops our builders too. $96 a year is the whole price, with no surprise renewals."
+        "line": "Zapier named it and so did we, it’s our top builder. You pay $96 for the year and that’s it, no surprise renewals sneaking up on you."
       },
       "verdict": {
         "bestIf": "You want a polished paid builder without surprise billing: $96 a year, flat, with about 6,900 mobile ratings averaging 4.6 to back it up.",
@@ -122,7 +122,7 @@
       "bestFor": "Free builder with no watermark on the PDF",
       "call": {
         "stance": "thin",
-        "line": "Not enough verified public reviews to score yet. The free plan still gives you a PDF with no watermark."
+        "line": "There aren’t enough verified public reviews to score it yet. That said, the free plan gives you a PDF with no watermark, which is more than most of them do."
       },
       "verdict": null,
       "pricingLine": "Free · Pro $60/yr",
@@ -139,7 +139,7 @@
       "bestFor": "ATS-first formatting; $149 lifetime option",
       "call": {
         "stance": "thin",
-        "line": "Not enough public reviews to score yet: 18 that count. The $149 lifetime plan never renews."
+        "line": "Only 18 public reviews count right now, so no score yet. If you like it, the $149 lifetime plan is a one-time payment and never renews."
       },
       "verdict": null,
       "pricingLine": "1 resume and 3 PDFs free · $29/mo or $149 lifetime",
@@ -156,7 +156,7 @@
       "bestFor": "Polished editor behind a billing trap",
       "call": {
         "stance": "breaks",
-        "line": "Zapier names Resume.io, but it has too few verified public reviews for us to score. The $2.95 trial renews at $29.95 every 4 weeks, and creators are now posting how-to-cancel videos."
+        "line": "Zapier names Resume.io, but there aren’t enough verified public reviews for us to score it. And heads up, the $2.95 trial turns into $29.95 every 4 weeks, which is why people are now posting videos on how to cancel it."
       },
       "verdict": {
         "bestIf": "You want the slickest editor in the category, you set a calendar reminder to cancel, and you only need it for a week at $2.95.",
@@ -178,7 +178,7 @@
       "bestFor": "Design-forward, trial-only",
       "call": {
         "stance": "thin",
-        "line": "It has 1 public review, too few to rate. No free plan, and the trial watermarks your download."
+        "line": "It has exactly 1 public review, so we can’t rate it. There’s no free plan either, and the trial puts a watermark on your download."
       },
       "verdict": null,
       "pricingLine": "7-day watermarked trial · from about $13.33/mo on 6-month billing",
@@ -196,7 +196,7 @@
       "bestFor": "Clean free one-pager",
       "call": {
         "stance": "thin",
-        "line": "There are no public reviews we can use to rate it yet."
+        "line": "We couldn’t find any public reviews we can use yet, so it doesn’t get a score this month."
       },
       "verdict": null,
       "pricingLine": "Free 1-page PDF · $19.99/mo",
@@ -213,7 +213,7 @@
       "bestFor": "Heavily advertised; free download is .txt",
       "call": {
         "stance": "breaks",
-        "line": "Zety's strongest placements are on lists owned by its own parent company, BOLD. We show those lists and don't count them. On the lists and reviews we do count, it doesn't earn a rank."
+        "line": "Zety shows up high on a lot of lists, but those lists are owned by BOLD, the same company that owns Zety. We still show them, we just don’t count them. On the lists and reviews that do count, it doesn’t make the cut."
       },
       "verdict": null,
       "pricingLine": "$1.95 trial, renews $25.95 every 4 weeks · free download is .txt only",
@@ -230,7 +230,7 @@
       "bestFor": "Job tracker, resume builder and autofill in one. Real free plan",
       "call": {
         "stance": "breaks",
-        "line": "No list that passes our bar names Huntr yet, but its users back it: 4.6 from about 1,300 Chrome Web Store ratings, and a free plan that exports a real PDF."
+        "line": "Here’s the deal, Huntr is newer to the scene and is starting to make waves. The lists we trust haven’t caught up to it yet, but its users clearly love it: 4.6 from about 1,300 Chrome Web Store ratings, and the free plan exports a real PDF."
       },
       "verdict": null,
       "pricingLine": "Free plan with PDF export · Pro $40/mo, $90/quarter or $160 per 6 months",
