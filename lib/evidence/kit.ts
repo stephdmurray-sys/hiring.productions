@@ -75,7 +75,7 @@ export const FREE_TOOLS = {
   },
   listCheck: {
     title: 'Is this best-of list paid for?',
-    detail: 'Who wrote the list you’re reading, and the four checks to run on any list.',
+    detail: 'Who wrote the list you’re reading, and the five checks to run on any list.',
     href: '/is-this-list-paid-for',
   },
   proofKit: {

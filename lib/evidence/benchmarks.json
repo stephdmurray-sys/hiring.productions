@@ -1,11 +1,13 @@
 {
-  "_about": "Other reviewers' lists we compare our rankings against. Re-checked monthly (see lib/evidence/REFRESH.md). status decides whether a list counts toward convergence: counts | stale | owner-conflict | ranks-itself | lead-page. verified=false means the entry came from search listings and has not yet been confirmed on the live page.",
+  "_about": "Other reviewers' lists we compare our rankings against. Re-checked monthly (see lib/evidence/REFRESH.md) and validated by `pnpm check:evidence`. status decides whether a list counts: counts | unconfirmed | stale | below-bar | owner-conflict | ranks-itself | lead-page. A list counts only when every rule under 'counts' holds on the live page. verified=false means we could not read the live page, and an unverified list never counts.",
   "rules": {
-    "counts": "Shows an update or a current-year edition within the last 12 months, and the publisher does not own or sell any product it ranks.",
-    "stale": "Not updated in the last 12 months. Shown, not counted.",
+    "counts": "All of these, read on the live page that month: (1) a visible last-updated date within the last 12 months, metadata alone doesn't count; (2) the page describes hands-on testing of the tools it ranks; (3) the page itself carries an affiliate or advertiser disclosure, and it doesn't say payment affects order or placement; (4) neither the publisher nor its parent owns or sells anything in the category, and it isn't a lead-generation network; (5) it isn't built from G2 or Capterra scores, which would count the same reviews twice.",
+    "unconfirmed": "We could not read the live page. Shown, not counted.",
+    "stale": "No visible update in the last 12 months. Shown, not counted.",
+    "below-bar": "Current and independent, but the page doesn't describe hands-on testing, has no disclosure on the page, or says payment can affect placement. Shown, not counted.",
     "owner-conflict": "The publisher, or its parent company, owns products it ranks. Shown, not counted.",
     "ranks-itself": "The publisher puts its own product on the list. Shown, not counted.",
-    "lead-page": "Built as a lead-generation page rather than an editorial review. Shown, not counted."
+    "lead-page": "Built as a lead-generation page rather than an editorial review, or its picks only load behind a form or script. Shown, not counted."
   },
   "lists": [
     {
@@ -41,14 +43,17 @@
       "picksComplete": true,
       "edition": "2026",
       "status": "counts",
-      "reason": "2026 edition, all six picks read on the live page on November 14, 2026. Each pick is \"best for\" a use, and none is ranked. No ownership conflict found.",
-      "checked": "2026-11-14",
-      "verified": true
+      "reason": "Updated September 24, 2026, with three weeks of hands-on testing described on the page and an on-page affiliate disclosure that says no placement is paid for. Same six picks as November; none is ranked. No ownership conflict found.",
+      "checked": "2026-12-01",
+      "verified": true,
+      "updated": "2026-09-24",
+      "tested": true,
+      "disclosure": true
     },
     {
       "id": "geekflare-resume-builders",
       "publication": "Geekflare",
-      "title": "12 Best Resume Builders of 2026",
+      "title": "12 Best Resume Builders of 2026 [Free Included]",
       "url": "https://geekflare.com/guides/best-resume-builders/",
       "covers": [
         "builders",
@@ -95,10 +100,13 @@
       ],
       "picksComplete": true,
       "edition": "2026",
-      "status": "counts",
-      "reason": "Updated October 26, 2026. All twelve picks read on the live page on November 14, 2026; listed without a rank. No ownership conflict found.",
-      "checked": "2026-11-14",
-      "verified": true
+      "status": "below-bar",
+      "reason": "Updated November 17, 2026, but the page carries no affiliate disclosure of its own (only a footer page), uses partner tracking links and promotes a sponsor partner. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true,
+      "updated": "2026-11-17",
+      "tested": false,
+      "disclosure": false
     },
     {
       "id": "fastcompany-ai-job-tools",
@@ -123,16 +131,22 @@
           "position": 3
         },
         {
+          "name": "PitchMeAI",
+          "position": 4
+        },
+        {
           "tool": "jobscan",
           "position": 5
         }
       ],
-      "picksComplete": false,
+      "picksComplete": true,
       "edition": "2026",
-      "status": "unconfirmed",
-      "reason": "Fast Company's page blocks automated readers, so these placements (read from search listings on November 13, 2026) are not yet confirmed on the page. They don't count until a person confirms them.",
-      "checked": "2026-11-14",
-      "verified": false
+      "status": "below-bar",
+      "reason": "A roundup with no testing described and no disclosure on the page. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true,
+      "tested": false,
+      "disclosure": false
     },
     {
       "id": "skillscouter-ai-job-tools",
@@ -188,10 +202,12 @@
       ],
       "picksComplete": true,
       "edition": "2026",
-      "status": "counts",
-      "reason": "Updated June 26, 2026. Ranked 1 to 10, all read on the live page on November 14, 2026. No ownership conflict found.",
-      "checked": "2026-11-14",
-      "verified": true
+      "status": "below-bar",
+      "reason": "Current, but no testing method is described for any tool, its top two picks are general chatbots (ChatGPT, Claude), and its disclosure sits on a separate page. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true,
+      "tested": false,
+      "disclosure": false
     },
     {
       "id": "forbes-vetted-resume-builders",
@@ -216,18 +232,24 @@
           "position": 3
         },
         {
-          "tool": "zety"
+          "tool": "zety",
+          "position": 4
         },
         {
-          "name": "MyPerfectResume"
+          "name": "MyPerfectResume",
+          "position": 5
+        },
+        {
+          "name": "ResumeCompanion",
+          "position": 6
         }
       ],
-      "picksComplete": false,
-      "edition": "2024",
+      "picksComplete": true,
+      "edition": "2025",
       "status": "stale",
-      "reason": "The page's own data dates it to 2024.",
-      "checked": "2026-11-13",
-      "verified": false
+      "reason": "The page shows January 23, 2025 as its date; its metadata says July 19, 2026, but metadata alone doesn't count. The writer built a resume on each tool and the disclosure is on the page, so it counts again once the page shows a date within 12 months. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
     },
     {
       "id": "techradar-resume-builders",
@@ -240,16 +262,48 @@
       "format": "ranked",
       "picks": [
         {
-          "name": "Indeed",
-          "position": 1
+          "name": "Indeed"
+        },
+        {
+          "name": "ResumeGenius"
+        },
+        {
+          "name": "CakeResume"
+        },
+        {
+          "tool": "novoresume"
+        },
+        {
+          "name": "Reed.co.uk"
+        },
+        {
+          "name": "ResumeHelp"
+        },
+        {
+          "name": "CVwizard"
+        },
+        {
+          "name": "VisualCV"
+        },
+        {
+          "tool": "resume-io"
+        },
+        {
+          "tool": "kickresume"
+        },
+        {
+          "tool": "zety"
         }
       ],
-      "picksComplete": false,
+      "picksComplete": true,
       "edition": "2025",
-      "status": "stale",
-      "reason": "Still the 2025 edition.",
-      "checked": "2026-11-13",
-      "verified": false
+      "status": "below-bar",
+      "reason": "Updated December 17, 2025, so still current, with an affiliate disclosure on the page. Its testing is described only in general terms (\"we spend hours testing\"), with nothing per tool. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true,
+      "updated": "2025-12-17",
+      "tested": false,
+      "disclosure": true
     },
     {
       "id": "muse-ai-resume-builders",
@@ -269,14 +323,20 @@
         },
         {
           "tool": "rezi"
+        },
+        {
+          "tool": "enhancv"
+        },
+        {
+          "name": "Resume Genius"
         }
       ],
-      "picksComplete": false,
+      "picksComplete": true,
       "edition": "2024",
       "status": "stale",
       "reason": "Last updated August 14, 2024.",
-      "checked": "2026-11-13",
-      "verified": false
+      "checked": "2026-12-01",
+      "verified": true
     },
     {
       "id": "money-resume-builders",
@@ -289,21 +349,42 @@
       "format": "picks",
       "picks": [
         {
+          "tool": "zety"
+        },
+        {
+          "name": "Indeed"
+        },
+        {
           "name": "Resume Genius"
+        },
+        {
+          "tool": "novoresume"
         },
         {
           "name": "Canva"
         },
         {
+          "name": "VisualCV"
+        },
+        {
           "tool": "resume-io"
+        },
+        {
+          "tool": "enhancv"
+        },
+        {
+          "name": "CakeResume"
+        },
+        {
+          "name": "Adobe Express"
         }
       ],
-      "picksComplete": false,
+      "picksComplete": true,
       "edition": "2023",
       "status": "stale",
       "reason": "Cites 2023 data.",
-      "checked": "2026-11-13",
-      "verified": false
+      "checked": "2026-12-01",
+      "verified": true
     },
     {
       "id": "makeuseof-resume-scanners",
@@ -326,14 +407,22 @@
         {
           "name": "SkillSyncer",
           "position": 3
+        },
+        {
+          "tool": "zety",
+          "position": 4
+        },
+        {
+          "name": "LiveCareer",
+          "position": 5
         }
       ],
-      "picksComplete": false,
+      "picksComplete": true,
       "edition": "2023",
       "status": "stale",
       "reason": "About three years old.",
-      "checked": "2026-11-13",
-      "verified": false
+      "checked": "2026-12-01",
+      "verified": true
     },
     {
       "id": "forbes-advisor-resume-builders",
@@ -365,9 +454,10 @@
       "picksComplete": false,
       "edition": "2026",
       "status": "lead-page",
-      "reason": "A landing page that scores tools, with no editorial review behind it. Three of its top four (MyPerfectResume, Zety, LiveCareer) are owned by one company, BOLD.",
-      "checked": "2026-11-13",
-      "verified": false
+      "reason": "Updated November 16, 2026, but its picks load by script and did not appear on the page we could read. Built to send readers to partners. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": false,
+      "updated": "2026-11-16"
     },
     {
       "id": "flexjobs-resume-builders",
@@ -399,9 +489,9 @@
       "picksComplete": true,
       "edition": "2026",
       "status": "owner-conflict",
-      "reason": "FlexJobs is owned by BOLD, which also owns MyPerfectResume, LiveCareer, Zety and Monster: its entire top four.",
-      "checked": "2026-11-13",
-      "verified": false
+      "reason": "FlexJobs is owned by BOLD (bought January 2024), which also owns MyPerfectResume, LiveCareer and Zety, its top picks. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
     },
     {
       "id": "monster-resume-builders",
@@ -436,9 +526,9 @@
       "picksComplete": false,
       "edition": "2026",
       "status": "ranks-itself",
-      "reason": "Monster ranks its own builder first, and its parent company BOLD also owns MyPerfectResume, Zety and LiveCareer.",
-      "checked": "2026-11-13",
-      "verified": false
+      "reason": "Monster ranks itself first, and Monster is owned by BOLD (since August 2025), which also owns MyPerfectResume, Zety and LiveCareer. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
     },
     {
       "id": "indeed-resume-programs",
@@ -463,8 +553,8 @@
       "picksComplete": false,
       "edition": "2026",
       "status": "ranks-itself",
-      "reason": "Indeed lists its own resume tool first.",
-      "checked": "2026-11-13",
+      "reason": "Indeed lists its own resume tool first. The page blocked our reader on December 1, 2026.",
+      "checked": "2026-12-01",
       "verified": false
     }
   ]

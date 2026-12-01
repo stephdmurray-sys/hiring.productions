@@ -1,0 +1,188 @@
+{
+  "_about": "Best-of lists for applicant tracking systems, held to the same rules as benchmarks.json and checked by `pnpm check:evidence`. Tracked, not yet used in scores: only one list passes the bar today, and one publisher's view is too little to move a score. ATS critics switch on once at least two independent lists count (see REFRESH.md). Tool names match ats-small-teams.json.",
+  "lists": [
+    {
+      "id": "zapier-ats",
+      "publication": "Zapier",
+      "title": "The 9 best applicant tracking systems in 2026",
+      "url": "https://zapier.com/blog/best-applicant-tracking-systems",
+      "picks": [
+        {
+          "name": "Workable"
+        },
+        {
+          "name": "Breezy HR"
+        },
+        {
+          "name": "Pinpoint"
+        },
+        {
+          "name": "Zoho Recruit"
+        },
+        {
+          "name": "Greenhouse"
+        },
+        {
+          "name": "BambooHR"
+        },
+        {
+          "name": "JazzHR"
+        },
+        {
+          "name": "Lever"
+        },
+        {
+          "name": "Ashby"
+        }
+      ],
+      "picksComplete": true,
+      "edition": "2026",
+      "updated": "2026-07-28",
+      "tested": true,
+      "disclosure": true,
+      "status": "counts",
+      "reason": "Updated July 28, 2026, with hands-on testing and user interviews described on the page and an affiliate disclosure. Zapier earns from apps that connect to Zapier, a soft conflict we note, not ownership.",
+      "checked": "2026-12-01",
+      "verified": true
+    },
+    {
+      "id": "selectsoftware-ats-small-business",
+      "publication": "SelectSoftware Reviews",
+      "title": "20 Best ATS for Small Businesses (2026)",
+      "url": "https://selectsoftwarereviews.com/buyer-guide/best-applicant-tracking-system-for-small-business",
+      "picks": [
+        {
+          "name": "Workable"
+        },
+        {
+          "name": "Deel"
+        },
+        {
+          "name": "Recooty"
+        },
+        {
+          "name": "AvaHR"
+        },
+        {
+          "name": "Zoho Recruit"
+        },
+        {
+          "name": "Greenhouse"
+        },
+        {
+          "name": "100Hires"
+        },
+        {
+          "name": "Kula"
+        },
+        {
+          "name": "HigherMe"
+        },
+        {
+          "name": "Pinpoint"
+        },
+        {
+          "name": "JazzHR"
+        },
+        {
+          "name": "Teamtailor"
+        },
+        {
+          "name": "Tellent Recruitee"
+        },
+        {
+          "name": "Trakstar Hire"
+        },
+        {
+          "name": "Recruit CRM"
+        },
+        {
+          "name": "BambooHR"
+        },
+        {
+          "name": "Homebase"
+        },
+        {
+          "name": "Keka"
+        },
+        {
+          "name": "Manatal"
+        },
+        {
+          "name": "Hirex"
+        }
+      ],
+      "picksComplete": true,
+      "edition": "2026",
+      "updated": "2026-11-30",
+      "tested": true,
+      "disclosure": true,
+      "status": "unconfirmed",
+      "reason": "Updated November 30, 2026, with hands-on testing and a disclosure that says it never accepts payment for rankings, though it sells 'TOP' badge ads. Zapier's lists send some vendor links through a SelectSoftware Reviews domain, so we check whether the two are connected before counting both.",
+      "checked": "2026-12-01",
+      "verified": true
+    },
+    {
+      "id": "techtarget-ats",
+      "publication": "TechTarget",
+      "title": "16 top applicant tracking systems for 2026",
+      "url": "https://www.techtarget.com/enterprise-software/tip/16-top-applicant-tracking-systems-for-2026",
+      "picks": [],
+      "picksComplete": false,
+      "edition": "2026",
+      "updated": "2026-04-17",
+      "tested": false,
+      "disclosure": false,
+      "status": "below-bar",
+      "reason": "Updated April 17, 2026, but alphabetical, picked from Capterra, G2 and Gartner ratings, with no testing. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
+    },
+    {
+      "id": "techrepublic-ats",
+      "publication": "TechRepublic",
+      "title": "Best applicant tracking systems",
+      "url": "https://www.techrepublic.com/article/ats-the-best-applicant-tracking-systems/",
+      "picks": [],
+      "picksComplete": false,
+      "edition": "",
+      "tested": false,
+      "disclosure": false,
+      "status": "lead-page",
+      "reason": "No date, author, disclosure or testing, from a publisher owned by a business-software lead-generation firm. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
+    },
+    {
+      "id": "fitsmallbusiness-ats",
+      "publication": "Fit Small Business",
+      "title": "Best recruitment software",
+      "url": "https://fitsmallbusiness.com/best-recruitment-software/",
+      "picks": [],
+      "picksComplete": false,
+      "edition": "2024",
+      "updated": "2024-07-08",
+      "tested": false,
+      "disclosure": true,
+      "status": "below-bar",
+      "reason": "Last updated July 8, 2024, and its disclosure says compensation may affect how and where products appear. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
+    },
+    {
+      "id": "peoplemanagingpeople-ats",
+      "publication": "People Managing People",
+      "title": "Best applicant tracking systems for small business",
+      "url": "https://peoplemanagingpeople.com/tools/best-applicant-tracking-system-for-small-business/",
+      "picks": [],
+      "picksComplete": false,
+      "edition": "2026",
+      "tested": false,
+      "disclosure": true,
+      "status": "lead-page",
+      "reason": "Funded by vendor commissions, with picks that include tools that aren't applicant tracking systems. Shown, not counted.",
+      "checked": "2026-12-01",
+      "verified": true
+    }
+  ]
+}

@@ -168,8 +168,9 @@ export default function Home() {
           <div>
             <h2>We check the other lists so you don&rsquo;t have to</h2>
             <p>
-              We read {benchmarks.length} &ldquo;best resume tool&rdquo; lists every month. Only {counting.length} count: they&rsquo;re
-              current, and their publishers don&rsquo;t sell what they&nbsp;rank.
+              We read {benchmarks.length} &ldquo;best resume tool&rdquo; lists every month. {counting.length === 1
+                ? 'Only 1 counts: it’s current, it says how it tested, and its publisher doesn’t sell what it\u00a0ranks.'
+                : `Only ${counting.length} count: they’re current, they say how they tested, and their publishers don’t sell what they\u00a0rank.`}
             </p>
             <a className="tl tl-strong" href="/is-this-list-paid-for">
               See all {benchmarks.length} lists <span className="arr">&rarr;</span>
