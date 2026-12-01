@@ -131,8 +131,10 @@ export function Scoreboard({
                         <Logo key={l.publication} domain={l.domain} name={l.publication} size={20} round />
                       ))}
                     </span>
-                    <span className="board-long">named on </span>
-                    {t.lists.length} independent list{t.lists.length === 1 ? '' : 's'}
+                    <span>
+                      <span className="board-long">named on </span>
+                      {t.lists.length} independent list{t.lists.length === 1 ? '' : 's'}
+                    </span>
                   </>
                 ) : (
                   t.sub
