@@ -44,13 +44,13 @@
       "bestFor": "Checker, builder, and tracker in one. Real free tier",
       "call": {
         "stance": "agrees",
-        "line": "Three current lists name Teal, and we rank it first too."
+        "line": "Zapier, the one current list that passes our bar, names Teal, and we rank it first among checkers too."
       },
       "verdict": {
         "bestIf": "You want one tool for the whole search: resume builder, per-job keyword matching, and application tracking. The free version is useful, and it rates 4.9 from 3,200 Chrome Web Store ratings.",
         "skipIf": "You only need one deep scan against one job description. Jobscan's per-job reports go further.",
         "like": "The free version lets you download your resume. If you pay, $79 a quarter is the best deal.",
-        "watch": "The $13 weekly plan looks cheap but adds up fast. Pay monthly or quarterly instead."
+        "watch": "The $9 weekly plan looks cheap but adds up fast. Pay monthly or quarterly instead."
       },
       "pricingLine": "Free tier · Teal+ $29/mo or $79/quarter",
       "walkthrough": null,
@@ -66,7 +66,7 @@
       "bestFor": "Deep per-job match reports",
       "call": {
         "stance": "agrees",
-        "line": "Three current lists name Jobscan. It ranks third of the checkers we can score here: its users rate it below Teal's and Huntr's, and a year costs $359.80."
+        "line": "Zapier names Jobscan. It ranks third of the checkers we can score here: its users rate it below Teal's and Huntr's, and a year costs $359.80."
       },
       "verdict": null,
       "pricingLine": "5 free scans a month · $49.95/mo or $89.95/quarter",
@@ -83,7 +83,7 @@
       "bestFor": "Instant free score; the fixes cost $49/mo",
       "call": {
         "stance": "thin",
-        "line": "Zapier and SkillScouter (#7) both name it, but with 9 public reviews there isn't enough to rate it, here or anywhere."
+        "line": "Zapier names it, but it has too few verified public reviews for us to rate it yet."
       },
       "verdict": null,
       "pricingLine": "Free score only · $49/mo or $229/yr",
@@ -100,10 +100,10 @@
       "bestFor": "Best paid builder. Templates recruiters read",
       "call": {
         "stance": "agrees",
-        "line": "Zapier, Geekflare and SkillScouter (#5) all name it, and it tops our builders too. $96 a year is the whole price, with no surprise renewals."
+        "line": "Zapier names it, and it tops our builders too. $96 a year is the whole price, with no surprise renewals."
       },
       "verdict": {
-        "bestIf": "You want a polished paid builder without surprise billing: $96 a year, flat, with 6,400 mobile ratings averaging 4.6 to back it up.",
+        "bestIf": "You want a polished paid builder without surprise billing: $96 a year, flat, with about 6,900 mobile ratings averaging 4.6 to back it up.",
         "skipIf": "FlowCV's free tier already covers you. Pay for a builder only when you need multiple tailored versions.",
         "like": "Free tier allows real downloads on basic templates. Students get six months of premium free with a student ID.",
         "watch": "Web and iOS pricing differ; the App Store subscription is cheaper. Check both before paying."
@@ -121,8 +121,8 @@
     "flowcv": {
       "bestFor": "Free builder with no watermark on the PDF",
       "call": {
-        "stance": "breaks",
-        "line": "None of the current lists we've checked names FlowCV. It’s here because of its users: 4.9 from 83 public ratings, and a free plan that gives you a watermark-free PDF."
+        "stance": "thin",
+        "line": "Not enough verified public reviews to score yet. The free plan still gives you a PDF with no watermark."
       },
       "verdict": null,
       "pricingLine": "Free · Pro $60/yr",
@@ -138,8 +138,8 @@
     "rezi": {
       "bestFor": "ATS-first formatting; $149 lifetime option",
       "call": {
-        "stance": "agrees",
-        "line": "SkillScouter ranks Rezi sixth, and we rank it third of the builders we can score: ATS-first formatting and a $149 lifetime plan that never renews."
+        "stance": "thin",
+        "line": "Not enough public reviews to score yet: 18 that count. The $149 lifetime plan never renews."
       },
       "verdict": null,
       "pricingLine": "1 resume and 3 PDFs free · $29/mo or $149 lifetime",
@@ -156,13 +156,13 @@
       "bestFor": "Polished editor behind a billing trap",
       "call": {
         "stance": "breaks",
-        "line": "Zapier and Geekflare both name Resume.io. We rank it last of the builders we can score: the $2.95 trial renews at $29.95 every 4 weeks, and creators are now posting how-to-cancel videos."
+        "line": "Zapier names Resume.io, but it has too few verified public reviews for us to score. The $2.95 trial renews at $29.95 every 4 weeks, and creators are now posting how-to-cancel videos."
       },
       "verdict": {
         "bestIf": "You want the slickest editor in the category, you set a calendar reminder to cancel, and you only need it for a week at $2.95.",
         "skipIf": "You might forget to cancel. The trial renews at $29.95 every 4 weeks, 13 times a year, and the free download is plain text with your formatting stripped.",
         "like": "The editor itself is good.",
-        "watch": "The only public reviews we can use average 1.5 out of 5 across 195 Product Hunt reviews, nearly all about the renewals. The App Store apps under this name are third-party lookalikes, not Resume.io."
+        "watch": "There are too few verified public reviews to score it. The App Store apps under this name are third-party lookalikes, not Resume.io."
       },
       "pricingLine": "$2.95 7-day trial, renews $29.95 every 4 weeks · free download is .txt only",
       "walkthrough": null,
@@ -178,7 +178,7 @@
       "bestFor": "Design-forward, trial-only",
       "call": {
         "stance": "thin",
-        "line": "Geekflare names it, but it has 1 public review, too few to rate. No free plan, and the trial watermarks your download."
+        "line": "It has 1 public review, too few to rate. No free plan, and the trial watermarks your download."
       },
       "verdict": null,
       "pricingLine": "7-day watermarked trial · from about $13.33/mo on 6-month billing",
@@ -196,7 +196,7 @@
       "bestFor": "Clean free one-pager",
       "call": {
         "stance": "thin",
-        "line": "Geekflare names it, but there are no public reviews to rate yet."
+        "line": "There are no public reviews we can use to rate it yet."
       },
       "verdict": null,
       "pricingLine": "Free 1-page PDF · $19.99/mo",
@@ -229,8 +229,8 @@
     "huntr": {
       "bestFor": "Job tracker, resume builder and autofill in one. Real free plan",
       "call": {
-        "stance": "agrees",
-        "line": "Geekflare and SkillScouter (#10) both name Huntr, and its users back them: 4.6 from about 1,300 Chrome Web Store ratings, and a free plan that exports a real PDF."
+        "stance": "breaks",
+        "line": "No list that passes our bar names Huntr yet, but its users back it: 4.6 from about 1,300 Chrome Web Store ratings, and a free plan that exports a real PDF."
       },
       "verdict": null,
       "pricingLine": "Free plan with PDF export · Pro $40/mo, $90/quarter or $160 per 6 months",
