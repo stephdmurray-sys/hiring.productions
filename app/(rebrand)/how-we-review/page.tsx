@@ -119,14 +119,14 @@ function shortListSection() {
 }
 
 /** The sample review's rows: the same parts a real ATS review shows, from the live data. */
-function sampleRatings(b: { user: number; market: number; value: number; overall: number }, asOf: string) {
+function sampleRatings(b: { user: number; market: number; value: number; overall: number }, asOf: string, free: boolean) {
   const row = (v: number, label: string, when: string) =>
     `<div class="rating"><span class="stars"><span class="stars-fill" style="width:${(v / 5) * 100}%"></span></span><b>${v.toFixed(v === b.value ? 1 : 2)}</b> ${label} <span class="when">${when}</span></div>`
   const d = new Date(asOf + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   return [
     row(b.user, 'User ratings', `checked ${d}`),
     row(b.market, 'Popularity', `checked ${d}`),
-    row(b.value, 'Value', 'listed price and a free plan'),
+    row(b.value, 'Value', free ? 'listed price and a free plan' : 'listed price, no free plan'),
     row(b.overall, 'Overall', 'ranked within small teams'),
   ].join('\n          ')
 }
@@ -138,7 +138,7 @@ export default function Page() {
     .replace('<section id="refresh">', `${radarSection()}${shortListSection()}\n      <section id="refresh">`)
     .replace('<section id="sources">', `${researchSections()}${recommendSection()}\n      <section id="sources">`)
     .replace('<a href="#scores" class="on">The four scores</a>', '<a href="#scores" class="on">The four scores</a><a href="#research">The research behind it</a><a href="#judgment">Where Stephanie comes in</a><a href="#recommend">How we pick a tool for you</a>')
-    .replace('<!--SAMPLE_RATINGS-->', sampleRatings(b, breezy.sources.g2?.as_of ?? ats.as_of))
+    .replace('<!--SAMPLE_RATINGS-->', sampleRatings(b, breezy.sources.g2?.as_of ?? ats.as_of, !!breezy.sources.free_tier))
     // Where the numbers come from: keep the lead, fold the source-by-source detail
     .replace(/(<section id="sources">\s*<h2>[^<]*<\/h2>\s*<p class="lead">[\s\S]*?<\/p>)([\s\S]*?)(\s*<\/section>)/, (_m, head, body, end) => `${head}${fold('See each source', body)}${end}`)
     // The monthly schedule: keep the lead and the stale-review promise, fold the table

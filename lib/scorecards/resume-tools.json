@@ -1,6 +1,6 @@
 {
   "guide": "best-resume-tools",
-  "as_of": "2026-08-23",
+  "as_of": "2026-12-01",
   "methodology": {
     "weights": {
       "user": 0.4,
@@ -8,8 +8,8 @@
       "critics": 0.2,
       "value": 0.15
     },
-    "min_evidence": "A User Score requires at least 25 citable public reviews across G2, Capterra, app stores, Chrome Web Store, and Product Hunt (dated). Below that, User and Overall show 'not enough evidence' rather than an invented number. Trustpilot and Sitejabber excluded by policy.",
-    "momentum": "Neutral 2.5 prior; today's counts are the momentum baseline for the next refresh.",
+    "min_evidence": "A User Score requires at least 25 citable public reviews from sources that pass our source bar (lib/evidence/sources.json): G2 (the G2 family counted once), Google Play, the App Store and the Chrome Web Store, each dated. Below that, User and Overall show 'not enough evidence' rather than an invented number. Product Hunt, Trustpilot and Sitejabber never count; a source waiting on written permission does not count until it arrives.",
+    "momentum": "Neutral 2.5 prior. The August 23, 2026 counts are the baseline; growth is scored once the window reaches 120 days (from the January 2027 check). Tranco ranks were not readable on Dec 1, 2026, so August ranks are carried forward.",
     "scoring": "Data only. No rubric or personal score is an input. Users, market, critics and value are each computed from dated public data; see lib/evidence/index.ts."
   },
   "tools": [
@@ -29,16 +29,16 @@
         "total_citable_reviews": 3200,
         "tranco_rank": 53045,
         "free_tier": "Yes, real free tier",
-        "pricing": "$29/mo; $79/quarter; $13/wk"
+        "pricing": "$29/mo; $79/quarter; $9/wk"
       },
       "computed": {
         "traffic_score": 2.93,
-        "review_volume_score": 5.0,
-        "footprint_score": 3.96,
-        "market_traction_score": 3.23,
+        "review_volume_score": 5,
+        "footprint_score": 3.97,
+        "market_traction_score": 3.24,
         "user_score": 4.9
       },
-      "data_notes": "User basis: Chrome Web Store (200K users), read live. No G2/Capterra listing exists. Weekly billing option worth watching."
+      "data_notes": "User basis: Chrome Web Store (200K users). Dec 1, 2026: the store showed 4.7 on the listing and 4.9 on the reviews tab, with 3.2K ratings, and our browser could not read the page to settle it, so the August figure stays, dated August. No G2/Capterra listing exists. Weekly plan dropped from $13 to $9 (Dec 1, 2026)."
     },
     {
       "name": "Jobscan",
@@ -49,29 +49,29 @@
           {
             "platform": "G2",
             "rating": 4.1,
-            "reviews": 12,
-            "as_of": "2026-08-23"
+            "reviews": 14,
+            "as_of": "2026-12-01"
           },
           {
             "platform": "Chrome Web Store",
             "rating": 4.3,
-            "reviews": 44,
-            "as_of": "2026-08-23"
+            "reviews": 45,
+            "as_of": "2026-12-01"
           }
         ],
-        "total_citable_reviews": 56,
+        "total_citable_reviews": 59,
         "tranco_rank": 66126,
         "free_tier": "5 scans/mo",
         "pricing": "$49.95/mo; $89.95/quarter"
       },
       "computed": {
         "traffic_score": 2.82,
-        "review_volume_score": 2.2,
-        "footprint_score": 2.51,
-        "market_traction_score": 2.5,
-        "user_score": 4.26
+        "review_volume_score": 2.23,
+        "footprint_score": 2.53,
+        "market_traction_score": 2.52,
+        "user_score": 4.25
       },
-      "data_notes": "THIN: 56 total citable reviews. The Capterra listing under this name is a different company."
+      "data_notes": "THIN EVIDENCE: 59 citable reviews across G2 and Chrome (Dec 1, 2026). The Capterra listing under this name is a different company. Pricing page loads its prices by script and could not be read on Dec 1, 2026; August prices kept."
     },
     {
       "name": "Huntr",
@@ -83,7 +83,7 @@
             "platform": "Chrome Web Store",
             "rating": 4.6,
             "reviews": 1300,
-            "as_of": "2026-11-13"
+            "as_of": "2026-12-01"
           }
         ],
         "total_citable_reviews": 1300,
@@ -98,7 +98,7 @@
         "market_traction_score": 2.92,
         "user_score": 4.6
       },
-      "data_notes": "Added Nov 13, 2026 through the discovery net (founder nomination). User basis: Chrome Web Store, 4.6 from about 1,300 ratings (shown as 1.3K) and 90,000 users, read live. G2 listing has 0 reviews (filed under its career-center product). Trustpilot excluded by policy; Product Hunt pending permission. Traffic rank read Nov 12, 2026; the other tools' ranks are from Aug 2026 and refresh at the December check."
+      "data_notes": "User basis: Chrome Web Store (90K users), read Dec 1, 2026. G2 listing has no rating. The App Store app is published by an individual, not the company, so it is left out. Prices unchanged Dec 1, 2026."
     },
     {
       "name": "Resume Worded",
@@ -110,28 +110,28 @@
             "platform": "G2",
             "rating": 4.5,
             "reviews": 1,
-            "as_of": "2026-08-23"
+            "as_of": "2026-12-01"
           },
           {
             "platform": "Product Hunt",
-            "rating": 4.4,
-            "reviews": 8,
-            "as_of": "2026-08-23"
+            "rating": 3.6,
+            "reviews": 12,
+            "as_of": "2026-12-01"
           }
         ],
-        "total_citable_reviews": 9,
+        "total_citable_reviews": 1,
         "tranco_rank": 83329,
         "free_tier": "Score only",
         "pricing": "$49/mo; $229/yr"
       },
       "computed": {
         "traffic_score": 2.7,
-        "review_volume_score": 1.0,
+        "review_volume_score": 1,
         "footprint_score": 1.85,
-        "market_traction_score": 2.17,
+        "market_traction_score": 2.18,
         "user_score": null
       },
-      "data_notes": "INSUFFICIENT EVIDENCE (9 citable reviews). Documented pattern: free score is the sales funnel; recurring billing complaints; no refunds on first purchase."
+      "data_notes": "Not enough evidence: 1 citable review. Product Hunt (3.6 from 12) is shown, not counted: it does not verify reviewers. Pricing page blocked automated reading on Dec 1, 2026; its FAQ still lists monthly, quarterly and yearly plans."
     },
     {
       "name": "Kickresume",
@@ -143,7 +143,7 @@
             "platform": "G2",
             "rating": 4.4,
             "reviews": 10,
-            "as_of": "2026-08-23"
+            "as_of": "2026-12-01"
           },
           {
             "platform": "Capterra",
@@ -154,35 +154,35 @@
           {
             "platform": "App Store",
             "rating": 4.7,
-            "reviews": 4000,
-            "as_of": "2026-08-23"
+            "reviews": 4277,
+            "as_of": "2026-12-01"
           },
           {
             "platform": "Google Play",
-            "rating": 4.33,
-            "reviews": 2400,
-            "as_of": "2026-08-23"
+            "rating": 4.4,
+            "reviews": 2610,
+            "as_of": "2026-12-01"
           },
           {
             "platform": "Chrome Web Store",
             "rating": 3.7,
             "reviews": 18,
-            "as_of": "2026-08-23"
+            "as_of": "2026-12-01"
           }
         ],
-        "total_citable_reviews": 6433,
+        "total_citable_reviews": 6915,
         "tranco_rank": 69542,
         "free_tier": "Yes, basic templates",
         "pricing": "$96/yr; $24/mo"
       },
       "computed": {
         "traffic_score": 2.79,
-        "review_volume_score": 5.0,
+        "review_volume_score": 5,
         "footprint_score": 3.9,
         "market_traction_score": 3.2,
-        "user_score": 4.56
+        "user_score": 4.58
       },
-      "data_notes": "User basis dominated by 6,400 mobile app ratings, read from live store pages. Students get 6 months premium free."
+      "data_notes": "App Store read through Apple's API (US storefront, id 1523618695, 4.699). Google Play US: the page header shows 4.4 from 2.61K (all devices; Play rounds the count); the phone tab shows 4.3 from 2.54K. G2 listing is 'Kickresume for Business'. Prices unchanged Dec 1, 2026."
     },
     {
       "name": "FlowCV",
@@ -191,25 +191,31 @@
       "sources": {
         "ratings": [
           {
+            "platform": "G2",
+            "rating": 4.5,
+            "reviews": 1,
+            "as_of": "2026-12-01"
+          },
+          {
             "platform": "Product Hunt",
-            "rating": 4.9,
-            "reviews": 83,
-            "as_of": "2026-08-23"
+            "rating": 5.0,
+            "reviews": 19,
+            "as_of": "2026-12-01"
           }
         ],
-        "total_citable_reviews": 83,
+        "total_citable_reviews": 1,
         "tranco_rank": 129029,
         "free_tier": "Yes, watermark-free PDF",
         "pricing": "Free; Pro $60/yr"
       },
       "computed": {
         "traffic_score": 2.47,
-        "review_volume_score": 2.47,
-        "footprint_score": 2.47,
-        "market_traction_score": 2.49,
-        "user_score": 4.9
+        "review_volume_score": 1,
+        "footprint_score": 1.74,
+        "market_traction_score": 2.12,
+        "user_score": null
       },
-      "data_notes": "The only builder with free, watermark-free PDF downloads. User basis: Product Hunt."
+      "data_notes": "Not enough evidence since Dec 1, 2026: Product Hunt (now 5.0 from 19, was 4.9 from 83) no longer counts because it does not verify reviewers, which leaves 1 citable review. Free plan on Dec 1, 2026: 1 resume, 1 cover letter, 3 imports."
     },
     {
       "name": "Rezi",
@@ -218,37 +224,31 @@
       "sources": {
         "ratings": [
           {
-            "platform": "G2",
-            "rating": 4.8,
-            "reviews": 15,
-            "as_of": "2026-08-23"
-          },
-          {
             "platform": "Chrome Web Store",
-            "rating": 4.5,
-            "reviews": 17,
-            "as_of": "2026-08-23"
+            "rating": 4.1,
+            "reviews": 18,
+            "as_of": "2026-12-01"
           },
           {
             "platform": "Product Hunt",
             "rating": 3.8,
             "reviews": 5,
-            "as_of": "2026-08-23"
+            "as_of": "2026-12-01"
           }
         ],
-        "total_citable_reviews": 37,
+        "total_citable_reviews": 18,
         "tranco_rank": 140891,
         "free_tier": "1 resume, 3 PDFs",
-        "pricing": "$29/mo; $149 lifetime"
+        "pricing": "$29/mo; $57/quarter; $149 lifetime"
       },
       "computed": {
         "traffic_score": 2.42,
-        "review_volume_score": 1.91,
-        "footprint_score": 2.17,
-        "market_traction_score": 2.33,
-        "user_score": 4.53
+        "review_volume_score": 1.41,
+        "footprint_score": 1.92,
+        "market_traction_score": 2.21,
+        "user_score": null
       },
-      "data_notes": "37 citable reviews, small-N flag. G2 count single-source. Chrome extension listing appears reset (older snapshot showed 2.0/66). Lifetime plan is the value play."
+      "data_notes": "Not enough evidence since Dec 1, 2026: 18 citable reviews. The G2 figure on file (4.8 from 15) belonged to another product; Rezi's own G2 listing has 0 reviews. Product Hunt is shown, not counted. New quarterly plan, $57 (Dec 1, 2026)."
     },
     {
       "name": "Resume.io",
@@ -257,25 +257,31 @@
       "sources": {
         "ratings": [
           {
+            "platform": "G2",
+            "rating": 5.0,
+            "reviews": 1,
+            "as_of": "2026-12-01"
+          },
+          {
             "platform": "Product Hunt",
-            "rating": 1.5,
-            "reviews": 195,
-            "as_of": "2026-08-23"
+            "rating": 1.3,
+            "reviews": 38,
+            "as_of": "2026-12-01"
           }
         ],
-        "total_citable_reviews": 195,
+        "total_citable_reviews": 1,
         "tranco_rank": 37549,
         "free_tier": ".txt only",
-        "pricing": "$2.95 trial, renews $29.95/4wk"
+        "pricing": "$2.95 7-day trial, then $29.95 every 4 weeks; $49.95 quarterly"
       },
       "computed": {
         "traffic_score": 3.11,
-        "review_volume_score": 3.06,
-        "footprint_score": 3.08,
-        "market_traction_score": 2.79,
-        "user_score": 1.5
+        "review_volume_score": 1,
+        "footprint_score": 2.06,
+        "market_traction_score": 2.28,
+        "user_score": null
       },
-      "data_notes": "Only citable review base is Product Hunt: 1.5/5 across 195 reviews, overwhelmingly trial-billing complaints. Free download is plain text only. 4-week cycle = 13 charges/yr. App Store apps under this name are third-party lookalikes."
+      "data_notes": "Not enough evidence since Dec 1, 2026: Product Hunt (1.3 from 38, was 1.5 from 195) no longer counts because it does not verify reviewers, which leaves 1 citable review. New $49.95 quarterly plan that renews automatically (Dec 1, 2026)."
     },
     {
       "name": "Enhancv",
@@ -287,7 +293,7 @@
             "platform": "G2",
             "rating": 5.0,
             "reviews": 1,
-            "as_of": "2026-08-23"
+            "as_of": "2026-12-01"
           }
         ],
         "total_citable_reviews": 1,
@@ -297,12 +303,12 @@
       },
       "computed": {
         "traffic_score": 3.06,
-        "review_volume_score": 1.0,
+        "review_volume_score": 1,
         "footprint_score": 2.03,
-        "market_traction_score": 2.26,
+        "market_traction_score": 2.27,
         "user_score": null
       },
-      "data_notes": "INSUFFICIENT EVIDENCE (1 citable review). No free plan: trial downloads carry a watermark."
+      "data_notes": "Not enough evidence: 1 citable review. Enhancv's Chrome extension (Job Applications Tracker & Autofill, 4.5 from 38, 10K users) is a different product from the resume builder, so it is not counted for it. Prices could not be read on Dec 1, 2026."
     },
     {
       "name": "Novoresume",
@@ -319,10 +325,10 @@
         "traffic_score": 3.02,
         "review_volume_score": 1.0,
         "footprint_score": 2.01,
-        "market_traction_score": 2.25,
+        "market_traction_score": 2.26,
         "user_score": null
       },
-      "data_notes": "INSUFFICIENT EVIDENCE (no citable review listings anywhere). Free one-page PDF; 2026 reviews report a watermark on free downloads."
+      "data_notes": "No citable reviews found. Plans were restructured (Pro Subscription, Pro Pass) and prices could not be read on Dec 1, 2026; August prices kept."
     },
     {
       "name": "Zety",
@@ -333,16 +339,16 @@
         "total_citable_reviews": 0,
         "tranco_rank": 38074,
         "free_tier": ".txt only",
-        "pricing": "$1.95 trial, renews $25.95/4wk"
+        "pricing": "$1.95 14-day trial, then $25.95 every 4 weeks; $71.40 a year"
       },
       "computed": {
         "traffic_score": 3.1,
         "review_volume_score": 1.0,
         "footprint_score": 2.05,
-        "market_traction_score": 2.27,
+        "market_traction_score": 2.28,
         "user_score": null
       },
-      "data_notes": "INSUFFICIENT EVIDENCE (no citable review listings). Free download is plain text only. 4-week cycle = 13 charges/yr."
+      "data_notes": "No citable reviews found. New annual plan, $71.40, renews automatically (Dec 1, 2026). Trial terms unchanged."
     }
   ]
 }

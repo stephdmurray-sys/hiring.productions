@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "check:videos": "NODE_USE_ENV_PROXY=1 node scripts/check-videos.mjs"
+    "check:videos": "NODE_USE_ENV_PROXY=1 node scripts/check-videos.mjs",
+    "check:evidence": "node scripts/check-evidence.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

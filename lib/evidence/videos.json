@@ -1,6 +1,6 @@
 {
   "_about": "Demo and review videos per tool, pulled monthly (see lib/evidence/REFRESH.md). kind: vendor (made by the company) | independent (a creator with no visible tie to the company) | comparison (a side-by-side test). verified=false means the label comes from the title or playlist and the channel has not yet been confirmed. year is the year the title or listing states, null if unknown. featured=true puts it in the guide's 'Watch before you pay' row. Every video is checked against YouTube's embed endpoint (scripts/check-videos.mjs): it must exist and allow playback on other sites, so it plays here instead of sending people to YouTube. channel is the uploader as YouTube reports it; kind is checked against it. Removed Nov 13, 2026: WBCl67xaX1I (Kickresume review), no longer on YouTube.",
-  "checked": "2026-11-13",
+  "checked": "2026-12-01",
   "videos": [
     {
       "tool": "teal",
@@ -12,7 +12,7 @@
       "featured": true,
       "verified": true,
       "channel": "Teal",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "jobscan",
@@ -24,7 +24,7 @@
       "featured": true,
       "verified": true,
       "channel": "Dani's Tutorials",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "jobscan",
@@ -36,7 +36,7 @@
       "featured": false,
       "verified": true,
       "channel": "Jobscan",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "resume-worded",
@@ -48,7 +48,7 @@
       "featured": false,
       "verified": true,
       "channel": "HowToHarbor",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "resume-worded",
@@ -60,7 +60,7 @@
       "featured": false,
       "verified": true,
       "channel": "Tutorials By David ",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "kickresume",
@@ -72,7 +72,7 @@
       "featured": true,
       "verified": true,
       "channel": "Web Whizz",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "flowcv",
@@ -84,7 +84,7 @@
       "featured": true,
       "verified": true,
       "channel": "TERMS & CONDITONS GURU",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "flowcv",
@@ -96,7 +96,7 @@
       "featured": false,
       "verified": true,
       "channel": "KhanPedia (KP)",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "rezi",
@@ -108,7 +108,7 @@
       "featured": false,
       "verified": true,
       "channel": "Jim Carter III",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "rezi",
@@ -120,7 +120,7 @@
       "featured": true,
       "verified": true,
       "channel": "Ai Tool Lab",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "resume-io",
@@ -132,7 +132,7 @@
       "featured": true,
       "verified": true,
       "channel": "How To Rocket",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "resume-io",
@@ -144,7 +144,7 @@
       "featured": false,
       "verified": true,
       "channel": "Resume․io",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "enhancv",
@@ -156,7 +156,7 @@
       "featured": false,
       "verified": true,
       "channel": "WebCraft",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "novoresume",
@@ -168,7 +168,7 @@
       "featured": false,
       "verified": true,
       "channel": "Novoresume - Career Tips",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     },
     {
       "tool": "zety",
@@ -180,7 +180,7 @@
       "featured": false,
       "verified": true,
       "channel": "Tutorials By David ",
-      "checked": "2026-11-13"
+      "checked": "2026-12-01"
     }
   ]
 }

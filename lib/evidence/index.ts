@@ -21,7 +21,7 @@ import founderPicksData from './founder-picks.json'
 import discoveryData from './discovery.json'
 import frameworkData from './framework.json'
 
-export type ListStatus = 'counts' | 'unconfirmed' | 'stale' | 'owner-conflict' | 'ranks-itself' | 'lead-page'
+export type ListStatus = 'counts' | 'unconfirmed' | 'stale' | 'below-bar' | 'owner-conflict' | 'ranks-itself' | 'lead-page'
 export type Stance = 'agrees' | 'breaks' | 'thin'
 export type VideoKind = 'vendor' | 'independent' | 'comparison'
 export type SourceStatus = 'foundation' | 'secondary' | 'permission-pending' | 'excluded'
@@ -46,6 +46,12 @@ export interface BenchmarkList {
   reason: string
   checked: string
   verified: boolean
+  /** Last-updated date shown on the live page (YYYY-MM-DD). A list counts only within 12 months of it. */
+  updated?: string
+  /** The page describes hands-on testing of what it ranks. */
+  tested?: boolean
+  /** The page itself carries an affiliate or advertiser disclosure that says payment doesn't set the order. */
+  disclosure?: boolean
 }
 
 export interface Video {
@@ -159,6 +165,7 @@ export const STATUS_LABEL: Record<ListStatus, string> = {
   counts: 'Counts',
   unconfirmed: 'Not yet confirmed',
   stale: 'Out of date',
+  'below-bar': 'Below our bar',
   'owner-conflict': 'Owner sells tools',
   'ranks-itself': 'Ranks itself',
   'lead-page': 'Sign-up page',
@@ -209,7 +216,8 @@ export function sourceStatusFor(platform: string): SourceStatus {
 /**
  * The G2 family shares one review pool. If a tool has a G2 rating, any
  * Capterra, GetApp or Software Advice rating is dropped so the same reviews
- * are not counted twice. Excluded sources never count.
+ * are not counted twice. Excluded sources never count, and neither does a
+ * source still waiting on written permission (the source bar in sources.json).
  */
 export function usableRatings(raw: { platform: string; rating: number; reviews: number; as_of: string }[]): Rating[] {
   const hasG2 = raw.some((r) => r.platform === 'G2')
@@ -224,7 +232,9 @@ export function usableRatings(raw: { platform: string; rating: number; reviews: 
     if (hasG2 && G2_FAMILY.has(r.platform)) {
       rating.droppedBecause = 'Shares G2’s review pool, so it is counted once, as G2.'
     } else if (rating.sourceStatus === 'excluded') {
-      rating.droppedBecause = 'Source excluded by policy.'
+      rating.droppedBecause = 'Shown, not counted: this source doesn’t meet our source bar.'
+    } else if (rating.sourceStatus === 'permission-pending') {
+      rating.droppedBecause = 'Shown, not counted: we’re waiting on this source’s written permission.'
     }
     return rating
   })
@@ -414,7 +424,7 @@ export function resumeTools(): { checkers: ToolEvidence[]; builders: ToolEvidenc
 }
 
 export function resumeLists(): BenchmarkList[] {
-  const order: ListStatus[] = ['counts', 'unconfirmed', 'stale', 'lead-page', 'owner-conflict', 'ranks-itself']
+  const order: ListStatus[] = ['counts', 'unconfirmed', 'stale', 'below-bar', 'lead-page', 'owner-conflict', 'ranks-itself']
   return [...benchmarks].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status))
 }
 
@@ -678,9 +688,9 @@ export function coverageReport(today = latestCheck()) {
 import atsData from '@/lib/scorecards/ats-small-teams.json'
 
 /**
- * Applicant tracking systems: users, market and value. No critics yet,
- * because we don't track independent ATS lists yet; the other three share
- * its weight. Value for an ATS is about whether the price is public:
+ * Applicant tracking systems: users, market and value. No critics yet: we
+ * track independent ATS lists (ats-lists.json) but only one passes the bar
+ * today, too few to score on, so the other three share its weight. Value for an ATS is about whether the price is public:
  * published price and a free tier 5, published price 3.5, quote-only 2.
  */
 export function atsValueFrom(pricing: string, freeTier: boolean): number {

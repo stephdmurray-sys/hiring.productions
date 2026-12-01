@@ -4,9 +4,21 @@ The runbook for the first-week-of-the-month refresh. One run per month, kept lea
 
 **Covers today:** the resume tools guide (`/guides/best-resume-tools`). The ATS and recruiter-training guides are still hand-typed mockups and join this process when they move onto the evidence layer.
 
+## The source bar (Dec 2026, Stephanie: "nothing amateur here, and ensure that stays in effect")
+
+Every rating and every best-of list has to clear the bar every month, or it is shown and not counted. The bar is written in `sources.json` (`bar`) and in the list rules at the top of `benchmarks.json`. In short:
+
+- **Ratings** count only from sources that check their reviewers, label incentivized reviews, let no vendor pay to change a rating, and whose terms (or a permission letter on file) allow citing ratings. A source waiting on permission (`permission-pending`) is shown, never counted; the code enforces this in `usableRatings`. Product Hunt is `excluded` because it doesn't check reviewers.
+- **One review pool, counted once.** The G2 family (G2, Capterra, GetApp, Software Advice) counts once, as G2, for resume tools and applicant tracking systems alike. Capterra is shown, not counted.
+- **A listing has to be the product we review.** A company's other product (a Chrome extension that isn't the resume builder, a G2 listing for another product with the same name) is noted, not counted.
+- **Lists** count only when the live page shows an update within 12 months, describes hands-on testing, carries a disclosure on the page that doesn't say payment sets the order, comes from a publisher that owns nothing in the category and isn't a lead network, and isn't built from G2 or Capterra scores. Anything else is `below-bar`, `stale`, `lead-page`, `owner-conflict` or `ranks-itself`. Fill in `updated`, `tested` and `disclosure` for every list.
+- **Run `pnpm check:evidence`** after every update. It fails if a counting list is unverified, untested, undisclosed or older than 12 months, if a rating cites an unknown source, if a review total doesn't match the sources that count, or if visitor-facing text has an em dash. Fix the data or the status; never loosen the check to pass.
+- **Never lower the bar to keep a tool on the board.** If a tool drops to "not enough evidence", that is the result. Report it.
+
 ## Before you start
 
-- **Network.** The run needs these hosts: `www.g2.com`, `chromewebstore.google.com`, `play.google.com`, `itunes.apple.com`, `web.archive.org`, `tranco-list.eu`, `www.youtube.com`, plus each list publisher in `benchmarks.json`. If they are blocked, stop and report that, rather than filling in from search snippets.
+- **Network.** The run needs these hosts: `chromewebstore.google.com`, `play.google.com`, `itunes.apple.com`, `web.archive.org`, `tranco-list.eu`, `www.youtube.com`, plus each list publisher in `benchmarks.json` and `ats-lists.json`. If they are blocked, stop and report that, rather than filling in from search snippets.
+- **G2 and Capterra are read by a person, page by page, and not archived.** G2's terms (July 9, 2026) bar automated collection and archiving and ask for written permission to use ratings. Until permission is on file, no scripts or crawlers on G2 pages.
 - **Branch.** Work on a branch; never commit straight to `main` or `rebrand`.
 - **Files.** `lib/scorecards/resume-tools.json` (ratings, prices, traffic), `lib/evidence/benchmarks.json`, `lib/evidence/videos.json`, `lib/evidence/resume-guide.json` (refresh log, next check date), `lib/evidence/sources.json` (which sources are allowed).
 
@@ -17,9 +29,10 @@ For each tool in `resume-tools.json`, re-read every rating listed under `sources
 - Update `rating`, `reviews` and `as_of`.
 - App Store: read through Apple's search API (`https://itunes.apple.com/lookup?id=<app id>&country=us`), not the web page. Log the storefront.
 - Google Play: log the country.
-- Save each page with `https://web.archive.org/save/<url>`.
-- Only sources marked `foundation` or `secondary` in `sources.json` may be added. `permission-pending` sources stay as they are and stay flagged. Never add an `excluded` source.
+- Save each page with `https://web.archive.org/save/<url>`, except G2-family pages (see the note above).
+- Only sources marked `foundation` or `secondary` in `sources.json` count. `permission-pending` and `excluded` sources may be recorded so the page can show them, but they never count.
 - The G2 family (G2, Capterra, GetApp, Software Advice) is one review pool. Record G2; the page drops the others automatically when G2 is present.
+- Tranco: until we move to a list without Cloudflare's non-commercial data (or to the Chrome UX Report), carry the rank forward if it can't be read and say so in `methodology.momentum`.
 
 ## 2. Prices and free tiers
 
@@ -31,7 +44,7 @@ For each list in `benchmarks.json`:
 
 1. Open the live page. Confirm the title, the edition or last-updated date, the picks and their order, and the affiliate disclosure.
 2. Update `picks` (use `tool` for tools we review, `name` for the rest), `edition`, `checked`, and set `verified: true`.
-3. Re-apply the status rules at the top of the file. Check ownership when a publisher changes hands.
+3. Re-apply the status rules at the top of the file, and fill in `updated` (the date shown on the page), `tested` and `disclosure`. Check ownership when a publisher changes hands.
 4. Save the page to the Internet Archive.
 
 Then run one search per category (resume builders, ATS resume checkers) for lists ranking on page one that we do not track yet, and add any that a job seeker is likely to read, whatever their status.
@@ -71,6 +84,8 @@ Append to `refreshLog` in `resume-guide.json`:
 ```json
 { "date": "YYYY-MM-DD", "what": "Ratings, prices, lists and videos", "how": "Read on the live pages." }
 ```
+
+Run `pnpm check:evidence` and `pnpm check:videos` before you commit.
 
 Set `nextCheck` to the first day of next month. Commit with a message naming the month, push the branch, and send the report.
 
@@ -148,9 +163,14 @@ Nothing to edit. `/compare/*` pages are computed from the scores, prices and fre
 
 Nothing to refresh while no affiliate deal is live. When one is approved: add the partner id to `PAYS_US` in `lib/money.ts` the same day the `/go` destination swaps to the tracked link, and change the two static lines in `_html/guide-ats.ts` and `_html/guide-training.ts` that say no link on the page earns anything.
 
-## Applicant tracking data (the December check)
+## Applicant tracking data
 
-G2 blocks automated reads, so the applicant tracking ratings in `lib/scorecards/ats-small-teams.json` need a person in a normal browser: read each system's G2 and Capterra rating and review count, update the file with the date read, and run the build. The hiring pages show the date of the last read.
+A person reads each system's G2 and Capterra rating and review count in a normal browser, page by page (G2's terms bar automated reads), updates `lib/scorecards/ats-small-teams.json` with the date read, recomputes `computed` (user score is the G2 rating; review volume uses G2's count, since the family is one pool) and momentum against each tool's archived baseline, and runs the build. The hiring pages take the date from the file.
+
+- Since November 4, 2026, G2 counts a new review on every G2-family site, so Capterra counts can jump. Read any big jump as possibly the pool merging, not real growth, and say so in `confidence_note`.
+- When G2 merges or moves a listing, the old baseline no longer matches: set momentum to the neutral prior and note why.
+- ATS best-of lists live in `ats-lists.json`, held to the same rules. They don't count in scores yet. Switch ATS critics on (in `atsScores`) once at least two independent lists count, and update `framework.json` limits and the ATS guide footnote in the same commit.
+- When a price or free plan changes, update `hiring.prices` in `recommend.json` and the fixed price cells in `_html/guide-ats.ts` (starting price, free option, the pricing line under each review).
 
 ## The guided picker and what it counts
 

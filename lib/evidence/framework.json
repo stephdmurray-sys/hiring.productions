@@ -67,6 +67,7 @@
   },
   "limits": [
     "Most sources publish only an average rating, without each review's date, so we can't yet discount older reviews the way G2 does. Where a source offers a last-12-months rating, we use it.",
-    "Independent lists for applicant tracking systems aren't tracked yet, so those scores use user ratings, popularity and value, which share the best-of lists weight."
+    "Only one independent best-of list for applicant tracking systems passes our bar today, too few to score on, so those scores use user ratings, popularity and value, which share the best-of lists weight.",
+    "G2's terms ask for written permission to use its ratings. Until that permission is on file, G2 is read by a person, credited and linked, and never collected automatically."
   ]
 }

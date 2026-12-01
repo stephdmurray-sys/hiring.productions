@@ -565,7 +565,7 @@ export default function Page() {
           </p>
           <p style={{ marginTop: 14 }}>
             <a className="tl" href="/is-this-list-paid-for">
-              The four checks to run on any list
+              The five checks to run on any list
             </a>
           </p>
         </div>
@@ -605,8 +605,8 @@ export default function Page() {
             </table>
           </div>
           <p className="footnote">
-            A list counts when it shows an update or current-year edition within the last 12 months and its publisher doesn&rsquo;t own what
-            it ranks. Every list is re-checked monthly and saved to the Internet Archive.
+            A list counts when the page shows an update within the last 12 months, says how the tools were tested, discloses on the page
+            how it earns, and its publisher doesn&rsquo;t own what it ranks. Every list is re-checked monthly.
           </p>
         </details>
       </section>

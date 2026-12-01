@@ -97,7 +97,7 @@ export default function Page() {
         {
           href: '/is-this-list-paid-for',
           title: 'Is this best-of list paid for?',
-          detail: 'Who wrote the list you\u2019re reading, and the four checks to run on any list.',
+          detail: 'Who wrote the list you\u2019re reading, and the five checks to run on any list.',
           meta: 'Free check',
           logos: [],
         },

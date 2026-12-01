@@ -1,6 +1,6 @@
 {
-  "_about": "The foundation source list for the monthly evidence check. status: foundation (used every month) | secondary (supporting only) | permission-pending (used in the demo, needs written permission before public launch) | excluded (never used). Terms notes are research, not legal advice; confirm on the live page.",
-  "reviewedOn": "2026-11-13",
+  "_about": "Every source we use, and the bar each must pass every month (bar, below). status: foundation (used every month) | secondary (supporting only) | permission-pending (shown, never counted until written permission is on file) | excluded (never counted). The code enforces the statuses (usableRatings in lib/evidence/index.ts) and `pnpm check:evidence` fails the build check if a rating or list breaks them. Terms notes are research, not legal advice; confirm on the live page.",
+  "reviewedOn": "2026-12-01",
   "sources": [
     {
       "id": "g2",
@@ -8,7 +8,7 @@
       "role": "users",
       "status": "foundation",
       "reads": "Star rating and review count, dated.",
-      "rule": "Counted once for the whole G2 family. G2 announced in January 2026 that it bought Capterra, GetApp and Software Advice, and the four share one review pool, so averaging any two would count the same reviews twice. G2 publishes a citation policy: credit G2 and link back.",
+      "rule": "Counted once for the whole G2 family. G2 bought Capterra, GetApp and Software Advice in early 2026, and since November 4, 2026 a new review counts on every site where the product is listed, so averaging any two would count the same reviews twice. Reviewers are checked (LinkedIn, work email or a screenshot) and incentivized reviews are labeled. Terms: G2's Terms of Use (July 9, 2026) treat ratings as data that needs G2's written permission to use and bar automated collection and archiving; G2's citation guidance asks for credit and a link. Until written permission is on file, G2 pages are read by a person and not archived.",
       "family": [
         "Capterra",
         "GetApp",
@@ -21,7 +21,7 @@
       "role": "users",
       "status": "foundation",
       "reads": "Star rating, rating count and user count, dated.",
-      "rule": "Used for tools that run as browser extensions. The user count is a real usage signal."
+      "rule": "Used for tools that run as browser extensions. Only people who installed an extension can rate it, and the user count is a real usage signal. Google says it doesn't verify reviews, so it carries less weight than the stores below when a tool has both."
     },
     {
       "id": "google-play",
@@ -29,7 +29,7 @@
       "role": "users",
       "status": "foundation",
       "reads": "Star rating, review count and download range, dated, with the store country.",
-      "rule": "Ratings differ by country, so the country is logged with every number."
+      "rule": "Ratings reflect recent reviews, fake reviews are removed and paid or incentivized reviews are banned by Google's developer policy. Ratings differ by country, so the country is logged with every number."
     },
     {
       "id": "app-store",
@@ -37,7 +37,7 @@
       "role": "users",
       "status": "secondary",
       "reads": "Average rating and rating count through Apple's free search API, with the storefront.",
-      "rule": "Read through Apple's API rather than copied from the page. Developers can reset an app's rating at a release, so a sudden reset is flagged."
+      "rule": "Read through Apple's search API rather than copied from the page, and cited next to a link to the App Store listing. Developers can reset an app's rating at a release, so a sudden reset is flagged."
     },
     {
       "id": "trustradius",
@@ -45,15 +45,15 @@
       "role": "users",
       "status": "permission-pending",
       "reads": "trScore (out of 10) and review count.",
-      "rule": "The only large business-software review pool outside the G2 family. Its terms limit commercial use, so we ask in writing before using it."
+      "rule": "Strong checks (work email or LinkedIn, vendor-invited and incentivized reviews labeled). Its terms limit use to personal or internal business purposes, so it is shown, never counted, until written permission is on file; if granted, it is for applicant tracking systems only."
     },
     {
       "id": "product-hunt",
       "name": "Product Hunt",
       "role": "users",
-      "status": "permission-pending",
+      "status": "excluded",
       "reads": "Star rating and review count.",
-      "rule": "Its terms limit use to personal, non-commercial purposes. FlowCV's and Resume.io's user scores rest on it today, so we ask in writing; if the answer is no, both drop to 'not enough evidence'."
+      "rule": "Doesn't verify reviewers, and launch-day ratings come mostly from makers' own networks. Shown, never counted, whatever its terms allow. Since December 2026 FlowCV and Resume.io show 'not enough evidence' because of this."
     },
     {
       "id": "tranco",
@@ -61,7 +61,7 @@
       "role": "market",
       "status": "foundation",
       "reads": "Web traffic rank, cited by list ID.",
-      "rule": "A free research ranking of website popularity. Measures reach, not quality."
+      "rule": "A free research ranking of website popularity, cited by list ID. Measures reach, not quality. Its default list blends in Cloudflare data licensed for non-commercial use only, so we are moving to a custom list without it, or to Google's Chrome UX Report, which is licensed for commercial use with credit. It wasn't readable on December 1, 2026, so August ranks were carried forward."
     },
     {
       "id": "internet-archive",
@@ -69,7 +69,7 @@
       "role": "market",
       "status": "foundation",
       "reads": "Saved copies of every page we cite, and older copies for growth over time.",
-      "rule": "Our paper trail. Every rating, price and list we cite is saved here the month we read it."
+      "rule": "Our paper trail. Pricing pages and best-of lists are saved here the month we read them, where the source's terms allow archiving (G2's don't, until permission arrives)."
     },
     {
       "id": "pricing-pages",
@@ -85,7 +85,7 @@
       "role": "benchmark",
       "status": "foundation",
       "reads": "Which tools each list names, in what order, and when it was last updated.",
-      "rule": "Tracked list by list in benchmarks.json. A list counts only if it is current and its publisher does not own what it ranks."
+      "rule": "Tracked list by list in benchmarks.json and ats-lists.json. A list counts only if it passes every rule there."
     },
     {
       "id": "youtube",
@@ -109,7 +109,7 @@
       "role": "users",
       "status": "excluded",
       "reads": "",
-      "rule": "Terms bar collecting its content by any means without approval."
+      "rule": "Its terms (October 2026) bar collecting its content by any means without approval, including TrustScores."
     },
     {
       "id": "sitejabber",
@@ -117,7 +117,7 @@
       "role": "users",
       "status": "excluded",
       "reads": "",
-      "rule": "Excluded by policy."
+      "rule": "The FTC alleged Sitejabber collected ratings at checkout, before buyers had used the product, and used them to inflate its clients' ratings."
     },
     {
       "id": "gartner-peer-insights",
@@ -125,7 +125,7 @@
       "role": "users",
       "status": "excluded",
       "reads": "",
-      "rule": "Terms bar reproducing its content."
+      "rule": "Good reviewer checks, but its terms bar reproducing its content and its pool leans to large companies."
     },
     {
       "id": "reddit",
@@ -133,7 +133,17 @@
       "role": "users",
       "status": "excluded",
       "reads": "",
-      "rule": "Useful for spotting complaints to investigate, never a score input."
+      "rule": "Requires a contract for commercial use of its data. Useful for spotting complaints to investigate, never a score input."
     }
-  ]
+  ],
+  "bar": {
+    "ratings": [
+      "Verified reviewers: each rating comes from an install or purchase, or a reviewer checked by work email, LinkedIn or a screenshot, and the platform publishes a fraud policy. Open communities with no checks never count.",
+      "Incentives labeled, no paid ratings: the source labels incentivized or vendor-invited reviews, and no vendor can pay to change a rating, an order or a badge.",
+      "Terms allow it, with proof: the source's terms, or a permission letter on file, allow citing ratings with credit. Waiting on permission means it doesn't count.",
+      "Enough recent reviews: at least 25 citable ratings per tool before a user score is shown, each dated, with the store country logged.",
+      "Read on the live page that month. Blocked, or seen only in a search snippet, means it doesn't count."
+    ],
+    "lists": "See the rules in benchmarks.json: a visible update within 12 months, hands-on testing described, a disclosure on the page that doesn't say payment sets the order, an independent publisher that isn't a lead network, and not built from G2 or Capterra scores."
+  }
 }

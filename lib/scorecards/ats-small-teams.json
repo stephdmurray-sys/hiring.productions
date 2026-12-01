@@ -1,6 +1,6 @@
 {
   "guide": "best-ats-for-small-teams",
-  "as_of": "2026-08-22",
+  "as_of": "2026-12-01",
   "methodology": {
     "weights": {
       "user": 0.4,
@@ -8,8 +8,8 @@
       "value": 0.15,
       "critics": "not tracked yet for ATS; the other three share its weight"
     },
-    "market_traction": "Mean of Footprint and Momentum. Footprint: mean of traffic score (5 - 1.2*(log10(Tranco rank)-3), clamped 1-5; suite-level domains use volume only) and review-volume score (1 + 1.6*(log10(total reviews)-1), clamped 1-5). Momentum: annualized review-count growth vs an Internet Archive snapshot of the same public page, scored 2 + 6*growth, clamped 1-5; capped at 3.5 when absolute gain < 20 reviews; requires a >= 120-day window; tools without a usable archive get a neutral 2.5 prior, never their footprint alone.",
-    "user": "Average of public G2 and Capterra ratings weighted by review count, cited as dated facts.",
+    "market_traction": "Mean of Footprint and Momentum. Footprint: mean of traffic score (5 - 1.2*(log10(Tranco rank)-3), clamped 1-5; suite-level domains use volume only) and review-volume score (1 + 1.6*(log10(G2 reviews)-1), clamped 1-5). Momentum: annualized review-count growth vs an Internet Archive snapshot of the same public page, scored 2 + 6*growth, clamped 1-5; capped at 3.5 when absolute gain < 20 reviews; requires a >= 120-day window; tools without a usable archive get a neutral 2.5 prior, never their footprint alone.",
+    "user": "G2 rating, cited as a dated fact. G2 owns Capterra, GetApp and Software Advice and now shares reviews across them, so the family is counted once, as G2; Capterra is shown, not counted.",
     "product": "Retired Nov 2026. The expert rubric was a draft awaiting founder markup; scores are now data only (users, market, value).",
     "collection": "Manual, logged-out citation of public pages, search listings, and Internet Archive snapshots. No accounts, no scraping, no bot-defense bypass.",
     "momentum_rationale": "All-time review totals reward incumbency. Momentum measures direction of travel from a dated baseline forward, so a 3-year-old product competes on current trajectory, not accumulated history. Known limitation: velocity partly reflects vendor review campaigns; anomalous spikes are flagged and re-verified at the next refresh.",
@@ -22,13 +22,13 @@
       "sources": {
         "g2": {
           "rating": 4.8,
-          "reviews": 306,
-          "as_of": "2026-08-22"
+          "reviews": 147,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.6,
-          "reviews": 141,
-          "as_of": "2026-08-22"
+          "reviews": 142,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 127786,
         "pricing": "$15/user/mo annual",
@@ -38,20 +38,20 @@
         "basis": "g2",
         "then_count": 147,
         "snapshot_date": "20251207",
-        "now_count": 306,
-        "window_days": 258,
-        "annualized_growth": 1.5302,
-        "momentum_score": 5.0,
-        "confidence_note": "Fast riser; growth corroborated by third-party count discrepancy noted in collection."
+        "now_count": 147,
+        "window_days": 359,
+        "annualized_growth": 0.0,
+        "momentum_score": 2.0,
+        "confidence_note": "Flat: 147 G2 reviews then and now. Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 2.47,
-        "review_volume_score": 3.64,
-        "footprint_score": 3.06,
-        "market_traction_score": 4.03,
-        "user_score": 4.74
+        "review_volume_score": 2.87,
+        "footprint_score": 2.67,
+        "market_traction_score": 2.34,
+        "user_score": 4.8
       },
-      "data_notes": "",
+      "data_notes": "G2 shows 147 reviews on Dec 1, 2026, the same as the December 2025 snapshot; the 306 on file for August could not be confirmed and was likely a misread. 124 of the 147 G2 reviews come from Asia.",
       "segment": "small"
     },
     {
@@ -60,13 +60,13 @@
       "sources": {
         "g2": {
           "rating": 4.6,
-          "reviews": 505,
-          "as_of": "2026-08-22"
+          "reviews": 584,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.6,
-          "reviews": 109,
-          "as_of": "2026-08-22"
+          "reviews": 113,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 16375,
         "pricing": "Quote-only",
@@ -76,16 +76,16 @@
         "basis": "g2",
         "then_count": 358,
         "snapshot_date": "20260105",
-        "now_count": 505,
-        "window_days": 229,
-        "annualized_growth": 0.6545,
+        "now_count": 584,
+        "window_days": 330,
+        "annualized_growth": 0.6982,
         "momentum_score": 5.0,
-        "confidence_note": "LOW CONFIDENCE: +147 reviews in 7.5 months suggests a vendor review campaign; verify next refresh."
+        "confidence_note": "LOW CONFIDENCE: review count keeps climbing fast (358 to 584 in 11 months), consistent with a vendor review campaign. Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 3.54,
-        "review_volume_score": 3.86,
-        "footprint_score": 3.7,
+        "review_volume_score": 3.83,
+        "footprint_score": 3.69,
         "market_traction_score": 4.35,
         "user_score": 4.6
       },
@@ -97,14 +97,14 @@
       "domain": "pinpointhq.com",
       "sources": {
         "g2": {
-          "rating": 4.8,
-          "reviews": 134,
-          "as_of": "2026-08-22"
+          "rating": 4.6,
+          "reviews": 168,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.7,
-          "reviews": 91,
-          "as_of": "2026-08-22"
+          "reviews": 93,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 68916,
         "pricing": "Quote-only",
@@ -114,18 +114,18 @@
         "basis": "g2",
         "then_count": 101,
         "snapshot_date": "20250827",
-        "now_count": 134,
-        "window_days": 360,
-        "annualized_growth": 0.3313,
-        "momentum_score": 3.99,
-        "confidence_note": ""
+        "now_count": 168,
+        "window_days": 461,
+        "annualized_growth": 0.5252,
+        "momentum_score": 5.0,
+        "confidence_note": "Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 2.79,
-        "review_volume_score": 3.16,
-        "footprint_score": 2.98,
-        "market_traction_score": 3.49,
-        "user_score": 4.76
+        "review_volume_score": 2.96,
+        "footprint_score": 2.88,
+        "market_traction_score": 3.94,
+        "user_score": 4.6
       },
       "data_notes": "",
       "segment": "growing"
@@ -136,13 +136,13 @@
       "sources": {
         "g2": {
           "rating": 4.4,
-          "reviews": 5414,
-          "as_of": "2026-08-22"
+          "reviews": 8416,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.6,
-          "reviews": 3546,
-          "as_of": "2026-08-22"
+          "reviews": 4045,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 8132,
         "pricing": "$250/mo flat under 26 employees",
@@ -152,20 +152,20 @@
         "basis": "cap",
         "then_count": 3095,
         "snapshot_date": "20260209",
-        "now_count": 3546,
-        "window_days": 194,
-        "annualized_growth": 0.2742,
-        "momentum_score": 3.65,
-        "confidence_note": "G2 history discarded: count doubled in 10 months, likely listing merge. Capterra basis used."
+        "now_count": 4045,
+        "window_days": 295,
+        "annualized_growth": 0.3798,
+        "momentum_score": 4.28,
+        "confidence_note": "G2 history discarded (listing merge). Capterra basis: 3,095 to 4,045. Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 3.91,
-        "review_volume_score": 5.0,
+        "review_volume_score": 5,
         "footprint_score": 4.46,
-        "market_traction_score": 4.05,
-        "user_score": 4.48
+        "market_traction_score": 4.37,
+        "user_score": 4.4
       },
-      "data_notes": "Full HRIS; review volume reflects whole suite",
+      "data_notes": "Full HRIS; review volume reflects the whole suite. Core plan caps hiring at 5 open jobs (Dec 1, 2026).",
       "segment": "growing"
     },
     {
@@ -174,36 +174,36 @@
       "sources": {
         "g2": {
           "rating": 4.4,
-          "reviews": 683,
-          "as_of": "2026-08-22"
+          "reviews": 703,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.5,
           "reviews": 1420,
-          "as_of": "2026-08-22"
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 26826,
-        "pricing": "$157/mo annual (free Bootstrap tier: 1 position)",
-        "free_tier": true
+        "pricing": "$157/mo annual ($189 month to month); no free plan",
+        "free_tier": false
       },
       "momentum": {
         "basis": "cap",
         "then_count": 1420,
         "snapshot_date": "20250116",
         "now_count": 1420,
-        "window_days": 583,
+        "window_days": 684,
         "annualized_growth": 0.0,
         "momentum_score": 2.0,
-        "confidence_note": "Capterra basis; G2 snapshot too recent (40-day window). Zero new Capterra reviews in 19 months."
+        "confidence_note": "Capterra basis: still 1,420, no new Capterra reviews in nearly two years. Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 3.29,
-        "review_volume_score": 4.72,
-        "footprint_score": 4.0,
-        "market_traction_score": 3.0,
-        "user_score": 4.47
+        "review_volume_score": 3.96,
+        "footprint_score": 3.63,
+        "market_traction_score": 2.82,
+        "user_score": 4.4
       },
-      "data_notes": "",
+      "data_notes": "No free plan on Dec 1, 2026 (the free Bootstrap tier is gone). Startup is $157/mo billed annually, $189 month to month.",
       "segment": "small"
     },
     {
@@ -212,13 +212,13 @@
       "sources": {
         "g2": {
           "rating": 4.4,
-          "reviews": 3935,
-          "as_of": "2026-08-22"
+          "reviews": 4074,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.5,
-          "reviews": 765,
-          "as_of": "2026-08-22"
+          "reviews": 788,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 4526,
         "pricing": "Custom / contact sales",
@@ -228,18 +228,18 @@
         "basis": "cap",
         "then_count": 736,
         "snapshot_date": "20260305",
-        "now_count": 765,
-        "window_days": 170,
-        "annualized_growth": 0.0846,
-        "momentum_score": 2.51,
-        "confidence_note": "G2 archive unavailable; Capterra basis."
+        "now_count": 788,
+        "window_days": 271,
+        "annualized_growth": 0.0952,
+        "momentum_score": 2.57,
+        "confidence_note": "G2 archive unavailable; Capterra basis. Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 4.21,
-        "review_volume_score": 5.0,
+        "review_volume_score": 5,
         "footprint_score": 4.61,
-        "market_traction_score": 3.56,
-        "user_score": 4.42
+        "market_traction_score": 3.59,
+        "user_score": 4.4
       },
       "data_notes": "",
       "segment": "scaling"
@@ -250,36 +250,36 @@
       "sources": {
         "g2": {
           "rating": 4.7,
-          "reviews": 107,
-          "as_of": "2026-08-22"
+          "reviews": 291,
+          "as_of": "2026-12-01"
         },
         "capterra": {
-          "rating": 4.5,
-          "reviews": 12,
-          "as_of": "2026-08-22"
+          "rating": 4.6,
+          "reviews": 32,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 21286,
         "pricing": "$400/mo Foundations (up to 100 employees)",
         "free_tier": false
       },
       "momentum": {
-        "basis": "g2",
-        "then_count": 90,
-        "snapshot_date": "20251006",
-        "now_count": 107,
-        "window_days": 320,
-        "annualized_growth": 0.2155,
-        "momentum_score": 3.29,
-        "confidence_note": "2023 Capterra snapshot discarded (different listing)."
+        "basis": null,
+        "then_count": null,
+        "snapshot_date": null,
+        "now_count": null,
+        "window_days": null,
+        "annualized_growth": null,
+        "momentum_score": null,
+        "confidence_note": "G2 listing changed: the page read on Dec 1, 2026 shows 291 reviews; the 90-review baseline came from a different listing. Neutral prior until a like-for-like snapshot exists."
       },
       "computed": {
         "traffic_score": 3.41,
-        "review_volume_score": 2.72,
-        "footprint_score": 3.07,
-        "market_traction_score": 3.18,
-        "user_score": 4.68
+        "review_volume_score": 3.34,
+        "footprint_score": 3.38,
+        "market_traction_score": 2.94,
+        "user_score": 4.7
       },
-      "data_notes": "Capterra sample tiny (12 reviews) | Practitioner score set by founder 2026-08-23: startup-native, clearly ahead of Greenhouse/Lever for scaling teams.",
+      "data_notes": "Capterra sample small (32 reviews).",
       "segment": "scaling"
     },
     {
@@ -288,13 +288,13 @@
       "sources": {
         "g2": {
           "rating": 4.4,
-          "reviews": 1850,
-          "as_of": "2026-08-22"
+          "reviews": 1875,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.5,
-          "reviews": 1192,
-          "as_of": "2026-08-22"
+          "reviews": 1306,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": null,
         "pricing": "$25/user/mo annual (Forever Free: 1 active job)",
@@ -304,20 +304,20 @@
         "basis": "g2",
         "then_count": 1802,
         "snapshot_date": "20250908",
-        "now_count": 1850,
-        "window_days": 348,
-        "annualized_growth": 0.0279,
-        "momentum_score": 2.17,
-        "confidence_note": ""
+        "now_count": 1875,
+        "window_days": 449,
+        "annualized_growth": 0.0329,
+        "momentum_score": 2.2,
+        "confidence_note": "Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": null,
-        "review_volume_score": 4.97,
-        "footprint_score": 4.97,
-        "market_traction_score": 3.57,
-        "user_score": 4.44
+        "review_volume_score": 4.64,
+        "footprint_score": 4.64,
+        "market_traction_score": 3.42,
+        "user_score": 4.4
       },
-      "data_notes": "Tranco excluded: suite-level domain. G2 count lowest-confidence",
+      "data_notes": "Tranco excluded: suite-level domain. Pricing page loads prices by script; the Forever Free plan is still listed (Dec 1, 2026).",
       "segment": "small"
     },
     {
@@ -325,37 +325,37 @@
       "domain": "workable.com",
       "sources": {
         "g2": {
-          "rating": 4.6,
-          "reviews": 443,
-          "as_of": "2026-08-22"
+          "rating": 4.4,
+          "reviews": 720,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.4,
-          "reviews": 661,
-          "as_of": "2026-08-22"
+          "reviews": 670,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 10489,
         "pricing": "$299/mo annual (1-20 employees; old $149 Starter closed)",
         "free_tier": false
       },
       "momentum": {
-        "basis": "g2",
-        "then_count": 447,
-        "snapshot_date": "20250414",
-        "now_count": 443,
-        "window_days": 495,
-        "annualized_growth": -0.0066,
-        "momentum_score": 1.96,
-        "confidence_note": "Count slightly declined; G2 removes filtered reviews."
+        "basis": null,
+        "then_count": null,
+        "snapshot_date": null,
+        "now_count": null,
+        "window_days": null,
+        "annualized_growth": null,
+        "momentum_score": null,
+        "confidence_note": "G2 merged the old product listing (4.6 from 443) into the company listing (4.4 from 720 on Dec 1, 2026), so the baseline no longer matches. Neutral prior until a like-for-like snapshot exists."
       },
       "computed": {
         "traffic_score": 3.78,
-        "review_volume_score": 4.27,
-        "footprint_score": 4.02,
-        "market_traction_score": 2.99,
-        "user_score": 4.48
+        "review_volume_score": 3.97,
+        "footprint_score": 3.88,
+        "market_traction_score": 3.19,
+        "user_score": 4.4
       },
-      "data_notes": "G2 product listing 4.6/443; seller aggregate 4.4/702",
+      "data_notes": "Standard $299/mo (Dec 1, 2026).",
       "segment": "growing"
     },
     {
@@ -364,13 +364,13 @@
       "sources": {
         "g2": {
           "rating": 4.4,
-          "reviews": 843,
-          "as_of": "2026-08-22"
+          "reviews": 878,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.3,
-          "reviews": 492,
-          "as_of": "2026-08-22"
+          "reviews": 499,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 238094,
         "pricing": "$1,000/yr Hero (~$83/mo, ~3 postings/mo)",
@@ -380,20 +380,20 @@
         "basis": "g2",
         "then_count": 808,
         "snapshot_date": "20250826",
-        "now_count": 843,
-        "window_days": 361,
-        "annualized_growth": 0.0438,
-        "momentum_score": 2.26,
-        "confidence_note": ""
+        "now_count": 878,
+        "window_days": 462,
+        "annualized_growth": 0.0684,
+        "momentum_score": 2.41,
+        "confidence_note": "Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 2.15,
-        "review_volume_score": 4.4,
-        "footprint_score": 3.28,
+        "review_volume_score": 4.11,
+        "footprint_score": 3.13,
         "market_traction_score": 2.77,
-        "user_score": 4.36
+        "user_score": 4.4
       },
-      "data_notes": "G2 count varies across snippets (483-843)",
+      "data_notes": "",
       "segment": "growing"
     },
     {
@@ -402,13 +402,13 @@
       "sources": {
         "g2": {
           "rating": 4.5,
-          "reviews": 450,
-          "as_of": "2026-08-22"
+          "reviews": 463,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.4,
-          "reviews": 192,
-          "as_of": "2026-08-22"
+          "reviews": 194,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 19306,
         "pricing": "Quote-only (1-yr minimum)",
@@ -418,20 +418,20 @@
         "basis": "g2",
         "then_count": 449,
         "snapshot_date": "20260128",
-        "now_count": 450,
-        "window_days": 206,
-        "annualized_growth": 0.0039,
-        "momentum_score": 2.02,
-        "confidence_note": ""
+        "now_count": 463,
+        "window_days": 307,
+        "annualized_growth": 0.0371,
+        "momentum_score": 2.22,
+        "confidence_note": "Read Dec 1, 2026. Since Nov 4, 2026, G2 counts new reviews on every G2-family site, so growth from here may be inflated; treat with caution."
       },
       "computed": {
         "traffic_score": 3.46,
-        "review_volume_score": 3.89,
-        "footprint_score": 3.67,
-        "market_traction_score": 2.84,
-        "user_score": 4.47
+        "review_volume_score": 3.66,
+        "footprint_score": 3.56,
+        "market_traction_score": 2.89,
+        "user_score": 4.5
       },
-      "data_notes": "Now branded Tellent Recruitee",
+      "data_notes": "Now branded Tellent Recruitee.",
       "segment": "growing"
     },
     {
@@ -440,13 +440,13 @@
       "sources": {
         "g2": {
           "rating": 4.3,
-          "reviews": 2115,
-          "as_of": "2026-08-22"
+          "reviews": 2130,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.6,
-          "reviews": 654,
-          "as_of": "2026-08-22"
+          "reviews": 656,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 9457,
         "pricing": "Custom / contact sales",
@@ -464,12 +464,12 @@
       },
       "computed": {
         "traffic_score": 3.83,
-        "review_volume_score": 4.91,
-        "footprint_score": 4.37,
-        "market_traction_score": 3.44,
-        "user_score": 4.37
+        "review_volume_score": 4.73,
+        "footprint_score": 4.28,
+        "market_traction_score": 3.39,
+        "user_score": 4.3
       },
-      "data_notes": "Practitioner score set by founder 2026-08-23: ranked below Fountain.",
+      "data_notes": "",
       "segment": "scaling"
     },
     {
@@ -478,16 +478,16 @@
       "sources": {
         "g2": {
           "rating": 4.4,
-          "reviews": 158,
-          "as_of": "2026-08-22"
+          "reviews": 160,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.5,
-          "reviews": 77,
-          "as_of": "2026-08-22"
+          "reviews": 78,
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 151939,
-        "pricing": "EUR 99/mo (3 job slots)",
+        "pricing": "EUR 109/mo annual (Core, 3 job slots)",
         "free_tier": false
       },
       "momentum": {
@@ -502,12 +502,12 @@
       },
       "computed": {
         "traffic_score": 2.38,
-        "review_volume_score": 3.19,
-        "footprint_score": 2.79,
-        "market_traction_score": 2.65,
-        "user_score": 4.43
+        "review_volume_score": 2.93,
+        "footprint_score": 2.66,
+        "market_traction_score": 2.58,
+        "user_score": 4.4
       },
-      "data_notes": "EUR pricing only",
+      "data_notes": "EUR pricing only. On Dec 1, 2026 the plan cards show Core (3 job slots) at EUR 109/mo billed annually or EUR 139 monthly, while the comparison table further down still shows the old EUR 99 Light plan; the cards are used.",
       "segment": "small"
     },
     {
@@ -516,13 +516,13 @@
       "sources": {
         "g2": {
           "rating": 4.3,
-          "reviews": 126,
-          "as_of": "2026-08-22"
+          "reviews": 128,
+          "as_of": "2026-12-01"
         },
         "capterra": {
           "rating": 4.6,
           "reviews": 39,
-          "as_of": "2026-08-22"
+          "as_of": "2026-12-01"
         },
         "tranco_rank": 70427,
         "pricing": "Quote-only",
@@ -540,12 +540,12 @@
       },
       "computed": {
         "traffic_score": 2.78,
-        "review_volume_score": 2.95,
-        "footprint_score": 2.87,
-        "market_traction_score": 2.69,
-        "user_score": 4.37
+        "review_volume_score": 2.77,
+        "footprint_score": 2.78,
+        "market_traction_score": 2.64,
+        "user_score": 4.3
       },
-      "data_notes": "Capterra figure from single snippet",
+      "data_notes": "",
       "segment": "scaling"
     }
   ]

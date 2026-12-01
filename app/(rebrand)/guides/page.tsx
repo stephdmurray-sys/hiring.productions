@@ -27,7 +27,7 @@ const SEEKERS: Item[] = [
   { href: '/free-job-search', kind: 'Free list', title: 'The $0 job search', detail: 'The resume tools with a real free version, what free gets you, and the free tools on this site.' },
   { href: '/how-ats-actually-works', kind: 'Explainer', title: 'What does the screening software do to my resume?', detail: 'Where the 75% rejection figure came from, the knockout questions that can reject you on their own, and what to do at each step.' },
   { href: '/show-how-you-work', kind: 'Free checklist', title: 'How do I show employers how I work before the interview?', detail: 'Proof from the people who have worked with you and from your work, in three steps.' },
-  { href: '/is-this-list-paid-for', kind: 'Free check', title: 'Is this best-of list paid for?', detail: 'Who wrote the list you’re reading, and the four checks to run on any list.' },
+  { href: '/is-this-list-paid-for', kind: 'Free check', title: 'Is this best-of list paid for?', detail: 'Who wrote the list you’re reading, and the five checks to run on any list.' },
   { href: '/interview-practice', kind: 'Free tool', title: 'What will they ask me in the interview?', detail: 'Practice the questions structured interviews use, and what a strong answer shows.' },
   { href: '/guides/portfolio-sites', kind: 'Short list', title: 'Portfolio sites to know', detail: 'Where to show your work, sorted by the kind of work you do. No scores yet.' },
   { href: '/guides/linkedin-alumni-tool', kind: 'Free guide', title: 'How do I find alumni who can refer me?', detail: 'Use the LinkedIn Alumni tool to find graduates of your school at the companies you want, and what to write to them.' },

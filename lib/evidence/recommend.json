@@ -449,7 +449,7 @@
       "href": "/hiring-stack"
     },
     "prices": {
-      "_about": "Each system’s cheapest published plan, from its pricing page as quoted in the ATS scorecard (as of 2026-08-22). per: user-month, month or year. maxEmployees: the company size the published price covers; above it, treat the price as a quote. Quote-only systems have no amount. Prices in another currency are never converted.",
+      "_about": "Each system’s cheapest published plan, from its pricing page as quoted in the ATS scorecard (as of 2026-12-01). per: user-month, month or year. maxEmployees: the company size the published price covers; above it, treat the price as a quote. Quote-only systems have no amount. Prices in another currency are never converted.",
       "Manatal": {
         "amount": 15,
         "per": "user-month",
@@ -473,8 +473,7 @@
         "amount": 157,
         "per": "month",
         "currency": "USD",
-        "note": "billed annually",
-        "free": "Bootstrap tier, 1 position"
+        "note": "billed annually; $189 month to month"
       },
       "Greenhouse": {
         "quote": true
@@ -513,10 +512,10 @@
         "quote": true
       },
       "Homerun": {
-        "amount": 99,
+        "amount": 109,
         "per": "month",
         "currency": "EUR",
-        "note": "3 job slots"
+        "note": "Core, 3 job slots, billed annually"
       },
       "Fountain": {
         "quote": true

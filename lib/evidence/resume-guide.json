@@ -11,9 +11,14 @@
       "date": "2026-11-13",
       "what": "Other reviewers' lists and demo videos added",
       "how": "Gathered from search listings. Confirmed on the live pages at the next monthly check."
+    },
+    {
+      "date": "2026-12-01",
+      "what": "Ratings, prices, best-of lists and videos, against the new source bar",
+      "how": "Read on the live pages. Product Hunt stopped counting; lists that fail the bar are shown, not counted. Traffic ranks carried forward from August."
     }
   ],
-  "nextCheck": "2026-12-01",
+  "nextCheck": "2027-01-01",
   "picks": [
     {
       "tool": "teal",
@@ -254,7 +259,7 @@
       },
       {
         "label": "Teal+ weekly",
-        "price": 13,
+        "price": 9,
         "days": 7
       }
     ],
@@ -313,6 +318,11 @@
         "days": 30
       },
       {
+        "label": "Quarterly",
+        "price": 57,
+        "days": 91
+      },
+      {
         "label": "Lifetime",
         "price": 149,
         "days": 36500,
@@ -330,6 +340,11 @@
         "label": "4-week renewal",
         "price": 29.95,
         "days": 28
+      },
+      {
+        "label": "Quarterly",
+        "price": 49.95,
+        "days": 91
       }
     ],
     "enhancv": [
@@ -357,6 +372,11 @@
         "label": "4-week renewal",
         "price": 25.95,
         "days": 28
+      },
+      {
+        "label": "Annual",
+        "price": 71.4,
+        "days": 365
       }
     ],
     "huntr": [

@@ -9,7 +9,7 @@ import { formatDate, resumeLists } from '@/lib/evidence'
 
 /**
  * "Is this best-of list paid for?" (Stephanie approved, Nov 15, 2026): the
- * best-of list check from the resume guide, as its own page. The four
+ * best-of list check from the resume guide, as its own page. The five
  * checks are the rules every list is held to (benchmarks.json), each shown
  * with a real example from the lists we track, so a visitor can run them on
  * any list. Re-checked monthly with the rankings.
@@ -18,7 +18,7 @@ import { formatDate, resumeLists } from '@/lib/evidence'
 export const metadata: Metadata = {
   title: 'Is This Best-of List Paid For? How to Check Any “Best Resume Builder” List',
   description:
-    'Who owns the best resume builder list you’re reading, whether it ranks its own product, whether it’s a lead page, and whether it’s current. The four checks, and what we found on every list we track.',
+    'Who owns the best resume builder list you’re reading, whether it ranks its own product, whether it’s a lead page, whether it says how it tested, and whether it’s current. The five checks, and what we found on every list we track.',
   alternates: { canonical: '/is-this-list-paid-for' },
 }
 
@@ -26,6 +26,7 @@ const STATUS: Record<string, { label: string; tone: 'ok' | 'flag' | 'old' }> = {
   counts: { label: 'We count it', tone: 'ok' },
   unconfirmed: { label: 'Not confirmed yet', tone: 'old' },
   stale: { label: 'Out of date', tone: 'old' },
+  'below-bar': { label: 'Below our bar', tone: 'flag' },
   'lead-page': { label: 'Lead page', tone: 'flag' },
   'owner-conflict': { label: 'Owner conflict', tone: 'flag' },
   'ranks-itself': { label: 'Ranks itself', tone: 'flag' },
@@ -56,6 +57,11 @@ export default function Page() {
       eg: example('lead-page'),
     },
     {
+      q: 'Does it say how it tested, and how it earns?',
+      a: 'A real review says how it tried each tool and discloses its affiliate links on the page itself.',
+      eg: example('below-bar'),
+    },
+    {
       q: 'Was it updated in the last 12 months?',
       a: 'An old list can miss price changes and new tools.',
       eg: `${by('stale').length} of the ${lists.length} lists we track haven’t been updated in the last 12 months.`,
@@ -75,12 +81,12 @@ export default function Page() {
         }
         sticker={`${lists.length} lists checked`}
         title={'Is this best\u2011of list paid for?'}
-        dek="Before you trust a “best resume builder” list, check who wrote it. We hold every list we track to the same four checks each month. Here they are, so you can run them on any list."
+        dek="Before you trust a “best resume builder” list, check who wrote it. We hold every list we track to the same five checks each month. Here they are, so you can run them on any list."
         dateline={`Lists checked ${formatDate(latest)}`}
       />
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="checks">
-        <StepHead title="The four checks" sub="Each one comes with a real example from the lists we track." />
+        <StepHead title="The five checks" sub="Each one comes with a real example from the lists we track." />
         <div className="lc-checks">
           {checks.map((c, i) => (
             <article className="lc-check" key={c.q}>
@@ -96,7 +102,7 @@ export default function Page() {
       </section>
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="lists">
-        <StepHead title="Every list we track" sub="We show every one. Only the lists that pass all four checks count toward our rankings." />
+        <StepHead title="Every list we track" sub="We show every one. Only the lists that pass all five checks count toward our rankings." />
         <div className="lc-lists">
           {lists.map((l) => {
             const s = STATUS[l.status] ?? { label: l.status, tone: 'old' as const }
