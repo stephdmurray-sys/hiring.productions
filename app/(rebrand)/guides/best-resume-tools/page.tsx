@@ -461,7 +461,7 @@ export default function Page() {
       <section className="wrap sec" id="agree">
         <h2>Do the other reviewers agree?</h2>
         <p className="lead">
-          We read {lists.length} other &ldquo;best resume tool&rdquo; lists every month. Only {counting.length} count. Here is where they
+          We read {lists.length} other &ldquo;best resume tool&rdquo; lists every month. Only {counting.length} count{counting.length === 1 ? 's' : ''}. Here is where they
           land next to&nbsp;us.
         </p>
         <div className="tscroll">
