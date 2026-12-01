@@ -346,7 +346,7 @@ export default function Page() {
       ask: 'Check my resume against a job post',
       href: `/reviews/${teal.id}`,
       verdict: `Use ${teal.name}.`,
-      why: `The top-rated checker, with a free tier that does real work. ${teal.headlineRating ?? ''}`.trim(),
+      why: 'The top-rated checker, with a free tier that does real work.',
       tool: toolAnswer(teal, `Free to start. ${yearLine(teal)}`),
     },
     {
@@ -355,14 +355,14 @@ export default function Page() {
       href: `/reviews/${kick.id}`,
       verdict: `Use ${kick.name}.`,
       why: `The top-rated builder. ${guide.picks.find((p) => p.tool === kick.id)?.line ?? ''}`.trim(),
-      tool: toolAnswer(kick, `Free basic templates. ${yearLine(kick)}`),
+      tool: toolAnswer(kick, 'Free basic templates.'),
     },
     {
       id: 'track',
       ask: 'Keep every application in one place',
       href: `/reviews/${rising.id}`,
       verdict: `Use ${rising.name}.`,
-      why: `${risingPick.line} It's Stephanie's up-and-coming favorite.`,
+      why: `${risingPick.line.split('. ')[0].replace(/\.$/, '')}. It’s Stephanie’s up‑and‑coming favorite.`,
       tool: toolAnswer(rising, `${risingPick.facts ? risingPick.facts.charAt(0).toUpperCase() + risingPick.facts.slice(1) + '.' : ''} ${yearLine(rising)}`.trim()),
     },
     {
@@ -370,7 +370,7 @@ export default function Page() {
       ask: 'Not get charged every 4 weeks',
       href: '#cost',
       verdict: `Skip ${trapTools.map((t) => t.name).join(' and ')}.`,
-      why: `Both start with a trial under ${money(Math.ceil(Math.max(...trapTools.map((t) => trialOf(t.id)?.price ?? 0))))}, then renew every 4 weeks. ${resumeIo.name} costs ${money(resumeIo.yearCost!.amount)} a year if you forget to cancel.`,
+      why: `Both start with a trial under ${money(Math.ceil(Math.max(...trapTools.map((t) => trialOf(t.id)?.price ?? 0))))}, then renew every 4 weeks. That is 13 charges a year, and ${resumeIo.name} charges ${money(renewalOf(resumeIo.id)!.price)} each time.`,
       more: { href: '#cost', label: 'See what your search costs' },
     },
   ]
@@ -381,7 +381,7 @@ export default function Page() {
   const quiz: QuizItem[] = [
     {
       id: 'rio',
-      statement: `${resumeIo.name}'s ${money(rioTrial!.price)} trial is a one-time charge.`,
+      statement: `${resumeIo.name}’s ${money(rioTrial!.price)} trial is a one-time charge.`,
       answer: false,
       explain: `It renews at ${money(rioRenew!.price)} every 4 weeks, which is 13 charges a year.`,
     },
@@ -393,15 +393,15 @@ export default function Page() {
     },
     {
       id: 'zety',
-      statement: `${zety.name}'s free download is a PDF you can send to an employer.`,
+      statement: `${zety.name}’s free download is a PDF you can send to an employer.`,
       answer: !/\.txt/.test(zety.freeTier),
       explain: `The free download is a plain .txt file. A PDF needs the ${money(zTrial!.price)} trial, which renews at ${money(zRenew!.price)} every 4 weeks.`,
     },
     {
       id: 'lists',
-      statement: `Most of the ${lists.length} "best resume tool" lists we read pass our source bar.`,
+      statement: `Most of the ${lists.length} “best resume tool” lists we read pass our source bar.`,
       answer: counting.length > lists.length / 2,
-      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The rest are out of date, don't say how they tested, or come from a company that sells what it ranks.`,
+      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The rest are out of date, don’t say how they tested, or come from a company that sells what it ranks.`,
     },
   ]
   const wall = lists.map((l) => ({

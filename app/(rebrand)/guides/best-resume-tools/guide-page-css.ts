@@ -100,7 +100,7 @@ export const guidePageCss = pickFaceCss + `
 
   /* Hero: the indigo block, every tool's logo, and the "What do you need?" card */
   .rh h1{font-size:clamp(40px,5.4vw,68px);line-height:1.04;}
-  .rh-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.95fr);gap:56px;align-items:center;}
+  .rh-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.95fr);gap:56px;align-items:start;}
   .rh-logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
   .rh-logos a{display:inline-flex;border-radius:12px;}
   .rh-logos .lg{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:12px;transition:transform .12s ease,box-shadow .12s ease;}
@@ -138,9 +138,8 @@ export const guidePageCss = pickFaceCss + `
   .need .money{color:var(--ink-3);margin-top:10px;}
 
   /* The scoreboard: two boards side by side, then Stephanie's note */
-  .rb-boards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start;}
-  .rb-boards .board-row{grid-template-columns:24px 44px minmax(0,1fr) minmax(60px,140px) 52px;}
-  .steph{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,auto);gap:28px;align-items:center;margin-top:48px;padding-top:28px;border-top:3px solid var(--indigo);}
+  .rb-boards{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px;}
+  .steph{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,auto);gap:28px;align-items:start;margin-top:48px;padding-top:28px;border-top:3px solid var(--indigo);}
   .steph-face{display:flex;justify-content:center;}
   .steph-label{font-weight:800;font-size:15px;color:var(--indigo-text);margin-bottom:6px;}
   .steph-name{display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(24px,2.4vw,30px);letter-spacing:-0.02em;line-height:1.1;margin-bottom:10px;}
@@ -199,7 +198,9 @@ export const guidePageCss = pickFaceCss + `
 
   /* The wall of lists: one lit, the rest dimmed; point at one to see why */
   .wall{margin-top:36px;}
-  .wall-tiles{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
+  .wall-tiles{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;}
+  .wall-tiles li:first-child{grid-column:span 2;}
+  .wall-tiles li:first-child .wall-name{font-size:19px;}
   .wall-tiles li{display:flex;}
   .wall-tile{display:grid;justify-items:start;align-content:start;gap:8px;width:100%;padding:14px 14px 12px;font:inherit;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--rule-2);border-radius:12px;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease;}
   .wall-tile .lg img{filter:grayscale(1);opacity:.55;transition:filter .2s ease,opacity .2s ease;}
@@ -212,14 +213,15 @@ export const guidePageCss = pickFaceCss + `
   .wall-tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink);}
   .wall-tile.lit[aria-pressed="true"]{box-shadow:4px 4px 0 var(--ok);}
   .wall-tile:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
-  .wall-why{margin-top:20px;padding-top:14px;border-top:1px solid var(--ink);max-width:900px;min-height:5.2em;font-size:17px;line-height:1.55;color:var(--ink-2);}
+  .wall-why{margin-top:20px;padding-top:14px;border-top:1px solid var(--ink);padding-right:calc(100% - 880px);min-height:5.2em;font-size:17px;line-height:1.55;color:var(--ink-2);}
   .wall-why b{color:var(--ink);}
   .wall-why.lit b{color:var(--ok);}
 
   @media(max-width:960px){
+    .wall-tiles{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .wall-tiles li:first-child{grid-column:span 3;}
     .rh-grid{display:flex;flex-direction:column;align-items:stretch;gap:0;}
     .rh-grid .start-wrap{margin:28px 8px 0 0;}
-    .rb-boards{grid-template-columns:1fr;}
     .steph{grid-template-columns:88px minmax(0,1fr);}
     .steph-go{grid-column:1 / -1;}
     .wt-keys{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -231,6 +233,7 @@ export const guidePageCss = pickFaceCss + `
     .quiz-head{flex-direction:column;gap:4px;align-items:flex-start;}
     .wt-keys{grid-template-columns:1fr;gap:18px;}
     .wall-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .wall-tiles li:first-child{grid-column:span 2;}
     .steph{grid-template-columns:1fr;gap:16px;}
     .steph-face{justify-content:flex-start;}
   }
