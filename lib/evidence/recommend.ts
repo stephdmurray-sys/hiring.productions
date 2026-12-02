@@ -153,6 +153,8 @@ interface Problem {
   categories?: string[]
   showFounderPick?: boolean
   guidance?: { text: string; href: string }
+  /** A watching answer's own first line, when there's a clear first step (Stephanie, Dec 2, 2026). One sentence, no inner period. */
+  title?: string
   otherSide: OtherSide
 }
 
@@ -196,7 +198,7 @@ function watchingFor(side: 'seekers' | 'hiring', problem: Problem, r: Recommenda
   // Stephanie's pick for this category, where the site has one (her sourcing pick).
   if (problem.showFounderPick && problem.categories?.includes(hiringPick.category))
     r.also = [{ label: 'Stephanie’s pick', id: hiringPick.id, name: hiringPick.name, domain: hiringPick.domain, score: null, line: hiringPick.line, href: null, linkText: null }]
-  r.headline = `We don’t rate a tool for this yet. ${problem.why}`
+  r.headline = `${problem.title ?? 'We don’t rate a tool for this yet.'} ${problem.why}`
 }
 
 /** The best match: the top-rated of the tools that fit. */
