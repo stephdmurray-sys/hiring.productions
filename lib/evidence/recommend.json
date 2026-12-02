@@ -298,7 +298,7 @@
         "categories": [
           "Interview notes"
         ],
-        "why": "Consistency comes from structure first: the same questions, scored the same way. A notes tool helps once the structure exists.",
+        "why": "Consistency comes from structure first: the same questions, scored the same way. A notes tool helps once the structure exists, and one tool below helps during the interview itself.",
         "guidance": {
           "text": "Build a structured interview scorecard, free",
           "href": "/interview-scorecard"

@@ -447,5 +447,11 @@ export const TOOLS_TO_KNOW: Record<string, KnowSet> = {
     k: 'Tools to know',
     note: 'Too few public reviews to score these yet. Two are built into an applicant tracking system, and two take notes in the one you have.',
     tools: INTERVIEW_CONSISTENCY,
+    // Stephanie, Dec 2, 2026: HireFoundry as an option here too. Its own section, so the four above stay an even grid.
+    more: {
+      k: 'Help during the interview itself',
+      note: 'It suggests follow-up questions while the interview runs and sorts the answers by skill, which helps when the interviewer isn’t an expert in the role. Too few public reviews to score it yet.',
+      tools: OUTSIDE_SPECIALTY,
+    },
   },
 }
