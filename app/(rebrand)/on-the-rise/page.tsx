@@ -94,7 +94,7 @@ export default function OnTheRisePage() {
                   <div>
                     <p>
                       {t && t.overall !== null
-                        ? `Rated ${t.overall.toFixed(2)} out of 5, #${t.rank} of the ${t.segment === 'checker' ? 'ATS resume checkers' : 'resume builders'}.`
+                        ? `Our score: ${t.overall.toFixed(2)} out of 5, #${t.rank} of the ${t.segment === 'checker' ? 'ATS resume checkers' : 'resume builders'}.`
                         : `Moved to ${g.to}.`}{' '}
                       {g.note}
                     </p>

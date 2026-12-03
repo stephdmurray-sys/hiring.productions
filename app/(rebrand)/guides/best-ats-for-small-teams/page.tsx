@@ -96,7 +96,7 @@ function rebuildPicks(src: string): string {
           <span class="favicon"><img src="https://www.google.com/s2/favicons?domain=${leader.domain}&sz=64" width="22" height="22" alt=""></span>
           <span class="pick-name">${leader.name}</span>
         </div>
-        <p class="pick-best">Top score for ${SEG_NAME[SEG_OF[flag]].toLowerCase()} on the data: users ${s.user.toFixed(2)}, and a published price (${leader.sources.pricing}).</p>
+        <p class="pick-best">Top score for ${SEG_NAME[SEG_OF[flag]].toLowerCase()} on the data: users ${s.user.toFixed(2)}, and a published price (${leader.sources.pricing_plain ?? leader.sources.pricing}).</p>
         <a href="/go/${slugOf(leader.name)}" class="visit">Visit ${leader.name} &#8599;</a>
       </div>`
     },

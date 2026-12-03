@@ -37,9 +37,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const t = find(tool)
   if (!t) return {}
   const f = trapFacts(t)
-  const year = f.firstYearIfForgotten !== null ? money(f.firstYearIfForgotten) : ''
+  const year = f.trapYear !== null ? money(f.trapYear) : ''
   const title = `${t.name}’s ${year} Year: How Its 4-Week Billing Works, and Free Alternatives`
-  const description = `${t.name}’s ${f.trial ? `${money(f.trial.price)} trial` : 'plan'} renews at ${f.renewal ? money(f.renewal.price) : ''} every 4 weeks. Pay for a 3-month search and forget to cancel, and the first year comes to ${year}. What it costs, how to stop it, and free alternatives. Checked ${formatDate(f.checked)}.`
+  const description = `${t.name}’s ${f.trial ? `${money(f.trial.price)} trial` : 'plan'} renews at ${f.renewal ? money(f.renewal.price) : ''} every 4 weeks. Take the trial and forget to cancel, and the first year comes to ${year}. What it costs, how to stop it, and free alternatives. Checked ${formatDate(f.checked)}.`
   return {
     title,
     description,
@@ -104,9 +104,9 @@ export default async function TrapPage({ params }: { params: Promise<Params> }) 
             <a href="/">Home</a> / <a href="/pricing-traps">Pricing traps</a> / {t.name}
           </>
         }
-        sticker="Renews every 4 weeks"
+        sticker="Trial renews every 4 weeks"
         title={`What does ${t.name} really cost?`}
-        dek={`${t.name}’s ${f.trial ? `${money(f.trial.price)} trial` : 'plan'} renews at ${f.renewal ? money(f.renewal.price) : ''} every 4 weeks. Pay for a 3-month search and forget to cancel, and the first year comes to ${f.firstYearIfForgotten !== null ? money(f.firstYearIfForgotten) : ''}.`}
+        dek={`${t.name}’s ${f.trial ? `${money(f.trial.price)} trial` : 'plan'} renews at ${f.renewal ? money(f.renewal.price) : ''} every 4 weeks. Forget to cancel and the first year comes to ${f.trapYear !== null ? money(f.trapYear) : ''}.${f.cheapestPlan && f.threeMonths !== null ? ` Pick the ${f.cheapestPlan} plan when the trial ends and a 3-month search costs ${money(f.threeMonths)}.` : ''}`}
         dateline={`Prices checked ${formatDate(f.checked)} from ${t.name}’s own pricing · nobody pays to be featured`}
       />
 
@@ -237,7 +237,7 @@ const css = `
   .pt-step:nth-child(3){background:var(--coral-tint);}
   .pt-big{margin:0;font-weight:900;font-size:clamp(36px,4.4vw,52px);line-height:1;letter-spacing:-0.03em;color:var(--ink);}
   .pt-text{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);font-weight:600;}
-  .pt-table{width:100%;max-width:760px;margin-top:28px;border-collapse:collapse;border-top:3px solid var(--ink);font-size:17px;}
+  .pt-table{width:100%;margin-top:28px;border-collapse:collapse;border-top:3px solid var(--ink);font-size:17px;}
   .pt-table th{text-align:left;font-size:14px;font-weight:800;color:var(--ink-2);padding:12px 10px;border-bottom:1px solid var(--ink);}
   .pt-table td{padding:14px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;font-weight:700;}
   .pt-table .pt-forget{color:var(--coral-text);font-weight:900;}

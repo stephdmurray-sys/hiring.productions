@@ -69,7 +69,7 @@ export const html = `<style>
   .verdict{display:grid;gap:10px;}
   .v-row{display:flex;gap:12px;font-size:14.5px;line-height:1.6;}
   .v-key{font-family:'Poppins',sans-serif;font-weight:700;flex-shrink:0;width:110px;font-size:12px;letter-spacing:0.03em;padding-top:3px;text-transform:uppercase;}
-  .v-good{color:#0A7D48;}
+  .v-good{color:var(--ink,#1A1A22);}
   .chip{font-family:'Poppins',sans-serif;font-weight:700;font-size:10.5px;padding:3px 8px;border-radius:5px;white-space:nowrap;}
   .chip-up{background:#E7F8F0;color:#0A7D48;}
   .chip-flat{background:#F1F2F4;color:#6B7280;}
@@ -303,7 +303,7 @@ export const html = `<style>
       <a href="/go/jazzhr" class="visit">Visit JazzHR &#8599;</a>
     </div>
 
-    <p class="callout"><b>Full write-ups for the other systems are in progress.</b> The rankings above already cover every one, with every score sourced and dated.</p>
+    <p class="callout"><b>Every system has its own review.</b> Tap any name in the rankings above for its score, what a year costs and where each number comes from.</p>
   </section>
 
   <section class="wrap narrow faq">

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { keepLast } from '@/lib/site-line'
 
 /**
  * "Can you spot the trap?" Four true-or-false lines, each built from the
@@ -42,7 +43,7 @@ export function TrapQuiz({ items, more }: { items: QuizItem[]; more: { href: str
                 {i + 1}
               </span>
               <div className="quiz-body">
-                <p className="quiz-q">{q.statement}</p>
+                <p className="quiz-q">{keepLast(q.statement)}</p>
                 <div className="quiz-btns" role="group" aria-label={`Question ${i + 1}`}>
                   {[true, false].map((v) => (
                     <button

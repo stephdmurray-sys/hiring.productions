@@ -230,11 +230,11 @@ export function usableRatings(raw: { platform: string; rating: number; reviews: 
       sourceStatus: sourceStatusFor(r.platform),
     }
     if (hasG2 && G2_FAMILY.has(r.platform)) {
-      rating.droppedBecause = 'Shares G2’s review pool, so it is counted once, as G2.'
+      rating.droppedBecause = 'Shares G2’s review pool, so it is counted once, as G2'
     } else if (rating.sourceStatus === 'excluded') {
-      rating.droppedBecause = 'Shown, not counted: this source doesn’t meet our source bar.'
+      rating.droppedBecause = 'This source doesn’t meet our source bar'
     } else if (rating.sourceStatus === 'permission-pending') {
-      rating.droppedBecause = 'Shown, not counted: we’re waiting on this source’s written permission.'
+      rating.droppedBecause = 'We’re waiting on this source’s written permission'
     }
     return rating
   })
@@ -300,6 +300,9 @@ export function valueFrom(freeLevel: FreeLevel, yearCost: YearCost | null, renew
 export function formatCount(n: number): string {
   return n.toLocaleString('en-US')
 }
+
+/** A list's reason as shown beside its status label: the label already says it doesn't count, so the data's closing "Shown, not counted." is dropped. */
+export const listReason = (reason: string) => reason.replace(/\s*Shown, not counted\.\s*$/, '')
 
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number)

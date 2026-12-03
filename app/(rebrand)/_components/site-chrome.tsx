@@ -57,9 +57,9 @@ export const chromeCss = `
     table.tbl-stack{border:0 !important;margin-top:20px !important;}
     table.tbl-stack thead,table.tbl-stack tr.tbl-head{display:none !important;}
     table.tbl-stack tr{position:relative;border:2px solid var(--ink,#1A1A22) !important;border-radius:14px !important;background:#fff !important;margin:0 0 14px !important;padding:8px 16px !important;box-shadow:3px 3px 0 var(--ink,#1A1A22);}
-    table.tbl-stack td{display:flex !important;justify-content:space-between;align-items:baseline;gap:16px;text-align:right !important;padding:9px 0 !important;border:0 !important;border-bottom:1px solid var(--rule,#E3DED2) !important;background:none !important;white-space:normal !important;}
+    table.tbl-stack td{display:flex !important;justify-content:flex-start;align-items:baseline;gap:16px;text-align:left !important;padding:9px 0 !important;border:0 !important;border-bottom:1px solid var(--rule,#E3DED2) !important;background:none !important;white-space:normal !important;}
     table.tbl-stack td:last-child{border-bottom:0 !important;}
-    table.tbl-stack td[data-label]::before{content:attr(data-label);flex:none;max-width:48%;text-align:left;font-weight:800;font-size:13.5px;line-height:1.35;color:var(--ink-2,#4A4A5A);}
+    table.tbl-stack td[data-label]::before{content:attr(data-label);flex:0 0 36%;max-width:36%;text-align:left;font-weight:800;font-size:13.5px;line-height:1.35;color:var(--ink-2,#4A4A5A);}
     table.tbl-stack td[data-label=""]::before{display:none;}
     /* A cell with no column name reads as plain text: left aligned, its own line breaks kept. */
     table.tbl-stack td[data-label=""]{display:block !important;text-align:left !important;}
@@ -83,7 +83,7 @@ export const chromeCss = `
   .site-footer .flinks a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
   .site-footer .fbase{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.14);font-size:13.5px;color:#A99CDB;}
   .site-footer :focus-visible{outline-color:#fff;}
-  .frate-one{padding:0 0 32px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);line-height:1.6;max-width:820px;}
+  .frate-one{padding:0 0 32px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);line-height:1.6;}
   .frate-one a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
   .frate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.14);}
   .frate h2{font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.01em;margin:0 0 10px;}
@@ -109,11 +109,13 @@ export function Wordmark() {
   )
 }
 
-export function SiteNav({ active = null }: { active?: NavKey }) {
-  // Pages for one audience light up that audience's topic.
-  const on = active === 'seekers' ? 'resume' : active === 'hiring' ? 'ats' : active
+export function SiteNav({ active = null, side: sideProp }: { active?: NavKey; side?: 'seekers' | 'hiring' }) {
+  // Audience pages (active 'seekers' or 'hiring') take that side's color but underline no topic:
+  // a fraud guide isn't the applicant tracking page (Dec 3, 2026 audit).
+  const on = active === 'seekers' || active === 'hiring' ? null : active
   // The page header below takes this side's color (site-css .ph).
-  const side = on === 'resume' ? 'seekers' : on === 'ats' ? 'hiring' : undefined
+  const side =
+    sideProp ?? (active === 'seekers' || on === 'resume' ? 'seekers' : active === 'hiring' || on === 'ats' ? 'hiring' : undefined)
   const link = (key: NavKey, href: string, label: string) => (
     <a href={href} className={on === key ? 'on' : undefined} aria-current={on === key ? 'page' : undefined}>
       {label}

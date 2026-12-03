@@ -268,7 +268,7 @@ export const html = `<style>
       </section>
 
       <section id="refresh">
-        <h2>We check everything&nbsp;monthly</h2>
+        <h2>We check it all&nbsp;monthly</h2>
         <p class="lead">We check every review on the same schedule each month, and show when we last checked each number.</p>
         <table>
           <tr><th>Signal</th><th>Refresh</th><th>How</th></tr>
@@ -307,14 +307,10 @@ export const html = `<style>
 
       <p style="font-size:12.5px;color:var(--gray-lt);line-height:1.7;max-width:720px;margin-top:8px;">Right now no link on this site earns us anything. The line under every button to a vendor&rsquo;s site says whether we earn from it, and nobody can pay for placement, rankings or scores. Details in the <a href="/advertiser-disclosure" style="color:var(--purple);font-weight:600;">advertiser disclosure</a>.</p>
 
-      <section id="vendors">
-        <div class="vendor-cta">
-          <div>
-            <h2>Vendors: help us get your review right</h2>
-            <p>Submit your product or book a demo walkthrough. Both are free, and both make your review more complete.</p>
-          </div>
-          <a href="/for-vendors" class="vbtn">Submit your product</a>
-        </div>
+      <section id="vendors" style="margin-top:clamp(72px,9vw,120px);">
+        <h2>Vendors: help us get your review right</h2>
+        <p class="lead">Submit your product or book a demo walkthrough. Both are free, and both make your review more complete.</p>
+        <p style="margin-top:20px;"><a href="/for-vendors" class="hwr-btn">Submit your product</a></p>
       </section>
     </div>
   </div>

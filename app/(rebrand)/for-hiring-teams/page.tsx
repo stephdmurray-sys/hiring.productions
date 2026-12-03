@@ -32,7 +32,7 @@ export default function Page() {
         title: 'Applicant tracking systems',
         checked: `data as of ${shortDate(atsAsOf)} · next check ${formatMonth(guide.nextCheck)}`,
         heading: 'How the systems rank',
-        lead: `Ratings and prices as of ${shortDate(atsAsOf)}. We check them all again in December.`,
+        lead: `Ratings as of ${shortDate(atsAsOf)}. We check them all again in ${formatMonth(guide.nextCheck)}.`,
         rows: hiringBoard().map((r) => ({ ...r, tag: tagFor[r.id] })),
         foot: <>Ranked here on one board. The guide splits them by team size: small, growing and scaling.</>,
       }}

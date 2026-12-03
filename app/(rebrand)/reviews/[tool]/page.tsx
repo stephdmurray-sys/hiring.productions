@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { moneyLine } from '@/lib/money'
+import { keepLast } from '@/lib/site-line'
 import { toolReviewLd, pricingFaqs, SITE } from '@/app/(rebrand)/_components/structured'
 import { trapHref, trapTools } from '@/lib/pricing-traps'
 import { notFound } from 'next/navigation'
@@ -77,7 +78,7 @@ function Meter({ label, value, note }: { label: string; value: number | null; no
       <span className="meter-bar" aria-hidden="true">
         <i style={{ width: `${((value ?? 0) / 5) * 100}%` }} />
       </span>
-      <b>{value !== null ? value.toFixed(2) : 'n/e'}</b>
+      <b>{value !== null ? value.toFixed(2) : 'Not yet'}</b>
       <span className="meter-n">{note}</span>
     </div>
   )
@@ -225,19 +226,19 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
           <div className="rv-verdict">
             <div>
               <h2 className="rv-h2">Pay for it if</h2>
-              <p>{t.verdict.bestIf}</p>
+              <p>{keepLast(t.verdict.bestIf)}</p>
             </div>
             <div>
               <h2 className="rv-h2">Skip it if</h2>
-              <p>{t.verdict.skipIf}</p>
+              <p>{keepLast(t.verdict.skipIf)}</p>
             </div>
             <div>
               <h2 className="rv-h2">What&rsquo;s good</h2>
-              <p>{t.verdict.like}</p>
+              <p>{keepLast(t.verdict.like)}</p>
             </div>
             <div className="rv-watch">
               <h2 className="rv-h2">Watch out for</h2>
-              <p>{t.verdict.watch}</p>
+              <p>{keepLast(t.verdict.watch)}</p>
             </div>
           </div>
         </section>
@@ -258,7 +259,7 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
               value={t.criticsScore}
               note={t.counted.length ? `named on ${t.counted.length} independent list${t.counted.length === 1 ? '' : 's'}` : 'no independent list names it yet'}
             />
-            <Meter label="Value" value={t.valueScore} note={`${FREE_LEVEL_LABEL[t.freeLevel].toLowerCase()}${t.yearCost ? `; ${money(t.yearCost.amount)} a paid year` : ''}`} />
+            <Meter label="Value" value={t.valueScore} note={`${FREE_LEVEL_LABEL[t.freeLevel].toLowerCase()}${t.yearCost ? `; ${money(t.yearCost.amount)} ${t.yearCost.renewsEvery4Weeks ? 'a year if the trial keeps renewing' : 'a paid year'}` : ''}`} />
             <p className="rv-math">
               Overall = users {Math.round(WEIGHTS.user * 100)}% + popularity {Math.round(WEIGHTS.market * 100)}% + best-of lists{' '}
               {Math.round(WEIGHTS.critics * 100)}% + value {Math.round(WEIGHTS.value * 100)}%
@@ -405,8 +406,8 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
         <div className="faq">
           {faqs.map((f) => (
             <details className="faq-item" key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <summary>{keepLast(f.q)}</summary>
+              <p>{keepLast(f.a)}</p>
             </details>
           ))}
         </div>

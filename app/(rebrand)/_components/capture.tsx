@@ -76,7 +76,7 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
           type="email"
           required
           autoComplete="email"
-          placeholder="you@company.com"
+          placeholder={askCompanySize ? 'you@company.com' : 'you@email.com'}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />

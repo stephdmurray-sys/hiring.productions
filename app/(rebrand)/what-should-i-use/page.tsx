@@ -56,7 +56,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss + guidedCss + slToolCss + retroCss + repveraFillCss }} />
-      <SiteNav active="recommend" />
+      <SiteNav active="recommend" side={state.side ?? undefined} />
 
       <header className="ph">
         <div className="wrap">
@@ -156,7 +156,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       <section className="wrap sec" id="signup">
         <div className="rec-signup">
           <div>
-            <h2>Answers change. We&rsquo;ll tell you.</h2>
+            <h2>Get an email when an answer changes</h2>
             <p className="sublead">We re-check every price and score each month. One email when a ranking moves or a price goes up.</p>
           </div>
           <EvidenceSignup source="recommender" />

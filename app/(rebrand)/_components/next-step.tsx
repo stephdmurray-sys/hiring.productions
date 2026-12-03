@@ -27,7 +27,7 @@ export function NextStep({ side = 'both', line, button, href }: { side?: 'seeker
 }
 
 const NS_CSS = `
-  .ns{padding:clamp(72px,9vw,120px) 0 clamp(80px,10vw,128px);}
+  .ns{padding:clamp(72px,9vw,120px) 0 0;}
   .ns-in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,32px);}
   .ns-box{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(26px,4vw,40px);border:3px solid #1A1A22;border-radius:20px;box-shadow:8px 8px 0 #1A1A22;}
   .ns-seekers .ns-box{background:#6C47FF;color:#fff;}
@@ -42,8 +42,9 @@ const NS_CSS = `
   .ns-hiring :focus-visible,.ns-both :focus-visible{outline:3px solid #1A1A22;outline-offset:4px;}
   .ns .memphis{position:absolute;z-index:1;pointer-events:none;overflow:visible;}
   .ns .memphis path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;}
-  .ns .m-squig{width:92px;height:28px;top:-18px;right:34px;}
-  .ns .m-dots{width:110px;height:80px;bottom:-44px;left:-44px;background-image:radial-gradient(circle,currentColor 2.6px,transparent 3.1px);background-size:14px 14px;}
+  .ns .m-squig{width:92px;height:28px;top:-44px;right:34px;}
+  .ns .m-dots{width:110px;height:80px;bottom:-96px;left:-40px;background-image:radial-gradient(circle,currentColor 2.6px,transparent 3.1px);background-size:14px 14px;}
+  @media(max-width:600px){.ns .memphis{display:none;}}
   .ns-seekers .m-squig{color:#FF4F6A;}
   .ns-seekers .m-dots{color:#A78BFA;}
   .ns-hiring .m-squig{color:#6C47FF;}

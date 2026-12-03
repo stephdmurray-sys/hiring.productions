@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react'
-import { Dots, Squiggle, Zigzag } from './retro'
-import { keepLast } from '@/lib/site-line'
+import { Dots, Squiggle, Zigzag, retroCss } from './retro'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import type { FreeTool } from '@/lib/evidence/kit'
 
 /**
  * The colored hero for the free tool pages: the side's color, the 80s
- * shapes anchored to its edges, and a sticker. Styles come from
- * shortListCss (short-list.tsx), so every free tool page and short list
- * reads as one family.
+ * shapes anchored to its edges, and a sticker. Its styles (heroCss) ship in
+ * toolPageCss, so any page that renders it gets them; short lists share
+ * them through shortListCss, so both read as one family. (Dec 3, 2026: the
+ * LinkedIn Alumni guide loaded only toolPageCss while the styles lived in
+ * short-list.tsx, and its shapes rendered page-wide.)
  */
 export function ToolHero({ side, crumbs, sticker, title, dek, dateline }: { side: 'seekers' | 'hiring'; crumbs: ReactNode; sticker?: string; title: string; dek: string; dateline?: string }) {
   return (
@@ -18,7 +20,7 @@ export function ToolHero({ side, crumbs, sticker, title, dek, dateline }: { side
         <Squiggle className="slh-squig" />
         <p className="crumbs">{crumbs}</p>
         {sticker && <p className="sl-sticker">{sticker}</p>}
-        <h1 className="display">{keepLast(title)}</h1>
+        <h1 className="display">{keepLastHead(title)}</h1>
         <p className="dek">{keepLast(dek)}</p>
         {dateline && <p className="dateline">{dateline}</p>}
       </div>
@@ -37,7 +39,7 @@ export function StepHead({ n, title, sub }: { n?: number; title: string; sub?: s
         </span>
       ) : null}
       <div>
-        <h2 className="sl-h">{keepLast(title)}</h2>
+        <h2 className="sl-h">{keepLastHead(title)}</h2>
         {sub && <p className="lead">{keepLast(sub)}</p>}
       </div>
     </div>
@@ -63,7 +65,46 @@ export function FreeCards({ items }: { items: FreeTool[] }) {
   )
 }
 
-export const toolPageCss = `
+/** The hero's own styles: its colors, the shapes' placement and the sticker. */
+export const heroCss = `
+  .sl-hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,84px);border-bottom:3px solid var(--ink);}
+  .sl-hero-seekers{background:var(--indigo);color:#fff;}
+  .sl-hero-hiring{background:var(--coral);color:var(--coral-deep);}
+  .sl-hero-in{position:relative;}
+  .sl-hero .crumbs,.sl-hero .crumbs a,.sl-hero .dek,.sl-hero .dateline{color:inherit;}
+  .sl-hero .crumbs a{text-decoration-color:currentColor;}
+  .sl-hero h1{position:relative;z-index:2;color:inherit;max-width:900px;}
+  .sl-hero .dek{position:relative;z-index:2;}
+  .sl-hero :focus-visible{outline-color:currentColor;}
+  .sl-sticker{position:relative;z-index:2;display:inline-block;margin:6px 0 18px;padding:9px 14px 8px;font-weight:900;font-size:14px;line-height:1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg);animation:sl-st-in .7s cubic-bezier(.2,1.7,.4,1) .15s both;}
+  .sl-hero-seekers .sl-sticker{background:var(--coral);color:var(--ink);}
+  .sl-hero-hiring .sl-sticker{background:#fff;color:var(--ink);}
+  .slh-dots{top:-6px;right:4%;}
+  .slh-zig{bottom:-40px;right:0;}
+  .slh-squig{display:none;}
+  .sl-hero-seekers .slh-dots{color:var(--lavender);}
+  .sl-hero-seekers .slh-zig{color:var(--coral);}
+  .sl-hero-seekers .slh-squig{color:#fff;}
+  .sl-hero-hiring .slh-dots{color:var(--ink);opacity:.5;}
+  .sl-hero-hiring .slh-zig{color:var(--indigo);}
+  .sl-hero-hiring .slh-squig{color:#fff;}
+  @media(max-width:760px){.slh-zig{right:0;}.slh-dots{top:-30px;right:-62px;}}
+  @keyframes sl-st-in{from{opacity:0;transform:rotate(-12deg) scale(.6);}to{opacity:1;transform:rotate(-4deg) scale(1);}}
+  @media (prefers-reduced-motion: reduce){.sl-sticker{animation:none;}}
+`
+
+/** The numbered step heading's own styles. Indigo by default; a hiring section (sl-sec-hiring) turns the number coral. */
+export const stepCss = `
+  .sl-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);font-weight:900;font-size:17px;line-height:1;font-variant-numeric:tabular-nums;}
+  .sl-num-big{width:64px;height:64px;font-size:28px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg);flex-shrink:0;}
+  .sl-head{display:flex;align-items:flex-start;gap:22px;}
+  .sl-h{font-size:clamp(40px,5.4vw,60px);line-height:1.1;letter-spacing:-0.02em;max-width:900px;margin:4px 0 0;}
+  .sl-head .lead{margin-top:12px;}
+  .sl-num-big{background:var(--indigo);color:#fff;}
+  @media(max-width:560px){.sl-head{gap:14px;}.sl-num-big{width:48px;height:48px;font-size:22px;}}
+`
+
+export const toolPageCss = retroCss + heroCss + stepCss + `
   .free-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:32px;}
   @media(min-width:760px){.free-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}}
   .free-grid .kit-free{height:100%;}
@@ -72,10 +113,10 @@ export const toolPageCss = `
   .tp-signup{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(28px,4vw,44px);border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);}
   .tp-signup-seekers{background:var(--indigo-tint);}
   .tp-signup-hiring{background:var(--coral-tint);}
-  .tp-signup .m-dots{top:-34px;right:-26px;color:var(--lavender);}
+  .tp-signup .m-dots{top:-74px;right:-40px;color:var(--lavender);}
   .tp-signup > :not(.memphis){position:relative;z-index:2;}
   .tp-signup h2{margin:0;}
-  @media(max-width:760px){.tp-signup{grid-template-columns:1fr;gap:20px;}.tp-signup .m-dots{right:-10px;}}
+  @media(max-width:760px){.tp-signup{grid-template-columns:1fr;gap:20px;}.tp-signup .m-dots{right:-10px;top:-80px;}}
 `
 
 /** The $0 job search's score line and free text. */

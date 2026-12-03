@@ -48,6 +48,7 @@ const GLOBAL_FIXES = `
   .page-hero{position:relative;overflow:hidden;background:var(--indigo) !important;color:#fff !important;}
   .site-nav[data-side="hiring"] ~ div .page-hero{background:var(--coral) !important;color:var(--coral-deep) !important;}
   .page-hero::before{content:"";position:absolute;top:-8px;right:4%;width:128px;height:96px;background-image:radial-gradient(currentColor 2.6px,transparent 3px);background-size:16px 16px;opacity:.38;pointer-events:none;}
+  @media(max-width:600px){.page-hero::before{display:none;}}
   .page-hero > .wrap{position:relative;z-index:1;}
   .page-hero,.rec-hero{border-bottom:3px solid var(--ink);padding:clamp(40px,6vw,80px) 0 clamp(44px,5.5vw,72px) !important;}
   .page-hero *{color:inherit !important;}

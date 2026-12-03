@@ -81,7 +81,16 @@ export default function Page() {
                   </td>
                   <td>{r.threeMonths !== null ? money(r.threeMonths) : 'n/a'}</td>
                   <td className="ptx-forget">{r.firstYearIfForgotten !== null ? money(r.firstYearIfForgotten) : 'n/a'}</td>
-                  <td className="ptx-billing">{r.renews4w ? <b className="ptx-flag">Every 4 weeks</b> : r.t.pricingLine}</td>
+                  <td className="ptx-billing">
+                    {r.renews4w ? (
+                      <>
+                        <b className="ptx-flag">Trial renews every 4 weeks</b>
+                        {r.trapYear !== null ? `: ${money(r.trapYear)} a year if you never cancel` : ''}
+                      </>
+                    ) : (
+                      r.t.pricingLine
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -99,7 +108,7 @@ export default function Page() {
                 <span>
                   <b>What does {r.t.name} really cost?</b>
                   <span>
-                    {r.firstYearIfForgotten !== null ? money(r.firstYearIfForgotten) : ''} in the first year if you forget to cancel.
+                    {r.trapYear !== null ? money(r.trapYear) : ''} in the first year if you take the trial and never cancel.
                   </span>
                 </span>
                 <span className="arr" aria-hidden="true">
@@ -117,7 +126,7 @@ export default function Page() {
 }
 
 const css = `
-  .ptx-table{width:100%;max-width:900px;margin-top:28px;border-collapse:collapse;border-top:3px solid var(--ink);font-size:16.5px;}
+  .ptx-table{width:100%;margin-top:28px;border-collapse:collapse;border-top:3px solid var(--ink);font-size:16.5px;}
   .ptx-table th{text-align:left;font-size:14px;font-weight:800;color:var(--ink-2);padding:12px 10px;border-bottom:1px solid var(--ink);}
   .ptx-table td{padding:12px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;font-weight:700;vertical-align:middle;}
   .ptx-table td a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px;}

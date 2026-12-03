@@ -1,6 +1,6 @@
 import followData from '@/lib/evidence/follow.json'
 import ats from '@/lib/scorecards/ats-small-teams.json'
-import { WEIGHTS, cheapestCover, forgetCost, latestCheck, atsScores, plansFor, type ToolEvidence } from '@/lib/evidence'
+import { WEIGHTS, cheapestCover, forgetCost, latestCheck, formatDate, atsScores, plansFor, type ToolEvidence } from '@/lib/evidence'
 import { seekerBoard, hiringBoard } from './data'
 
 /**
@@ -50,7 +50,7 @@ export function pricingFaqs(t: ToolEvidence): { q: string; a: string }[] {
   if (three)
     out.push({
       q: `What does ${t.name} cost for a 3-month job search?`,
-      a: `${usd(three.total)}, the cheapest published way to pay for 3 months: ${three.steps.join(', then ').toLowerCase()}. Checked ${latestCheck()}.`,
+      a: `${usd(three.total)}, the cheapest published way to pay for 3 months: ${three.steps.join(', then ').toLowerCase()}. Checked ${formatDate(latestCheck())}.`,
     })
   if (three && forget !== null)
     out.push({

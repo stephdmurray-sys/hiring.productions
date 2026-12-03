@@ -30,7 +30,7 @@ const money = (n: number) => (n % 1 === 0 ? `$${n.toLocaleString('en-US')}` : `$
 
 function shortDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
 function limitLabel(side: 'seekers' | 'hiring', id: string, value: number | null): string {
@@ -263,7 +263,7 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
   return (
     <div className={`rec-ans rec-${r.side}`}>
       <p className="dateline">
-        Your answer, checked {shortDate(r.checked)}. For: {askSummary(ask)}
+        Your answer, checked {shortDate(r.checked)}.
       </p>
       <H className="rec-title" id="answer-h">
         {title}
@@ -295,7 +295,7 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
                   <span className="rec-bar" aria-hidden="true">
                     <i style={{ width: `${(r.pick.score / 5) * 100}%` }} />
                   </span>
-                  {r.pick.score.toFixed(2)} out of 5
+                  Our score: {r.pick.score.toFixed(2)} out of 5
                 </span>
               </div>
             </div>
@@ -486,6 +486,13 @@ export function RecSituations({ exclude }: { exclude?: string }) {
 
 /** The kit's parts, shared with the short list pages. */
 export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
+  /* "Did this help?" under every answer (PickerFeedback): styled here so every page with an answer has it. */
+  .rec-help{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);}
+  .rec-help-q{font-size:20px;font-weight:900;color:var(--ink);}
+  .rec-help-opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+  .rec-help-btn{min-width:96px;min-height:48px;padding:10px 20px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;}
+  .rec-help-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+  .rec-help-done{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink-2);}
   .kit-know-note{margin:0;max-width:720px;font-size:16px;line-height:1.55;color:var(--ink-2);}
   /* The kit */
   .kit{margin-top:44px;max-width:820px;}

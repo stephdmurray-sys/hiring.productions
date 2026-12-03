@@ -25,7 +25,7 @@ export function Motion() {
           const label = heads[col] ?? ''
           if (span > 1) cell.classList.add('tbl-span')
           else if (label === '#') cell.classList.add('tbl-rank')
-          else if (col <= 1 && /^(tool|program|system|plan|your search|if your search takes)$/i.test(label)) cell.classList.add('tbl-title')
+          else if (col <= 1 && /^(tool|program|system|plan|level|your search|if your search takes)$/i.test(label)) cell.classList.add('tbl-title')
           else cell.setAttribute('data-label', label)
           col += span
         }

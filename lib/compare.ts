@@ -230,7 +230,7 @@ export function buildComparison(slug: string): Comparison | undefined {
       says:
         pair.kind === 'resume'
           ? better.freeScore === 5
-            ? 'has a free version you can really use'
+            ? 'has a full free version'
             : 'has a capped free version'
           : better.freeScore === 5
             ? 'has a free plan'

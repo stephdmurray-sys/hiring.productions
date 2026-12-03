@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Logo } from './logo'
 import { quotes, type RepveraQuote } from '@/lib/repvera-quotes'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { PickerFeedback, PickerSuggest, TrackOnce, TrackedLink } from './picker-track'
 import { CopyLink } from './rec-form'
 import { Capture } from './capture'
@@ -68,7 +68,7 @@ export function GuidedStepView({ side, stepId, back }: { side: Side; stepId?: st
     <div className={`g g-${side}`}>
       {step.depth === 1 && <TrackOnce event="picker_start" side={side} />}
       <Progress side={side} at={step.depth} />
-      <h2 className="g-q">{keepLast(step.question)}</h2>
+      <h2 className="g-q">{keepLastHead(step.question)}</h2>
       <div className="g-cards">
         {step.options.map((o) => (
           <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
@@ -99,7 +99,7 @@ export function GuidedFirst({ side }: { side: Side }) {
   return (
     <div className={`g-first g-${side}`} style={{ gridRow: `span ${rows}` }}>
       <span className={`pill pill-${side}`}>{side === 'seekers' ? 'I\u2019m a job seeker' : 'I\u2019m hiring'}</span>
-      <h3 className="g-first-q">{keepLast(step.question)}</h3>
+      <h3 className="g-first-q">{keepLastHead(step.question)}</h3>
       {step.options.map((o) => (
         <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
           <span>{keepLast(o.label)}</span>
@@ -123,7 +123,7 @@ export function GuidedFirst({ side }: { side: Side }) {
 function WholeList({ side }: { side: Side }) {
   return (
     <div className={`g g-${side}`}>
-      <h2 className="g-q">{keepLast(side === 'seekers' ? 'What’s breaking your search?' : 'Where is hiring going wrong?')}</h2>
+      <h2 className="g-q">{keepLastHead(side === 'seekers' ? 'What’s breaking your search?' : 'Where is hiring going wrong?')}</h2>
       <div className="g-cards g-cards-list">
         {wholeList(side).map((p) => (
           <a className="g-card" href={problemHref(side, p.id, 'all')} key={p.id}>
@@ -496,7 +496,7 @@ export const guidedCss = `
   .rv-nowork{display:inline-block;margin-top:12px;padding:8px 14px;background:var(--lavender);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font-size:16px;font-weight:800;line-height:1.35;}
   .rv-lane{position:relative;max-width:820px;margin-bottom:24px;}
   .rv-lane > .rec-pick{position:relative;z-index:2;}
-  .rv-lane .rv-dots{top:-30px;right:-28px;}
+  .rv-lane .rv-dots{display:none;}
   .rv-lane .rv-zig{bottom:-36px;right:44px;}
   .rec-seekers .rv-lane .m-dots{color:var(--lavender);}
   .rec-seekers .rv-lane .m-zig{color:var(--coral);}
@@ -527,12 +527,6 @@ export const guidedCss = `
   @media(max-width:700px){.rv-asks,.rv-steps{grid-template-columns:1fr;}}
   .rv-more{margin-top:18px;font-size:17px;font-weight:700;}
   .rec-fine{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink-2);}
-  .rec-help{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);}
-  .rec-help-q{font-size:20px;font-weight:900;color:var(--ink);}
-  .rec-help-opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
-  .rec-help-btn{min-width:96px;min-height:48px;padding:10px 20px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;}
-  .rec-help-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
-  .rec-help-done{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink-2);}
   @media(max-width:560px){.g-card{min-height:68px;padding:18px 18px;}.g-links{justify-content:flex-start;}}
   .g .g-q,.g .g-card{animation:g-in .5s cubic-bezier(.2,.7,.2,1) both;}
   .g .g-card:nth-child(1){animation-delay:.08s;}

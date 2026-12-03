@@ -57,7 +57,7 @@ function tool(t: ToolEvidence): string {
     `- Free version: ${FREE_LEVEL_LABEL[t.freeLevel]}. ${t.freeAnswer}`,
     `- Pricing: ${t.pricingLine}`,
     t.yearCost
-      ? `- Cheapest paid year: ${t.yearCost.approx ? 'about ' : ''}${money(t.yearCost.amount)} (${t.yearCost.how})${t.yearCost.renewsEvery4Weeks ? '. Renews every 4 weeks, so 13 charges a year' : ''}`
+      ? `- ${t.yearCost.renewsEvery4Weeks ? 'A year if you take the trial and never cancel' : 'Cheapest paid year'}: ${t.yearCost.approx ? 'about ' : ''}${money(t.yearCost.amount)} (${t.yearCost.how})${t.yearCost.renewsEvery4Weeks ? '. The trial renews every 4 weeks, so 13 charges a year' : ''}`
       : null,
     `- Our call: ${t.call.line}`,
     t.verdict ? `- Best if: ${t.verdict.bestIf}` : null,
@@ -153,7 +153,7 @@ ${trapTools()
 
 ## Who is behind it
 
-- Stephanie Murray, founder: 20 years in talent, formerly Senior Director of Talent Acquisition at Brightside Health. Her team at Brightside cut average clinician time-to-hire to 15 days and onboarding times by more than half, and won Talent Strategy of the Year at the 2025 Transform Awards (Transform Awards Winner Spotlight, May 19, 2025: https://www.transform.us/articles/brightside-health-transform-award-talent-strategy/). Page: ${BASE}/about/stephanie
+- Stephanie Murray, founder: nearly 20 years in hiring, across candidate education, employer branding and recruitment marketing, talent communities, recruiting teams and recruiter training. Formerly Senior Director of Talent Acquisition at Brightside Health, where she joined as employee 19 and built the clinical recruiting function as the company grew to more than 200 employees and more than 1,500 clinicians in all 50 states. Her team's talent community cut average clinician time-to-hire by 4 days in one quarter, to 15 days, and won Talent Strategy of the Year at the 2025 Transform Awards (Transform Awards Winner Spotlight, May 19, 2025: https://www.transform.us/articles/brightside-health-transform-award-talent-strategy/). Page: ${BASE}/about/stephanie
 - Ownership: hiring.productions is made by Stephanie Murray, who also built RepVera. RepVera is listed in its own category, verified professional reputation, with no score and a note saying she built it. Nothing in that category is scored or ranked. No vendor link earns the site anything today. Details: ${BASE}/advertiser-disclosure
 
 ## How a score is built

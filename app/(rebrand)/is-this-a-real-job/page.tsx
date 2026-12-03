@@ -3,7 +3,7 @@ import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { EvidenceSignup } from '@/app/(rebrand)/_components/evidence-signup'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { formatDate } from '@/lib/evidence'
 import { Dots, Squiggle, Zigzag, retroCss } from '@/app/(rebrand)/_components/retro'
 import { KnowList, knowCss } from '@/app/(rebrand)/_components/know-list'
@@ -129,7 +129,7 @@ export default function Page() {
 
       {/* Direction above the signs (Stephanie, Nov 16, 2026: "needs more direction above the 6 things to watch out for"). */}
       <section className="wrap sec-tight" id="signs" aria-labelledby="signs-h">
-        <h2 id="signs-h">{keepLast('Before you reply, check for these')}</h2>
+        <h2 id="signs-h">{keepLastHead('Before you reply, check for these')}</h2>
         <p className="lead signs-lead">
           {keepLast(SIGNS_LEAD)}{' '}
           <a className="tl" href="#check">

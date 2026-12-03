@@ -4,8 +4,8 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { shortListCss } from '@/app/(rebrand)/_components/short-list'
 import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/tool-hero'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
-import { keepLast } from '@/lib/site-line'
-import { formatDate, resumeLists } from '@/lib/evidence'
+import { keepLast, keepLastHead } from '@/lib/site-line'
+import { formatDate, listReason, resumeLists } from '@/lib/evidence'
 
 /**
  * "Is this best-of list paid for?" (Stephanie approved, Nov 15, 2026): the
@@ -38,7 +38,8 @@ export default function Page() {
   const example = (s: string) => {
     const l = by(s)[0]
     if (!l) return ''
-    return l.reason.startsWith(l.publication) ? l.reason : `${l.publication}: ${l.reason.charAt(0).toLowerCase()}${l.reason.slice(1)}`
+    const r = listReason(l.reason)
+    return r.startsWith(l.publication) ? r : `${l.publication}: ${r.charAt(0).toLowerCase()}${r.slice(1)}`
   }
   const checks = [
     {
@@ -93,7 +94,7 @@ export default function Page() {
               <span className="lc-n" aria-hidden="true">
                 {i + 1}
               </span>
-              <h3>{keepLast(c.q)}</h3>
+              <h3>{keepLastHead(c.q)}</h3>
               <p className="lc-a">{keepLast(c.a)}</p>
               {c.eg && <p className="lc-eg">{keepLast(c.eg)}</p>}
             </article>
@@ -116,7 +117,7 @@ export default function Page() {
                   <a className="lc-title" href={l.url} rel="nofollow noopener" target="_blank">
                     {l.title} <span className="arr">&#8599;</span>
                   </a>
-                  <p className="lc-why">{keepLast(l.reason)}</p>
+                  <p className="lc-why">{keepLast(listReason(l.reason))}</p>
                 </div>
               </div>
             )
@@ -129,7 +130,6 @@ export default function Page() {
         </p>
       </section>
 
-      <div className="sec" />
       <SiteFooter />
     </>
   )
@@ -137,6 +137,7 @@ export default function Page() {
 
 const css = `
   .lc-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin-top:36px;}
+  @media(min-width:1000px){.lc-checks:has(> :nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr));}.lc-checks:has(> :nth-child(5):last-child) > :nth-child(-n+3){grid-column:span 2;}.lc-checks:has(> :nth-child(5):last-child) > :nth-child(n+4){grid-column:span 3;}}
   .lc-check{position:relative;display:flex;flex-direction:column;gap:10px;padding:26px 24px 24px;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);}
   .lc-n{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--coral);color:var(--coral-deep);border:3px solid var(--ink);font-weight:900;font-size:18px;line-height:1;transform:rotate(-6deg);}
   .lc-check h3{margin:4px 0 0;font-size:clamp(20px,2vw,23px);font-weight:900;letter-spacing:-0.01em;line-height:1.2;}

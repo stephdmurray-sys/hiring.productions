@@ -40,10 +40,10 @@ function researchSections() {
       <section id="judgment">
         <h2>Where Stephanie&rsquo;s judgment comes in</h2>
         <p class="lead">Stephanie has twenty years in talent acquisition. Her opinion is always labeled and never changes a score.</p>
-        <style>@media(min-width:761px){#judgment .score-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}</style>
-        <div class="score-cards">
-          <div class="scard"><h3>What she does</h3><ul style="list-style:disc;margin-top:10px;">${li(framework.judgment.does)}</ul></div>
-          <div class="scard"><h3>What she never does</h3><ul style="list-style:disc;margin-top:10px;">${li(framework.judgment.never)}</ul></div>
+        <style>.hwr-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:32px;}.hwr-rules h3{font-size:22px;font-weight:800;padding-bottom:10px;border-bottom:2px solid #1A1A22;margin:0;}.hwr-rules ul{margin:0 !important;padding:0 !important;}.hwr-rules li{margin:0 !important;padding:14px 0 !important;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.5;list-style:none;}@media(max-width:760px){.hwr-rules{grid-template-columns:1fr;}}</style>
+        <div class="hwr-rules">
+          <div><h3>What she does</h3><ul>${li(framework.judgment.does)}</ul></div>
+          <div><h3>What she never does</h3><ul>${li(framework.judgment.never)}</ul></div>
         </div>
         <p style="margin-top:24px;max-width:820px;">Stephanie also built <a href="${repveraLink('how-we-review')}" style="text-decoration:underline;text-underline-offset:3px;font-weight:700;color:#5432E0">RepVera</a>. It&rsquo;s listed on this site in its own category, ${REPVERA_CATEGORY.toLowerCase()}, with no score and no rank, and nothing in that category is scored or ranked. <a href="/advertiser-disclosure" style="text-decoration:underline;text-underline-offset:3px;">Who pays for this site</a></p>
       </section>
@@ -53,7 +53,7 @@ function researchSections() {
 /** Long detail folds behind one tap: the essentials stay open, depth is there for anyone who wants it. */
 const fold = (label: string, inner: string) => `<details class="hwr-fold"><summary>${label}</summary>${inner}</details>`
 
-const FOLD_CSS = `<style>.hwr-fold{margin-top:20px;}.hwr-fold>summary{display:inline-block;cursor:pointer;font-weight:800;font-size:15.5px;padding:11px 16px;border:2px solid #1A1A22;border-radius:10px;box-shadow:3px 3px 0 #1A1A22;background:#fff;color:#1A1A22;list-style:none;}.hwr-fold>summary::-webkit-details-marker{display:none;}.hwr-fold>summary:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #1A1A22;}.hwr-fold[open]>summary{margin-bottom:14px;}</style>`
+const FOLD_CSS = `<style>.hwr-fold{margin-top:20px;}.hwr-fold>summary,.hwr-btn{display:inline-block;text-decoration:none;cursor:pointer;font-weight:800;font-size:15.5px;padding:11px 16px;border:2px solid #1A1A22;border-radius:10px;box-shadow:3px 3px 0 #1A1A22;background:#fff;color:#1A1A22;list-style:none;}.hwr-fold>summary::-webkit-details-marker{display:none;}.hwr-fold>summary:hover,.hwr-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 #1A1A22;}.hwr-fold[open]>summary{margin-bottom:14px;}</style>`
 
 /** How a recommendation is made, from lib/evidence/recommend.json, the same rules /what-should-i-use runs on. */
 function recommendSection() {
@@ -122,7 +122,7 @@ function shortListSection() {
 function sampleRatings(b: { user: number; market: number; value: number; overall: number }, asOf: string, free: boolean) {
   const row = (v: number, label: string, when: string) =>
     `<div class="rating"><span class="stars"><span class="stars-fill" style="width:${(v / 5) * 100}%"></span></span><b>${v.toFixed(v === b.value ? 1 : 2)}</b> ${label} <span class="when">${when}</span></div>`
-  const d = new Date(asOf + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  const d = new Date(asOf + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   return [
     row(b.user, 'User ratings', `checked ${d}`),
     row(b.market, 'Popularity', `checked ${d}`),
