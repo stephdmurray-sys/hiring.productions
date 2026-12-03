@@ -116,6 +116,7 @@ export const siteCss = `
   .ph .rv-visit .money{margin-top:12px;}
   .ph :focus-visible{outline-color:currentColor;}
   @media(max-width:760px){.ph::before{right:-48px;top:-30px;}}
+  @media(max-width:600px){.ph::before{display:none;}}
   .crumbs{font-size:14px;color:var(--ink-3);margin-bottom:22px;}
   .crumbs a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-2);}
   .dek{font-size:clamp(19px,1.8vw,22px);line-height:1.55;color:var(--ink-2);max-width:760px;margin-top:22px;}

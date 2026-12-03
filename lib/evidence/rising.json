@@ -184,7 +184,8 @@
       ],
       "checkDue": "2027-01",
       "board": "Applicant tracking systems",
-      "missing": "Its price and team-size tier for the applicant tracking board. G2 files it as an applicant tracking system with a notetaker built in, so its reviews cover the whole system.",
+      "missing": "Not on the applicant tracking rankings yet: we still need its price and team size.",
+      "missing_note": "G2 files it as an applicant tracking system with a notetaker built in, so its reviews cover the whole system.",
       "scoring": {
         "readOn": "2026-12-02",
         "chromeWebStore": "No ratings yet, 292 users",

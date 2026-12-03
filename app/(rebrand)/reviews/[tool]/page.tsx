@@ -78,7 +78,7 @@ function Meter({ label, value, note }: { label: string; value: number | null; no
       <span className="meter-bar" aria-hidden="true">
         <i style={{ width: `${((value ?? 0) / 5) * 100}%` }} />
       </span>
-      <b>{value !== null ? value.toFixed(2) : 'n/e'}</b>
+      <b>{value !== null ? value.toFixed(2) : 'Not yet'}</b>
       <span className="meter-n">{note}</span>
     </div>
   )
@@ -259,7 +259,7 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
               value={t.criticsScore}
               note={t.counted.length ? `named on ${t.counted.length} independent list${t.counted.length === 1 ? '' : 's'}` : 'no independent list names it yet'}
             />
-            <Meter label="Value" value={t.valueScore} note={`${FREE_LEVEL_LABEL[t.freeLevel].toLowerCase()}${t.yearCost ? `; ${money(t.yearCost.amount)} a paid year` : ''}`} />
+            <Meter label="Value" value={t.valueScore} note={`${FREE_LEVEL_LABEL[t.freeLevel].toLowerCase()}${t.yearCost ? `; ${money(t.yearCost.amount)} ${t.yearCost.renewsEvery4Weeks ? 'a year if the trial keeps renewing' : 'a paid year'}` : ''}`} />
             <p className="rv-math">
               Overall = users {Math.round(WEIGHTS.user * 100)}% + popularity {Math.round(WEIGHTS.market * 100)}% + best-of lists{' '}
               {Math.round(WEIGHTS.critics * 100)}% + value {Math.round(WEIGHTS.value * 100)}%

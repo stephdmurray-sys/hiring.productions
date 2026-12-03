@@ -241,7 +241,7 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
 
       <section className="wrap sec" id="cost">
         <h2>What a year costs</h2>
-        <p className="lead">{quoteOnly ? `${name} doesn’t list a price. You have to ask for a quote.` : `From ${name}’s pricing page as of ${asOf}, for the number of people who log in.`}</p>
+        <p className="lead">{quoteOnly ? `${name} doesn’t list a price. You have to ask for a quote.` : flat ? `From ${name}’s pricing page as of ${asOf}. The price doesn’t change with the number of people who log in.` : `From ${name}’s pricing page as of ${asOf}, for the number of people who log in.`}</p>
         {!quoteOnly && (
           <div className={`cost-grid${flat ? ' cost-flat' : ''}`}>
             {flat ? (
@@ -290,7 +290,7 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
             </div>
           )}
         </div>
-        <p className="cost-note">G2 and Capterra are separate review pools. The users score above weighs them by how many reviews each has.</p>
+        <p className="cost-note">{keepLast('G2 owns Capterra and the two share reviews, so the users score above counts G2 once. Capterra is here for reference.')}</p>
       </section>
 
       {p.videos.length > 0 && (

@@ -113,6 +113,7 @@ export const retroCss = `
 
   @media(max-width:960px){.start-sticker{left:0;}.start-arrow{left:156px;}}
   @media(max-width:700px){.start-wrap .m-squig{display:none;}.start-wrap .m-dots{right:-46px;}}
+  @media(max-width:600px){.memphis.m-dots,.memphis.m-squig{display:none;}}
   @media (prefers-reduced-motion: reduce){
     .start-sticker,.start-arrow g,.memphis{animation:none;}
     .start-arrow .sa-line,.start-arrow .sa-head,.swash-line path{animation:none;stroke-dashoffset:0;}

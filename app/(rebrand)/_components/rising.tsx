@@ -44,7 +44,7 @@ export const risingCss = pickFaceCss + `
   .wing-e{display:inline-flex;align-items:center;gap:7px;}
   .wing-ev a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px;}
   .wing-ev a:hover{text-decoration-color:var(--ink);}
-  .wing-ready{display:block;font-size:13.5px;font-weight:700;color:var(--ok);margin-top:6px;}
+  .wing-ready{display:block;font-size:13.5px;color:var(--ink-3);margin-top:6px;}
   .wing-side{align-self:start;justify-self:start;margin-top:2px;}
   @media(max-width:960px){.wings{grid-template-columns:1fr;gap:48px;}}
   @media(max-width:640px){.wing-row{grid-template-columns:40px minmax(0,1fr);padding:14px 16px;}.wing-side{grid-column:2;padding-top:0;}}
@@ -52,8 +52,11 @@ export const risingCss = pickFaceCss + `
 
 function shortDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
+
+/** Placements a person has confirmed on the live page. Ones read only from a search listing stay off the page until then (search snippets don't count). */
+const shown = (t: RisingTool) => t.evidence.filter((e) => e.confirmed !== false)
 
 function WingRow({ t }: { t: RisingTool }) {
   return (
@@ -65,22 +68,21 @@ function WingRow({ t }: { t: RisingTool }) {
         </div>
         <span className="wing-what">{t.what}</span>
         <span className="wing-ev">
-          {t.evidence.length > 0 ? (
-            t.evidence.map((e, i) => (
+          {shown(t).length > 0 ? (
+            shown(t).map((e, i) => (
               <span key={e.url} className="wing-e">
                 <Logo domain={e.domain} name={e.publication} size={18} round />
                 <span>
                   <a href={e.url} rel="nofollow noopener" target="_blank">
                     {e.publication}
                   </a>
-                  : {e.note.charAt(0).toLowerCase() + e.note.slice(1)} ({e.date.length > 4 ? formatMonth(e.date) : e.date}
-                  {e.confirmed === false ? ', not yet confirmed on the page' : ''})
-                  {i < t.evidence.length - 1 ? ';' : ''}
+                  : {e.note.charAt(0).toLowerCase() + e.note.slice(1)} ({e.date.length > 4 ? formatMonth(e.date) : e.date})
+                  {i < shown(t).length - 1 ? ';' : ''}
                 </span>
               </span>
             ))
           ) : t.citableReviews === null ? (
-            <>We check its reviews and best-of lists for the first time in {formatMonth(guide.nextCheck)}.</>
+            <>We check its reviews and best-of lists {t.evidence.length ? 'again' : 'for the first time'} in {formatMonth(guide.nextCheck)}.</>
           ) : null}
           {t.citableReviews !== null && t.citableReviews < rising.minReviews && (
             <span>
@@ -90,7 +92,7 @@ function WingRow({ t }: { t: RisingTool }) {
         </span>
         {t.citableReviews !== null && t.citableReviews >= rising.minReviews && (
           <span className="wing-ready">
-            Enough reviews to rate. {t.missing ? `What’s missing: ${t.missing.charAt(0).toLowerCase()}${t.missing.slice(1)}` : 'Rating coming soon.'}
+            {formatCount(t.citableReviews)} reviews, enough to rate. {t.missing ?? `Its score comes with the ${formatMonth(guide.nextCheck)} check.`}
           </span>
         )}
       </div>
@@ -132,7 +134,8 @@ function founderPicks(side?: 'seekers' | 'hiring'): Pick[] {
       heading: risingPick.label,
       body: risingPick.line,
       facts: [
-        seeker.rawUserScore !== null ? `${seeker.rawUserScore.toFixed(1)} from ${formatCount(seeker.citableReviews)} ratings` : '',
+        seeker.rawUserScore !== null ? `Users rate it ${seeker.rawUserScore.toFixed(1)} from ${formatCount(seeker.citableReviews)} ratings` : '',
+        seeker.overall !== null && seeker.overall !== undefined ? `our score ${seeker.overall.toFixed(2)}` : '',
         seeker.rank ? `#${seeker.rank} ${seeker.segment}` : '',
       ]
         .filter(Boolean)
@@ -204,7 +207,7 @@ export function OnTheRise({
               {p.status && <p className="note-status">{p.status}</p>}
               {p.evidence && (
                 <ul className="note-ev">
-                  {p.evidence.map((e) => (
+                  {p.evidence.filter((e) => (e as { confirmed?: boolean }).confirmed !== false).map((e) => (
                     <li key={e.url}>
                       <a href={e.url} rel="nofollow noopener" target="_blank">
                         {e.source}

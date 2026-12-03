@@ -55,8 +55,7 @@ export const followCss = `
   .cast-face img{object-fit:cover;object-position:50% 25%;}
   .cast-initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;}
   .cast-row.hiring .cast-initials{color:var(--coral-deep);}
-  .cast-vibe{font-size:12px;font-weight:800;line-height:1.3;text-align:right;color:var(--indigo-text);}
-  .cast-vibe.funny,.cast-vibe.both{color:var(--coral-text);}
+  .cast-vibe{font-size:12px;font-weight:800;line-height:1.3;text-align:right;color:var(--ink-2);}
   .cast-card h4{font-size:17px;font-weight:900;letter-spacing:-0.01em;line-height:1.2;}
   .cast-known{font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.35;}
   .cast-why{font-size:14px;color:var(--ink-2);line-height:1.45;margin-top:4px;}
@@ -66,6 +65,8 @@ export const followCss = `
   .cast-links a:hover{text-decoration-color:var(--ink);}
   .follow-note{font-size:14.5px;color:var(--ink-3);margin-top:28px;max-width:860px;}
   .follow-note a{color:var(--indigo-text);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+  /* Even rows: eight people sit four by two on wide screens, not five and three. */
+  @media(min-width:1181px){.cast-grid:has(> :nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr));}}
   @media(max-width:1180px){.cast-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
   @media(max-width:940px){.cast-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
   @media(max-width:700px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.cast-card{padding:14px 14px 12px;}}

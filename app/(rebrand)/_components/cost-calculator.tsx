@@ -131,7 +131,7 @@ export function CostCalculator({ tools, checked, initial = 3 }: { tools: CalcToo
                 <b>
                   <a href={`/reviews/${t.id}`}>{t.name}</a>
                 </b>
-                {t.renews4w ? <small className="warn">Renews every 4 weeks</small> : <small>Free: {t.free}</small>}
+                {t.renews4w ? <small className="warn">Trial renews every 4 weeks</small> : <small>Free: {t.free}</small>}
               </span>
               <span className="calc-bar" aria-hidden="true">
                 <span className="forget" style={{ width: `${(forget / max) * 100}%` }} />

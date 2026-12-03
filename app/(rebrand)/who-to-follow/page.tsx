@@ -25,7 +25,7 @@ export default function Page() {
           </p>
           <h1 className="display">Who to follow</h1>
           <p className="dek">
-            The best people to follow in recruiting and HR, and for your job search. Some are funny. All of them know their stuff.
+            The best people to follow in recruiting and HR, and for your job search. Each card says if they make you laugh, teach you something, or both.
           </p>
         </div>
       </header>

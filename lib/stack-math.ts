@@ -133,10 +133,10 @@ export function stackFromQuery(lane: StackLane, get: (k: string) => string | nul
   }
 }
 
-/** The date a day count lands on, from a start date, as "Feb 13, 2027". */
+/** The date a day count lands on, from a start date, as "February 13, 2027". */
 export function dayAfter(start: Date, days: number): string {
   const d = new Date(start.getTime() + days * 86400000)
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
 }
 
 /**

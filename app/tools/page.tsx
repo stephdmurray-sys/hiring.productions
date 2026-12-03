@@ -32,7 +32,7 @@ export default function ToolsPage() {
           </p>
           <p className="tl-sticker">{`${freeToolCount()} free tools`}</p>
           <h1 className="display">Free tools for both sides of the&nbsp;table</h1>
-          <p className="dek">Every one is free, with no sign-up. Each row asks the same question from both sides, so pick your side and go.</p>
+          <p className="dek">Every one is free, with no sign-up. Pick your side and go.</p>
           <p className="tl-jump">
             <a className="btn" href="#for-job-seekers">
               I&rsquo;m a job seeker

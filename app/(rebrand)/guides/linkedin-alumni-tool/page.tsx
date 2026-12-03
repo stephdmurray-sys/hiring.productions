@@ -5,7 +5,7 @@ import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/too
 import { RepveraNote, repveraNoteCss } from '@/app/(rebrand)/_components/repvera-note'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { formatDate } from '@/lib/evidence'
 
 /**
@@ -142,7 +142,7 @@ export default function Page() {
       </section>
 
       <section className="wrap sec" id="refer">
-        <h2>{keepLast('When an alum offers to refer you')}</h2>
+        <h2>{keepLastHead('When an alum offers to refer you')}</h2>
         <p className="lead">
           {keepLast('A referral puts their name next to yours, so they’ll want to know what you’re like to work with. Receipts from people you’ve worked with give them something real to look at.')}
         </p>

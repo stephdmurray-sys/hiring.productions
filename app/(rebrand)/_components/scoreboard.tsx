@@ -84,6 +84,7 @@ export const boardCss = `
     .board-bar{display:none;}
     .board-long{display:none;}
     .board-sub .sub-parts{display:none;}
+    .board-sub .sub-main{white-space:normal;overflow:visible;line-height:1.35;}
     a.board-row:hover .sub-main{opacity:1;transform:none;}
     /* Stack the title and the date line so the date wraps instead of running off the card's edge. */
     .board-head{padding:16px;flex-direction:column;align-items:flex-start;gap:4px;}

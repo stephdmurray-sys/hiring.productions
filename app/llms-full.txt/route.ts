@@ -59,7 +59,7 @@ function tool(t: ToolEvidence): string {
     `- Free version: ${FREE_LEVEL_LABEL[t.freeLevel]}. ${t.freeAnswer}`,
     `- Pricing: ${t.pricingLine}`,
     t.yearCost
-      ? `- Cheapest paid year: ${t.yearCost.approx ? 'about ' : ''}${money(t.yearCost.amount)} (${t.yearCost.how})${t.yearCost.renewsEvery4Weeks ? '. Renews every 4 weeks, so 13 charges a year' : ''}`
+      ? `- ${t.yearCost.renewsEvery4Weeks ? 'A year if you take the trial and never cancel' : 'Cheapest paid year'}: ${t.yearCost.approx ? 'about ' : ''}${money(t.yearCost.amount)} (${t.yearCost.how})${t.yearCost.renewsEvery4Weeks ? '. The trial renews every 4 weeks, so 13 charges a year' : ''}`
       : null,
     `- Our call: ${t.call.line}`,
     t.verdict ? `- Best if: ${t.verdict.bestIf}` : null,

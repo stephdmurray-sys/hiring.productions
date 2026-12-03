@@ -55,7 +55,7 @@ export default function CompareIndex() {
             <a href="/">Home</a> / Comparisons
           </p>
           <h1 className="display">Down to two?</h1>
-          <p className="dek">Every tool we rate against the ones it really competes with: the ratings, what each costs, the free versions and a video of each.</p>
+          <p className="dek">Every tool we rate, set against its closest competitors: the ratings, what each costs, the free versions and a video of each.</p>
         </div>
       </header>
 

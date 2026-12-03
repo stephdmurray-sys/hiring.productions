@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { RepveraNote, repveraNoteCss } from '@/app/(rebrand)/_components/repvera-note'
 
@@ -73,14 +73,14 @@ export default async function SituationPage({ params }: { params: Promise<Params
     <>
       <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss + (REPVERA_ANSWERS.has(s.slug) ? repveraNoteCss : '') }} />
       <JsonLd data={ld} />
-      <SiteNav active="recommend" />
+      <SiteNav active="recommend" side={s.ask.side} />
 
       <header className="ph">
         <div className="wrap">
           <p className="crumbs">
             <a href="/">Home</a> / <a href={REC_PATH}>What should I use?</a> / {s.question}
           </p>
-          <h1 className="display">{keepLast(s.question)}</h1>
+          <h1 className="display">{keepLastHead(s.question)}</h1>
           <p className="dek">
             Answered from public reviews and real prices, for this situation: {askSummary(s.ask).replace(/^(?!I[ \u2019'])\w/, (c) => c.toLowerCase())}.{' '}
             <a className="tl" href={`${REC_PATH}?${askToQuery(s.ask)}`}>
@@ -97,7 +97,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
       {REPVERA_ANSWERS.has(s.slug) && <RepveraNote campaign={`answer-${s.slug}`} />}
 
       <section className="wrap sec" id="common">
-        <h2>More questions,&nbsp;answered</h2>
+        <h2>More questions</h2>
         <RecSituations exclude={s.slug} />
       </section>
 
@@ -106,7 +106,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
         <p className="lead">
           The same rules for every visitor, and none of them can be bought.{' '}
           <a className="tl" href="/how-we-review#recommend">
-            Every rule, in full
+            Every&nbsp;rule,&nbsp;in&nbsp;full
           </a>
         </p>
         <RecHow />

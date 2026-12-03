@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Dots, Squiggle, Zigzag, retroCss } from './retro'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import type { FreeTool } from '@/lib/evidence/kit'
 
 /**
@@ -20,7 +20,7 @@ export function ToolHero({ side, crumbs, sticker, title, dek, dateline }: { side
         <Squiggle className="slh-squig" />
         <p className="crumbs">{crumbs}</p>
         {sticker && <p className="sl-sticker">{sticker}</p>}
-        <h1 className="display">{keepLast(title)}</h1>
+        <h1 className="display">{keepLastHead(title)}</h1>
         <p className="dek">{keepLast(dek)}</p>
         {dateline && <p className="dateline">{dateline}</p>}
       </div>
@@ -39,7 +39,7 @@ export function StepHead({ n, title, sub }: { n?: number; title: string; sub?: s
         </span>
       ) : null}
       <div>
-        <h2 className="sl-h">{keepLast(title)}</h2>
+        <h2 className="sl-h">{keepLastHead(title)}</h2>
         {sub && <p className="lead">{keepLast(sub)}</p>}
       </div>
     </div>
@@ -113,10 +113,10 @@ export const toolPageCss = retroCss + heroCss + stepCss + `
   .tp-signup{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(28px,4vw,44px);border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);}
   .tp-signup-seekers{background:var(--indigo-tint);}
   .tp-signup-hiring{background:var(--coral-tint);}
-  .tp-signup .m-dots{top:-34px;right:-26px;color:var(--lavender);}
+  .tp-signup .m-dots{top:-74px;right:-40px;color:var(--lavender);}
   .tp-signup > :not(.memphis){position:relative;z-index:2;}
   .tp-signup h2{margin:0;}
-  @media(max-width:760px){.tp-signup{grid-template-columns:1fr;gap:20px;}.tp-signup .m-dots{right:-10px;}}
+  @media(max-width:760px){.tp-signup{grid-template-columns:1fr;gap:20px;}.tp-signup .m-dots{right:-10px;top:-80px;}}
 `
 
 /** The $0 job search's score line and free text. */

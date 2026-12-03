@@ -34,7 +34,16 @@ const vendorCss = `
   .ladder td:first-child{white-space:nowrap;}
   .ladder td:first-child b{font-size:17px;}
   .ladder .lvl{display:block;font-family:var(--mono);font-size:12.5px;color:var(--ink-3);margin-bottom:2px;}
-  .vf{display:grid;gap:18px;}
+  table.ladder.tbl-stack td.tbl-title{display:block !important;}
+  .split{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start;}
+  .split h2{margin:0;}
+  .split .sublead{margin-top:16px;}
+  .prose{max-width:640px;}
+  .prose p{margin:0 0 18px;font-size:18px;line-height:1.6;color:var(--ink-2);}
+  .prose p:last-child{margin:8px 0 0;}
+  @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:24px;}}
+  .vf{display:grid;gap:18px;max-width:640px;}
+  .vf .btn{justify-self:start;}
   .vf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .vf label,.vf legend{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--ink);}
   .vf textarea{min-height:96px;resize:vertical;}

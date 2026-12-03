@@ -27,6 +27,8 @@ export const stackCss = `
   .sb-dupe button{font:inherit;font-size:15.5px;font-weight:800;text-align:left;background:var(--indigo-tint);color:var(--ink);border:2px dashed var(--indigo);border-radius:12px;padding:12px 14px;cursor:pointer;width:100%;}
   .sb-hiring .sb-dupe button{background:var(--coral-tint);border-color:var(--coral);}
   .sb-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:18px;}
+  /* Even rows: the grid is two across, so an odd last option takes the full row instead of leaving a hole. */
+  .sb-opts > :last-child:nth-child(odd){grid-column:1 / -1;}
   .sb-opt{font:inherit;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:58px;border-radius:12px;border:2px solid var(--rule-2);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s ease,border-color .12s ease,box-shadow .12s ease;}
   .sb-opt:hover{border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);}
   .sb-opt[aria-pressed="true"]{border-color:var(--ink);background:var(--indigo);color:#fff;box-shadow:4px 4px 0 var(--ink);}

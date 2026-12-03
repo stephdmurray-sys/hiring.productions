@@ -136,7 +136,6 @@ export default function Page() {
         </div>
         <p className="tp-fine">Nobody pays to be featured.</p>
       </section>
-      <div className="sec" />
 
       <SiteFooter />
     </>

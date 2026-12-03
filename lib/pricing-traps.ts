@@ -19,6 +19,10 @@ export interface TrapFacts {
   freeCatch: string | null
   threeMonths: number | null
   firstYearIfForgotten: number | null
+  /** The trap itself: take the trial and never cancel, so it renews every 4 weeks all year. Null for tools that don't bill every 4 weeks. */
+  trapYear: number | null
+  /** The plan the cheapest 3-month path moves to after the trial, e.g. "quarterly". */
+  cheapestPlan: string | null
   rows: { months: number; pay: number | null; forget: number | null }[]
   cancelVideo: { youtubeId: string; title: string; channel: string } | null
   checked: string
@@ -44,6 +48,12 @@ export function trapFacts(t: ToolEvidence): TrapFacts {
     freeCatch,
     threeMonths: cheapestCover(t.id, 90)?.total ?? null,
     firstYearIfForgotten: forgetCost(t.id, 90),
+    trapYear: t.yearCost?.renewsEvery4Weeks ? t.yearCost.amount : null,
+    cheapestPlan: (() => {
+      const steps = cheapestCover(t.id, 90)?.steps ?? []
+      const last = steps[steps.length - 1]
+      return last && !/trial/i.test(last) ? last.toLowerCase() : null
+    })(),
     rows: [1, 3, 6, 12].map((m) => ({ months: m, pay: cheapestCover(t.id, m * 30)?.total ?? null, forget: forgetCost(t.id, m * 30) })),
     cancelVideo: v ? { youtubeId: v.youtubeId, title: v.title, channel: v.channel ?? '' } : null,
     checked: latestCheck(),

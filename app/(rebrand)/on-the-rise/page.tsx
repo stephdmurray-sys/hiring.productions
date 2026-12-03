@@ -97,9 +97,9 @@ export default function OnTheRisePage() {
                   <div>
                     <p>
                       {t && t.overall !== null
-                        ? `Rated ${t.overall.toFixed(2)} out of 5, #${t.rank} of the ${t.segment === 'checker' ? 'ATS resume checkers' : 'resume builders'}.`
+                        ? `Our score: ${t.overall.toFixed(2)} out of 5, #${t.rank} of the ${t.segment === 'checker' ? 'ATS resume checkers' : 'resume builders'}.`
                         : n >= 0
-                          ? `Rated ${notesRank[n].overall.toFixed(2)} out of 5, #${n + 1} of the interview notes tools.`
+                          ? `Our score: ${notesRank[n].overall.toFixed(2)} out of 5, #${n + 1} of the interview notes tools.`
                           : `Moved to ${g.to}.`}{' '}
                       {g.note}
                     </p>

@@ -82,7 +82,7 @@ const PRACTICE: KnowTool[] = [
     domain: 'huru.ai',
     line: 'Answer real interview questions out loud on video, or talk with an AI interviewer, and get a score on every answer.',
     free: 'Every feature, for job seekers.',
-    reviews: 'Apple App Store: 4.6 out of 5 from 107 ratings. Chrome extension: 3.6 out of 5 from 17 ratings.',
+    reviews: 'Apple App Store: 4.6 out of 5 from 107 ratings. Chrome extension: 17 ratings, too few to count.',
     watch: 'The app links the audio and video you record to you.',
     src: { label: 'Huru', url: 'https://huru.ai/', date: READ },
   },
@@ -287,7 +287,7 @@ export const SEE_HOW: KnowSet[] = [
         domain: 'crosschq.com',
         line: 'Structured reference checks, with more than 135 role-specific survey templates.',
         paid: 'Quote only.',
-        reviews: 'Capterra: 4.9 out of 5 from 15 reviews.',
+        reviews: 'Capterra: 15 reviews, too few to show a rating.',
         src: { label: 'Crosschq', url: 'https://www.crosschq.com/platform/reference-checks', date: READ },
       },
       {
@@ -322,7 +322,7 @@ export const BACKGROUND_CHECKS: KnowTool[] = [
     line: 'Background checks in three packages: Basic, Essential and Complete.',
     paid: 'From $29.99, $59.99 or $94.99 a check.',
     reviews: 'Capterra: 4.8 out of 5 from 117 reviews.',
-    watch: 'Third-party fees may apply.',
+    watch: 'Some checks add third-party fees on top of the package price.',
     src: { label: 'GoodHire pricing', url: 'https://www.goodhire.com/pricing/', date: READ },
   },
   {
@@ -331,7 +331,7 @@ export const BACKGROUND_CHECKS: KnowTool[] = [
     domain: 'hireright.com',
     line: 'Background screening with a focus on compliance.',
     paid: 'Quote only.',
-    reviews: 'Capterra: 3.8 out of 5 from 23 reviews.',
+    reviews: 'Capterra: 23 reviews, too few to show a rating.',
     src: { label: 'HireRight pricing', url: 'https://www.hireright.com/pricing', date: READ },
   },
 ]

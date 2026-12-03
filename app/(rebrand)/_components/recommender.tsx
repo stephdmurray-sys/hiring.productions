@@ -30,7 +30,7 @@ const money = (n: number) => (n % 1 === 0 ? `$${n.toLocaleString('en-US')}` : `$
 
 function shortDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
 function limitLabel(side: 'seekers' | 'hiring', id: string, value: number | null): string {
@@ -276,7 +276,7 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
   return (
     <div className={`rec-ans rec-${r.side}`}>
       <p className="dateline">
-        Your answer, checked {shortDate(r.checked)}. For: {askSummary(ask)}
+        Your answer, checked {shortDate(r.checked)}.
       </p>
       <H className="rec-title" id="answer-h">
         {title}
@@ -308,7 +308,7 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
                   <span className="rec-bar" aria-hidden="true">
                     <i style={{ width: `${(r.pick.score / 5) * 100}%` }} />
                   </span>
-                  {r.pick.score.toFixed(2)} out of 5
+                  Our score: {r.pick.score.toFixed(2)} out of 5
                 </span>
               </div>
             </div>

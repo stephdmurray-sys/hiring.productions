@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { REPVERA_CATEGORY } from '@/lib/repvera'
 import { REPVERA_ANSWER } from '@/lib/evidence/guided'
 import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
@@ -81,7 +81,7 @@ export default function ReviewsIndex() {
       </section>
 
       <section className="wrap sec" id="verified-reputation">
-        <h2>{keepLast(REPVERA_CATEGORY)}</h2>
+        <h2>{keepLastHead(REPVERA_CATEGORY)}</h2>
         <p className="lead">This category has no scores and no ranks.</p>
         <div className="rv-list">
           <div className="rv-list-id">

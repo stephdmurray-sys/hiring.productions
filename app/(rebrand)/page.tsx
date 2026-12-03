@@ -105,7 +105,7 @@ export default function Home() {
           <Zigzag className="ftb-zig" />
           <p className="ftb-sticker">Free, no sign-up</p>
           <h2 id="free-tools-h">Free tools for both sides of the&nbsp;table</h2>
-          <p className="lead ftb-lead">Each row asks the same question from both sides. Pick yours.</p>
+          <p className="lead ftb-lead">Every one is free, with no sign-up. Pick your side.</p>
           <FreeToolsMirror rows={4} skip={[...STUCK.seekers, ...STUCK.hiring].map((c) => c.id)} />
           <p className="ftb-cta">
             <a className="btn" href="/tools">
@@ -143,7 +143,7 @@ export default function Home() {
               rows={seekerBoard().map((r) => ({ ...r, tag: TAGS[r.id] }))}
               foot={
                 <>
-                  Coral bar: renews every 4 weeks. {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to
+                  {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to
                   cancel.{' '}
                   <a className="tl" href="/guides/best-resume-tools#cost">
                     What will your search cost?

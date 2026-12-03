@@ -117,7 +117,7 @@ export const FREE_TOOL_CARDS: Record<'seekers' | 'hiring', FreeToolCard[]> = {
       side: 'seekers',
       title: 'Is this best-of list paid for?',
       what: 'The five checks to run on any list, and what we found on every list we track.',
-      get: 'Four checks',
+      get: 'Five checks',
       href: '/is-this-list-paid-for',
       icon: 'list',
     },

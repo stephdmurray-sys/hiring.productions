@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Logo } from './logo'
 import { quotes, type RepveraQuote } from '@/lib/repvera-quotes'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { PickerFeedback, PickerSuggest, TrackOnce, TrackedLink } from './picker-track'
 import { CopyLink } from './rec-form'
 import { Capture } from './capture'
@@ -68,7 +68,7 @@ export function GuidedStepView({ side, stepId, back }: { side: Side; stepId?: st
     <div className={`g g-${side}`}>
       {step.depth === 1 && <TrackOnce event="picker_start" side={side} />}
       <Progress side={side} at={step.depth} />
-      <h2 className="g-q">{keepLast(step.question)}</h2>
+      <h2 className="g-q">{keepLastHead(step.question)}</h2>
       <div className="g-cards">
         {step.options.map((o) => (
           <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
@@ -99,7 +99,7 @@ export function GuidedFirst({ side }: { side: Side }) {
   return (
     <div className={`g-first g-${side}`} style={{ gridRow: `span ${rows}` }}>
       <span className={`pill pill-${side}`}>{side === 'seekers' ? 'I\u2019m a job seeker' : 'I\u2019m hiring'}</span>
-      <h3 className="g-first-q">{keepLast(step.question)}</h3>
+      <h3 className="g-first-q">{keepLastHead(step.question)}</h3>
       {step.options.map((o) => (
         <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
           <span>{keepLast(o.label)}</span>
@@ -123,7 +123,7 @@ export function GuidedFirst({ side }: { side: Side }) {
 function WholeList({ side }: { side: Side }) {
   return (
     <div className={`g g-${side}`}>
-      <h2 className="g-q">{keepLast(side === 'seekers' ? 'What’s breaking your search?' : 'Where is hiring going wrong?')}</h2>
+      <h2 className="g-q">{keepLastHead(side === 'seekers' ? 'What’s breaking your search?' : 'Where is hiring going wrong?')}</h2>
       <div className="g-cards g-cards-list">
         {wholeList(side).map((p) => (
           <a className="g-card" href={problemHref(side, p.id, 'all')} key={p.id}>
@@ -496,7 +496,7 @@ export const guidedCss = `
   .rv-nowork{display:inline-block;margin-top:12px;padding:8px 14px;background:var(--lavender);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font-size:16px;font-weight:800;line-height:1.35;}
   .rv-lane{position:relative;max-width:820px;margin-bottom:24px;}
   .rv-lane > .rec-pick{position:relative;z-index:2;}
-  .rv-lane .rv-dots{top:-30px;right:-28px;}
+  .rv-lane .rv-dots{display:none;}
   .rv-lane .rv-zig{bottom:-36px;right:44px;}
   .rec-seekers .rv-lane .m-dots{color:var(--lavender);}
   .rec-seekers .rv-lane .m-zig{color:var(--coral);}

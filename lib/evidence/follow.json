@@ -5,11 +5,6 @@
   "rows": [
     {
       "side": "hiring",
-      "group": "fraud",
-      "title": "Fraud and trust"
-    },
-    {
-      "side": "hiring",
       "title": "The best in talent acquisition",
       "lead": "The people recruiting leaders read, watch and listen to."
     },
@@ -776,7 +771,6 @@
       "name": "Stacy Zapar",
       "known": "Tenfold",
       "side": "hiring",
-      "group": "fraud",
       "vibe": "helpful",
       "why": "Close to thirty years in recruiting. Built the Zappos Insider program, trained recruiting teams at Amazon, Netflix and Walmart, and now speaks up about hiring fraud.",
       "photo": "/people/stacy-zapar.jpg",

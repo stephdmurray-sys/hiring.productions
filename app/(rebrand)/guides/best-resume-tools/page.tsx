@@ -82,7 +82,7 @@ function money(n: number) {
 
 function shortDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
 function placement(a: Appearance) {
@@ -106,7 +106,7 @@ function Bar({ label, value, places = 1 }: { label: string; value: number | null
       <span className="sbar-track" aria-hidden="true">
         {value !== null && <i style={{ width: `${(value / 5) * 100}%` }} />}
       </span>
-      <b>{value !== null ? value.toFixed(places) : 'n/e'}</b>
+      <b>{value !== null ? value.toFixed(places) : 'Not yet'}</b>
     </div>
   )
 }
@@ -140,8 +140,8 @@ function RankTable({ tools }: { tools: ToolEvidence[] }) {
               <td>{t.bestFor}</td>
               <td>{t.freeTier}</td>
               <td>{t.pricing}</td>
-              <td className="num tscore">{t.overall !== null ? t.overall.toFixed(2) : <span className="faint">n/e&dagger;</span>}</td>
-              <td className="num">{t.userScore !== null ? t.userScore.toFixed(1) : <span className="faint">n/e&dagger;</span>}</td>
+              <td className="num tscore">{t.overall !== null ? t.overall.toFixed(2) : <span className="faint">Not yet&dagger;</span>}</td>
+              <td className="num">{t.userScore !== null ? t.userScore.toFixed(1) : <span className="faint">Not yet&dagger;</span>}</td>
               <td className="num">{t.marketScore.toFixed(2)}</td>
               <td className="num">{t.criticsScore.toFixed(2)}</td>
               <td className="num">{t.valueScore.toFixed(2)}</td>
@@ -165,7 +165,7 @@ function EvidenceFile({ t }: { t: ToolEvidence }) {
           <Logo domain={t.domain} name={t.name} size={30} />
           {t.name}
         </span>
-        <span className="ef-score">{t.overall !== null ? t.overall.toFixed(2) : 'n/e'}</span>
+        <span className="ef-score">{t.overall !== null ? t.overall.toFixed(2) : 'Not yet'}</span>
         <Stance t={t} />
         <span className="ef-toggle" aria-hidden="true" />
       </summary>
@@ -437,7 +437,7 @@ export default function Page() {
                 The <Swash>best</Swash> resume tools of&nbsp;2026
               </h1>
               <p className="dek">
-                We ranked {all.length} builders and ATS checkers on what real users say and what they actually cost, then checked our picks
+                We ranked {all.length} builders and ATS checkers on what real users say and what they cost, then checked our picks
                 against the {lists.length} other lists you&rsquo;re probably already reading. We redo it every&nbsp;month.
               </p>
               <div className="rh-logos" aria-label="Every tool on this page">
@@ -631,7 +631,7 @@ export default function Page() {
         <p className="sublead">Where you write the thing. Read the &ldquo;Free for real?&rdquo; column first.</p>
         <RankTable tools={builders} />
         <p className="footnote">
-          Ratings read {formatDate(ratingsRead)}. &dagger;n/e: fewer than {MIN_REVIEWS} public reviews, so no score yet.{' '}
+          Ratings read {formatDate(ratingsRead)}. &dagger;Not yet: fewer than {MIN_REVIEWS} public reviews so far.{' '}
           <a href="/how-we-review">How scores work</a>
         </p>
         </details>
