@@ -25,7 +25,7 @@ export const WONT_DO: Record<string, string> = {
   'too-many-applicants': 'Screening tools sort the stack of applicants, but someone still has to decide what good looks like for the role.',
   'fake-candidates': 'No single tool catches everything, so use more than one check.',
   'cant-find-people': 'Sourcing tools find people, but they can’t make the job or the pay more appealing.',
-  'interviews-inconsistent': 'A notes tool fills in the scorecard, but it can’t write the questions for you.',
+  'interviews-inconsistent': 'A scorecard gets everyone asking the same things, but people still have to use it.',
   training: 'Training teaches the skills, but managers have to make room to practice them.',
 }
 
@@ -184,11 +184,6 @@ export const NEXT_STEP: Record<string, { free: string; paid: string }> = {
   'too-many-applicants': {
     free: 'Start {name}’s free plan with your busiest open role.',
     paid: 'Book a demo of {name} with your busiest open role, and ask for the price in writing first.',
-  },
-  // Structure first (Dec 3, 2026): the scorecard comes before the notes tool that fills it in.
-  'interviews-inconsistent': {
-    free: 'Build your scorecard with the free builder below, then start {name}’s free plan on your next round of interviews.',
-    paid: 'Build your scorecard with the free builder below, then try {name} on your next round of interviews.',
   },
 }
 

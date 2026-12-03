@@ -13,7 +13,6 @@ import { ScrollToAnswer } from '@/app/(rebrand)/_components/rec-form'
 import { askFromState, recFramework, recommend, situationFor, stateFromParams, withStartingAnswers } from '@/lib/evidence/recommend'
 import { latestCheck } from '@/lib/evidence'
 import { atsAsOf, shortDate } from '@/app/(rebrand)/_components/data'
-import { interviewNotes } from '@/lib/evidence'
 import { keepLast } from '@/lib/site-line'
 import { repveraFillCss } from '@/app/(rebrand)/_components/repvera-fill-css'
 
@@ -68,7 +67,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
           {!answered && <p className="dek">{keepLast(PICKER_INTRO)}</p>}
           <p className="dateline">
             {state.side === 'hiring'
-              ? `Hiring tool data as of ${shortDate(state.problem?.board === 'interview-notes' ? interviewNotes.as_of : atsAsOf)}.`
+              ? `Hiring tool data as of ${shortDate(atsAsOf)}.`
               : state.side === 'seekers'
                 ? `Resume tool ratings and prices checked ${shortDate(latestCheck())}.`
                 : `Resume tools checked ${shortDate(latestCheck())}. Hiring tools: data as of ${shortDate(atsAsOf)}.`}{' '}

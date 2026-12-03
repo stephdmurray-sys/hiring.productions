@@ -37,19 +37,6 @@ function limitLabel(side: 'seekers' | 'hiring', id: string, value: number | null
   return data[side].limits.find((l) => l.id === id)?.options.find((o) => o.value === value)?.label ?? ''
 }
 
-const asked = (p: { asks?: string[] }, id: string) => !p.asks || p.asks.includes(id)
-
-/** The team questions a problem needs: all of them, unless it names its own (the interview notes answer asks two). */
-function limitsFor(side: 'seekers' | 'hiring', problem: { asks?: string[] }) {
-  return data[side].limits.filter((l) => asked(problem, l.id))
-}
-
-/** "Three quick answers": the questions left to answer, since the budget starts on "No set budget". */
-function quickAnswers(side: 'seekers' | 'hiring', problem: { asks?: string[] }): string {
-  const n = limitsFor(side, problem).filter((l) => l.id !== 'budget').length
-  return n === 1 ? 'One quick answer' : n === 2 ? 'Two quick answers' : 'Three quick answers'
-}
-
 /** A plain-language line of what the visitor told us. */
 export function askSummary(ask: Ask): string {
   const p = problemsFor(ask.side).find((x) => x.id === ask.problem)!
@@ -60,11 +47,11 @@ export function askSummary(ask: Ask): string {
       ? [p.label, `looking for ${limitLabel('seekers', 'months', ask.months).toLowerCase()}`, `budget: ${limitLabel('seekers', 'budget', ask.budget).toLowerCase()}`]
       : [
           p.label,
-          asked(p, 'hires') && `${limitLabel('hiring', 'hires', ask.hiresPerYear).toLowerCase()} hires a year`,
-          asked(p, 'employees') && `${limitLabel('hiring', 'employees', ask.employees).toLowerCase()} employees`,
-          asked(p, 'seats') && `${limitLabel('hiring', 'seats', ask.seats).toLowerCase()} using it`,
+          `${limitLabel('hiring', 'hires', ask.hiresPerYear).toLowerCase()} hires a year`,
+          `${limitLabel('hiring', 'employees', ask.employees).toLowerCase()} employees`,
+          `${limitLabel('hiring', 'seats', ask.seats).toLowerCase()} using it`,
           `budget: ${limitLabel('hiring', 'budget', ask.budget).toLowerCase()}`,
-        ].filter((x): x is string => !!x)
+        ]
   return [...parts, ...must.map((m) => `must have ${m}`)].join(' · ')
 }
 
@@ -137,10 +124,10 @@ export function RecQuestions({ state, only, from, repveraProblem }: { state: Ask
               ? side === 'seekers'
                 ? keepLast('Your answer is below. Change your budget or timeline and it updates.')
                 : keepLast('Your answer is below. Change any of these and it updates.')
-              : keepLast(`${quickAnswers(side, problem)} about your team, and your answer appears right below.`)}
+              : keepLast('Three quick answers about your team, and your answer appears right below.')}
           </p>
           <div className="rec-limits">
-            {limitsFor(side, problem).map((l) => {
+            {data[side].limits.map((l) => {
               const current = l.id === 'months' ? state.months : l.id === 'hires' ? state.hires : l.id === 'employees' ? state.employees : l.id === 'seats' ? state.seats : state.budget
               return (
                 <div className="rec-limit" role="radiogroup" aria-labelledby={`lim-${l.id}`} key={l.id}>
@@ -313,8 +300,6 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
               </div>
             </div>
             <p className="kit-reason">{keepLast(r.pick.reasons[0])}</p>
-            {/* No review page to link to (the interview notes board): the rating behind the score, with its date. */}
-            {!r.pick.href && r.pick.reasons[1] && <p className="kit-src">{keepLast(r.pick.reasons[1])}</p>}
             <CostLine r={r} ask={ask} />
             {ask.side === 'seekers' && (
               <a className="tl kit-calc" href={`/guides/best-resume-tools?months=${ask.months}#cost`}>
@@ -328,11 +313,9 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
               </p>
             )}
             <GoButton id={r.pick.id} name={r.pick.name} className={btn} />
-            {r.pick.href && (
-              <a className="tl" href={r.pick.href}>
-                {r.pick.linkText} <span className="arr">&rarr;</span>
-              </a>
-            )}
+            <a className="tl" href={r.pick.href}>
+              {r.pick.linkText} <span className="arr">&rarr;</span>
+            </a>
           </div>
         </Kit>
       )}
@@ -397,13 +380,6 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
               </div>
             ))}
           </div>
-        </Kit>
-      )}
-
-      {r.pick && know?.more && (
-        <Kit k={keepLast(know.more.k)} className="kit-know">
-          {know.more.note && <p className="kit-know-note">{keepLast(know.more.note)}</p>}
-          <KnowList tools={know.more.tools} side={r.side} />
         </Kit>
       )}
 
@@ -527,7 +503,6 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
   .rec-seekers .kit-best .rec-pick{border:3px solid var(--indigo);box-shadow:6px 6px 0 var(--indigo);}
   .rec-hiring .kit-best .rec-pick{border:3px solid var(--coral);box-shadow:6px 6px 0 var(--coral);}
   .kit-reason{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--ink);font-weight:600;text-wrap:pretty;}
-  .kit-src{margin:-6px 0 0;font-size:14px;line-height:1.45;color:var(--ink-3);}
   .kit-go{display:grid;justify-items:start;gap:0;}
   .kit-calc{justify-self:start;font-size:15.5px;font-weight:800;margin-top:-6px;}
   .kit-next{padding:14px 16px;background:var(--surface);border:2px solid var(--ink);border-radius:12px;font-size:17px;line-height:1.5;color:var(--ink);text-wrap:pretty;}

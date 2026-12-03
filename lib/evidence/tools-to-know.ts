@@ -209,17 +209,15 @@ const SOURCING: KnowTool[] = [
 
 /** Interview consistency, for "every interviewer asks something different" and the scorecard page. */
 // Stephanie, Dec 3, 2026: no applicant tracking systems here. Nobody switches systems to fix inconsistent interviews.
-// G2 numbers read by Stephanie on Dec 3, 2026 (G2's terms bar automated reads); scored on the interview notes board.
 export const INTERVIEW_CONSISTENCY: KnowTool[] = [
   {
     go: 'metaview',
     name: 'Metaview',
     domain: 'metaview.ai',
     line: 'Takes interview notes and fills in the scorecard in your applicant tracking system.',
-    free: '25 calls a month with basic transcription.',
-    paid: '$60 a user a month for unlimited calls.',
-    reviews: 'G2: 4.8 out of 5 from 132 reviews.',
-    src: { label: 'G2 and metaview.ai/pricing', url: 'https://www.g2.com/products/metaview/reviews', date: 'read December 3, 2026' },
+    free: 'You can start for free.',
+    reviews: 'Chrome extension: 5 out of 5 from 22 ratings.',
+    src: { label: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/metaview/aomhdoacekemkclcefjpplppefjfnlka', date: READ },
   },
   {
     go: 'brighthire',
@@ -227,9 +225,8 @@ export const INTERVIEW_CONSISTENCY: KnowTool[] = [
     domain: 'brighthire.com',
     tag: 'Now part of Zoom',
     line: 'AI interview notes you can move into your scorecard in one click.',
-    paid: 'Priced by company size, after a demo.',
-    reviews: 'G2: 4.7 out of 5 from 196 reviews.',
-    src: { label: 'G2 and brighthire.com/pricing', url: 'https://www.g2.com/products/brighthire/reviews', date: 'read December 3, 2026' },
+    reviews: 'Chrome extension: 4.5 out of 5 from 8 ratings.',
+    src: { label: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/brighthire/mbokiighkhdopgedihndpibkincpcgan', date: READ },
   },
 ]
 
@@ -430,7 +427,7 @@ export const TOOLS_TO_KNOW: Record<string, KnowSet> = {
   },
   'interviews-inconsistent': {
     k: 'Tools to know',
-    note: 'Both take interview notes and fill in the scorecard in the applicant tracking system you already have.',
+    note: 'Each takes interview notes and fills in the scorecard in the applicant tracking system you already have. Both have enough G2 reviews to rate, and each gets a score after a recruiter walkthrough.',
     tools: INTERVIEW_CONSISTENCY,
     // Stephanie, Dec 2, 2026: HireFoundry as an option here too. Its own section, since it helps during the interview and the two above take notes.
     more: {

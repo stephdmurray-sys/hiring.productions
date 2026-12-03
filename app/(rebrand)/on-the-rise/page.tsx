@@ -7,7 +7,7 @@ import { boardCss } from '@/app/(rebrand)/_components/scoreboard'
 import { OnTheRise, risingCss } from '@/app/(rebrand)/_components/rising'
 import { Capture } from '@/app/(rebrand)/_components/capture'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
-import { discovery, formatMonth, guide, interviewNotes, latestCheck, notesScores, rising, resumeTools } from '@/lib/evidence'
+import { discovery, formatMonth, guide, latestCheck, rising, resumeTools } from '@/lib/evidence'
 import { shortDate } from '@/app/(rebrand)/_components/data'
 
 /**
@@ -41,8 +41,6 @@ const css = `
 export default function OnTheRisePage() {
   const all = resumeTools().all
   const scored = Object.fromEntries(all.map((t) => [t.id, t]))
-  // The interview notes board (Dec 3, 2026), top score first.
-  const notesRank = interviewNotes.tools.map((t) => ({ id: t.id, overall: notesScores(t).overall })).sort((a, b) => b.overall - a.overall)
   const triggers = discovery.triggers.filter((t) => t.id !== 'editor-added')
 
   return (
@@ -87,7 +85,6 @@ export default function OnTheRisePage() {
           <div className="grad">
             {rising.graduated.map((g) => {
               const t = scored[g.id]
-              const n = notesRank.findIndex((x) => x.id === g.id)
               return (
                 <div className="grad-row" key={g.id}>
                   <div>
@@ -98,19 +95,12 @@ export default function OnTheRisePage() {
                     <p>
                       {t && t.overall !== null
                         ? `Our score: ${t.overall.toFixed(2)} out of 5, #${t.rank} of the ${t.segment === 'checker' ? 'ATS resume checkers' : 'resume builders'}.`
-                        : n >= 0
-                          ? `Our score: ${notesRank[n].overall.toFixed(2)} out of 5, #${n + 1} of the interview notes tools.`
-                          : `Moved to ${g.to}.`}{' '}
+                        : `Moved to ${g.to}.`}{' '}
                       {g.note}
                     </p>
                     {t && (
                       <a className="tl" href={`/reviews/${t.id}`}>
                         Is {t.name} worth it? <span className="arr">&rarr;</span>
-                      </a>
-                    )}
-                    {n >= 0 && (
-                      <a className="tl" href="/what-should-i-use/inconsistent-interviews">
-                        See the answer it&rsquo;s in <span className="arr">&rarr;</span>
                       </a>
                     )}
                   </div>

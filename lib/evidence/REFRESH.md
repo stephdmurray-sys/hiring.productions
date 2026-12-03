@@ -172,16 +172,6 @@ A person reads each system's G2 and Capterra rating and review count in a normal
 - ATS best-of lists live in `ats-lists.json`, held to the same rules. They don't count in scores yet. Switch ATS critics on (in `atsScores`) once at least two independent lists count, and update `framework.json` limits and the ATS guide footnote in the same commit.
 - When a price or free plan changes, update `hiring.prices` in `recommend.json` and the fixed price cells in `_html/guide-ats.ts` (starting price, free option, the pricing line under each review).
 
-## Interview notes data (added Dec 3, 2026)
-
-The board behind "Every interviewer asks something different": tools that take interview notes and fill in the scorecard inside the applicant tracking system a team already has. Data in `lib/scorecards/interview-notes.json`, scored by `notesScores` with the applicant tracking board's method (users, market, value; no list counts for this category yet).
-
-- Every month a person reads each tool's G2 rating and review count in a normal browser (G2's terms bar automated reads) and updates `sources.g2` with the date read. Tranco ranks and the vendor's pricing page can be read automatically. Recompute `computed` with the formulas in the file's `methodology`, then update the tool cards in `INTERVIEW_CONSISTENCY` (`tools-to-know.ts`) and `hiring.prices` in `recommend.json` with the same numbers and date.
-- Momentum: the Dec 3, 2026 read is the baseline. Keep the neutral 2.5 until 120 days have passed (April 2027), then score growth from the baseline the same way as the applicant tracking board.
-- Metaview's pricing page has tabs. Read the Notetaker tab; the Sourcing tab's prices don't apply.
-- Applicant tracking systems with a notetaker built in (Screenloop, Ashby, Greenhouse) never go on this board or in the "Tools to know" for this answer. They belong on the applicant tracking board (Stephanie, Dec 3, 2026: nobody switches systems to fix inconsistent interviews).
-- A new notes tool joins when it has 25 or more G2 reviews of the notes product itself. Watch the category in `rising.json` (category "Interview notes").
-
 ## The guided picker and what it counts
 
 The questions and the RepVera answers live in `lib/evidence/guided.ts`, word for word from Stephanie's handoff; change them only with her. If a problem id in `recommend.json` changes, update the paths there too (the guided test walks every path). The picker records starts, finishes, RepVera answer visits, profile clicks and "Did this help you decide?" answers through `/api/track`; vendor form submissions are recorded in `/api/vendor-submittal`. Counts appear by type on /admin.

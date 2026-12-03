@@ -9,9 +9,7 @@ import {
   formatCount,
   framework,
   hiringPick,
-  interviewNotes,
   latestCheck,
-  notesScores,
   resumeTools,
   rising,
   risingPick,
@@ -118,17 +116,6 @@ function dataBlock() {
           t.sources.g2 ? { source: 'G2', rating: t.sources.g2.rating, reviews: t.sources.g2.reviews, read: t.sources.g2.as_of } : null,
           t.sources.capterra ? { source: 'Capterra', rating: t.sources.capterra.rating, reviews: t.sources.capterra.reviews, read: t.sources.capterra.as_of } : null,
         ].filter(Boolean),
-      })),
-    interviewNotesTools: [...interviewNotes.tools]
-      .sort((a, b) => notesScores(b).overall - notesScores(a).overall)
-      .map((t) => ({
-        name: t.name,
-        answer: `${BASE}/what-should-i-use/inconsistent-interviews`,
-        overall: Number(notesScores(t).overall.toFixed(2)),
-        checked: interviewNotes.as_of,
-        pricing: t.sources.pricing,
-        freePlan: t.sources.free_tier,
-        outsideRatings: [{ source: 'G2', rating: t.sources.g2.rating, reviews: t.sources.g2.reviews, read: t.sources.g2.as_of }],
       })),
     bestOfListsChecked: benchmarks.map((l) => ({ publication: l.publication, title: l.title, url: l.url, status: l.status, checked: l.checked })),
   }
@@ -285,23 +272,6 @@ ${atsRanked
 - Overall: ${f2(s.overall)} out of 5. Parts: user ratings ${f2(s.user)}, popularity ${f2(s.market)}, value ${f2(s.value)}
 - Ratings read: ${reads || 'none on file'}
 - Pricing: ${t.sources.pricing}${t.sources.free_tier ? ' (has a free tier)' : ''}${t.data_notes ? `\n- Data notes: ${t.data_notes}` : ''}`
-  })
-  .join('\n\n')}
-
-## Interview notes tools, ranked (data as of ${interviewNotes.as_of})
-
-Tools that take interview notes and fill in the scorecard in the applicant tracking system a team already has. Applicant tracking systems with a notetaker built in are ranked with the applicant tracking systems, never here. Scored like the applicant tracking systems: user ratings, popularity and value, since no independent best-of list for this category passes our bar yet. The answer they power: ${BASE}/what-should-i-use/inconsistent-interviews
-
-${[...interviewNotes.tools]
-  .sort((a, b) => notesScores(b).overall - notesScores(a).overall)
-  .map((t, i) => {
-    const s = notesScores(t)
-    return `### ${i + 1}. ${t.name}
-
-- Website: https://${t.domain}
-- Overall: ${f2(s.overall)} out of 5. Parts: user ratings ${f2(s.user)}, popularity ${f2(s.market)}, value ${f2(s.value)}
-- Ratings read: G2 ${t.sources.g2.rating}/5 from ${formatCount(t.sources.g2.reviews)} reviews (read by a person ${t.sources.g2.as_of})
-- Pricing: ${t.sources.pricing} (read ${t.sources.pricing_as_of})${t.data_notes ? `\n- Data notes: ${t.data_notes}` : ''}`
   })
   .join('\n\n')}
 
