@@ -217,15 +217,17 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
         '',
         ...L.map(
           (l) =>
-            `${l.tool.name}: ${l.cost === null ? 'no published price on file' : l.cost === 0 ? `$0 (${l.how.toLowerCase()})` : `${fmt(l.cost, l.currency)} ${window_} (${l.how})`}${
+            `${l.tool.name}: ${l.cost === null ? (l.how === 'No price on file' ? 'no published price on file' : `${l.how.charAt(0).toLowerCase()}${l.how.slice(1)}`) : l.cost === 0 ? `$0 (${l.how.toLowerCase()})` : `${fmt(l.cost, l.currency)} ${window_} (${l.how})`}${
               !l.onFree && l.renewsAfter ? `. It renews on day ${l.renewsAfter} after you sign up, so cancel before then if your search is done.` : ''
             }`,
         ),
         '',
-        `Total ${window_}: ${fmt(t.usd)}${t.eur ? `, plus ${fmt(t.eur, 'EUR')} billed in euros` : ''}`,
+        L.length > 0 && L.every((l) => l.cost === null)
+          ? `Total ${window_}: nothing to add up, since no tool here lists a price for your team. Ask each one for a quote.`
+          : `Total ${window_}: ${fmt(t.usd)}${t.eur ? `, plus ${fmt(t.eur, 'EUR')} billed in euros` : ''}`,
         ...(seekers && t.forget > t.usd ? [`If you forget to cancel: ${fmt(t.forget)} in the first year`] : []),
         ...(!seekers && t.usd > 0 ? [`In tools per hire, at ${plural(state.hires, 'hire')} a year: ${fmt(Math.round(t.usd / state.hires))}. SHRM’s 2025 median cost per hire, everything in: $1,200.`] : []),
-        ...(t.unpriced.length ? [`Not in the total: ${t.unpriced.map((l) => `${l.tool.name} (${l.how.charAt(0).toLowerCase()}${l.how.slice(1)})`).join(', ')}`] : []),
+        ...(t.unpriced.length && !L.every((l) => l.cost === null) ? [`Not in the total: ${t.unpriced.map((l) => `${l.tool.name} (${l.how.charAt(0).toLowerCase()}${l.how.slice(1)})`).join(', ')}`] : []),
         '',
         `Open it again, or change it: ${url}`,
         '',

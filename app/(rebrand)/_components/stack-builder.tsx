@@ -119,7 +119,10 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
     )
   }
 
-  const total = fmt(usd)
+  // Nothing in the stack lists a price for this team (Dec 3, 2026: Workable at 21 to 50 employees showed a big "$0").
+  // Show that plainly instead of a total of zero.
+  const noPrices = L.length > 0 && L.every((l) => l.cost === null)
+  const total = noPrices ? (L.every((l) => l.how === 'No price on file') ? 'No price on file' : 'Quote only') : fmt(usd)
   const window_ = side === 'seekers' ? `for ${plural(s.months, 'month')}` : 'a year'
   const url = `${origin}${path}?${query}`
 
@@ -321,13 +324,13 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
         <div className="sb-total">
           <span>
             {side === 'seekers' ? `${plural(s.months, 'month')} of searching` : 'A year'}
-            {unpriced.length > 0 ? ', priced tools only' : ''}
+            {unpriced.length > 0 && !noPrices ? ', priced tools only' : ''}
           </span>
-          <b key={total} className="sb-pop">
+          <b key={total} className={`sb-pop${noPrices ? ' sb-words' : ''}`}>
             {total}
           </b>
           {eur > 0 && <span className="sb-eur">plus {fmt(eur, 'EUR')} billed in euros</span>}
-          {unpriced.length > 0 && <span className="sb-plus">{`plus ${plural(unpriced.length, 'tool')} not in this total`}</span>}
+          {unpriced.length > 0 && !noPrices && <span className="sb-plus">{`plus ${plural(unpriced.length, 'tool')} not in this total`}</span>}
           {side === 'hiring' && usd > 0 && <span className="sb-sub">{`About ${fmt(Math.round(usd / 12))} a month`}</span>}
         </div>
         {side === 'seekers' && forget > usd && (
@@ -350,8 +353,8 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
         {unpriced.length > 0 && (
           <p className="sb-unpriced">
             {unpriced.every((l) => l.how === 'No price on file')
-              ? `Not in the total: ${unpriced.map((l) => l.tool.name).join(', ')}. ${unpriced.length === 1 ? 'It has' : 'They have'} no published price on file.`
-              : `Not in the total: ${unpriced.map((l) => `${l.tool.name} (${l.how.charAt(0).toLowerCase()}${l.how.slice(1)})`).join(', ')}.`}
+              ? `${noPrices ? 'Why there’s no total' : 'Not in the total'}: ${unpriced.map((l) => l.tool.name).join(', ')}. ${unpriced.length === 1 ? 'It has' : 'They have'} no published price on file.`
+              : `${noPrices ? 'Why there’s no total' : 'Not in the total'}: ${unpriced.map((l) => `${l.tool.name} (${l.how.charAt(0).toLowerCase()}${l.how.slice(1)})`).join(', ')}.`}
           </p>
         )}
         {canFree && (

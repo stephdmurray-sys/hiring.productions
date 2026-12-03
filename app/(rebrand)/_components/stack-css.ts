@@ -69,6 +69,7 @@ export const stackCss = `
   .sb-total > span:first-child{font-weight:800;font-size:15px;color:var(--ink-2);}
   .sb-total b{font-size:clamp(48px,5vw,64px);font-weight:900;letter-spacing:-0.03em;line-height:1;color:var(--indigo);font-variant-numeric:tabular-nums;}
   .sb-hiring .sb-total b{color:var(--coral-text);}
+  .sb-total b.sb-words{font-size:clamp(34px,3.6vw,44px);letter-spacing:-0.02em;}
   .sb-eur,.sb-sub{font-size:14.5px;font-weight:700;color:var(--ink-2);}
   .sb-pop{animation:sbpop .35s cubic-bezier(.2,.9,.3,1.4);}
   @keyframes sbpop{from{transform:scale(.9);opacity:.4;}to{transform:none;opacity:1;}}
