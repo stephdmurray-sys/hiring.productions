@@ -79,9 +79,9 @@ function WingRow({ t }: { t: RisingTool }) {
                 </span>
               </span>
             ))
-          ) : (
+          ) : t.citableReviews === null ? (
             <>We check its reviews and best-of lists for the first time in {formatMonth(guide.nextCheck)}.</>
-          )}
+          ) : null}
           {t.citableReviews !== null && t.citableReviews < rising.minReviews && (
             <span>
               {formatCount(t.citableReviews)} of {rising.minReviews} reviews

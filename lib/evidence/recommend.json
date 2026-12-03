@@ -294,12 +294,13 @@
       {
         "id": "interviews-inconsistent",
         "label": "Every interviewer asks something different",
-        "kind": "watching",
-        "categories": [
-          "Interview notes"
+        "kind": "tool",
+        "board": "interview-notes",
+        "asks": [
+          "seats",
+          "budget"
         ],
-        "title": "Start with a scorecard, then add a tool.",
-        "why": "Consistency comes from structure first: the same questions, scored the same way. A notes tool helps once the structure exists, and one tool below helps during the interview itself.",
+        "why": "Consistency comes from structure first: the same questions, scored the same way. A notes tool keeps every interviewer on that scorecard.",
         "guidance": {
           "text": "Build a structured interview scorecard, free",
           "href": "/interview-scorecard"
@@ -519,6 +520,17 @@
         "note": "Core, 3 job slots, billed annually"
       },
       "Fountain": {
+        "quote": true
+      },
+      "Metaview": {
+        "amount": 60,
+        "per": "user-month",
+        "currency": "USD",
+        "note": "Pro, unlimited calls",
+        "free": "25 calls a month with basic transcription",
+        "freeAnySeats": true
+      },
+      "BrightHire": {
         "quote": true
       }
     },

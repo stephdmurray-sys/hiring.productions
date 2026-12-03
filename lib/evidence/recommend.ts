@@ -12,7 +12,7 @@
  */
 import ats from '@/lib/scorecards/ats-small-teams.json'
 import data from './recommend.json'
-import { atsScores, cheapestCover, forgetCost, hiringPick, latestCheck, resumeTools, rising, risingPick, type AtsTool, type ToolEvidence } from './index'
+import { atsScores, cheapestCover, forgetCost, hiringPick, interviewNotes, latestCheck, notesScores, resumeTools, rising, risingPick, type AtsTool, type NotesTool, type ToolEvidence } from './index'
 import type { AlsoLabel } from './kit'
 
 export const recFramework = data
@@ -58,8 +58,9 @@ export interface Candidate {
   id: string
   name: string
   domain: string
-  href: string
-  linkText: string
+  /** Our review page; null where the tool has none yet (the interview notes board). */
+  href: string | null
+  linkText: string | null
   score: number
   /** Why this tool, in plain sentences built from the data. The first is the one-sentence reason. */
   reasons: string[]
@@ -118,6 +119,11 @@ const money = (n: number) => (n % 1 === 0 ? `$${n.toLocaleString('en-US')}` : `$
 const inCurrency = (n: number, currency: string) => (currency === 'USD' ? money(n) : `${currency} ${n.toLocaleString('en-US')}`)
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const monthsText = (m: number) => (m === 12 ? 'a year' : plural(m, 'month'))
+/** "2026-12-03" as "December 3, 2026". */
+const longDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+}
 
 /** "Partly. You get 5 free scans a month. ..." becomes "You get 5 free scans a month. ...": the why, without the yes/no. */
 function freeGap(answer: string): string {
@@ -155,6 +161,10 @@ interface Problem {
   guidance?: { text: string; href: string }
   /** A watching answer's own first line, when there's a clear first step (Stephanie, Dec 2, 2026). One sentence, no inner period. */
   title?: string
+  /** The scoreboard a hiring tool problem ranks on. Left out: the applicant tracking board. */
+  board?: 'interview-notes'
+  /** The team questions this problem needs (limit ids). Left out: all of them. */
+  asks?: string[]
   otherSide: OtherSide
 }
 
@@ -185,8 +195,8 @@ function base(side: 'seekers' | 'hiring', problem: Problem): Recommendation {
     guidance: problem.guidance ?? null,
     considered: 0,
     costSpan: '',
-    // Hiring answers rest on the applicant tracking data, which has its own check date.
-    checked: side === 'hiring' ? ats.as_of : latestCheck(),
+    // Hiring answers rest on their board's data, which has its own check date.
+    checked: side === 'hiring' ? (problem.board === 'interview-notes' ? interviewNotes.as_of : ats.as_of) : latestCheck(),
   }
 }
 
@@ -384,6 +394,8 @@ interface Price {
   currency?: string
   note?: string
   free?: string
+  /** The free plan is per person with no seat cap (Metaview's notetaker), so it fits any team at any budget. */
+  freeAnySeats?: boolean
   quote?: boolean
   maxEmployees?: number
 }
@@ -433,6 +445,11 @@ export function atsCapability(kind: string, name: string): Capability | undefine
 }
 
 function judgeAts(t: AtsTool, ask: HiringAsk, problem?: Problem): Judged<AtsTool> {
+  return judgePriced(t, atsScores(t).overall, ask, problem)
+}
+
+/** Limits against a tool's published price (recommend.json prices): the same rules for every hiring board. */
+function judgePriced<T extends { name: string }>(t: T, score: number, ask: HiringAsk, problem?: Problem): Judged<T> {
   const price = prices[t.name]
   const fails: string[] = []
   const unknown: string[] = []
@@ -452,15 +469,17 @@ function judgeAts(t: AtsTool, ask: HiringAsk, problem?: Problem): Judged<AtsTool
   if (ask.budget !== null && ask.budget > 0 && !(ask.must.includes('published-price') && quoteOnly)) {
     if (quoteOnly) unknown.push(`${quoteWhy} We can’t check it against your budget.`)
     else if (year && year.currency !== 'USD') unknown.push(`Priced in ${year.currency} (${year.how}); we don’t convert currencies.`)
-    else if (usd !== null && usd > ask.budget) fails.push(`About ${money(usd)} a year (${year!.how}), more than your ${money(ask.budget)} budget.`)
+    else if (usd !== null && usd > ask.budget && !price?.freeAnySeats) fails.push(`About ${money(usd)} a year (${year!.how}), more than your ${money(ask.budget)} budget.`)
   }
+  // Over budget, but a free plan with no seat cap still fits: answer with the free plan.
+  const freeFits = !!price?.free && !!price.freeAnySeats && ask.budget !== null && usd !== null && usd > ask.budget
   const cost: Cost | null =
-    ask.budget === 0 && price?.free
+    (ask.budget === 0 || freeFits) && price?.free
       ? { total: 0, how: `The free plan: ${price.free}`, ifYouForget: null }
       : usd !== null
         ? { total: usd, how: year!.how, ifYouForget: null }
         : null
-  return { tool: t, name: t.name, fails: [...new Set(fails)], unknown, score: atsScores(t).overall, cost }
+  return { tool: t, name: t.name, fails: [...new Set(fails)], unknown, score, cost }
 }
 
 const TIER: Record<string, string> = { small: 'small-team', growing: 'growing-team', scaling: 'scaling-team' }
@@ -501,6 +520,59 @@ function atsAlso(j: Judged<AtsTool>, label: AlsoLabel): Also {
   return { label, id: slugOf(j.name), name: j.name, domain: j.tool.domain, score: atsScores(j.tool).overall, line, href: `/reviews/ats/${slugOf(j.name)}`, linkText: `Is ${j.name} worth it?` }
 }
 
+// ---------------------------------------------------------------- interview notes board
+
+const NOTES = 'interview notes tool'
+
+function notesCandidate(j: Judged<NotesTool>, fitCount: number): Candidate {
+  const s = notesScores(j.tool)
+  const g2 = j.tool.sources.g2
+  const price = prices[j.name]
+  const reasons = [firstReason(j.name, fitCount, NOTES, s.overall), `${g2.rating} out of 5 from ${g2.reviews} reviews on G2, read ${longDate(g2.as_of)}.`]
+  if (j.cost && j.cost.total === 0) reasons.push(`Starts free: ${price?.free}.`)
+  else if (j.cost) reasons.push(`About ${money(j.cost.total)} a year: ${j.cost.how}.`)
+  else reasons.push('Price by quote: ask for it in writing before the demo.')
+  if (j.cost && j.cost.total > 0 && price?.free) reasons.push(`There’s also a free plan to try it on: ${price.free}.`)
+  return { id: j.tool.id, name: j.name, domain: j.tool.domain, href: null, linkText: null, score: s.overall, reasons, cost: j.cost }
+}
+
+function notesAlso(j: Judged<NotesTool>, label: AlsoLabel): Also {
+  const price = prices[j.name]
+  const g2 = j.tool.sources.g2
+  const line =
+    label === 'Best free option' && price?.free
+      ? `Free plan: ${price.free}.`
+      : `${label === 'Backup' ? `The next-highest rated ${NOTES} that fits everything you asked for. ` : ''}${g2.rating} out of 5 from ${g2.reviews} G2 reviews.${!j.cost ? ' Price by quote.' : j.cost.total === 0 ? ' Starts on its free plan.' : ` About ${money(j.cost.total)} a year.`}`
+  return { label, id: j.tool.id, name: j.name, domain: j.tool.domain, score: notesScores(j.tool).overall, line, href: null, linkText: null }
+}
+
+function recommendNotes(ask: HiringAsk, problem: Problem, r: Recommendation): Recommendation {
+  r.considered = interviewNotes.tools.length
+  r.costSpan = 'a year'
+  const judged = interviewNotes.tools.map((t) => judgePriced(t, notesScores(t).overall, ask, problem))
+  for (const j of judged) {
+    if (j.fails.length) r.ruledOut.push({ name: j.name, reasons: j.fails })
+    else if (j.unknown.length) r.couldNotCheck.push({ name: j.name, reasons: j.unknown })
+  }
+  const fits = judged.filter((j) => !j.fails.length && !j.unknown.length)
+  const ranked = rank(fits)
+  const pick = ranked[0]
+  if (!pick) {
+    r.verdict = 'nothing-fits'
+    r.nearMiss = closest(judged)
+    r.headline = r.nearMiss
+      ? `No ${NOTES} we rate fits everything you asked for. The closest is ${r.nearMiss.name}. ${r.nearMiss.gap}`
+      : `No ${NOTES} we rate fits everything you asked for.`
+    r.guidance = problem.guidance ?? data.hiring.fallback
+    return r
+  }
+  r.pick = notesCandidate(pick, fits.length)
+  r.also = alsoWorth(ranked, { isFree: (j) => !!prices[j.name]?.free, toAlso: notesAlso })
+  r.ratedLower = lower(ranked, r.also)
+  r.headline = `${pick.name}. ${r.pick.reasons[0]}`
+  return r
+}
+
 export function recommendHiring(ask: HiringAsk): Recommendation {
   const problem = findProblem('hiring', ask.problem)
   const r = base('hiring', problem)
@@ -514,6 +586,7 @@ export function recommendHiring(ask: HiringAsk): Recommendation {
     watchingFor('hiring', problem, r)
     return r
   }
+  if (problem.board === 'interview-notes') return recommendNotes(ask, problem, r)
 
   const seg = segmentFor(ask.hiresPerYear)
   const inScope = ats.tools.filter((t) => t.segment === seg)
@@ -635,19 +708,26 @@ export function askFromState(s: AskState): Ask | null {
     return { side: 'seekers', problem: s.problem.id, months: s.months, budget: s.budget, must: s.must as SeekerMust[] }
   }
   if (s.problem.kind !== 'tool') return { side: 'hiring', problem: s.problem.id, hiresPerYear: 10, employees: 20, seats: 1, budget: null, must: [] }
-  if (s.hires === null || s.employees === null || s.seats === null || s.budget === undefined) return null
-  return { side: 'hiring', problem: s.problem.id, hiresPerYear: s.hires, employees: s.employees, seats: s.seats, budget: s.budget, must: s.must as HiringMust[] }
+  // A problem that doesn't ask a question uses the same default a non-tool answer does.
+  const asked = (id: string) => !s.problem!.asks || s.problem!.asks.includes(id)
+  const hires = asked('hires') ? s.hires : (s.hires ?? 10)
+  const employees = asked('employees') ? s.employees : (s.employees ?? 20)
+  const seats = asked('seats') ? s.seats : (s.seats ?? 1)
+  if (hires === null || employees === null || seats === null || s.budget === undefined) return null
+  return { side: 'hiring', problem: s.problem.id, hiresPerYear: hires, employees, seats, budget: s.budget, must: s.must as HiringMust[] }
 }
 
 /** The link for an answer, so it can be shared, quoted and reopened. */
 export function askToQuery(ask: Ask): string {
   const q = new URLSearchParams({ side: ask.side, problem: ask.problem })
-  if (findProblem(ask.side, ask.problem).kind === 'tool') {
+  const problem = findProblem(ask.side, ask.problem)
+  if (problem.kind === 'tool') {
     if (ask.side === 'seekers') q.set('months', String(ask.months))
     else {
-      q.set('hires', String(ask.hiresPerYear))
-      q.set('employees', String(ask.employees))
-      q.set('seats', String(ask.seats))
+      const asked = (id: string) => !problem.asks || problem.asks.includes(id)
+      if (asked('hires')) q.set('hires', String(ask.hiresPerYear))
+      if (asked('employees')) q.set('employees', String(ask.employees))
+      if (asked('seats')) q.set('seats', String(ask.seats))
     }
     q.set('budget', ask.budget === null ? 'any' : String(ask.budget))
     if (ask.must.length) q.set('must', ask.must.join(','))

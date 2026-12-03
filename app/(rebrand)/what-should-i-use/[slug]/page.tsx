@@ -96,7 +96,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
       {REPVERA_ANSWERS.has(s.slug) && <RepveraNote campaign={`answer-${s.slug}`} />}
 
       <section className="wrap sec" id="common">
-        <h2>More questions, answered</h2>
+        <h2>More questions,&nbsp;answered</h2>
         <RecSituations exclude={s.slug} />
       </section>
 

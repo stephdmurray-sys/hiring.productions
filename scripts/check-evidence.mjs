@@ -11,6 +11,7 @@ const benchmarks = read('lib/evidence/benchmarks.json')
 const atsLists = read('lib/evidence/ats-lists.json')
 const resume = read('lib/scorecards/resume-tools.json')
 const ats = read('lib/scorecards/ats-small-teams.json')
+const notes = read('lib/scorecards/interview-notes.json')
 const guide = read('lib/evidence/resume-guide.json')
 
 const failures = []
@@ -59,6 +60,16 @@ for (const t of ats.tools) {
     if (r && !isDate(r.as_of)) fail(`ats-small-teams.json: ${t.name} ${k} has no valid as_of date`)
   }
 }
+// Interview notes board: every tool scored from a person's dated G2 read, with at least 25 reviews.
+if (!isDate(notes.as_of)) fail('interview-notes.json: as_of is not a date')
+for (const t of notes.tools) {
+  const g = t.sources.g2
+  if (!g || !isDate(g.as_of)) fail(`interview-notes.json: ${t.name} has no dated G2 read`)
+  else if (typeof g.rating !== 'number' || typeof g.reviews !== 'number') fail(`interview-notes.json: ${t.name} G2 rating or count is not a number`)
+  else if (g.reviews < 25) fail(`interview-notes.json: ${t.name} has ${g.reviews} G2 reviews, under the 25-review minimum`)
+  else if (t.computed.user_score !== g.rating) fail(`interview-notes.json: ${t.name} user_score doesn't match its G2 rating`)
+  if (typeof t.sources.published_price !== 'boolean' || typeof t.sources.free_tier !== 'boolean') fail(`interview-notes.json: ${t.name} needs published_price and free_tier as true or false`)
+}
 
 // 3. Lists: a list that counts must pass every rule, on the live page, this year.
 const LIST_STATUSES = new Set(['counts', 'unconfirmed', 'stale', 'below-bar', 'owner-conflict', 'ranks-itself', 'lead-page'])
@@ -87,6 +98,7 @@ const visitorText = [
   ...atsLists.lists.map((l) => [`ats-lists.json ${l.id}`, l.reason]),
   ...resume.tools.map((t) => [`resume-tools.json ${t.name}`, t.data_notes]),
   ...ats.tools.map((t) => [`ats-small-teams.json ${t.name}`, t.data_notes]),
+  ...notes.tools.map((t) => [`interview-notes.json ${t.name}`, t.data_notes]),
   ...sources.sources.map((s) => [`sources.json ${s.id}`, s.rule]),
 ]
 for (const [where, text] of visitorText) {

@@ -64,32 +64,6 @@
       "board": null
     },
     {
-      "id": "metaview",
-      "name": "Metaview",
-      "domain": "metaview.ai",
-      "side": "hiring",
-      "category": "Interview notes",
-      "what": "Takes structured interview notes so interviewers can listen instead of type.",
-      "evidence": [],
-      "citableReviews": null,
-      "watchingSince": "2026-11",
-      "verified": true,
-      "trigger": [
-        "editor-added"
-      ],
-      "checkDue": "2026-12",
-      "board": null,
-      "missing": "A person’s read of its G2 page for the rating and review count (G2’s terms bar automated reads), then a recruiter walkthrough.",
-      "scoring": {
-        "readOn": "2026-12-02",
-        "chromeWebStore": "5.0 from 22 ratings, 10,000 users (the notetaker’s own extension)",
-        "trancoRank": 123326,
-        "trancoDate": "2026-12-02",
-        "pricing": "Free plan to start; paid plans per user (metaview.ai/pricing)",
-        "g2": "https://www.g2.com/products/metaview/reviews"
-      }
-    },
-    {
       "trigger": [
         "independent-list"
       ],
@@ -171,32 +145,6 @@
       "verified": false
     },
     {
-      "id": "brighthire",
-      "name": "BrightHire",
-      "domain": "brighthire.com",
-      "side": "hiring",
-      "category": "Interview notes",
-      "what": "AI interview notes you can move into your scorecard in one click.",
-      "evidence": [],
-      "citableReviews": null,
-      "watchingSince": "2026-12",
-      "verified": true,
-      "trigger": [
-        "editor-added"
-      ],
-      "checkDue": "2026-12",
-      "board": null,
-      "missing": "A person’s read of its G2 page for the rating and review count (G2’s terms bar automated reads), then a recruiter walkthrough.",
-      "scoring": {
-        "readOn": "2026-12-02",
-        "chromeWebStore": "4.5 from 8 ratings, 100,000 users",
-        "trancoRank": 1133667,
-        "trancoDate": "2026-12-02",
-        "pricing": "Demo only; interview intelligence priced by company size (brighthire.com/pricing)",
-        "g2": "https://www.g2.com/products/brighthire/reviews"
-      }
-    },
-    {
       "id": "hirefoundry",
       "name": "HireFoundry",
       "domain": "hirefoundry.ai",
@@ -211,7 +159,7 @@
         "founder-nomination"
       ],
       "checkDue": "2026-12",
-      "board": null,
+      "board": "Interview notes",
       "missing": "A G2 listing with reviews (none found yet), then a person’s read of it, then a recruiter walkthrough.",
       "scoring": {
         "readOn": "2026-12-02",
@@ -225,25 +173,25 @@
       "name": "Screenloop",
       "domain": "screenloop.com",
       "side": "hiring",
-      "category": "Interview notes",
+      "category": "Applicant tracking",
       "what": "An applicant tracking system with interview intelligence built in, for in-house recruiting teams.",
       "evidence": [],
-      "citableReviews": null,
+      "citableReviews": 43,
       "watchingSince": "2026-12",
       "verified": true,
       "trigger": [
         "editor-added"
       ],
-      "checkDue": "2026-12",
-      "board": null,
-      "missing": "A person’s read of its G2 page for the rating and review count (G2’s terms bar automated reads), then a recruiter walkthrough.",
+      "checkDue": "2027-01",
+      "board": "Applicant tracking systems",
+      "missing": "Its price and team-size tier for the applicant tracking board. G2 files it as an applicant tracking system with a notetaker built in, so its reviews cover the whole system.",
       "scoring": {
         "readOn": "2026-12-02",
         "chromeWebStore": "No ratings yet, 292 users",
         "trancoRank": 1092430,
         "trancoDate": "2026-12-02",
         "pricing": "Demo only (screenloop.com)",
-        "g2": "https://www.g2.com/products/screenloop/reviews"
+        "g2": "4.9 from 43 reviews, read by a person on 2026-12-03 (https://www.g2.com/products/screenloop/reviews), filed under Applicant Tracking Systems"
       }
     }
   ],
@@ -254,6 +202,20 @@
       "date": "2026-11-13",
       "to": "Resume tools: ATS checkers",
       "note": "Suggested Nov 13 and checked the same day: 1,300 public ratings, plus traffic and prices from the live site."
+    },
+    {
+      "id": "metaview",
+      "name": "Metaview",
+      "date": "2026-12-03",
+      "to": "Interview notes",
+      "note": "4.8 out of 5 from 132 G2 reviews, read by a person on Dec 3, 2026, plus traffic and prices from the live site."
+    },
+    {
+      "id": "brighthire",
+      "name": "BrightHire",
+      "date": "2026-12-03",
+      "to": "Interview notes",
+      "note": "4.7 out of 5 from 196 G2 reviews, read by a person on Dec 3, 2026, plus traffic and prices from the live site."
     }
   ]
 }

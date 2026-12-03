@@ -729,3 +729,28 @@ export const framework = frameworkData as {
   judgment: { does: string[]; never: string[] }
   limits: string[]
 }
+
+// ---------------------------------------------------------------- interview notes
+
+import notesData from '@/lib/scorecards/interview-notes.json'
+
+/**
+ * Interview notes board (Dec 3, 2026): tools that take interview notes and fill in the scorecard in the
+ * applicant tracking system a team already has. Scored like the applicant tracking board: users, market and
+ * value, since no independent best-of list passes the bar for this category yet.
+ */
+export const interviewNotes = notesData
+export type NotesTool = (typeof notesData.tools)[number]
+
+const notesMean = (() => {
+  const rows = notesData.tools.map((t) => ({ r: t.computed.user_score, n: t.sources.g2.reviews }))
+  return rows.reduce((a, x) => a + x.r * x.n, 0) / rows.reduce((a, x) => a + x.n, 0)
+})()
+
+export function notesScores(t: NotesTool) {
+  const user = shrinkToward(t.computed.user_score, t.sources.g2.reviews, notesMean)
+  const market = t.computed.market_traction_score
+  // The applicant tracking board's value scale, from recorded facts rather than the wording of the price.
+  const value = t.sources.published_price ? (t.sources.free_tier ? 5 : 3.5) : 2
+  return { user, market, value, overall: overallFrom({ user, market, value }) as number }
+}
