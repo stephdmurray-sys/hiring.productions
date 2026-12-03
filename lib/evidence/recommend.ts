@@ -12,7 +12,7 @@
  */
 import ats from '@/lib/scorecards/ats-small-teams.json'
 import data from './recommend.json'
-import { atsScores, cheapestCover, forgetCost, hiringPick, interviewNotes, latestCheck, notesScores, resumeTools, rising, risingPick, type AtsTool, type NotesTool, type ToolEvidence } from './index'
+import { atsScores, cheapestCover, forgetCost, formatDate, hiringPick, interviewNotes, latestCheck, notesScores, resumeTools, rising, risingPick, type AtsTool, type NotesTool, type ToolEvidence } from './index'
 import type { AlsoLabel } from './kit'
 
 export const recFramework = data
@@ -772,6 +772,6 @@ export function answerText(r: Recommendation, { short = false }: { short?: boole
   }
   if (r.also.length) parts.push(`Also worth a look: ${listJoin(r.also.map((a) => `${a.name} (${a.label.toLowerCase()})`))}.`)
   if (r.ruledOut.length) parts.push(`Ruled out: ${r.ruledOut.map((o) => o.name).join(', ')}.`)
-  if (!short) parts.push(`Checked ${r.checked} by hiring.productions.`)
+  if (!short) parts.push(`Checked ${formatDate(r.checked)} by hiring.productions.`)
   return parts.filter(Boolean).join(' ')
 }

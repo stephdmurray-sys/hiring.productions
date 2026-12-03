@@ -510,6 +510,13 @@ export function RecSituations({ exclude }: { exclude?: string }) {
 
 /** The kit's parts, shared with the short list pages. */
 export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
+  /* "Did this help?" under every answer (PickerFeedback): styled here so every page with an answer has it. */
+  .rec-help{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);}
+  .rec-help-q{font-size:20px;font-weight:900;color:var(--ink);}
+  .rec-help-opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+  .rec-help-btn{min-width:96px;min-height:48px;padding:10px 20px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;}
+  .rec-help-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+  .rec-help-done{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink-2);}
   .kit-know-note{margin:0;max-width:720px;font-size:16px;line-height:1.55;color:var(--ink-2);}
   /* The kit */
   .kit{margin-top:44px;max-width:820px;}

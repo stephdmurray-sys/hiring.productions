@@ -53,6 +53,8 @@ const css = `
   .al-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:22px;margin:28px 0 0;padding:0;}
   .al-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:22px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);font-size:clamp(17px,1.7vw,19px);line-height:1.55;font-weight:600;color:var(--ink);text-wrap:pretty;}
   .al-list.tint li{background:var(--indigo-tint);}
+  /* Four steps sit two by two, never three and one. */
+  @media(min-width:760px){.al-list:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}}
   .al-n{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--indigo);color:#fff;border:3px solid var(--ink);font-weight:900;font-size:18px;line-height:1;}
   .al-msg{max-width:760px;margin-top:28px;padding:clamp(22px,3vw,32px);background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);font-size:clamp(18px,1.8vw,20px);line-height:1.6;color:var(--ink);font-weight:600;text-wrap:pretty;}
   .al-msg-k{display:block;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--indigo-text);margin-bottom:10px;}

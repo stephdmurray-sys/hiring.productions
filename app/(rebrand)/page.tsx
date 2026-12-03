@@ -19,6 +19,7 @@ import { calcCss, videoCardCss } from '@/app/(rebrand)/_components/widgets-css'
 import { WhoToFollow, followCss } from '@/app/(rebrand)/_components/follow'
 import { atsAsOf, atsGrowth, atsHref, atsTools, calcTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
 import {
+  listReason,
   STATUS_LABEL,
   VIDEO_KIND_LABEL,
   benchmarks,
@@ -178,7 +179,7 @@ export default function Home() {
           </div>
           <div className="pubs">
             {bandLists.map((l) => (
-              <div key={l.id} className={`pub${l.status === 'counts' ? ' counts' : ''}`} data-tip={l.reason} tabIndex={0}>
+              <div key={l.id} className={`pub${l.status === 'counts' ? ' counts' : ''}`} data-tip={listReason(l.reason)} tabIndex={0}>
                 <Logo domain={PUBLISHER_DOMAINS[l.publication]} name={l.publication} size={36} round />
                 <span>
                   <b>{l.publication}</b>

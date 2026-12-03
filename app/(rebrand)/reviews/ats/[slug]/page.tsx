@@ -66,6 +66,7 @@ const css = `
   .ats-page .rv-big b{color:var(--coral-text);}
   .ats-page .meter-bar i{background:var(--coral);}
   .cost-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;}
+  .cost-grid.cost-flat{grid-template-columns:minmax(0,360px);}
   .cost-cell{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:18px 18px 16px;}
   .cost-cell span{display:block;font-size:14px;font-weight:800;color:var(--ink-3);}
   .cost-cell b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-0.02em;margin-top:4px;color:var(--ink);font-variant-numeric:tabular-nums;}
@@ -96,6 +97,10 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
   const asOf = shortDate(atsAsOfDate)
   const costs = SEATS.map((n) => ({ n, c: atsYear(name, n) }))
   const quoteOnly = costs.every((x) => !x.c)
+  /** The price in plain words for people; the raw note stays in the data for scoring. */
+  const priceText = t.sources.pricing_plain
+  /** One flat price for every team size we price: one cell says it, instead of the same number four times. */
+  const flat = costs.every((x) => x.c && x.c.amount === costs[0].c?.amount && x.c.currency === costs[0].c?.currency) ? costs[0].c : null
   const fraud = atsCapability('fraud-detection', name)
   const matching = atsCapability('ai-matching', name)
   const sameTier = new Set(atsInTier(p.tier).map((x) => x.name))
@@ -110,8 +115,8 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
     {
       q: `How much does ${name} cost?`,
       a: quoteOnly
-        ? `${name} doesn't list a price; you have to ask for a quote. Its pricing as we read it on ${asOf}: ${t.sources.pricing}.`
-        : `${t.sources.pricing}. For 3 users that's about ${money(costs[1].c!.amount, costs[1].c!.currency)} a year (${costs[1].c!.how}), as listed on ${asOf}.`,
+        ? `${name} doesn't list a price. You have to ask for a quote${priceText ? ` (${priceText.charAt(0).toLowerCase()}${priceText.slice(1)})` : ''}. Checked ${asOf}.`
+        : `${priceText}. For 3 users that's about ${money(costs[1].c!.amount, costs[1].c!.currency)} a year (${costs[1].c!.how}), as listed on ${asOf}.`,
     },
     { q: `Is there a free version of ${name}?`, a: t.sources.free_tier ? `Yes, ${name} has a free plan.` : `No free plan; ${p.row?.freeOption === 'Trial' ? 'there is a free trial' : 'ask about a trial or demo'}.` },
     ...(best ? [{ q: `What's the best alternative to ${name}?`, a: `${best.name}, the ${best.score > s.overall ? 'higher' : 'next'}-rated system for ${tier.toLowerCase()} (${best.score.toFixed(2)} out of 5).` }] : []),
@@ -193,9 +198,29 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
           {p.verdict.bestIf && (
             <div>
               <h2 className="rv-h2">Pick it if</h2>
-              <p>{p.verdict.bestIf}</p>
+              <p>{keepLast(p.verdict.bestIf)}</p>
             </div>
           )}
+          {p.verdict.skipIf && (
+            <div>
+              <h2 className="rv-h2">Skip it if</h2>
+              <p>{keepLast(p.verdict.skipIf)}</p>
+            </div>
+          )}
+          {p.verdict.like && (
+            <div>
+              <h2 className="rv-h2">What&rsquo;s good</h2>
+              <p>{keepLast(p.verdict.like)}</p>
+            </div>
+          )}
+          {p.verdict.watch && (
+            <div className="rv-watch">
+              <h2 className="rv-h2">Watch out for</h2>
+              <p>{keepLast(p.verdict.watch)}</p>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="wrap sec-tight" id="score">
         <h2 className="rv-h2 rv-score-h">How the {s.overall.toFixed(2)} breaks down</h2>
@@ -218,8 +243,16 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
         <h2>What a year costs</h2>
         <p className="lead">{quoteOnly ? `${name} doesn’t list a price. You have to ask for a quote.` : `From ${name}’s pricing page as of ${asOf}, for the number of people who log in.`}</p>
         {!quoteOnly && (
-          <div className="cost-grid">
-            {costs.map(({ n, c }) => (
+          <div className={`cost-grid${flat ? ' cost-flat' : ''}`}>
+            {flat ? (
+              <div className="cost-cell">
+                <span>
+                  {SEATS[0]} to {SEATS[SEATS.length - 1]} users
+                </span>
+                <b>{money(flat.amount, flat.currency)}</b>
+                <small>a year, the same at every team size we priced</small>
+              </div>
+            ) : costs.map(({ n, c }) => (
               <div className={`cost-cell${c ? '' : ' cost-quote'}`} key={n}>
                 <span>
                   {n} user{n === 1 ? '' : 's'}
@@ -231,8 +264,9 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
           </div>
         )}
         <p className="cost-note">
-          Pricing as listed: {t.sources.pricing}.{t.sources.free_tier ? ' There’s a free plan.' : p.row?.freeOption === 'Trial' ? ' Free trial, no free plan.' : ''} Ask for the
-          price in writing before you book a demo.
+          {priceText ? `${quoteOnly ? '' : 'Pricing as listed: '}${priceText}. ` : ''}
+          {priceText && /free/i.test(priceText) ? '' : t.sources.free_tier ? 'There’s a free plan. ' : p.row?.freeOption === 'Trial' ? 'Free trial, no free plan. ' : ''}
+          {keepLast('Ask for the price in writing before you book a demo.')}
         </p>
       </section>
 
@@ -258,27 +292,6 @@ export default async function AtsReviewPage({ params }: { params: Promise<Params
         </div>
         <p className="cost-note">G2 and Capterra are separate review pools. The users score above weighs them by how many reviews each has.</p>
       </section>
-
-          {p.verdict.skipIf && (
-            <div>
-              <h2 className="rv-h2">Skip it if</h2>
-              <p>{p.verdict.skipIf}</p>
-            </div>
-          )}
-          {p.verdict.like && (
-            <div>
-              <h2 className="rv-h2">What&rsquo;s good</h2>
-              <p>{p.verdict.like}</p>
-            </div>
-          )}
-          {p.verdict.watch && (
-            <div className="rv-watch">
-              <h2 className="rv-h2">Watch out for</h2>
-              <p>{p.verdict.watch}</p>
-            </div>
-          )}
-        </section>
-      )}
 
       {p.videos.length > 0 && (
         <section className="wrap sec" id="videos">

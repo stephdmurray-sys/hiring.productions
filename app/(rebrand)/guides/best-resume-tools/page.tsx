@@ -28,6 +28,7 @@ import { NeedPicker, type NeedAnswer } from './need-picker'
 import { TrapQuiz, type QuizItem } from './trap-quiz'
 import { ListWall } from './list-wall'
 import {
+  listReason,
   MIN_REVIEWS,
   STANCE_LABEL,
   STATUS_LABEL,
@@ -198,7 +199,7 @@ function EvidenceFile({ t }: { t: ToolEvidence }) {
                     <li key={r.platform} className={r.droppedBecause ? 'faint' : undefined}>
                       {r.rating} from {formatCount(r.reviews)} on {r.platform}
                       {r.sourceStatus === 'permission-pending' && !r.droppedBecause && <span className="flag"> (permission pending)</span>}
-                      {r.droppedBecause && <> (not counted: {r.droppedBecause.toLowerCase()})</>}
+                      {r.droppedBecause && <> (not counted: {r.droppedBecause.charAt(0).toLowerCase() + r.droppedBecause.slice(1)})</>}
                     </li>
                   ))}
                 </ul>
@@ -410,7 +411,7 @@ export default function Page() {
     domain: PUBLISHER_DOMAINS[l.publication] ?? '',
     counts: l.status === 'counts',
     status: STATUS_LABEL[l.status],
-    reason: l.reason,
+    reason: listReason(l.reason),
   }))
   const unscored = (seg: 'checker' | 'builder') => all.filter((t) => t.segment === seg && !t.enoughEvidence)
   const boardRows = (tools: ToolEvidence[]) =>
@@ -805,7 +806,7 @@ export default function Page() {
                     <td className="nowrap">
                       {l.status === 'counts' ? <b>{STATUS_LABEL[l.status]}</b> : <span className="faint">{STATUS_LABEL[l.status]}</span>}
                     </td>
-                    <td>{l.reason}</td>
+                    <td>{listReason(l.reason)}</td>
                   </tr>
                 ))}
               </tbody>

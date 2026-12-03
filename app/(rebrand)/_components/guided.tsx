@@ -527,12 +527,6 @@ export const guidedCss = `
   @media(max-width:700px){.rv-asks,.rv-steps{grid-template-columns:1fr;}}
   .rv-more{margin-top:18px;font-size:17px;font-weight:700;}
   .rec-fine{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink-2);}
-  .rec-help{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);}
-  .rec-help-q{font-size:20px;font-weight:900;color:var(--ink);}
-  .rec-help-opts{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
-  .rec-help-btn{min-width:96px;min-height:48px;padding:10px 20px;font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;}
-  .rec-help-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
-  .rec-help-done{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink-2);}
   @media(max-width:560px){.g-card{min-height:68px;padding:18px 18px;}.g-links{justify-content:flex-start;}}
   .g .g-q,.g .g-card{animation:g-in .5s cubic-bezier(.2,.7,.2,1) both;}
   .g .g-card:nth-child(1){animation-delay:.08s;}

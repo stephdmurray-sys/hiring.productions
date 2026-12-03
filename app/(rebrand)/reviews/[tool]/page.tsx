@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { moneyLine } from '@/lib/money'
+import { keepLast } from '@/lib/site-line'
 import { toolReviewLd, pricingFaqs, SITE } from '@/app/(rebrand)/_components/structured'
 import { trapHref, trapTools } from '@/lib/pricing-traps'
 import { notFound } from 'next/navigation'
@@ -225,19 +226,19 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
           <div className="rv-verdict">
             <div>
               <h2 className="rv-h2">Pay for it if</h2>
-              <p>{t.verdict.bestIf}</p>
+              <p>{keepLast(t.verdict.bestIf)}</p>
             </div>
             <div>
               <h2 className="rv-h2">Skip it if</h2>
-              <p>{t.verdict.skipIf}</p>
+              <p>{keepLast(t.verdict.skipIf)}</p>
             </div>
             <div>
               <h2 className="rv-h2">What&rsquo;s good</h2>
-              <p>{t.verdict.like}</p>
+              <p>{keepLast(t.verdict.like)}</p>
             </div>
             <div className="rv-watch">
               <h2 className="rv-h2">Watch out for</h2>
-              <p>{t.verdict.watch}</p>
+              <p>{keepLast(t.verdict.watch)}</p>
             </div>
           </div>
         </section>
@@ -405,8 +406,8 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
         <div className="faq">
           {faqs.map((f) => (
             <details className="faq-item" key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <summary>{keepLast(f.q)}</summary>
+              <p>{keepLast(f.a)}</p>
             </details>
           ))}
         </div>

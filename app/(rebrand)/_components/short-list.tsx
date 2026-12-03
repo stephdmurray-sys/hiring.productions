@@ -4,6 +4,7 @@ import { pickFaceCss } from './pick-face-css'
 import { verdictFor } from '@/lib/picks'
 import { Kit, kitCss } from './recommender'
 import { Dots, Squiggle, Zigzag, retroCss } from './retro'
+import { heroCss, stepCss } from './tool-hero'
 import { FollowOn } from './follow'
 import { PickerArrival, TrackedLink } from './picker-track'
 import { keepLast } from '@/lib/site-line'
@@ -210,31 +211,13 @@ export const shortListCss =
   kitCss +
   retroCss +
   slToolCss +
+  heroCss +
+  stepCss +
   `
-  .sl-hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,84px);border-bottom:3px solid var(--ink);}
-  .sl-hero-seekers{background:var(--indigo);color:#fff;}
-  .sl-hero-hiring{background:var(--coral);color:var(--coral-deep);}
-  .sl-hero-in{position:relative;}
-  .sl-hero .crumbs,.sl-hero .crumbs a,.sl-hero .dek,.sl-hero .dateline{color:inherit;}
-  .sl-hero .crumbs a{text-decoration-color:currentColor;}
-  .sl-hero h1{position:relative;z-index:2;color:inherit;max-width:900px;}
-  .sl-hero .dek{position:relative;z-index:2;}
-  .sl-hero :focus-visible{outline-color:currentColor;}
-  .sl-sticker{position:relative;z-index:2;display:inline-block;margin:6px 0 18px;padding:9px 14px 8px;font-weight:900;font-size:14px;line-height:1;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg);animation:sl-st-in .7s cubic-bezier(.2,1.7,.4,1) .15s both;}
-  .sl-hero-seekers .sl-sticker{background:var(--coral);color:var(--ink);}
-  .sl-hero-hiring .sl-sticker{background:#fff;color:var(--ink);}
-  .slh-dots{top:-6px;right:4%;}
-  .slh-zig{bottom:-40px;right:0;}
-  .slh-squig{display:none;}
-  .sl-hero-seekers .slh-dots{color:var(--lavender);}
-  .sl-hero-seekers .slh-zig{color:var(--coral);}
-  .sl-hero-seekers .slh-squig{color:#fff;}
-  .sl-hero-hiring .slh-dots{color:var(--ink);opacity:.5;}
-  .sl-hero-hiring .slh-zig{color:var(--indigo);}
-  .sl-hero-hiring .slh-squig{color:#fff;}
-  @media(max-width:760px){.slh-zig{right:0;}.slh-dots{top:-30px;right:-62px;}}
 
   .sl-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:clamp(40px,5vw,56px);}
+  /* Five sections: three over two, both rows full width (the even-rows rule). Four: two by two. */
+  @media(min-width:960px){.sl-pick:has(> :nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr));}.sl-pick:has(> :nth-child(5):last-child) > :nth-child(-n+3){grid-column:span 2;}.sl-pick:has(> :nth-child(5):last-child) > :nth-child(n+4){grid-column:span 3;}.sl-pick:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}}
   .sl-pick-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);font-size:16.5px;font-weight:800;line-height:1.3;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;animation:g-in .5s cubic-bezier(.2,.7,.2,1) both;}
   .sl-pick-card:nth-child(2){animation-delay:.06s;}
   .sl-pick-card:nth-child(3){animation-delay:.12s;}
@@ -248,14 +231,9 @@ export const shortListCss =
   @keyframes g-in{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
   @keyframes sl-st-in{from{opacity:0;transform:rotate(-12deg) scale(.6);}to{opacity:1;transform:rotate(-4deg) scale(1);}}
 
-  .sl-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);font-weight:900;font-size:17px;line-height:1;font-variant-numeric:tabular-nums;}
   .sl-pick-seekers .sl-num,.sl-sec-seekers .sl-num{background:var(--indigo);color:#fff;}
   .sl-pick-hiring .sl-num,.sl-sec-hiring .sl-num{background:var(--coral);color:var(--coral-deep);}
-  .sl-num-big{width:64px;height:64px;font-size:28px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg);flex-shrink:0;}
   .sl-sec{scroll-margin-top:24px;}
-  .sl-head{display:flex;align-items:flex-start;gap:22px;}
-  .sl-h{font-size:clamp(40px,5.4vw,60px);line-height:1.1;letter-spacing:-0.02em;max-width:900px;margin:4px 0 0;}
-  .sl-head .lead{margin-top:12px;}
   .sl-also{margin-top:28px;}
   .sl-also-k{font-size:14px;font-weight:900;color:var(--ink);margin:0 0 10px;}
   .sl-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 4px;}

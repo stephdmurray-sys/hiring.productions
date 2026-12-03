@@ -32,6 +32,7 @@
         },
         "tranco_rank": 127786,
         "pricing": "$15/user/mo annual",
+        "pricing_plain": "$15 a user a month, billed yearly",
         "free_tier": false
       },
       "momentum": {
@@ -70,6 +71,7 @@
         },
         "tranco_rank": 16375,
         "pricing": "Quote-only",
+        "pricing_plain": null,
         "free_tier": false
       },
       "momentum": {
@@ -108,6 +110,7 @@
         },
         "tranco_rank": 68916,
         "pricing": "Quote-only",
+        "pricing_plain": null,
         "free_tier": false
       },
       "momentum": {
@@ -146,6 +149,7 @@
         },
         "tranco_rank": 8132,
         "pricing": "$250/mo flat under 26 employees",
+        "pricing_plain": "$250 a month flat for companies under 26 employees",
         "free_tier": false
       },
       "momentum": {
@@ -184,6 +188,7 @@
         },
         "tranco_rank": 26826,
         "pricing": "$157/mo annual ($189 month to month); no free plan",
+        "pricing_plain": "$157 a month billed yearly, or $189 month to month",
         "free_tier": false
       },
       "momentum": {
@@ -222,6 +227,7 @@
         },
         "tranco_rank": 4526,
         "pricing": "Custom / contact sales",
+        "pricing_plain": null,
         "free_tier": false
       },
       "momentum": {
@@ -260,6 +266,7 @@
         },
         "tranco_rank": 21286,
         "pricing": "$400/mo Foundations (up to 100 employees)",
+        "pricing_plain": "$400 a month for the Foundations plan, up to 100 employees",
         "free_tier": false
       },
       "momentum": {
@@ -298,6 +305,7 @@
         },
         "tranco_rank": null,
         "pricing": "$25/user/mo annual (Forever Free: 1 active job)",
+        "pricing_plain": "$25 a user a month, billed yearly. The Forever Free plan covers one active job",
         "free_tier": true
       },
       "momentum": {
@@ -336,6 +344,7 @@
         },
         "tranco_rank": 10489,
         "pricing": "$299/mo annual (1-20 employees; old $149 Starter closed)",
+        "pricing_plain": "$299 a month billed yearly, for 1 to 20 employees. The old $149 Starter plan is closed",
         "free_tier": false
       },
       "momentum": {
@@ -374,6 +383,7 @@
         },
         "tranco_rank": 238094,
         "pricing": "$1,000/yr Hero (~$83/mo, ~3 postings/mo)",
+        "pricing_plain": "$1,000 a year for the Hero plan, about $83 a month, with about 3 job posts a month",
         "free_tier": false
       },
       "momentum": {
@@ -412,6 +422,7 @@
         },
         "tranco_rank": 19306,
         "pricing": "Quote-only (1-yr minimum)",
+        "pricing_plain": "Sold on a 1-year minimum",
         "free_tier": false
       },
       "momentum": {
@@ -450,6 +461,7 @@
         },
         "tranco_rank": 9457,
         "pricing": "Custom / contact sales",
+        "pricing_plain": null,
         "free_tier": false
       },
       "momentum": {
@@ -488,6 +500,7 @@
         },
         "tranco_rank": 151939,
         "pricing": "EUR 109/mo annual (Core, 3 job slots)",
+        "pricing_plain": "€109 a month billed yearly for the Core plan, with 3 job slots",
         "free_tier": false
       },
       "momentum": {
@@ -526,6 +539,7 @@
         },
         "tranco_rank": 70427,
         "pricing": "Quote-only",
+        "pricing_plain": null,
         "free_tier": false
       },
       "momentum": {
