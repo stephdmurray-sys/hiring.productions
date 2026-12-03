@@ -49,14 +49,12 @@ export function atsCost(t: StackTool, s: StackState, paid: boolean): { cost: num
   const p = t.plan
   if (!p) return { cost: null, how: 'Quote only', onFree: false }
   if (!paid && p.freeTier) return { cost: 0, how: `Free plan: ${p.freeTier}`, onFree: true }
-  if (p.maxEmployees && s.employees > p.maxEmployees) return { cost: null, how: `Its published price covers up to ${p.maxEmployees} employees; above that it’s a quote`, onFree: false }
+  const listed =
+    p.per === 'user-month' ? `${fmt(p.amount, p.currency)} a user a month` : p.per === 'month' ? `${fmt(p.amount, p.currency)} a month` : `${fmt(p.amount, p.currency)} a year`
+  if (p.maxEmployees && s.employees > p.maxEmployees)
+    return { cost: null, how: `Its listed price, ${listed}, covers up to ${p.maxEmployees} employees. Above that, it’s a quote`, onFree: false }
   const year = p.per === 'user-month' ? p.amount * 12 * s.seats : p.per === 'month' ? p.amount * 12 : p.amount
-  const how =
-    p.per === 'user-month'
-      ? `${fmt(p.amount, p.currency)} a user a month, ${plural(s.seats, 'user')}`
-      : p.per === 'month'
-        ? `${fmt(p.amount, p.currency)} a month`
-        : `${fmt(p.amount, p.currency)} a year`
+  const how = p.per === 'user-month' ? `${listed}, ${plural(s.seats, 'user')}` : listed
   return { cost: year, how: p.note ? `${how}, ${p.note}` : how, onFree: false }
 }
 

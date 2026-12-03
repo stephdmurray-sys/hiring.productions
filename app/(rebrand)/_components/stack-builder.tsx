@@ -76,6 +76,7 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
   const freeVersion = () => {
     const picks: Record<string, string[]> = {}
     const swaps: string[] = []
+    const swapIns: string[] = []
     for (const slot of lane.slots) {
       const ids = s.picks[slot.id] ?? []
       const out: string[] = []
@@ -89,15 +90,17 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
         if (alt && alt !== id) {
           if (!out.includes(alt)) out.push(alt)
           swaps.push(`${lane.tools[alt].name} for ${t.name}`)
+          if (!swapIns.includes(lane.tools[alt].name)) swapIns.push(lane.tools[alt].name)
         } else if (!out.includes(id)) out.push(id)
       }
       if (out.length) picks[slot.id] = out
     }
-    return { next: { ...s, picks, paid: [] as string[] }, swaps }
+    return { next: { ...s, picks, paid: [] as string[] }, swaps, swapIns }
   }
   const freeNow = freeVersion()
   const canFree = usd > 0 || freeNow.swaps.length > 0
-  const freeTotal = stackTotals(stackLines(lane, freeNow.next)).usd
+  const freeAfter = stackTotals(stackLines(lane, freeNow.next))
+  const freeTotal = freeAfter.usd
   const reminders = today ? cancelReminders(L, today) : null
   const downloadReminders = () => {
     if (!reminders) return
@@ -324,15 +327,42 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
         <div className="sb-total">
           <span>
             {side === 'seekers' ? `${plural(s.months, 'month')} of searching` : 'A year'}
-            {unpriced.length > 0 && !noPrices ? ', priced tools only' : ''}
+            {unpriced.length > 0 && !noPrices ? `, without ${unpriced.length === 1 ? unpriced[0].tool.name : plural(unpriced.length, 'tool')}` : ''}
           </span>
-          <b key={total} className={`sb-pop${noPrices ? ' sb-words' : ''}`}>
-            {total}
-          </b>
+          <span className="sb-sum">
+            <b key={total} className={`sb-pop${noPrices ? ' sb-words' : ''}`}>
+              {total}
+            </b>
+            {unpriced.length > 0 && !noPrices && (
+              <span className="sb-plusq">
+                {unpriced.every((l) => l.how !== 'No price on file')
+                  ? `+ ${unpriced.length === 1 ? 'a quote' : `${unpriced.length} quotes`}`
+                  : `+ ${plural(unpriced.length, 'tool')} with no price`}
+              </span>
+            )}
+          </span>
           {eur > 0 && <span className="sb-eur">plus {fmt(eur, 'EUR')} billed in euros</span>}
-          {unpriced.length > 0 && !noPrices && <span className="sb-plus">{`plus ${plural(unpriced.length, 'tool')} not in this total`}</span>}
           {side === 'hiring' && usd > 0 && <span className="sb-sub">{`About ${fmt(Math.round(usd / 12))} a month`}</span>}
         </div>
+        {unpriced.length > 0 && (
+          <div className="sb-out">
+            <p className="sb-out-k">{noPrices ? 'Why there’s no number' : 'Not in this total'}</p>
+            <ul>
+              {unpriced.map((l) => (
+                <li key={l.tool.id}>
+                  <b>{l.tool.name}</b>
+                  {keepLast(
+                    l.how === 'No price on file'
+                      ? 'No published price on file.'
+                      : l.how === 'Quote only'
+                        ? 'It doesn’t publish a price. You ask for a quote.'
+                        : `${l.how}.`,
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {side === 'seekers' && forget > usd && (
           <p className="sb-forget">
             <b>{fmt(forget)}</b> in the first year if you forget to cancel
@@ -345,16 +375,14 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
             <a href="/hiring-costs">Work out yours</a>
           </p>
         )}
+        {canFree && unpriced.length > 0 && freeNow.swapIns.length > 0 && freeAfter.unpriced.length === 0 && freeTotal <= usd && (
+          <p className="sb-save">
+            {`${noPrices ? 'Want a number now?' : 'Want the full number?'} Swap in ${freeNow.swapIns.map((n) => { const lim = Object.values(lane.tools).find((t) => t.name === n)?.plan?.freeTier; return lim ? `${n}’s free plan (${lim})` : `${n}’s free plan` }).join(' and ')}, and this stack comes to ${fmt(freeTotal)} ${side === 'seekers' ? `for ${plural(s.months, 'month')}` : 'a year'}.`}
+          </p>
+        )}
         {canFree && usd > freeTotal && (
           <p className="sb-save">
             {`Same parts on free versions: ${fmt(freeTotal)}. That’s ${fmt(round2(usd - freeTotal))} you keep.`}
-          </p>
-        )}
-        {unpriced.length > 0 && (
-          <p className="sb-unpriced">
-            {unpriced.every((l) => l.how === 'No price on file')
-              ? `${noPrices ? 'Why there’s no total' : 'Not in the total'}: ${unpriced.map((l) => l.tool.name).join(', ')}. ${unpriced.length === 1 ? 'It has' : 'They have'} no published price on file.`
-              : `${noPrices ? 'Why there’s no total' : 'Not in the total'}: ${unpriced.map((l) => `${l.tool.name} (${l.how.charAt(0).toLowerCase()}${l.how.slice(1)})`).join(', ')}.`}
           </p>
         )}
         {canFree && (
