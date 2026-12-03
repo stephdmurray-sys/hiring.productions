@@ -323,7 +323,7 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Se
 
       <section className="wrap sec no-print" id="tools">
         <h2>Tools that keep every interview on the scorecard</h2>
-        <p className="lead">Two are built into an applicant tracking system, and two take notes and fill in the scorecard in the one you&nbsp;have.</p>
+        <p className="lead">Both take notes during the interview and fill in the scorecard in the applicant tracking system you already&nbsp;have.</p>
         <KnowList tools={INTERVIEW_CONSISTENCY} side="hiring" />
       </section>
 
