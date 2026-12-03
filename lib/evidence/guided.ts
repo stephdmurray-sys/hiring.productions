@@ -280,7 +280,7 @@ export const REPVERA_ANSWER: Record<
       text: 'I’ll set it up with you and show you what a profile looks like for a role like yours. It starts with one conversation with me, and it is free to try.',
       button: 'Talk to Stephanie about one role',
       url: 'https://calendly.com/stephaniewithrepvera/30min',
-      under: 'No slides. You talk to the person who built it, after twenty years in recruiting.',
+      under: 'No slides. You talk to the person who built it, after nearly 20 years in recruiting.',
       event: 'repvera_call_click',
     },
     second: { text: 'See a real RepVera profile first', url: 'https://www.repvera.com/u/stephaniemurray' },

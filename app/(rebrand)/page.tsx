@@ -256,7 +256,7 @@ export default function Home() {
           <div>
             <h2>Who makes this</h2>
             <p>
-              I&rsquo;m Stephanie Murray. I&rsquo;ve spent twenty years in talent acquisition, most of it on the hiring side, picking and using
+              I&rsquo;m Stephanie Murray. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side, picking and using
               tools like the ones on this&nbsp;site.
             </p>
             <p className="who-later">I also built RepVera. It&rsquo;s listed here, and it&rsquo;s the only tool I don&rsquo;t&nbsp;score.</p>

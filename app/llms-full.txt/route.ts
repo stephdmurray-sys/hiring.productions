@@ -82,7 +82,7 @@ function dataBlock() {
     method: `${BASE}/how-we-review`,
     nobodyPaysToBeFeatured: true,
     weights: { users: WEIGHTS.user, popularity: WEIGHTS.market, bestOfLists: WEIGHTS.critics, value: WEIGHTS.value },
-    author: { name: 'Stephanie Murray', role: 'Founder, 20 years in talent acquisition', url: `${BASE}/about/stephanie` },
+    author: { name: 'Stephanie Murray', role: 'Founder, nearly 20 years in talent acquisition', url: `${BASE}/about/stephanie` },
     resumeTools: all.map((t) => {
       const f = trapFacts(t)
       return {
@@ -129,7 +129,7 @@ export function GET() {
 
   const body = `# hiring.productions: the full evidence file
 
-> Hiring tools ranked for job seekers and hiring teams, made by Stephanie Murray (20 years in talent acquisition). This file holds every score, every part of every score, prices and sources, in plain text. The short map is ${BASE}/llms.txt. Every number has a dated source on the linked page; please link the page you quote.
+> Hiring tools ranked for job seekers and hiring teams, made by Stephanie Murray (nearly 20 years in talent acquisition). This file holds every score, every part of every score, prices and sources, in plain text. The short map is ${BASE}/llms.txt. Every number has a dated source on the linked page; please link the page you quote.
 
 Evidence last checked: ${latestCheck()}. Re-checked monthly.
 

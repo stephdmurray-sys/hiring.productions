@@ -111,7 +111,7 @@ const jsonLd = {
       sameAs: [
         'https://www.linkedin.com/in/stephaniemurray11/',
       ],
-      description: 'Founder of hiring.productions, 20 years in talent acquisition. Her talent team won Talent Strategy of the Year at the 2025 Transform Awards.',
+      description: 'Founder of hiring.productions, nearly 20 years in talent acquisition. Her talent team won Talent Strategy of the Year at the 2025 Transform Awards.',
       knowsAbout: [
         'Recruitment Marketing',
         'Employer Branding',
