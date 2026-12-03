@@ -1,3 +1,4 @@
+import { keepLast } from '@/lib/site-line'
 import type { Metadata } from 'next'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
@@ -71,7 +72,7 @@ export default function OnTheRisePage() {
       <section className="wrap sec-tight" id="alerts">
         <Capture
           source="on_the_rise"
-          promise="Tell me when one of these gets rated, or a new tool starts showing up on best-of lists."
+          promise={keepLast("Tell me when one of these gets rated, or a new tool starts showing up on best-of lists.")}
           cta="Tell me when one breaks out"
           done="You're on the list. One short note when it happens."
         />

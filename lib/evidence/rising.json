@@ -73,12 +73,21 @@
       "evidence": [],
       "citableReviews": null,
       "watchingSince": "2026-11",
-      "verified": false,
+      "verified": true,
       "trigger": [
         "editor-added"
       ],
       "checkDue": "2026-12",
-      "board": null
+      "board": null,
+      "missing": "A person’s read of its G2 page for the rating and review count (G2’s terms bar automated reads), then a recruiter walkthrough.",
+      "scoring": {
+        "readOn": "2026-12-02",
+        "chromeWebStore": "5.0 from 22 ratings, 10,000 users (the notetaker’s own extension)",
+        "trancoRank": 123326,
+        "trancoDate": "2026-12-02",
+        "pricing": "Free plan to start; paid plans per user (metaview.ai/pricing)",
+        "g2": "https://www.g2.com/products/metaview/reviews"
+      }
     },
     {
       "trigger": [
@@ -160,6 +169,82 @@
       "citableReviews": null,
       "watchingSince": "2026-11",
       "verified": false
+    },
+    {
+      "id": "brighthire",
+      "name": "BrightHire",
+      "domain": "brighthire.com",
+      "side": "hiring",
+      "category": "Interview notes",
+      "what": "AI interview notes you can move into your scorecard in one click.",
+      "evidence": [],
+      "citableReviews": null,
+      "watchingSince": "2026-12",
+      "verified": true,
+      "trigger": [
+        "editor-added"
+      ],
+      "checkDue": "2026-12",
+      "board": null,
+      "missing": "A person’s read of its G2 page for the rating and review count (G2’s terms bar automated reads), then a recruiter walkthrough.",
+      "scoring": {
+        "readOn": "2026-12-02",
+        "chromeWebStore": "4.5 from 8 ratings, 100,000 users",
+        "trancoRank": 1133667,
+        "trancoDate": "2026-12-02",
+        "pricing": "Demo only; interview intelligence priced by company size (brighthire.com/pricing)",
+        "g2": "https://www.g2.com/products/brighthire/reviews"
+      }
+    },
+    {
+      "id": "hirefoundry",
+      "name": "HireFoundry",
+      "domain": "hirefoundry.ai",
+      "side": "hiring",
+      "category": "Interview notes",
+      "what": "Suggests follow-up questions during the interview and sorts what the candidate said by skill.",
+      "evidence": [],
+      "citableReviews": null,
+      "watchingSince": "2026-12",
+      "verified": true,
+      "trigger": [
+        "founder-nomination"
+      ],
+      "checkDue": "2026-12",
+      "board": null,
+      "missing": "A G2 listing with reviews (none found yet), then a person’s read of it, then a recruiter walkthrough.",
+      "scoring": {
+        "readOn": "2026-12-02",
+        "chromeWebStore": "No listing found",
+        "trancoRank": "Not in the top million (2026-12-02)",
+        "pricing": "30-day trial, then $99 a month on Starter or $999 on Premium, yearly contracts billed up front (hirefoundry.ai/pricing)"
+      }
+    },
+    {
+      "id": "screenloop",
+      "name": "Screenloop",
+      "domain": "screenloop.com",
+      "side": "hiring",
+      "category": "Interview notes",
+      "what": "An applicant tracking system with interview intelligence built in, for in-house recruiting teams.",
+      "evidence": [],
+      "citableReviews": null,
+      "watchingSince": "2026-12",
+      "verified": true,
+      "trigger": [
+        "editor-added"
+      ],
+      "checkDue": "2026-12",
+      "board": null,
+      "missing": "A person’s read of its G2 page for the rating and review count (G2’s terms bar automated reads), then a recruiter walkthrough.",
+      "scoring": {
+        "readOn": "2026-12-02",
+        "chromeWebStore": "No ratings yet, 292 users",
+        "trancoRank": 1092430,
+        "trancoDate": "2026-12-02",
+        "pricing": "Demo only (screenloop.com)",
+        "g2": "https://www.g2.com/products/screenloop/reviews"
+      }
     }
   ],
   "graduated": [
