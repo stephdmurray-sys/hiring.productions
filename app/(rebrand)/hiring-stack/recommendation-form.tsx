@@ -107,7 +107,7 @@ export function RecommendationForm() {
           </li>
           <li>
             <b>From a practitioner.</b>
-            Stephanie Murray: 20 years in talent. Her team won Talent Strategy of the Year at the 2025 Transform Awards.{' '}
+            Stephanie Murray: nearly 20 years in talent. Her team won Talent Strategy of the Year at the 2025 Transform Awards.{' '}
             <a href="/about/stephanie">About Stephanie</a>
           </li>
         </ul>

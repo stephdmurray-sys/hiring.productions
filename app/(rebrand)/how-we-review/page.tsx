@@ -39,7 +39,7 @@ function researchSections() {
 
       <section id="judgment">
         <h2>Where Stephanie&rsquo;s judgment comes in</h2>
-        <p class="lead">Stephanie has twenty years in talent acquisition. Her opinion is always labeled and never changes a score.</p>
+        <p class="lead">Stephanie has nearly 20 years in talent acquisition. Her opinion is always labeled and never changes a score.</p>
         <style>.hwr-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:32px;}.hwr-rules h3{font-size:22px;font-weight:800;padding-bottom:10px;border-bottom:2px solid #1A1A22;margin:0;}.hwr-rules ul{margin:0 !important;padding:0 !important;}.hwr-rules li{margin:0 !important;padding:14px 0 !important;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.5;list-style:none;}@media(max-width:760px){.hwr-rules{grid-template-columns:1fr;}}</style>
         <div class="hwr-rules">
           <div><h3>What she does</h3><ul>${li(framework.judgment.does)}</ul></div>

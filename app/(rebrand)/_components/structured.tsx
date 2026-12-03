@@ -14,7 +14,7 @@ import { seekerBoard, hiringBoard } from './data'
 
 export const SITE = 'https://hiring.productions'
 const ORG = { '@id': `${SITE}/#organization` }
-/** Stephanie Murray, defined once in the site-wide graph (app/layout.tsx): founder, 20 years in talent acquisition. */
+/** Stephanie Murray, defined once in the site-wide graph (app/layout.tsx): founder, nearly 20 years in talent acquisition. */
 export const PERSON = { '@id': `${SITE}/#person` }
 
 const usd = (n: number) => (Number.isInteger(n) ? `$${n.toLocaleString('en-US')}` : `$${n.toFixed(2)}`)

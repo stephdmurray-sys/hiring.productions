@@ -185,7 +185,7 @@ export function OnTheRise({
               <b>
                 <a href="/about/stephanie">Stephanie Murray</a>
               </b>
-              Talent Advisor, 20 years experience
+              Talent Advisor, nearly 20 years experience
             </span>
           </div>
           {picks.map((p) => (
