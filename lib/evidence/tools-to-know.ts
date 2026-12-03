@@ -208,26 +208,8 @@ const SOURCING: KnowTool[] = [
 ]
 
 /** Interview consistency, for "every interviewer asks something different" and the scorecard page. */
+// Stephanie, Dec 3, 2026: no applicant tracking systems here. Nobody switches systems to fix inconsistent interviews.
 export const INTERVIEW_CONSISTENCY: KnowTool[] = [
-  {
-    go: 'ashby',
-    name: 'Ashby',
-    domain: 'ashbyhq.com',
-    tag: 'Built into the applicant tracking system',
-    line: 'Interview plans for each stage, with set instructions for interviewers and the same feedback form for every candidate.',
-    free: 'Its AI notetaker comes with 500 interviews to try at no extra cost.',
-    paid: '$400 a month for up to 100 employees, 10% off with an annual plan.',
-    src: { label: 'Ashby pricing', url: 'https://www.ashbyhq.com/pricing', date: READ },
-  },
-  {
-    go: 'greenhouse',
-    name: 'Greenhouse',
-    domain: 'greenhouse.com',
-    tag: 'Built into the applicant tracking system',
-    line: 'Structured interview kits and scorecards, plus an AI notetaker, in its Core plan.',
-    paid: 'Quote only.',
-    src: { label: 'Greenhouse pricing', url: 'https://www.greenhouse.com/pricing', date: READ },
-  },
   {
     go: 'metaview',
     name: 'Metaview',
@@ -445,9 +427,9 @@ export const TOOLS_TO_KNOW: Record<string, KnowSet> = {
   },
   'interviews-inconsistent': {
     k: 'Tools to know',
-    note: 'Too few public reviews to score these yet. Two are built into an applicant tracking system, and two take notes in the one you have.',
+    note: 'Too few public reviews to score these yet. Both take interview notes and fill in the scorecard in the applicant tracking system you already have.',
     tools: INTERVIEW_CONSISTENCY,
-    // Stephanie, Dec 2, 2026: HireFoundry as an option here too. Its own section, so the four above stay an even grid.
+    // Stephanie, Dec 2, 2026: HireFoundry as an option here too. Its own section, since it helps during the interview and the two above take notes.
     more: {
       k: 'Help during the interview itself',
       note: 'It suggests follow-up questions while the interview runs and sorts the answers by skill, which helps when the interviewer isn’t an expert in the role. Too few public reviews to score it yet.',
