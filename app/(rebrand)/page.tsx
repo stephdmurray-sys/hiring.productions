@@ -1,47 +1,17 @@
 import type { Metadata } from 'next'
-import { PICKER_INTRO } from '@/lib/evidence/kit'
-import { keepLast } from '@/lib/site-line'
-import { GuidedFirst, guidedCss } from '@/app/(rebrand)/_components/guided'
-import Image from 'next/image'
-import { wholeList } from '@/lib/evidence/guided'
-import { Dots, Squiggle, Swash, Zigzag, retroCss } from '@/app/(rebrand)/_components/retro'
 import { JsonLd, graph, resumeRankingLd, atsRankingLd } from '@/app/(rebrand)/_components/structured'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { EvidenceSignup } from '@/app/(rebrand)/_components/evidence-signup'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
 import { Scoreboard, boardCss } from '@/app/(rebrand)/_components/scoreboard'
-import { recCss } from '@/app/(rebrand)/_components/recommender'
-import { problemsFor } from '@/lib/evidence/recommend'
-import { CostCalculator } from '@/app/(rebrand)/_components/cost-calculator'
-import { VideoEmbed } from '@/app/(rebrand)/_components/video-embed'
-import { calcCss, videoCardCss } from '@/app/(rebrand)/_components/widgets-css'
-import { WhoToFollow, followCss } from '@/app/(rebrand)/_components/follow'
-import { atsAsOf, atsGrowth, atsHref, atsTools, calcTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
-import {
-  listReason,
-  STATUS_LABEL,
-  VIDEO_KIND_LABEL,
-  benchmarks,
-  formatCount,
-  formatMonth,
-  guide,
-  latestCheck,
-  resumeTools,
-  rising,
-  risingPick,
-  hiringPick,
-  videos,
-  atsLeaders,
-  atsScores,
-} from '@/lib/evidence'
+import { retroCss } from '@/app/(rebrand)/_components/retro'
+import { atsAsOf, atsTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
+import { listReason, STATUS_LABEL, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
 import { homeCss } from './home-css'
-import { FaceLoop } from '@/app/(rebrand)/_components/face-loop'
-import { pickFaceCss } from '@/app/(rebrand)/_components/pick-face-css'
-import { FreeToolsMirror, freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
+import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
-import { STUCK } from '@/lib/home-top'
-import { freeToolCount } from '@/lib/free-tools'
+import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -54,21 +24,11 @@ export const metadata: Metadata = {
     'hiring.productions ranks hiring tools for job seekers and hiring teams: resume builders, ATS checkers and applicant tracking systems. Every score is dated and nobody pays to be featured.',
 }
 
-const SEEKER_LOGOS = ['teal', 'kickresume', 'flowcv', 'jobscan', 'rezi', 'resume-worded', 'enhancv', 'novoresume']
-const HIRING_LOGOS = ['Manatal', 'Pinpoint', 'Ashby', 'Greenhouse', 'Teamtailor', 'Workable', 'BambooHR', 'Breezy HR']
-
 export default function Home() {
   const { all } = resumeTools()
   const byId = Object.fromEntries(all.map((t) => [t.id, t]))
-  const atsByName = Object.fromEntries(atsTools.map((t) => [t.name, t]))
   const checked = latestCheck()
-
-  const top = byId[guide.picks[0].tool]
-  const pick = byId[risingPick.tool]
   const resumeIo = byId['resume-io']
-  const smallPick = atsByName[atsLeaders().small]
-  const fastest = [...atsTools].sort((a, b) => (atsGrowth(b) ?? -1) - (atsGrowth(a) ?? -1))[0]
-
 
   const SEG_LABEL: Record<string, string> = { small: 'Small teams pick', growing: 'Growing teams pick', scaling: 'Scaling teams pick' }
   const ATS_TAGS: Record<string, string> = Object.fromEntries(Object.entries(atsLeaders()).map(([seg, name]) => [name, SEG_LABEL[seg]]))
@@ -82,38 +42,15 @@ export default function Home() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + calcCss + videoCardCss + followCss + homeCss + recCss + retroCss + guidedCss + freeToolsCss + pickFaceCss + homeTopCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss }} />
       <JsonLd data={graph(resumeRankingLd(), atsRankingLd())} />
       <SiteNav />
 
-      {/* Stephanie picked option A, "Clapperboards" (Nov 16, 2026). */}
+      {/* Stephanie picked option A, "Clapperboards" (Nov 16, 2026). Dec 4, 2026: the page was cut from ten
+          sections to six (she found it too long). Gone: Now playing, What should I use? (the clapperboard
+          buttons open the same picker), the free tools band (Where are you stuck? now holds the questions
+          each side searches for most, with one button to all of them) and The guides (they're in the nav). */}
       <HomeTop />
-
-      <section className="wrap sec" id="what-to-use">
-        <h2>What should I use?</h2>
-        <p className="lead">{keepLast(PICKER_INTRO)}</p>
-        <div className="g-start">
-          <GuidedFirst side="seekers" />
-          <GuidedFirst side="hiring" />
-        </div>
-      </section>
-
-      {/* Free tools: their own band, split in the two side colors, mirrored row by row (Nov 15, 2026). */}
-      <section className="ftb" id="free-tools" aria-labelledby="free-tools-h">
-        <div className="wrap ftb-in">
-          <Dots className="ftb-dots" />
-          <Zigzag className="ftb-zig" />
-          <p className="ftb-sticker">Free, no sign-up</p>
-          <h2 id="free-tools-h">Free tools for both sides of the&nbsp;table</h2>
-          <p className="lead ftb-lead">Every one is free, with no sign-up. Pick your side.</p>
-          <FreeToolsMirror rows={4} skip={[...STUCK.seekers, ...STUCK.hiring].map((c) => c.id)} />
-          <p className="ftb-cta">
-            <a className="btn" href="/tools">
-              {`See all ${freeToolCount()} free tools`} <span className="arr">&rarr;</span>
-            </a>
-          </p>
-        </div>
-      </section>
 
       <section className="wrap sec" id="scoreboard">
         <div className="sec-head">
@@ -191,68 +128,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec" id="guides">
-        <h2>The guides</h2>
-        <div className="guides">
-          <a className="guide" href="/guides/best-resume-tools">
-            <span className="guide-side">
-              <span>
-                <span className="pill pill-sm pill-seekers">Job seekers</span>
-                <span className="mono">{`Checked ${shortDate(checked)}`}</span>
-              </span>
-            </span>
-            <span>
-              <b>The best resume tools of 2026</b>
-              <span className="guide-d">{all.length} builders and checkers, {benchmarks.length} rival lists, {videos.length} labeled demo videos, and what your search will cost.</span>
-            </span>
-            <span className="lg-stack">
-              {all.slice(0, 5).map((t) => (
-                <Logo key={t.id} domain={t.domain} name={t.name} size={34} round />
-              ))}
-            </span>
-          </a>
-          <a className="guide" href="/guides/best-ats-for-small-teams">
-            <span className="guide-side">
-              <span>
-                <span className="pill pill-sm pill-hiring">Hiring teams</span>
-                <span className="mono">{`Data as of ${shortDate(atsAsOf)} · next check ${formatMonth(guide.nextCheck)}`}</span>
-              </span>
-            </span>
-            <span>
-              <b>The {atsTools.length} best applicant tracking systems, by team size</b>
-              <span className="guide-d">Small, growing and scaling teams each get their own rankings and their own pick.</span>
-            </span>
-            <span className="lg-stack">
-              {atsTools.slice(0, 5).map((t) => (
-                <Logo key={t.name} domain={t.domain} name={t.name} size={34} round />
-              ))}
-            </span>
-          </a>
-          <a className="guide" href="/guides/best-recruiter-training">
-            <span className="guide-side">
-              <span>
-                <span className="pill pill-sm pill-hiring">Hiring teams</span>
-                <span className="mono">{'Updated 23 Aug 2026'}</span>
-              </span>
-            </span>
-            <span>
-              <b>Recruiter training and certifications</b>
-              <span className="guide-d">19 programs, from sourcing and closing craft to SHRM and HRCI exam prep.</span>
-            </span>
-            <span className="lg-stack">
-              <Logo domain="shrm.org" name="SHRM" size={34} round />
-              <Logo domain="hrci.org" name="HRCI" size={34} round />
-              <Logo domain="aihr.com" name="AIHR" size={34} round />
-            </span>
-          </a>
-        </div>
-      </section>
-
       <section className="wrap sec" id="who-makes-this">
-        <div className="who">
-          <span className="who-loop">
-            <FaceLoop size={150} />
-          </span>
+        <div className="who who-follow">
           <div>
             <h2>Who makes this</h2>
             <p>
@@ -264,6 +141,7 @@ export default function Home() {
               More about Stephanie <span className="arr">&rarr;</span>
             </a>
           </div>
+          <FollowStephanie />
         </div>
       </section>
 

@@ -7,6 +7,8 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { framework } from '@/lib/evidence'
 import { repveraLink } from '@/lib/repvera'
+import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
+import { liveChannels } from '@/lib/follow-stephanie'
 
 /**
  * /about/stephanie: the founder page, in the review site's design.
@@ -33,7 +35,6 @@ import { repveraLink } from '@/lib/repvera'
  */
 
 const CANONICAL = `${SITE}/about/stephanie`
-const LINKEDIN = 'https://www.linkedin.com/in/stephaniemurray11/'
 const TRANSFORM = {
   name: 'Transform Awards Winner Spotlight, May 19, 2025',
   url: 'https://www.transform.us/articles/brightside-health-transform-award-talent-strategy/',
@@ -119,6 +120,10 @@ const css = `
   .ab-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:36px;}
   .ab-rules h3{font-size:22px;font-weight:800;padding-bottom:10px;border-bottom:2px solid var(--ink);}
   .ab-rules li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:18px;line-height:1.5;color:var(--ink-2);list-style:none;}
+  /* Follow Stephanie: the title on the left, her phones on the right, so the row has no dead space. */
+  .ab-follow .fs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,80px);}
+  .ab-follow .fs-phones{margin-top:0;}
+  @media(max-width:900px){.ab-follow .fs{grid-template-columns:1fr;gap:0;}.ab-follow .fs-phones{margin-top:28px;}}
   .ab-close{text-align:left;padding-bottom:clamp(64px,7vw,96px);}
   .ab-close .btn{margin-top:28px;}
   @media(max-width:760px){
@@ -147,13 +152,13 @@ export default function AboutStephaniePage() {
       description:
         'Founder of hiring.productions, nearly 20 years in hiring. At Brightside Health she built the clinical recruiting function as the company grew to more than 1,500 clinicians in all 50 states, and her team won Talent Strategy of the Year at the 2025 Transform Awards.',
       award: '2025 Transform Awards, Team Magnet: Talent Strategy of the Year (with her team)',
-      sameAs: [LINKEDIN],
+      sameAs: liveChannels().map((c) => c.url!),
     },
   })
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + css + followStephanieCss }} />
       <JsonLd data={ld} />
       <SiteNav />
 
@@ -178,9 +183,14 @@ export default function AboutStephaniePage() {
               </p>
               <p className="ab-disc">{keepLast('She also built RepVera. It’s listed here in its own category, and she doesn’t score or rank it.')}</p>
               <p className="dateline">
-                <a href={LINKEDIN} rel="noopener" target="_blank">
-                  LinkedIn
-                </a>
+                {liveChannels().map((c, i) => (
+                  <span key={c.id}>
+                    {i > 0 && ' · '}
+                    <a href={c.url!} rel="me noopener" target="_blank">
+                      {c.name}
+                    </a>
+                  </span>
+                ))}
               </p>
             </div>
           </div>
@@ -296,6 +306,10 @@ export default function AboutStephaniePage() {
           in its own category, verified professional reputation, and she doesn&rsquo;t score or rank&nbsp;it.{' '}
           <a href="/how-we-review#judgment">How the line is drawn</a>
         </p>
+      </section>
+
+      <section className="wrap sec ab-follow" id="follow">
+        <FollowStephanie heading="h2" />
       </section>
 
       <section className="wrap sec ab-close" id="start">

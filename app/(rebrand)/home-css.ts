@@ -124,6 +124,10 @@ export const homeCss = `
   .who p.who-later{margin-top:clamp(40px,5vw,56px);}
   .who .tl{display:inline-block;margin-top:22px;font-size:17px;}
   @media(max-width:640px){.who{grid-template-columns:1fr;gap:18px;}}
+  /* Who makes this with her channels as phones beside her words (Dec 4, 2026). */
+  .who.who-follow{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;max-width:none;gap:clamp(40px,6vw,96px);}
+  .who-follow .fs{padding-top:24px;}
+  @media(max-width:900px){.who.who-follow{grid-template-columns:1fr;gap:56px;}}
 
   /* Signup */
   .signup-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;border-top:1px solid var(--ink);padding-top:40px;}
