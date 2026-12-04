@@ -1,12 +1,12 @@
 /**
  * Stephanie's own channels, for the "Follow Stephanie" phones (Dec 4, 2026).
  *
- * A channel shows only when it has a url, so TikTok stays hidden until its handle is filled in.
+ * A channel shows only when it has a url.
  * To swap a face for a still from one of her videos: save a portrait (9:16) screenshot in
  * public/follow/, then set `still` to { src: '/follow/<file>', kind: 'video' }.
  *
- * Sources: LinkedIn confirmed by Stephanie (Dec 2026). Instagram @repvera_founder is the
- * account her daily Instagram content feed runs on. TikTok: waiting on the handle from her.
+ * Sources: Stephanie, Dec 2026: LinkedIn stephaniemurray11, and @hey_stephaniemurray on both
+ * Instagram and TikTok.
  */
 export type Channel = {
   id: 'linkedin' | 'instagram' | 'tiktok'
@@ -30,16 +30,16 @@ export const CHANNELS: Channel[] = [
   {
     id: 'instagram',
     name: 'Instagram',
-    handle: '@repvera_founder',
-    url: 'https://www.instagram.com/repvera_founder/',
+    handle: '@hey_stephaniemurray',
+    url: 'https://www.instagram.com/hey_stephaniemurray/',
     tone: 'lavender',
     still: { src: '/people/stephanie-love.webp', kind: 'face' },
   },
   {
     id: 'tiktok',
     name: 'TikTok',
-    handle: null,
-    url: null,
+    handle: '@hey_stephaniemurray',
+    url: 'https://www.tiktok.com/@hey_stephaniemurray',
     tone: 'indigo',
     still: { src: '/people/stephanie-worth.webp', kind: 'face' },
   },

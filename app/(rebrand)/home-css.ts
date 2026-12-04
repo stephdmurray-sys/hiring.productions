@@ -89,9 +89,11 @@ export const homeCss = `
   .band p{color:#D6CEFF;font-size:18px;line-height:1.6;margin-top:6px;max-width:520px;}
   .band .tl{color:#fff;display:inline-block;margin-top:22px;}
   .band :focus-visible{outline-color:#fff;}
-  .pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
-  .pub{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.06);font-size:13px;line-height:1.3;}
-  .pub b{display:block;font-size:14px;font-weight:800;color:#fff;}
+  /* Big logos (Stephanie, Dec 4, 2026), two across so the six lists sit in three even rows. */
+  .pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .pub{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,0.06);font-size:16px;line-height:1.35;}
+  .pub b{display:block;font-size:20px;font-weight:800;letter-spacing:-0.01em;color:#fff;margin-bottom:2px;}
+  @media(max-width:640px){.pubs{gap:10px;}.pub{gap:12px;padding:14px;border-radius:12px;font-size:14px;}.pub b{font-size:16px;}.pub .lg{width:44px!important;height:44px!important;}}
   .pub span{color:#B9ABF5;}
   .pub.counts{background:rgba(94,230,168,0.12);box-shadow:inset 0 0 0 1px rgba(94,230,168,0.55);}
   .pub.counts span{color:var(--ok-bright);font-weight:700;}

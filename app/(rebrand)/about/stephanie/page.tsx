@@ -121,8 +121,9 @@ const css = `
   .ab-rules h3{font-size:22px;font-weight:800;padding-bottom:10px;border-bottom:2px solid var(--ink);}
   .ab-rules li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:18px;line-height:1.5;color:var(--ink-2);list-style:none;}
   /* Follow Stephanie: the title on the left, her phones on the right, so the row has no dead space. */
-  .ab-follow .fs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,80px);}
-  .ab-follow .fs-phones{margin-top:0;}
+  .ab-follow .fs{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px);}
+  .ab-follow .fs-k{white-space:nowrap;}
+  .ab-follow .fs-phones{margin-top:0;justify-content:end;}
   @media(max-width:900px){.ab-follow .fs{grid-template-columns:1fr;gap:0;}.ab-follow .fs-phones{margin-top:28px;}}
   .ab-close{text-align:left;padding-bottom:clamp(64px,7vw,96px);}
   .ab-close .btn{margin-top:28px;}

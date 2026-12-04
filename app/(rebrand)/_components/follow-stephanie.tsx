@@ -75,7 +75,7 @@ export const followStephanieCss = `
   .fs-phones{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,190px));gap:clamp(14px,2vw,26px);}
   .fs-phones[data-n="2"]{--n:2;}
   .fs-phones[data-n="1"]{--n:1;}
-  .fs-phone{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-decoration:none;}
+  .fs-phone{container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-decoration:none;}
   .fs-screen{--tone:var(--indigo);position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;background:var(--tone);border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);transition:transform .2s cubic-bezier(.3,1.5,.6,1),box-shadow .2s ease;}
   .fs-coral .fs-screen{--tone:var(--coral);}
   .fs-lavender .fs-screen{--tone:var(--lavender);}
@@ -95,7 +95,9 @@ export const followStephanieCss = `
   .fs-play::after{content:"";position:absolute;left:16px;top:11px;border-left:14px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent;}
   .fs-phone:hover .fs-play,.fs-phone:focus-visible .fs-play{transform:rotate(360deg) scale(1.12);}
   .fs-name{margin-top:22px;font-size:18px;font-weight:900;letter-spacing:-0.01em;}
-  .fs-handle{font-size:14px;font-weight:700;color:var(--ink-3);overflow-wrap:anywhere;text-align:center;}
+  .fs-handle{font-size:14px;font-weight:700;color:var(--ink-3);white-space:nowrap;text-align:center;}
+  /* A phone too narrow for the whole handle on one line shows just the app name. */
+  @container (max-width:158px){.fs-handle{display:none;}}
   .fs-phone:hover .fs-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;}
   @media(max-width:640px){
     .fs-phones{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px;}
@@ -105,7 +107,6 @@ export const followStephanieCss = `
     .fs-play{right:8px;bottom:8px;width:36px;height:36px;}
     .fs-play::after{left:13px;top:8px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px;}
     .fs-name{margin-top:16px;font-size:16px;}
-    .fs-handle{font-size:13px;}
   }
   @media(prefers-reduced-motion:reduce){.fs-screen,.fs-play{transition:none;}.fs-phone:hover .fs-play{transform:none;}}
 `

@@ -117,7 +117,7 @@ export default function Home() {
           <div className="pubs">
             {bandLists.map((l) => (
               <div key={l.id} className={`pub${l.status === 'counts' ? ' counts' : ''}`} data-tip={listReason(l.reason)} tabIndex={0}>
-                <Logo domain={PUBLISHER_DOMAINS[l.publication]} name={l.publication} size={36} round />
+                <Logo domain={PUBLISHER_DOMAINS[l.publication]} name={l.publication} size={64} round />
                 <span>
                   <b>{l.publication}</b>
                   <span>{l.status === 'counts' ? 'Counts' : STATUS_LABEL[l.status]}</span>
