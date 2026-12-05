@@ -275,16 +275,15 @@
       {
         "id": "cant-find-people",
         "label": "We need to find people who aren’t applying",
-        "kind": "watching",
+        "kind": "sourcing",
         "categories": [
           "AI sourcing"
         ],
-        "why": "This is sourcing: finding good people who haven’t applied. We don’t rate sourcing tools yet, so there’s no best match here.",
+        "why": "This is sourcing: finding good people who haven’t applied. Sourcing tools are rated on the same public data as every other tool here.",
         "guidance": {
           "text": "See the sourcing courses in the recruiter training guide",
           "href": "/guides/best-recruiter-training"
         },
-        "showFounderPick": true,
         "otherSide": {
           "line": "People who aren’t looking can tell a mass message from a real one. LinkedIn’s data shows messages sent one at a time get about 15% more responses than messages sent in bulk.",
           "source": "LinkedIn Talent Solutions, InMail response data",

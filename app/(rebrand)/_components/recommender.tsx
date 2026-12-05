@@ -1,7 +1,8 @@
 import { Logo } from './logo'
 import { PickMark } from './pick-face'
 import { pickFaceCss } from './pick-face-css'
-import { verdictFor } from '@/lib/picks'
+import { PICK_VERDICT, verdictFor } from '@/lib/picks'
+import { SourcingBoard, sourcingBoardCss } from './sourcing-board'
 import { risingPick } from '@/lib/evidence'
 import { keepLast } from '@/lib/site-line'
 import { PickerFeedback, TrackOnce } from './picker-track'
@@ -291,6 +292,13 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
               <Logo domain={r.pick.domain} name={r.pick.name} size={64} />
               <div>
                 <b>{r.pick.name}</b>
+                {/* Sourcing (Dec 5, 2026): her pick can also be the top-rated tool; her mark sits beside the score and never changes it. */}
+                {r.board && PICK_VERDICT[r.pick.id] && (
+                  <span className="rec-pickmark">
+                    <span className="kit-label kit-label-hiring">Stephanie&rsquo;s pick</span>
+                    <PickMark verdict={PICK_VERDICT[r.pick.id]} />
+                  </span>
+                )}
                 <span className="rec-score">
                   <span className="rec-bar" aria-hidden="true">
                     <i style={{ width: `${(r.pick.score / 5) * 100}%` }} />
@@ -380,6 +388,12 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
               </div>
             ))}
           </div>
+        </Kit>
+      )}
+
+      {r.board && (
+        <Kit k={`Every sourcing tool we rate, best first`} id="sourcing-board">
+          <SourcingBoard rows={r.board} />
         </Kit>
       )}
 
@@ -485,7 +499,7 @@ export function RecSituations({ exclude }: { exclude?: string }) {
 }
 
 /** The kit's parts, shared with the short list pages. */
-export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
+export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + sourcingBoardCss + `
   /* "Did this help?" under every answer (PickerFeedback): styled here so every page with an answer has it. */
   .rec-help{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);}
   .rec-help-q{font-size:20px;font-weight:900;color:var(--ink);}
@@ -510,6 +524,8 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
   .rec-hiring .kit-next{background:var(--coral-tint);}
   .kit-go .money{margin-top:8px;}
   .rec-pick > .tl{justify-self:start;font-weight:800;}
+  .rec-pickmark{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px;}
+  .rec-pickmark .kit-label{white-space:nowrap;}
   .kit-also{display:grid;gap:0;border-top:1px solid var(--rule);}
   .kit-also-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--rule);}
   .kit-also-row:last-child{border-bottom:0;padding-bottom:0;}

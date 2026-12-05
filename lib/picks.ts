@@ -9,7 +9,8 @@
  * Nov 16, 2026: "I love Huntr. It's my up and coming fav."). FlowCV is no
  * longer a pick. Tofu is Love it, shown as her fan favorite (Stephanie, Nov 29,
  * 2026: "make sure Tofu is my fan favorite choice"). Juicebox is a draft until
- * Stephanie confirms it.
+ * Stephanie confirms it. Pin is a Solid pick (Stephanie, Dec 5, 2026: "I also like pin for a
+ * sourcing tool").
  */
 export type Verdict = 'solid' | 'worth' | 'love'
 
@@ -22,6 +23,7 @@ export const VERDICTS: Record<Verdict, { label: string; face: string; alt: strin
 export const PICK_VERDICT: Record<string, Verdict> = {
   huntr: 'love',
   juicebox: 'solid',
+  pin: 'solid',
   tofu: 'love',
 }
 

@@ -14,6 +14,7 @@ import ats from '@/lib/scorecards/ats-small-teams.json'
 import data from './recommend.json'
 import { atsScores, cheapestCover, forgetCost, formatDate, hiringPick, latestCheck, resumeTools, rising, risingPick, type AtsTool, type ToolEvidence } from './index'
 import type { AlsoLabel } from './kit'
+import { sourcingAsOf, sourcingLeftOut, sourcingNotRated, sourcingRanked, type SourcingRow } from './sourcing'
 
 export const recFramework = data
 
@@ -107,6 +108,8 @@ export interface Recommendation {
   guidance: { text: string; href: string } | null
   /** How many tools were considered for this problem. */
   considered: number
+  /** Sourcing answers: every rated sourcing tool, best first, shown in full under the answer. */
+  board?: SourcingRow[]
   /** What the pick's cost covers: "for 3 months" or "a year". */
   costSpan: string
   checked: string
@@ -144,7 +147,8 @@ interface Judged<T> {
 interface Problem {
   id: string
   label: string
-  kind: 'tool' | 'watching' | 'no-tool'
+  /** sourcing: ranked from the sourcing board (sourcing.ts), with no limits to answer. */
+  kind: 'tool' | 'watching' | 'no-tool' | 'sourcing'
   why: string
   segments?: string[]
   needs?: string[]
@@ -501,9 +505,58 @@ function atsAlso(j: Judged<AtsTool>, label: AlsoLabel): Also {
   return { label, id: slugOf(j.name), name: j.name, domain: j.tool.domain, score: atsScores(j.tool).overall, line, href: `/reviews/ats/${slugOf(j.name)}`, linkText: `Is ${j.name} worth it?` }
 }
 
+// ---------------------------------------------------------------- sourcing
+
+function sourcingAlso(j: Judged<SourcingRow>, label: AlsoLabel): Also {
+  const t = j.tool
+  const line =
+    label === 'Best free option' && t.free
+      ? `Free: ${t.free}`
+      : label === 'Stephanie’s pick' && t.id === hiringPick.id
+        ? hiringPick.line
+        : label === 'Backup'
+          ? `The next-highest rated sourcing tool. ${t.line}`
+          : t.line
+  return { label, id: t.id, name: t.name, domain: t.domain, score: t.scores.overall, line, href: null, linkText: null }
+}
+
+/**
+ * The right people aren't applying (Dec 5, 2026): the best match is the top-rated sourcing tool, her
+ * pick is the labeled alternative, and the whole board sits under the answer. No limits are asked: no
+ * sourcing tool is ruled out by team size, and prices are shown in full on the board instead.
+ */
+function sourcingFor(r: Recommendation): Recommendation {
+  const ranked = sourcingRanked()
+  const judged: Judged<SourcingRow>[] = ranked.map((t) => ({ tool: t, name: t.name, fails: [], unknown: [], score: t.scores.overall, cost: null }))
+  const top = ranked[0]
+  const year = top.yearCost && top.yearHow ? { total: top.yearCost, how: top.yearHow, ifYouForget: null } : undefined
+  const cost: Cost | null = top.freePlan ? { total: 0, how: 'The free plan', ifYouForget: null, upgrade: year } : (year ?? null)
+  const first = `The top-rated of the ${ranked.length} sourcing tools we rate, at ${top.scores.overall.toFixed(2)} out of 5.`
+  r.checked = sourcingAsOf
+  r.considered = ranked.length
+  r.costSpan = 'a year'
+  r.board = ranked
+  r.pick = {
+    id: top.id,
+    name: top.name,
+    domain: top.domain,
+    href: '#sourcing-board',
+    linkText: `See all ${ranked.length} sourcing tools we rate`,
+    score: top.scores.overall,
+    reasons: [first],
+    cost,
+  }
+  r.also = alsoWorth(judged, { isFree: (j) => j.tool.freePlan, stephanieId: hiringPick.id, toAlso: sourcingAlso })
+  r.ruledOut = sourcingLeftOut.map((t) => ({ name: t.name, reasons: [t.reason] }))
+  r.couldNotCheck = sourcingNotRated.map((t) => ({ name: t.name, reasons: [`Not rated yet: ${t.reviews} of the 25 G2 reviews we need.`] }))
+  r.headline = `${top.name}. ${first}`
+  return r
+}
+
 export function recommendHiring(ask: HiringAsk): Recommendation {
   const problem = findProblem('hiring', ask.problem)
   const r = base('hiring', problem)
+  if (problem.kind === 'sourcing') return sourcingFor(r)
 
   if (problem.kind === 'no-tool') {
     r.verdict = 'no-tool'
@@ -690,7 +743,7 @@ export function answerText(r: Recommendation, { short = false }: { short?: boole
     const c = r.pick.cost
     parts.push(c.total === 0 ? 'It costs nothing.' : `About ${money(c.total)} ${r.costSpan}: ${c.how}.`)
   }
-  if (r.also.length) parts.push(`Also worth a look: ${listJoin(r.also.map((a) => `${a.name} (${a.label.toLowerCase()})`))}.`)
+  if (r.also.length) parts.push(`Also worth a look: ${listJoin(r.also.map((a) => `${a.name} (${a.label.startsWith('Stephanie') ? a.label : a.label.toLowerCase()})`))}.`)
   if (r.ruledOut.length) parts.push(`Ruled out: ${r.ruledOut.map((o) => o.name).join(', ')}.`)
   if (!short) parts.push(`Checked ${formatDate(r.checked)} by hiring.productions.`)
   return parts.filter(Boolean).join(' ')

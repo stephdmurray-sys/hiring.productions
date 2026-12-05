@@ -172,6 +172,15 @@ A person reads each system's G2 and Capterra rating and review count in a normal
 - ATS best-of lists live in `ats-lists.json`, held to the same rules. They don't count in scores yet. Switch ATS critics on (in `atsScores`) once at least two independent lists count, and update `framework.json` limits and the ATS guide footnote in the same commit.
 - When a price or free plan changes, update `hiring.prices` in `recommend.json` and the fixed price cells in `_html/guide-ats.ts` (starting price, free option, the pricing line under each review).
 
+## Sourcing tools (added Dec 5, 2026)
+
+The "find people who aren't applying" answer ranks every sourcing tool in `lib/scorecards/sourcing-tools.json`, scored in `lib/evidence/sourcing.ts` with the same rules as applicant tracking systems. Each month:
+
+- A person reads each tool's G2 rating and review count on the live page and sets `read` to `live-page` with the date. Numbers marked `search-listing` came from search results and must be confirmed this way before the board is published.
+- Re-read each pricing page. Value is 5 for a published price with a free plan that has no time limit, 3.5 for a published price, 2 for a quote. A trial, a few free searches or a limited-time free offer is not a free plan.
+- Re-pull Tranco ranks. Momentum stays at the neutral 2.5 until a dated baseline exists.
+- Check `notRated` tools for 25 reviews and `leftOut` tools for changes (Fetcher shut down Oct 16, 2026). Keep every watch-out line sourced, with the tool's own response where it gave one.
+
 ## The guided picker and what it counts
 
 The questions and the RepVera answers live in `lib/evidence/guided.ts`, word for word from Stephanie's handoff; change them only with her. If a problem id in `recommend.json` changes, update the paths there too (the guided test walks every path). The picker records starts, finishes, RepVera answer visits, profile clicks and "Did this help you decide?" answers through `/api/track`; vendor form submissions are recorded in `/api/vendor-submittal`. Counts appear by type on /admin.

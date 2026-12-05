@@ -103,6 +103,12 @@ const DESTINATIONS: Record<string, string> = {
   'linkedin-recruiter-lite': 'https://business.linkedin.com/hire/recruiter-lite',
   gem: 'https://www.gem.com/',
   hireez: 'https://hireez.com/',
+  // The sourcing board (sourcing-tools.json, Dec 5, 2026).
+  pin: 'https://www.pin.com/',
+  seekout: 'https://www.seekout.com/',
+  contactout: 'https://contactout.com/',
+  findem: 'https://www.findem.ai/',
+  amazinghiring: 'https://amazinghiring.com/',
   metaview: 'https://www.metaview.ai/',
   huru: 'https://huru.ai/',
   yoodli: 'https://yoodli.ai/',

@@ -167,46 +167,6 @@ export const JOB_CHECKS: KnowTool[] = [
   },
 ]
 
-/** Sourcing, for "the right people aren't applying". */
-const SOURCING: KnowTool[] = [
-  {
-    go: 'linkedin-free-job-post',
-    name: 'LinkedIn free job post',
-    domain: 'linkedin.com',
-    line: 'Post one job for free. It shows in LinkedIn search results and to your connections.',
-    free: 'One open job post at a time.',
-    paid: 'Promote it on a daily budget you set: $10 a day for 30 days costs $300 or less.',
-    src: { label: 'LinkedIn Hiring Pro pricing', url: 'https://business.linkedin.com/hire/hiring-pro/pricing', date: READ },
-  },
-  {
-    go: 'linkedin-recruiter-lite',
-    name: 'LinkedIn Recruiter Lite',
-    domain: 'linkedin.com',
-    tag: 'For a few hires a year',
-    line: 'Search LinkedIn for people who haven’t applied and message them, with 30 InMail messages a month across your first, second and third degree network.',
-    free: 'A free trial.',
-    paid: 'LinkedIn’s page doesn’t show the price.',
-    src: { label: 'LinkedIn Recruiter Lite', url: 'https://business.linkedin.com/hire/recruiter-lite', date: READ },
-  },
-  {
-    go: 'gem',
-    name: 'Gem',
-    domain: 'gem.com',
-    line: 'AI sourcing across more than 800 million profiles.',
-    free: 'Under 30 employees: six months free, then 50% off a paid plan.',
-    paid: '30 to 100 employees get reduced rates without a sales call. Larger teams get custom pricing.',
-    src: { label: 'Gem pricing', url: 'https://www.gem.com/pricing', date: READ },
-  },
-  {
-    go: 'hireez',
-    name: 'hireEZ',
-    domain: 'hireez.com',
-    line: 'Finds candidates’ emails, phone numbers and social links from their profiles.',
-    reviews: 'Chrome extension: 4.4 out of 5 from 69 ratings.',
-    src: { label: 'Chrome Web Store', url: 'https://chromewebstore.google.com/detail/hireez-for-chrome-find-an/jeablngoapekimaeoeclgcefdcpjhjcg', date: READ },
-  },
-]
-
 /** Interview consistency, for "every interviewer asks something different" and the scorecard page. */
 // Stephanie, Dec 3, 2026: no applicant tracking systems here. Nobody switches systems to fix inconsistent interviews.
 export const INTERVIEW_CONSISTENCY: KnowTool[] = [
@@ -419,11 +379,6 @@ export const TOOLS_TO_KNOW: Record<string, KnowSet> = {
       note: 'Common at startups, where one recruiter hires engineers one week and sales the next. Training still comes first. This one helps during the interview itself. Too few public reviews to score it yet.',
       tools: OUTSIDE_SPECIALTY,
     },
-  },
-  'cant-find-people': {
-    k: 'Sourcing tools to know',
-    note: 'Too few public reviews to score any of them yet. Here’s what each one does and what’s free, from their own pages.',
-    tools: SOURCING,
   },
   'interviews-inconsistent': {
     k: 'Tools to know',
