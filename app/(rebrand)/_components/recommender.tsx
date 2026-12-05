@@ -237,7 +237,7 @@ function GoButton({ id, name, className }: { id: string; name: string; className
 
 /**
  * Every answer is a short kit, in this order: best match for you, also
- * worth a look, what we ruled out, what a tool won't do, free from us, who
+ * worth a look, what a tool won't do, free from us, who
  * to follow on this, what the other side sees. A part with nothing in it
  * is left out; the last two stay hidden until Stephanie supplies them.
  */
@@ -253,12 +253,6 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref, underHeadline = 
   const follow = FOLLOW_ON[r.problem.id] ?? []
   const otherSees = OTHER_SIDE_SEES[r.problem.id]
   const otherLabel = r.side === 'seekers' ? 'What the hiring side sees' : 'What candidates see'
-  // Everything considered and left out, one line each: broke a limit, couldn't be confirmed, or fit and rated lower.
-  const out = [
-    ...r.ruledOut,
-    ...r.couldNotCheck,
-    ...r.ratedLower,
-  ]
   // A guidance link that isn't already the free tool below: the training guide, the job seeker guides, a stack recommendation.
   // Board answers lead with the table, so nothing sits above it.
   const guidance = r.guidance && !r.pick && !r.board && r.guidance.href !== free?.href ? r.guidance : null
@@ -393,20 +387,7 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref, underHeadline = 
         </section>
       )}
 
-      {out.length > 0 && (
-        <details className="rec-more kit-out">
-          <summary>
-            What we ruled out, and why <span>{out.length === 1 ? '1 tool' : `${out.length} tools`}</span>
-          </summary>
-          <ul className="rec-out">
-            {out.map((o) => (
-              <li key={o.name}>
-                <b>{o.name}</b> {o.reasons.join(' ')}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      {/* What was left out is never shown (Stephanie, Dec 5, 2026: "Don't ever show what we didn't include and why"). */}
 
       {wont && (
         <Kit k="What a tool won’t do">
@@ -529,7 +510,6 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + sourcingBoa
   .kit-label{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;border:2px solid var(--ink);}
   .kit-label-seekers{background:var(--indigo-tint);}
   .kit-label-hiring{background:var(--coral-tint);}
-  .kit-out{margin-top:36px;}
   .kit-wont{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--ink);font-weight:600;padding-left:20px;border-left:4px solid var(--ink);text-wrap:pretty;}
   .kit-free{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;}
   .kit-free:hover,.kit-free:focus-visible{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink);}
@@ -662,10 +642,6 @@ export const recCss = captureCss + kitCss + `
   .rec-more summary span{font-weight:600;font-size:15px;color:var(--ink-3);}
   .rec-more summary::after{content:"+";margin-left:auto;font-weight:400;font-size:24px;line-height:1;color:var(--ink-3);}
   .rec-more[open] summary::after{content:"\\2212";}
-  .rec-out{list-style:none;display:grid;gap:12px;padding-bottom:20px;}
-  .rec-out li{color:var(--ink-2);font-size:15.5px;}
-  .rec-out li b{color:var(--ink);margin-right:6px;}
-  .rec-out-k{font-size:14px;font-weight:800;color:var(--ink-3);margin:4px 0 10px;}
 
   .rec-share{margin-top:28px;min-height:28px;}
   .rec-copy{font:inherit;font-size:15px;font-weight:800;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--rule-2);padding:4px 0;cursor:pointer;}

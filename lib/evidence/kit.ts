@@ -192,4 +192,4 @@ export const NEXT_STEP: Record<string, { free: string; paid: string }> = {
 }
 
 /** The picker's intro line, used everywhere the picker is introduced. */
-export const PICKER_INTRO = 'Pick what you’re dealing with. We’ll show you the best match and a couple of alternatives, and tell you what we ruled out.'
+export const PICKER_INTRO = 'Pick what you’re dealing with. We’ll show you the best match and a couple of alternatives.'

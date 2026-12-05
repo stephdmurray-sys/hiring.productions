@@ -6,7 +6,7 @@
  * never re-score them; unknown is not yes; the best match is the top-rated
  * tool that fits, with up to two alternatives, each carrying one label
  * (best free option, most complete, Stephanie’s pick); only scored tools can
- * be the best match; every tool left out is listed with the reason; nothing
+ * be the best match; what was left out is never shown; nothing
  * about commissions is an input; the same situation always gets the same
  * answer. The fixed lines around the tools live in kit.ts.
  */
@@ -99,7 +99,7 @@ export interface Recommendation {
   also: Also[]
   ruledOut: { name: string; reasons: string[] }[]
   couldNotCheck: { name: string; reasons: string[] }[]
-  /** Tools that fit everything asked for but rate lower and carry no label: listed under "What we ruled out". */
+  /** Tools that fit everything asked for but rate lower and carry no label. Kept for the record; never shown. */
   ratedLower: { name: string; reasons: string[] }[]
   nearMiss: { name: string; gap: string } | null
   watching: { name: string; domain: string; what: string }[]
@@ -248,7 +248,7 @@ function alsoWorth<T>(
 const idOf = <T>(j: Judged<T>) => ((j.tool as { id?: string }).id ?? slugOf(j.name))
 const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-/** Every tool that fit but didn't make the kit, with its score, for "What we ruled out". */
+/** Every tool that fit but didn't make the kit, with its score. Kept for the record; never shown. */
 function lower<T>(ranked: Judged<T>[], shown: Also[]): { name: string; reasons: string[] }[] {
   const names = new Set(shown.map((a) => a.name))
   return ranked
@@ -727,7 +727,6 @@ export function answerText(r: Recommendation, { short = false }: { short?: boole
     if (pick) parts.push(`Stephanie’s pick: ${pick.name}.`)
   }
   if (r.also.length) parts.push(`Also worth a look: ${listJoin(r.also.map((a) => `${a.name} (${a.label.startsWith('Stephanie') ? a.label : a.label.toLowerCase()})`))}.`)
-  if (r.ruledOut.length) parts.push(`Ruled out: ${r.ruledOut.map((o) => o.name).join(', ')}.`)
   if (!short) parts.push(`Checked ${formatDate(r.checked)} by hiring.productions.`)
   return parts.filter(Boolean).join(' ')
 }

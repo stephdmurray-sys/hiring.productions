@@ -101,6 +101,7 @@ const DESTINATIONS: Record<string, string> = {
   'nass-business-registries': 'https://www.nass.org/business-services/corporate-registration',
   'linkedin-free-job-post': 'https://business.linkedin.com/hire/hiring-pro/pricing',
   'linkedin-recruiter-lite': 'https://business.linkedin.com/hire/recruiter-lite',
+  'linkedin-recruiter': 'https://business.linkedin.com/talent-solutions/recruiter',
   gem: 'https://www.gem.com/',
   hireez: 'https://hireez.com/',
   // The sourcing board (sourcing-tools.json, Dec 5, 2026).

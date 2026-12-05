@@ -221,15 +221,15 @@
       "year": 2148
     },
     {
-      "id": "linkedin-recruiter-lite",
-      "name": "LinkedIn Recruiter Lite",
+      "id": "linkedin-recruiter",
+      "name": "LinkedIn Recruiter",
       "domain": "linkedin.com",
-      "line": "Search LinkedIn members with 20 filters and send 30 InMail messages a month, up to your third-degree network.",
-      "free": "A free trial.",
-      "paid": "LinkedIn’s page doesn’t show the price.",
+      "line": "Lite searches up to your third-degree network with 20 filters and sends 30 InMail messages a month. Full Recruiter searches all of LinkedIn with 40+ filters and up to 150 InMail messages a month. It can add Hiring Assistant, an AI agent that turns your hiring goals into a shortlist.",
+      "free": "Lite has a free trial for first-time signups.",
+      "paid": "LinkedIn doesn’t publish prices. Lite is sold online by the month or year, and you can cancel any time. Full Recruiter goes through LinkedIn’s sales team.",
       "priceSrc": {
-        "label": "LinkedIn Recruiter Lite",
-        "url": "https://business.linkedin.com/hire/recruiter-lite",
+        "label": "LinkedIn Help",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a417251",
         "date": "2026-12-05"
       },
       "freePlan": false,
@@ -241,12 +241,23 @@
         "date": "2026-12-05",
         "read": "search-listing",
         "url": "https://www.g2.com/products/linkedin-recruiter/reviews",
-        "note": "G2 reviews cover every LinkedIn Recruiter plan, not Lite alone. Search listings on Dec 5, 2026 showed 424 to 440."
+        "note": "G2 has one listing for every LinkedIn Recruiter plan. Search listings on Dec 5, 2026 showed 424 to 440."
       },
-      "reviewsCover": "G2 reviews cover every LinkedIn Recruiter plan, not Lite alone.",
-      "tryFree": "Free trial",
+      "tryFree": "Lite: free trial",
       "month": "Not listed",
-      "year": "Not listed"
+      "year": "Not listed",
+      "sources": [
+        {
+          "label": "LinkedIn Recruiter and Hiring Assistant",
+          "url": "https://business.linkedin.com/talent-solutions/recruiter",
+          "date": "2026-12-05"
+        },
+        {
+          "label": "LinkedIn Recruiter pricing",
+          "url": "https://business.linkedin.com/hire/recruiter/pricing",
+          "date": "2026-12-05"
+        }
+      ]
     },
     {
       "id": "findem",
