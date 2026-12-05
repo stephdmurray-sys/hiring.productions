@@ -66,40 +66,27 @@ export const homeCss = `
   .sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;}
   .sec-head .lead{margin-top:4px;}
 
-  /* Scoreboard tabs: plain text tabs, one board visible */
-  .boards{margin-top:36px;}
-  .board-tabs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
-  .board-tabs label{font-weight:800;font-size:16px;padding:10px 18px 10px 15px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:background .15s ease,color .15s ease;}
-  .board-tabs label:hover{box-shadow:inset 0 0 0 2px currentColor;}
-  .board-tabs label i{width:9px;height:9px;border-radius:50%;background:currentColor !important;}
-  .board-tabs label[for=b-seek] i{background:var(--indigo);}
-  .board-tabs label[for=b-hire] i{background:var(--coral);}
-  .board-tabs label[for=b-seek]{background:var(--indigo-tint);color:var(--indigo-text);}
-  .board-tabs label[for=b-hire]{background:var(--coral-tint);color:var(--coral-text);}
-  #b-seek:checked ~ .board-tabs label[for=b-seek]{background:var(--indigo);color:#fff;}
-  #b-hire:checked ~ .board-tabs label[for=b-hire]{background:var(--coral);color:var(--coral-deep);}
-  #b-seek:focus-visible ~ .board-tabs label[for=b-seek],#b-hire:focus-visible ~ .board-tabs label[for=b-hire]{outline:2px solid var(--indigo);outline-offset:2px;}
-  #b-seek:checked ~ .p-hire,#b-hire:checked ~ .p-seek{display:none;}
   .board-note{font-size:14px;color:var(--ink-3);margin-top:14px;max-width:860px;}
 
-  /* The backstage band: who's behind the lists */
-  .band{background:var(--indigo-ink);color:#fff;padding:clamp(72px,9vw,120px) 0;margin-top:clamp(96px,11vw,150px);}
+  /* Who's behind the other lists. Dec 5, 2026: the scoreboard above it moved onto the dark backstage
+     color, so this band turned light (lavender, never beige) to keep the page changing as you scroll. */
+  .band{background:var(--indigo-tint);color:var(--ink);padding:clamp(96px,12vw,160px) 0;}
   .band-grid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:56px;align-items:center;}
-  .band h2{color:#fff;}
-  .band p{color:#D6CEFF;font-size:18px;line-height:1.6;margin-top:6px;max-width:520px;}
-  .band .tl{color:#fff;display:inline-block;margin-top:22px;}
-  .band :focus-visible{outline-color:#fff;}
+  .band h2{color:var(--ink);}
+  .band p{color:var(--ink-2);font-size:18px;line-height:1.6;margin-top:6px;max-width:520px;}
+  .band .tl{color:var(--indigo-text);display:inline-block;margin-top:22px;}
   /* Big logos (Stephanie, Dec 4, 2026), two across so the six lists sit in three even rows. */
-  .pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
-  .pub{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,0.06);font-size:16px;line-height:1.35;}
-  .pub b{display:block;font-size:20px;font-weight:800;letter-spacing:-0.01em;color:#fff;margin-bottom:2px;}
-  @media(max-width:640px){.pubs{gap:10px;}.pub{gap:12px;padding:14px;border-radius:12px;font-size:14px;}.pub b{font-size:16px;}.pub .lg{width:44px!important;height:44px!important;}}
-  .pub span{color:#B9ABF5;}
-  .pub.counts{background:rgba(94,230,168,0.12);box-shadow:inset 0 0 0 1px rgba(94,230,168,0.55);}
-  .pub.counts span{color:var(--ok-bright);font-weight:700;}
-  .pub{transition:background-color .2s ease;cursor:default;}
-  .pub:hover,.pub:focus-visible{background:rgba(255,255,255,0.12);}
-  .pub[data-tip]::after{background:#fff;color:var(--ink);white-space:normal;width:230px;font-weight:600;}
+  .pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .pub{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:16px;line-height:1.35;}
+  .pub b{display:block;font-size:20px;font-weight:800;letter-spacing:-0.01em;color:var(--ink);margin-bottom:2px;}
+  @media(max-width:640px){.pubs{gap:12px;}.pub{gap:12px;padding:14px;border-radius:14px;font-size:14px;box-shadow:4px 4px 0 var(--ink);}.pub b{font-size:16px;}.pub .lg{width:44px!important;height:44px!important;}}
+  .pub span{color:var(--ink-3);}
+  /* The one list that counts gets the success green, the only place green shows on this page. */
+  .pub.counts{box-shadow:5px 5px 0 var(--ok-bright);}
+  .pub.counts span{color:var(--ok);font-weight:800;}
+  .pub{transition:transform .15s ease;cursor:default;}
+  .pub:hover,.pub:focus-visible{transform:translate(-2px,-2px);}
+  .pub[data-tip]::after{background:var(--ink);color:#fff;white-space:normal;width:230px;font-weight:600;}
   .guide .lg-stack .lg{transition:margin .25s ease;}
   .guide:hover .lg-stack .lg{margin-right:4px;}
   @media (prefers-reduced-motion: reduce){.pub,.guide .lg-stack .lg,.side-logos .lg,.side-go{transition:none;}}
@@ -132,6 +119,22 @@ export const homeCss = `
   @media(max-width:900px){.who.who-follow{grid-template-columns:1fr;gap:56px;}}
 
   /* Signup */
+  /* The signup card (Dec 5, 2026): the heading on the indigo to coral gradient, the form on white. */
+  .sg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:10px 10px 0 var(--ink);}
+  .sg-main{padding:clamp(40px,5vw,64px);color:#fff;background:linear-gradient(125deg,var(--indigo) 25%,var(--coral) 150%);}
+  .sg-main h2{font-size:clamp(40px,4.6vw,60px);color:#fff;text-wrap:balance;}
+  /* White on the gradient: bold at 19px or more counts as large text, so it clears 3:1 on every
+     screen (measured Dec 5, 2026: 4.0 or better on phones, 4.5 or better on desktops). */
+  .sg-main p{margin-top:18px;max-width:460px;font-size:clamp(19px,1.6vw,20px);font-weight:700;line-height:1.5;color:#fff;}
+  .sg-form{display:grid;align-content:center;padding:clamp(32px,4vw,52px);border-left:3px solid var(--ink);}
+  .sg .signup{max-width:none;}
+  .sg .signup input{border:2.5px solid var(--ink);}
+  .sg .signup button{flex:1 1 100%;}
+  @media(max-width:860px){
+    .sg{grid-template-columns:minmax(0,1fr);border-radius:24px;box-shadow:6px 6px 0 var(--ink);}
+    .sg-main{padding:36px 26px 34px;}
+    .sg-form{padding:30px 26px 30px;border-left:0;border-top:3px solid var(--ink);}
+  }
   .signup-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;border-top:1px solid var(--ink);padding-top:40px;}
   .signup-card h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px;}
 

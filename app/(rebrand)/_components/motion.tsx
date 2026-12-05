@@ -53,6 +53,102 @@ export function Motion() {
     return () => window.removeEventListener('scroll', mark)
   }, [])
 
+  // The homepage clapperboards clap once as each comes into view (homeTopCss, .is-clapping).
+  // Two arriving together clap one after the other.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const claps = Array.from(document.querySelectorAll<HTMLElement>('.clap'))
+    if (!claps.length) return
+    const timers: number[] = []
+    const io = new IntersectionObserver(
+      (entries) => {
+        let n = 0
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          const el = e.target as HTMLElement
+          timers.push(
+            window.setTimeout(() => {
+              el.classList.add('is-clapping')
+              timers.push(window.setTimeout(() => el.classList.remove('is-clapping'), 1250))
+            }, 450 + n++ * 420),
+          )
+        }
+      },
+      { threshold: 0.6 },
+    )
+    for (const c of claps) io.observe(c)
+    return () => {
+      io.disconnect()
+      for (const t of timers) window.clearTimeout(t)
+    }
+  }, [])
+
+  // Her face beside Where are you stuck? pops in and the arrow draws itself once the heading is in view (homeTopCss).
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const points = Array.from(document.querySelectorAll<HTMLElement>('.ha-point'))
+    if (!points.length) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          e.target.classList.remove('pt-wait')
+          e.target.classList.add('is-pointing')
+        }
+      },
+      { threshold: 0.6 },
+    )
+    for (const p of points) {
+      p.classList.add('pt-wait')
+      io.observe(p)
+    }
+    return () => io.disconnect()
+  }, [])
+
+  // The homepage scoreboard: scores count up from zero as their board scrolls in, alongside the bars
+  // (scoreCardsCss). A board already on screen keeps its numbers as they are.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lists = Array.from(document.querySelectorAll<HTMLElement>('.sb-list'))
+    if (!lists.length) return
+    const frames: number[] = []
+    const run = (list: HTMLElement) => {
+      Array.from(list.querySelectorAll<HTMLElement>('.sb-num')).forEach((el, i) => {
+        const to = Number(el.dataset.n)
+        const start = performance.now() + i * 100
+        const step = (now: number) => {
+          const p = Math.min(1, Math.max(0, (now - start) / 1100))
+          el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(2)
+          if (p < 1) frames.push(requestAnimationFrame(step))
+          else el.textContent = el.dataset.n ?? el.textContent
+        }
+        frames.push(requestAnimationFrame(step))
+      })
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          run(e.target as HTMLElement)
+        }
+      },
+      { threshold: 0.2 },
+    )
+    const vh = window.innerHeight
+    for (const list of lists) {
+      if (list.getBoundingClientRect().top <= vh * 0.9) continue
+      for (const n of Array.from(list.querySelectorAll<HTMLElement>('.sb-num'))) n.textContent = '0.00'
+      io.observe(list)
+    }
+    return () => {
+      io.disconnect()
+      for (const f of frames) cancelAnimationFrame(f)
+    }
+  }, [])
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const io = new IntersectionObserver(

@@ -102,7 +102,7 @@ export default function ResumeCheckerPage() {
   }
 
   return (
-    <div style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <div style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>

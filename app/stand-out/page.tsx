@@ -81,12 +81,12 @@ const items = [
 
 export default function StandOutPage() {
   return (
-    <div style={{ background: '#FAF8F3', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ background: '#FFFFFF', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navigation />
 
       {/* Hero Section */}
       <section style={{
-        background: '#FAF8F3',
+        background: '#FFFFFF',
         padding: '100px 40px 60px',
         textAlign: 'center',
         maxWidth: '800px',

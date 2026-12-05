@@ -195,7 +195,7 @@ const GROUPS: Group[] = [
 
 export default function AnswersHubPage() {
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       {/* FAQPage JSON-LD. Inline script with Schema.org structured data
           so Google can surface Q&A from this hub as "People Also Ask"
           results. The hub previously had only link-card content and was

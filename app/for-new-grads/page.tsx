@@ -96,7 +96,7 @@ export default function ForNewGradsPage() {
   ).filter((t): t is CatalogTool => Boolean(t))
 
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       {/* HERO */}

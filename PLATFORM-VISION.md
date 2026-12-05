@@ -138,7 +138,7 @@ The site is moving from dark-mode editorial to light-mode operational. Wellfound
 
 | Role | Color | Notes |
 |---|---|---|
-| Background | `#FAF8F3` (warm cream) | Wellfound/Anthropic/Cal.com pattern. Lower anxiety than pure white. Reduces eye strain over weeks of daily use. |
+| Background | `#FFFFFF` (white) | Changed from warm cream `#FAF8F3` on Dec 5, 2026: Stephanie found the cream read as beige across the whole site. Alternate bands use cool grey `#F5F5F8`; rules are cool greys too. |
 | Card surface | `#FFFFFF` with subtle shadow | Distinct from background, signals "active surface" |
 | Primary text | `#1A1A22` | Already in the system. Near-black, not pure black — softer on the eye |
 | Secondary text | `#5A5A6E` | Already in the reports. Body copy, captions |

@@ -80,7 +80,7 @@ export default async function DashboardPage() {
   const currentMoment = MOMENTS.find((m) => m.id === profile.current_scene)
 
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       <section style={{ padding: 'clamp(40px, 6vw, 72px) 24px clamp(60px, 8vw, 96px)' }}>

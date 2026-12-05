@@ -119,7 +119,7 @@ export default function RehearsalRoomPage() {
     width: '100%',
     minHeight: '200px',
     padding: '14px 16px',
-    background: '#FAF8F3',
+    background: '#FFFFFF',
     border: '1px solid #ECECF2',
     borderRadius: '8px',
     color: '#1A1A22',

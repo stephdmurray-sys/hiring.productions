@@ -67,7 +67,7 @@ const QA_BLOCKS: QA[] = [
 
 export default function ForSmallTeamsPage() {
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       {/* Hero */}
@@ -243,7 +243,7 @@ export default function ForSmallTeamsPage() {
 
             <div
               style={{
-                background: '#FAF8F3',
+                background: '#FFFFFF',
                 border: '1px dashed rgba(255,79,106,0.22)',
                 borderRadius: 14,
                 padding: '24px',

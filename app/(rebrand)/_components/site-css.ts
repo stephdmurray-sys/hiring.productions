@@ -22,11 +22,12 @@ export const siteCss = `
   p,li,dd,dt,summary,label,blockquote,figcaption,a.rec-sit,a.g-card,.g-card span,a.row-title,.rec-sit{text-wrap:pretty;}
   .money{display:block;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--ink-3);margin-top:6px;letter-spacing:0;text-transform:none;}
   :root{
-    --paper:#FAF8F3; --paper-2:#F2EEE4; --surface:#FFFFFF; --surface-2:#FCFBFF;
+    /* White pages, cool grey bands and rules (Stephanie, Dec 5, 2026: no more beige anywhere). */
+    --paper:#FFFFFF; --paper-2:#F5F5F8; --surface:#FFFFFF; --surface-2:#FCFBFF;
     --ink:#1A1A22; --ink-2:#4A4A5A; --ink-3:#62627A;
-    --rule:#E6E2D8; --rule-2:#D3CDBF; --rule-soft:#F1EFE8;
-    /* Form field edges: 3.8 to 1 on paper and 4 to 1 on white, so a box reads as a box (WCAG asks 3 to 1). */
-    --rule-field:#857F70;
+    --rule:#E4E4EC; --rule-2:#CFCFDA; --rule-soft:#F0F0F5;
+    /* Form field edges: about 4.2 to 1 on white, so a box reads as a box (WCAG asks 3 to 1). */
+    --rule-field:#7C7C8C;
     --indigo:#6C47FF; --indigo-text:#5432E0; --indigo-deep:#4B2BD6; --indigo-ink:#211457; --indigo-tint:#EEEAFF; --lavender:#A78BFA;
     --coral:#FF4F6A; --coral-text:#C42E48; --coral-deep:#2A0B14; --coral-tint:#FFE8EC;
     --ok:#157347; --ok-bright:#5EE6A8;

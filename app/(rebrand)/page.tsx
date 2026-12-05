@@ -5,7 +5,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { EvidenceSignup } from '@/app/(rebrand)/_components/evidence-signup'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
 import { boardCss } from '@/app/(rebrand)/_components/scoreboard'
-import { ScoreCards, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
+import { ScoreBoard, ScoreBoards, ScoreTicker, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
 import { retroCss } from '@/app/(rebrand)/_components/retro'
 import { atsAsOf, atsTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
 import { listReason, STATUS_LABEL, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
@@ -13,6 +13,7 @@ import { homeCss } from './home-css'
 import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
+import { keepLastHead } from '@/lib/site-line'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   description:
     'hiring.productions ranks hiring tools for job seekers and hiring teams: resume builders, ATS checkers and applicant tracking systems. Every score is dated and nobody pays to be featured.',
 }
+
+/** Each board shows its number one and the next three, so both sides line up row for row. */
+const ON_HOME = 4
 
 export default function Home() {
   const { all } = resumeTools()
@@ -53,52 +57,58 @@ export default function Home() {
           each side searches for most, with one button to all of them) and The guides (they're in the nav). */}
       <HomeTop />
 
-      <section className="wrap sec" id="scoreboard">
-        <div className="sec-head">
-          <div>
-            <h2>This month&rsquo;s&nbsp;scoreboard</h2>
-            <p className="lead">Open any tool for the full review.</p>
+      <section className="sb-stage" id="scoreboard">
+        <ScoreTicker
+          groups={[
+            { side: 'seekers', label: 'Resume tools', rows: seekerBoard() },
+            { side: 'hiring', label: 'Applicant tracking', rows: hiringBoard() },
+          ]}
+        />
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2>This month&rsquo;s&nbsp;scoreboard</h2>
+              <p className="lead">Open any tool for the full review.</p>
+            </div>
           </div>
-        </div>
-        <div className="boards">
-          <input type="radio" name="board" id="b-seek" className="sr-only" defaultChecked />
-          <input type="radio" name="board" id="b-hire" className="sr-only" />
-          <div className="board-tabs">
-            <label htmlFor="b-seek">
-              <i />
-              Resume tools
-            </label>
-            <label htmlFor="b-hire">
-              <i />
-              Applicant tracking
-            </label>
-          </div>
-          <div className="p-seek">
-            <ScoreCards
+          <ScoreBoards>
+            <ScoreBoard
               side="seekers"
+              label="For job seekers"
               title="Resume builders and checkers"
-              checked={`checked ${shortDate(checked)}`}
-              rows={seekerBoard().map((r) => ({ ...r, tag: TAGS[r.id] }))}
+              checked={`Checked ${shortDate(checked)}`}
+              rows={seekerBoard()
+                .slice(0, ON_HOME)
+                .map((r) => ({ ...r, tag: TAGS[r.id] }))}
               foot={
                 <>
-                  {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to
-                  cancel.{' '}
+                  <span>
+                    {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to&nbsp;cancel.
+                  </span>
                   <a className="tl" href="/guides/best-resume-tools#cost">
-                    What will your search cost?
+                    What will your search cost? <span className="arr">&rarr;</span>
                   </a>
                 </>
               }
             />
-          </div>
-          <div className="p-hire">
-            <ScoreCards
+            <ScoreBoard
               side="hiring"
+              label="For hiring teams"
               title="Applicant tracking systems"
-              checked={`data as of ${shortDate(atsAsOf)} · next check ${formatMonth(guide.nextCheck)}`}
-              rows={hiringBoard(8).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
-              foot={<>Top 8 of {atsTools.length}. <a className="tl" href="/guides/best-ats-for-small-teams">The guide ranks all of them by team size</a>: small, growing and scaling.</>}
+              checked={`Data as of ${shortDate(atsAsOf)}`}
+              rows={hiringBoard(ON_HOME).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
+              foot={
+                <>
+                  <span>
+                    The top {ON_HOME} of {atsTools.length}. Next check: {formatMonth(guide.nextCheck)}.
+                  </span>
+                  <a className="tl" href="/guides/best-ats-for-small-teams">
+                    All {atsTools.length}, ranked by team size <span className="arr">&rarr;</span>
+                  </a>
+                </>
+              }
             />
-          </div>
+          </ScoreBoards>
         </div>
       </section>
 
@@ -146,15 +156,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The monthly email is the page's first goal, so it gets the closing moment (Dec 5, 2026): one card,
+          the heading on the indigo to coral gradient and the form on white beside it. */}
       <section className="wrap sec" id="signup">
-        <div className="signup-card">
-          <div>
-            <h2>Get an email when these rankings change</h2>
-            <p className="sublead">
-              One email a month: the tools that moved and the prices that went&nbsp;up.
-            </p>
+        <div className="sg">
+          <div className="sg-main">
+            <h2>{keepLastHead('Get an email when these rankings change')}</h2>
+            <p>One email a month: the tools that moved and the prices that went&nbsp;up.</p>
           </div>
-          <EvidenceSignup />
+          <div className="sg-form">
+            <EvidenceSignup />
+          </div>
         </div>
       </section>
 

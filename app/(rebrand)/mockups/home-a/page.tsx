@@ -3,6 +3,7 @@ import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { retroCss } from '@/app/(rebrand)/_components/retro'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
+import { scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
 import { mockBarCss } from '../home-kit'
 
 export const metadata: Metadata = { title: 'Homepage option A: Clapperboards', robots: { index: false, follow: false } }
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: 'Homepage option A: Clapperboards', r
 export default function HomeA() {
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + retroCss + mockBarCss + homeTopCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + retroCss + mockBarCss + scoreCardsCss + homeTopCss }} />
       <p className="mock-bar">
         Option A: Clapperboards <a href="/mockups/home-b">See option B</a>
       </p>

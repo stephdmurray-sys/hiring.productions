@@ -7,7 +7,7 @@ import { BarChart2, Share2, Users, CheckSquare, Clock, Star } from 'lucide-react
 
 export default function ForCompaniesPage() {
   return (
-    <div style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <div style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       {/* Hero Section */}

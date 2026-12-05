@@ -28,7 +28,7 @@ export default function VerifyPage() {
 
 function VerifyLoading() {
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
       <section style={{ padding: 'clamp(80px, 12vw, 140px) 24px', textAlign: 'center' }}>
         <Loader2
