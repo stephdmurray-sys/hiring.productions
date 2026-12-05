@@ -23,6 +23,7 @@ The product is the moment of recognition: *"Wait. Is this what's been happening 
 - **Specificity over encouragement.** Don't soften the truth to make people feel better. The directness is the value.
 - **Both sides over either side.** Every candidate-facing piece should imply the hiring side exists, and vice versa. That bilateral perspective is what nobody else has.
 - **Bilateral access IS the wedge.** Pro ($14.99/mo or $99/yr — save 45%) unlocks BOTH candidate-side tools AND hiring-team tools — there is no "candidate Pro" or "hiring Pro" tier. Any copy describing Pro must make this visible. A candidate gets to see exactly how recruiters source, screen, and decide. A hiring team gets to see what their applicants run their resume through. Use the phrase "both sides of the table" or equivalent. Never describe Pro as "candidate tools" or "hiring tools" alone. **Pricing reframe (May 2026):** the old $20/year was undervalued and signaled "side project" rather than "serious recruiting intelligence." New pricing positions the product against career coaches and Jobscan — less than one hour of coaching, less than Jobscan charges for one day.
+- **Never show what we didn't include and why.** No "what we ruled out" lists, no "left out" sections, no reasons a tool isn't on a list. Show what we recommend and stop. (Stephanie, Dec 5, 2026: "Don't ever show what we didn't include and why.")
 - **Tool names are questions the user is already asking.** "Would a recruiter even find you?" not "LinkedIn Visibility Optimizer."
 - **Never hardcode tool counts in marketing copy.** "Five Recruiter Insights" goes out of date the moment we ship a sixth. Use "the whole production" / "every Recruiter Insight" / "all your Recruiter Insights" instead. The only place a count is allowed is a list/grid where the number is derived from the catalog at render time.
 - **The voice is Stephanie talking to a colleague over coffee.** Direct. Specific. Occasionally dry-funny. Never performing expertise — just having it.
@@ -104,6 +105,26 @@ re-read these.
 explanation. Instead of "First six seconds: I notice X, Y, Z, then
 she stays..." just write what you'd say if someone asked for the
 one-line verdict. People who want depth will click in.
+
+## Before showing Stephanie any change
+
+Added Dec 5, 2026, after a sourcing page made an "add it as an option"
+tool the headline and showed it twice as a heavy card. Do all four,
+every time, before sending her a link or a screenshot.
+
+1. **Quote her request and build only that.** Write her words at the
+   top of your notes. "Add X as an option" means a plain row in the
+   list. Never infer emphasis, rank or a pick she didn't state.
+2. **Look at the whole page zoomed out**, on desktop (1280) and phone
+   (390), as full-page screenshots. Parts checked one at a time hide
+   what goes wrong between them.
+3. **Check the page as a whole:** one focal point per section; no tool,
+   card or face shown twice at full weight; at most one pick face per
+   section; lists are light rows with details on tap, not a stack of
+   heavy cards.
+4. **Have a separate reviewer check the screenshots** against her
+   request and the five design rules above, then fix what it finds
+   before she sees anything.
 
 ## Visual rules
 

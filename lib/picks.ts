@@ -8,8 +8,9 @@
  * PICK_VERDICT is which face each pick gets. Huntr is Love it (Stephanie,
  * Nov 16, 2026: "I love Huntr. It's my up and coming fav."). FlowCV is no
  * longer a pick. Tofu is Love it, shown as her fan favorite (Stephanie, Nov 29,
- * 2026: "make sure Tofu is my fan favorite choice"). Juicebox is a draft until
- * Stephanie confirms it.
+ * 2026: "make sure Tofu is my fan favorite choice"). Juicebox is her top
+ * sourcing pick (Stephanie, Dec 5, 2026: "I like Juicebox as my top pick!"). Pin is listed as an
+ * option on the sourcing board, not a pick.
  */
 export type Verdict = 'solid' | 'worth' | 'love'
 

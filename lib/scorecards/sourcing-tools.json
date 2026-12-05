@@ -1,0 +1,365 @@
+{
+  "_about": "Sourcing tools: tools hiring teams use to find people who haven't applied. Scored with the same rules as applicant tracking systems (lib/scorecards/ats-small-teams.json). Built Dec 5, 2026 after Stephanie asked why the site didn't rate sourcing tools. G2 numbers marked read=search-listing come from search result listings on the date shown, not from opening G2 (G2's terms bar automated reads). A person confirms each one on the live G2 page before the board is published, then sets read=live-page. Research notes: three research passes on Dec 5, 2026 (vendor pricing pages, Chrome Web Store, news, 2026 best-of lists).",
+  "guide": "sourcing-tools",
+  "as_of": "2026-12-05",
+  "methodology": {
+    "weights": {
+      "user": 0.4,
+      "market_traction": 0.25,
+      "value": 0.15,
+      "critics": "not tracked for sourcing; the other three share its weight"
+    },
+    "user": "G2 rating, pulled toward the category average by the same 25-review rule as every board. Fewer than 25 G2 reviews means no score.",
+    "market_traction": "Same rule as applicant tracking systems: mean of Footprint and Momentum. Footprint is the mean of traffic (5 - 1.2 x (log10(Tranco rank) - 3), clamped 1 to 5; suite domains like linkedin.com use review volume only) and review volume (1 + 1.6 x (log10(G2 reviews) - 1), clamped 1 to 5). Momentum is held at the neutral 2.5 for every sourcing tool until a dated baseline exists to measure growth from.",
+    "value": "Published price with a free plan that has no time limit 5, published price 3.5, price by quote only 2. A free trial, a free sample of a few searches or a limited-time free offer is not a free plan.",
+    "scope": "Tools a hiring team uses itself to search for and contact people who haven't applied. Left out: tools built for recruiting agencies that replace the applicant tracking system (Loxo), and tools that have shut down (Fetcher)."
+  },
+  "tools": [
+    {
+      "id": "pin",
+      "name": "Pin",
+      "domain": "pin.com",
+      "line": "Describe who you’re hiring and it searches 850 million profiles, emails people from your inbox and books the interviews.",
+      "free": "No time limit: one seat, one open role, 3 searches a day and 5 contact lookups a week.",
+      "paid": "Solo: $100 a month, sold yearly only, so $1,200 a year. Professional: $135 a person a month billed yearly, or $179 month to month.",
+      "priceSrc": {
+        "label": "Pin pricing",
+        "url": "https://www.pin.com/pricing",
+        "date": "2026-12-05"
+      },
+      "freePlan": true,
+      "publicPrice": true,
+      "g2": {
+        "rating": 4.8,
+        "reviews": 27,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/pin/reviews",
+        "note": "Search listings on Dec 5, 2026 showed 23 to 29 reviews across Pin's G2 pages."
+      },
+      "tranco": {
+        "rank": 304116,
+        "date": "2026-12-04"
+      },
+      "watch": {
+        "text": "In October 2026, LinkedIn took down Pin’s company page and said it acts to stop members’ data being scraped. Pin says the page was back in November.",
+        "srcs": [
+          {
+            "label": "ERE",
+            "url": "https://www.ere.net/articles/three-recruiting-technology-companies-have-vanished-from-linkedin",
+            "date": "2026-10-13"
+          },
+          {
+            "label": "Pin",
+            "url": "https://www.pin.com/blog/pin-linkedin-update/",
+            "date": "2026-12-05"
+          }
+        ]
+      },
+      "tryFree": "Free plan",
+      "month": 179,
+      "year": 1200
+    },
+    {
+      "id": "gem",
+      "name": "Gem",
+      "domain": "gem.com",
+      "line": "Searches 800 million profiles from a plain-language brief, finds emails and sends email, text and InMail sequences.",
+      "free": "Under 30 employees: six months free, then half off.",
+      "paid": "1 to 10 employees: $130 a month, sold yearly only. Bigger teams get a quote based on headcount.",
+      "priceSrc": {
+        "label": "Gem pricing",
+        "url": "https://www.gem.com/pricing",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": true,
+      "g2": {
+        "rating": 4.7,
+        "reviews": 287,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/gem/reviews",
+        "note": "Search listings on Dec 5, 2026 showed 287 to 315 reviews."
+      },
+      "tranco": {
+        "rank": 50238,
+        "date": "2026-12-04"
+      },
+      "watch": {
+        "text": "LinkedIn took down Gem’s company page in late September 2026. Gem said it was working with LinkedIn to resolve it.",
+        "srcs": [
+          {
+            "label": "ERE",
+            "url": "https://www.ere.net/articles/three-recruiting-technology-companies-have-vanished-from-linkedin",
+            "date": "2026-10-13"
+          }
+        ]
+      },
+      "tryFree": "6 months, under 30 staff",
+      "month": "Yearly only",
+      "year": 1560
+    },
+    {
+      "id": "juicebox",
+      "name": "Juicebox",
+      "domain": "juicebox.ai",
+      "line": "Plain-language search across 800 million profiles from more than 30 sources, with emails, phone numbers and outreach sequences.",
+      "free": "5 searches and 5 contact lookups to try it, with no time limit.",
+      "paid": "$99 a person a month billed yearly, or $119 month to month, with 500 contact lookups a month.",
+      "priceSrc": {
+        "label": "Juicebox pricing",
+        "url": "https://juicebox.ai/pricing",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": true,
+      "g2": {
+        "rating": 4.8,
+        "reviews": 103,
+        "date": "2026-11-13",
+        "read": "live-page",
+        "url": "https://www.g2.com/products/juicebox-ai/reviews",
+        "note": "Read by Stephanie on the live page Nov 13, 2026. Search listings on Dec 5, 2026 showed 19 to 62 across two Juicebox pages on G2; re-read at the next check."
+      },
+      "tranco": {
+        "rank": 158730,
+        "date": "2026-12-04"
+      },
+      "tryFree": "5 free searches",
+      "month": 119,
+      "year": 1188
+    },
+    {
+      "id": "contactout",
+      "name": "ContactOut",
+      "domain": "contactout.com",
+      "line": "Finds personal emails and phone numbers for people you find on LinkedIn, with 20 search filters and email campaigns.",
+      "free": "5 emails and 5 phone numbers a day for one person, offered for a limited time.",
+      "paid": "Email: $49 a month, marked down from $99. Email and phone: $99 a month, marked down from $199. The page doesn’t say if these are billed monthly or yearly.",
+      "priceSrc": {
+        "label": "ContactOut pricing",
+        "url": "https://contactout.com/pricing",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": true,
+      "g2": {
+        "rating": 4.5,
+        "reviews": 111,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/contactout/reviews",
+        "note": "Search listings on Dec 5, 2026 showed 111 to 114 reviews."
+      },
+      "tranco": {
+        "rank": 17903,
+        "date": "2026-12-04"
+      },
+      "tryFree": "Free for a limited time",
+      "month": 49,
+      "year": 588
+    },
+    {
+      "id": "hireez",
+      "name": "hireEZ",
+      "domain": "hireez.com",
+      "line": "Searches more than 1 billion profiles from 45 sites using your job description, finds emails and phone numbers and sends outreach.",
+      "free": "A 7-day free trial for solo recruiters.",
+      "paid": "Solo recruiters start at $494 a month. The page doesn’t say if that’s billed monthly or yearly. Teams get a quote.",
+      "priceSrc": {
+        "label": "hireEZ pricing",
+        "url": "https://hireez.com/pricing/",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": true,
+      "g2": {
+        "rating": 4.6,
+        "reviews": 264,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/hireez/reviews",
+        "note": "One search listing on Dec 5, 2026."
+      },
+      "tranco": {
+        "rank": 182785,
+        "date": "2026-12-04"
+      },
+      "tryFree": "7-day trial",
+      "month": 494,
+      "year": 5928
+    },
+    {
+      "id": "seekout",
+      "name": "SeekOut",
+      "domain": "seekout.com",
+      "line": "Plain-language search across 1 billion profiles, including GitHub, patents and published papers, with emails, phone numbers and email campaigns.",
+      "free": "14 days free, no credit card.",
+      "paid": "$179 a month for one recruiter, billed monthly. Teams pay $8,500 a person a year.",
+      "priceSrc": {
+        "label": "SeekOut pricing",
+        "url": "https://www.seekout.com/pricing/",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": true,
+      "g2": {
+        "rating": 4.5,
+        "reviews": 759,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/seekout/reviews",
+        "note": "Search listings on Dec 5, 2026 showed 759 to 799 reviews."
+      },
+      "tranco": {
+        "rank": 545340,
+        "date": "2026-12-04"
+      },
+      "tryFree": "14-day trial",
+      "month": 179,
+      "year": 2148
+    },
+    {
+      "id": "linkedin-recruiter",
+      "name": "LinkedIn Recruiter",
+      "domain": "linkedin.com",
+      "line": "Lite searches up to your third-degree network with 20 filters and sends 30 InMail messages a month. Full Recruiter searches all of LinkedIn with 40+ filters and up to 150 InMail messages a month. It can add Hiring Assistant, an AI agent that turns your hiring goals into a shortlist.",
+      "free": "Lite has a free trial for first-time signups.",
+      "paid": "LinkedIn doesn’t publish prices. Lite is sold online by the month or year, and you can cancel any time. Full Recruiter goes through LinkedIn’s sales team.",
+      "priceSrc": {
+        "label": "LinkedIn Help",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a417251",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": false,
+      "suiteDomain": true,
+      "g2": {
+        "rating": 4.5,
+        "reviews": 439,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/linkedin-recruiter/reviews",
+        "note": "G2 has one listing for every LinkedIn Recruiter plan. Search listings on Dec 5, 2026 showed 424 to 440."
+      },
+      "tryFree": "Lite: free trial",
+      "month": "Not listed",
+      "year": "Not listed",
+      "sources": [
+        {
+          "label": "LinkedIn Recruiter and Hiring Assistant",
+          "url": "https://business.linkedin.com/talent-solutions/recruiter",
+          "date": "2026-12-05"
+        },
+        {
+          "label": "LinkedIn Recruiter pricing",
+          "url": "https://business.linkedin.com/hire/recruiter/pricing",
+          "date": "2026-12-05"
+        }
+      ]
+    },
+    {
+      "id": "findem",
+      "name": "Findem",
+      "domain": "findem.ai",
+      "line": "AI search across 850 million profiles built from its own people data, with contact details and outreach sequences.",
+      "free": "New accounts get free credits. The page doesn’t say how many.",
+      "paid": "No prices on its website. On AWS Marketplace, a license is $25,000 a year.",
+      "priceSrc": {
+        "label": "Findem for startups",
+        "url": "https://www.findem.ai/solutions/startups",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": false,
+      "g2": {
+        "rating": 4.6,
+        "reviews": 42,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/findem/reviews",
+        "note": "Search listings on Dec 5, 2026 showed 34 to 46 reviews across Findem's G2 pages."
+      },
+      "tranco": {
+        "rank": 274224,
+        "date": "2026-12-04"
+      },
+      "watch": {
+        "text": "Findem told a US Senate committee its page for opting out of data sales was hidden from search engines from February 2023 to February 2026. Findem calls reports that it ignored data requests inaccurate.",
+        "srcs": [
+          {
+            "label": "Joint Economic Committee minority report",
+            "url": "https://www.jec.senate.gov/public/_cache/files/3d1d56b0-6229-4754-9158-c4b8bcd8d02a/jec-data-brokers-report---findem-supplement-final.pdf",
+            "date": "2026-05-01"
+          },
+          {
+            "label": "Findem",
+            "url": "https://findem.ai/blog/privacy-practices-clarified",
+            "date": "2026-12-05"
+          }
+        ]
+      },
+      "tryFree": "Free credits",
+      "month": "Quote",
+      "year": "Quote"
+    },
+    {
+      "id": "amazinghiring",
+      "name": "AmazingHiring",
+      "domain": "amazinghiring.com",
+      "line": "Finds engineers and other tech people across 50 sites like GitHub, Stack Overflow and Kaggle, with contact details and email campaigns.",
+      "paid": "Price by quote, based on how many people use it and which features.",
+      "priceSrc": {
+        "label": "AmazingHiring help center",
+        "url": "https://help.amazinghiring.com/article/4820",
+        "date": "2026-12-05"
+      },
+      "freePlan": false,
+      "publicPrice": false,
+      "g2": {
+        "rating": 4.5,
+        "reviews": 25,
+        "date": "2026-12-05",
+        "read": "search-listing",
+        "url": "https://www.g2.com/products/amazinghiring/reviews",
+        "note": "One search listing on Dec 5, 2026: exactly at the 25-review minimum."
+      },
+      "tranco": {
+        "rank": 719793,
+        "date": "2026-12-04"
+      },
+      "tryFree": "None",
+      "month": "Quote",
+      "year": "Quote"
+    }
+  ],
+  "notRated": [
+    {
+      "name": "HeroHunt.ai",
+      "domain": "herohunt.ai",
+      "reviews": 12,
+      "note": "Search listings on Dec 5, 2026 showed 12 to 14 G2 reviews."
+    }
+  ],
+  "leftOut": [
+    {
+      "name": "Fetcher",
+      "reason": "Shut down on October 16, 2026, after Juicebox bought its assets. Some 2026 best-of lists still recommend it.",
+      "src": {
+        "label": "Juicebox",
+        "url": "https://juicebox.ai/blog/juicebox-acquires-fetcher-assets",
+        "date": "2026-10-06"
+      }
+    },
+    {
+      "name": "Loxo",
+      "reason": "Built for recruiting agencies and executive search firms. It replaces your applicant tracking system, and its sourcing is in a plan priced by quote.",
+      "src": {
+        "label": "Loxo pricing",
+        "url": "https://www.loxo.co/pricing",
+        "date": "2026-12-05"
+      }
+    }
+  ]
+}

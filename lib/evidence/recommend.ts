@@ -6,7 +6,7 @@
  * never re-score them; unknown is not yes; the best match is the top-rated
  * tool that fits, with up to two alternatives, each carrying one label
  * (best free option, most complete, Stephanie’s pick); only scored tools can
- * be the best match; every tool left out is listed with the reason; nothing
+ * be the best match; what was left out is never shown; nothing
  * about commissions is an input; the same situation always gets the same
  * answer. The fixed lines around the tools live in kit.ts.
  */
@@ -14,6 +14,7 @@ import ats from '@/lib/scorecards/ats-small-teams.json'
 import data from './recommend.json'
 import { atsScores, cheapestCover, forgetCost, formatDate, hiringPick, latestCheck, resumeTools, rising, risingPick, type AtsTool, type ToolEvidence } from './index'
 import type { AlsoLabel } from './kit'
+import { sourcingAsOf, sourcingLeftOut, sourcingNotRated, sourcingRanked, type SourcingRow } from './sourcing'
 
 export const recFramework = data
 
@@ -89,8 +90,8 @@ export interface OtherSide {
 export interface Recommendation {
   side: 'seekers' | 'hiring'
   problem: { id: string; label: string; why: string }
-  /** tool: a scored pick. nothing-fits: every tool broke a limit. watching: nothing scorable yet. no-tool: not a tool problem. */
-  verdict: 'tool' | 'nothing-fits' | 'watching' | 'no-tool'
+  /** tool: a scored pick. nothing-fits: every tool broke a limit. watching: nothing scorable yet. no-tool: not a tool problem. board: every rated tool side by side (sourcing). */
+  verdict: 'tool' | 'nothing-fits' | 'watching' | 'no-tool' | 'board'
   /** The one-line conclusion. */
   headline: string
   pick: Candidate | null
@@ -98,7 +99,7 @@ export interface Recommendation {
   also: Also[]
   ruledOut: { name: string; reasons: string[] }[]
   couldNotCheck: { name: string; reasons: string[] }[]
-  /** Tools that fit everything asked for but rate lower and carry no label: listed under "What we ruled out". */
+  /** Tools that fit everything asked for but rate lower and carry no label. Kept for the record; never shown. */
   ratedLower: { name: string; reasons: string[] }[]
   nearMiss: { name: string; gap: string } | null
   watching: { name: string; domain: string; what: string }[]
@@ -107,6 +108,10 @@ export interface Recommendation {
   guidance: { text: string; href: string } | null
   /** How many tools were considered for this problem. */
   considered: number
+  /** Sourcing answers: every rated sourcing tool, best first, shown in full under the answer. */
+  board?: SourcingRow[]
+  /** Board answers: the tool Stephanie picked, marked with her face in the table. Never changes a score. */
+  boardPick?: string
   /** What the pick's cost covers: "for 3 months" or "a year". */
   costSpan: string
   checked: string
@@ -144,7 +149,8 @@ interface Judged<T> {
 interface Problem {
   id: string
   label: string
-  kind: 'tool' | 'watching' | 'no-tool'
+  /** sourcing: ranked from the sourcing board (sourcing.ts), with no limits to answer. */
+  kind: 'tool' | 'watching' | 'no-tool' | 'sourcing'
   why: string
   segments?: string[]
   needs?: string[]
@@ -242,7 +248,7 @@ function alsoWorth<T>(
 const idOf = <T>(j: Judged<T>) => ((j.tool as { id?: string }).id ?? slugOf(j.name))
 const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-/** Every tool that fit but didn't make the kit, with its score, for "What we ruled out". */
+/** Every tool that fit but didn't make the kit, with its score. Kept for the record; never shown. */
 function lower<T>(ranked: Judged<T>[], shown: Also[]): { name: string; reasons: string[] }[] {
   const names = new Set(shown.map((a) => a.name))
   return ranked
@@ -501,9 +507,33 @@ function atsAlso(j: Judged<AtsTool>, label: AlsoLabel): Also {
   return { label, id: slugOf(j.name), name: j.name, domain: j.tool.domain, score: atsScores(j.tool).overall, line, href: `/reviews/ats/${slugOf(j.name)}`, linkText: `Is ${j.name} worth it?` }
 }
 
+// ---------------------------------------------------------------- sourcing
+
+/**
+ * The right people aren't applying (Dec 5, 2026). The answer is the comparison itself: every rated
+ * sourcing tool in one table, by score, with what it costs for a month or a year, so nothing needs a
+ * scroll to compare. Her pick gets her face on its row and nothing more (Stephanie: "just add my face
+ * down next to Juicebox by the table. DO NOT emphasize a huge card at the top"). Her pick never
+ * changes a score. No limits are asked: no sourcing tool is ruled out by team size.
+ */
+function sourcingFor(r: Recommendation): Recommendation {
+  const ranked = sourcingRanked()
+  r.verdict = 'board'
+  r.checked = sourcingAsOf
+  r.considered = ranked.length
+  r.board = ranked
+  r.boardPick = ranked.some((t) => t.id === hiringPick.id) ? hiringPick.id : undefined
+  r.also = []
+  r.ruledOut = sourcingLeftOut.map((t) => ({ name: t.name, reasons: [t.reason] }))
+  r.couldNotCheck = sourcingNotRated.map((t) => ({ name: t.name, reasons: [`Not rated yet: ${t.reviews} of the 25 G2 reviews we need.`] }))
+  r.headline = `Compare ${ranked.length} sourcing tools. Ranked by score from public data. Stephanie’s face marks her pick, which never changes a score.`
+  return r
+}
+
 export function recommendHiring(ask: HiringAsk): Recommendation {
   const problem = findProblem('hiring', ask.problem)
   const r = base('hiring', problem)
+  if (problem.kind === 'sourcing') return sourcingFor(r)
 
   if (problem.kind === 'no-tool') {
     r.verdict = 'no-tool'
@@ -690,8 +720,13 @@ export function answerText(r: Recommendation, { short = false }: { short?: boole
     const c = r.pick.cost
     parts.push(c.total === 0 ? 'It costs nothing.' : `About ${money(c.total)} ${r.costSpan}: ${c.how}.`)
   }
-  if (r.also.length) parts.push(`Also worth a look: ${listJoin(r.also.map((a) => `${a.name} (${a.label.toLowerCase()})`))}.`)
-  if (r.ruledOut.length) parts.push(`Ruled out: ${r.ruledOut.map((o) => o.name).join(', ')}.`)
+  if (r.board) {
+    const price = (v: number | string) => (typeof v === 'number' ? money(v) : v.toLowerCase())
+    parts.push(`By score: ${r.board.map((t) => `${t.name} ${t.scores.overall.toFixed(2)} (${price(t.month)} for a month, ${price(t.year)} for a year)`).join('; ')}.`)
+    const pick = r.board.find((t) => t.id === r.boardPick)
+    if (pick) parts.push(`Stephanie’s pick: ${pick.name}.`)
+  }
+  if (r.also.length) parts.push(`Also worth a look: ${listJoin(r.also.map((a) => `${a.name} (${a.label.startsWith('Stephanie') ? a.label : a.label.toLowerCase()})`))}.`)
   if (!short) parts.push(`Checked ${formatDate(r.checked)} by hiring.productions.`)
   return parts.filter(Boolean).join(' ')
 }

@@ -172,13 +172,22 @@ A person reads each system's G2 and Capterra rating and review count in a normal
 - ATS best-of lists live in `ats-lists.json`, held to the same rules. They don't count in scores yet. Switch ATS critics on (in `atsScores`) once at least two independent lists count, and update `framework.json` limits and the ATS guide footnote in the same commit.
 - When a price or free plan changes, update `hiring.prices` in `recommend.json` and the fixed price cells in `_html/guide-ats.ts` (starting price, free option, the pricing line under each review).
 
+## Sourcing tools (added Dec 5, 2026)
+
+The "find people who aren't applying" answer ranks every sourcing tool in `lib/scorecards/sourcing-tools.json`, scored in `lib/evidence/sourcing.ts` with the same rules as applicant tracking systems. Each month:
+
+- A person reads each tool's G2 rating and review count on the live page and sets `read` to `live-page` with the date. Numbers marked `search-listing` came from search results and must be confirmed this way before the board is published.
+- Re-read each pricing page. Value is 5 for a published price with a free plan that has no time limit, 3.5 for a published price, 2 for a quote. A trial, a few free searches or a limited-time free offer is not a free plan.
+- Re-pull Tranco ranks. Momentum stays at the neutral 2.5 until a dated baseline exists.
+- Check `notRated` tools for 25 reviews and `leftOut` tools for changes (Fetcher shut down Oct 16, 2026). Keep every watch-out line sourced, with the tool's own response where it gave one.
+
 ## The guided picker and what it counts
 
 The questions and the RepVera answers live in `lib/evidence/guided.ts`, word for word from Stephanie's handoff; change them only with her. If a problem id in `recommend.json` changes, update the paths there too (the guided test walks every path). The picker records starts, finishes, RepVera answer visits, profile clicks and "Did this help you decide?" answers through `/api/track`; vendor form submissions are recorded in `/api/vendor-submittal`. Counts appear by type on /admin.
 
 ## The short kit and short lists (Nov 14, 2026)
 
-Every picker answer is a short kit, in this order: best match for you, also worth a look (up to two, each with one label: best free option, most complete, or Stephanie's pick), what we ruled out (collapsed), what a tool won't do, free from us, who to follow on this, what the other side sees. The labels come from the data in `recommend.ts`; the fixed lines are Stephanie's and live in `kit.ts`. Two slots stay empty until she supplies them: who to follow (only the fraud answers have a match) and what the other side sees (her voice, never written for her).
+Every picker answer is a short kit, in this order: best match for you, also worth a look (up to two, each with one label: best free option, most complete, or Stephanie's pick), what a tool won't do, free from us, who to follow on this, what the other side sees. The labels come from the data in `recommend.ts`; the fixed lines are Stephanie's and live in `kit.ts`. What was left out is never shown, anywhere (Stephanie, Dec 5, 2026: "Don't ever show what we didn't include and why"). Two slots stay empty until she supplies them: who to follow (only the fraud answers have a match) and what the other side sees (her voice, never written for her).
 
 Short lists (`shortlists.ts`) are categories too new to score: no scores, a few tools, a reason for each, and a date. Each month, open every vendor link on each short list and confirm it still goes to the company's own page for that product; update the `checked` date only after that. A category moves to scored rankings once there is enough public data, and How we review says so. The first short list is Fraud tools to know (`/guides/hiring-fraud-tools`), which is where the picker's fake candidates path ends. The second is Portfolio sites to know (`/guides/portfolio-sites`, Nov 15, 2026): its lines are built only from facts on each company's own pages, and paid prices stay off until someone reads them on the live pricing pages. Four of its sites also appear inside the job seeker proof answer (`PORTFOLIO_PICKS`).
 

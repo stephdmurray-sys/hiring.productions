@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/guides/best-resume-tools', priority: 0.95, changeFrequency: 'monthly' },
     { path: '/guides/best-ats-for-small-teams', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/guides/best-recruiter-training', priority: 0.85, changeFrequency: 'monthly' },
+    { path: '/guides/sourcing-tool-prices', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/how-we-review', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/reviews', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/who-to-follow', priority: 0.8, changeFrequency: 'monthly' },

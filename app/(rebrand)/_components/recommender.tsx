@@ -2,6 +2,7 @@ import { Logo } from './logo'
 import { PickMark } from './pick-face'
 import { pickFaceCss } from './pick-face-css'
 import { verdictFor } from '@/lib/picks'
+import { SourcingBoard, sourcingBoardCss } from './sourcing-board'
 import { risingPick } from '@/lib/evidence'
 import { keepLast } from '@/lib/site-line'
 import { PickerFeedback, TrackOnce } from './picker-track'
@@ -38,9 +39,10 @@ function limitLabel(side: 'seekers' | 'hiring', id: string, value: number | null
 }
 
 /** A plain-language line of what the visitor told us. */
-export function askSummary(ask: Ask): string {
+/** The visitor's answers in one line. withProblem=false leaves out the problem, for pages that show it as the headline. */
+export function askSummary(ask: Ask, { withProblem = true }: { withProblem?: boolean } = {}): string {
   const p = problemsFor(ask.side).find((x) => x.id === ask.problem)!
-  if (p.kind !== 'tool') return p.label
+  if (p.kind !== 'tool') return withProblem ? p.label : ''
   const must = ask.must.map((m) => data[ask.side].mustHaves.find((x) => x.id === m)?.label.toLowerCase()).filter(Boolean)
   const parts =
     ask.side === 'seekers'
@@ -52,7 +54,7 @@ export function askSummary(ask: Ask): string {
           `${limitLabel('hiring', 'seats', ask.seats).toLowerCase()} using it`,
           `budget: ${limitLabel('hiring', 'budget', ask.budget).toLowerCase()}`,
         ]
-  return [...parts, ...must.map((m) => `must have ${m}`)].join(' · ')
+  return [...(withProblem ? parts : parts.slice(1)), ...must.map((m) => `must have ${m}`)].join(' · ')
 }
 
 // ---------------------------------------------------------------- questions
@@ -235,11 +237,11 @@ function GoButton({ id, name, className }: { id: string; name: string; className
 
 /**
  * Every answer is a short kit, in this order: best match for you, also
- * worth a look, what we ruled out, what a tool won't do, free from us, who
+ * worth a look, what a tool won't do, free from us, who
  * to follow on this, what the other side sees. A part with nothing in it
  * is left out; the last two stay hidden until Stephanie supplies them.
  */
-export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommendation; ask: Ask; headingLevel?: 2 | 3; editHref?: string }) {
+export function RecAnswer({ r, ask, headingLevel = 2, editHref, underHeadline = false }: { r: Recommendation; ask: Ask; headingLevel?: 2 | 3; editHref?: string; underHeadline?: boolean }) {
   const { title, lead } = verdictTitle(r)
   const H = headingLevel === 2 ? 'h2' : 'h3'
   const btn = r.side === 'seekers' ? 'btn btn-indigo' : 'btn btn-coral'
@@ -251,24 +253,19 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
   const follow = FOLLOW_ON[r.problem.id] ?? []
   const otherSees = OTHER_SIDE_SEES[r.problem.id]
   const otherLabel = r.side === 'seekers' ? 'What the hiring side sees' : 'What candidates see'
-  // Everything considered and left out, one line each: broke a limit, couldn't be confirmed, or fit and rated lower.
-  const out = [
-    ...r.ruledOut,
-    ...r.couldNotCheck,
-    ...r.ratedLower,
-  ]
   // A guidance link that isn't already the free tool below: the training guide, the job seeker guides, a stack recommendation.
-  const guidance = r.guidance && !r.pick && r.guidance.href !== free?.href ? r.guidance : null
+  // Board answers lead with the table, so nothing sits above it.
+  const guidance = r.guidance && !r.pick && !r.board && r.guidance.href !== free?.href ? r.guidance : null
 
   return (
-    <div className={`rec-ans rec-${r.side}`}>
-      <p className="dateline">
-        Your answer, checked {shortDate(r.checked)}.
-      </p>
-      <H className="rec-title" id="answer-h">
+    <div className={`rec-ans rec-${r.side}${underHeadline ? ' rec-ans-under' : ''}`}>
+      {/* underHeadline: the page header already shows the problem and the check date, so the answer starts right away. */}
+      {!underHeadline && <p className="dateline">Your answer, checked {shortDate(r.checked)}.</p>}
+      {/* Board answers: the table is the answer, so its title is for screen readers and the intro line leads. */}
+      <H className={r.board ? 'rec-title sr-only' : 'rec-title'} id="answer-h">
         {title}
       </H>
-      {lead && !r.pick && <p className="rec-lead">{keepLast(lead)}</p>}
+      {lead && !r.pick && <p className={r.board ? 'rec-board-lead' : 'rec-lead'}>{keepLast(lead)}</p>}
 
       {/* No path ends with nothing to use (Nov 16, 2026 value audit): where nothing can be scored, the top options with plain facts. */}
       {!r.pick && know && (
@@ -383,20 +380,14 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
         </Kit>
       )}
 
-      {out.length > 0 && (
-        <details className="rec-more kit-out">
-          <summary>
-            What we ruled out, and why <span>{out.length === 1 ? '1 tool' : `${out.length} tools`}</span>
-          </summary>
-          <ul className="rec-out">
-            {out.map((o) => (
-              <li key={o.name}>
-                <b>{o.name}</b> {o.reasons.join(' ')}
-              </li>
-            ))}
-          </ul>
-        </details>
+      {r.board && (
+        // The comparison is the answer: it sits right under the title, with no card above it.
+        <section className="kit kit-board" id="sourcing-board" aria-label="Every sourcing tool we rate">
+          <SourcingBoard rows={r.board} pickId={r.boardPick} />
+        </section>
       )}
+
+      {/* What was left out is never shown (Stephanie, Dec 5, 2026: "Don't ever show what we didn't include and why"). */}
 
       {wont && (
         <Kit k="What a tool won’t do">
@@ -485,7 +476,7 @@ export function RecSituations({ exclude }: { exclude?: string }) {
 }
 
 /** The kit's parts, shared with the short list pages. */
-export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
+export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + sourcingBoardCss + `
   /* "Did this help?" under every answer (PickerFeedback): styled here so every page with an answer has it. */
   .rec-help{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);}
   .rec-help-q{font-size:20px;font-weight:900;color:var(--ink);}
@@ -519,7 +510,6 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
   .kit-label{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;border:2px solid var(--ink);}
   .kit-label-seekers{background:var(--indigo-tint);}
   .kit-label-hiring{background:var(--coral-tint);}
-  .kit-out{margin-top:36px;}
   .kit-wont{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--ink);font-weight:600;padding-left:20px;border-left:4px solid var(--ink);text-wrap:pretty;}
   .kit-free{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;}
   .kit-free:hover,.kit-free:focus-visible{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink);}
@@ -538,6 +528,15 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + `
 export const recCss = captureCss + kitCss + `
   .rec-hint{margin:-6px 0 16px;font-size:16px;line-height:1.5;color:var(--ink-2);font-weight:600;max-width:640px;}
   .rec-change{border:2px solid var(--ink);border-radius:var(--r-lg);background:var(--surface);box-shadow:4px 4px 0 var(--ink);}
+  /* Only the link when the headline already says everything they answered. */
+  .rec-change-plain:not([open]){border:0;background:none;box-shadow:none;}
+  .rec-change-plain:not([open]) > summary{padding:0;}
+  /* Answer pages: the problem is the headline, and the header is shorter so the answer shows on the first screen. */
+  .ph.ph-answer{padding:clamp(28px,4vw,48px) 0 clamp(28px,3.5vw,44px);}
+  .ph-answer .dateline{margin-top:20px;}
+  .ph .ph-problem{font-size:clamp(40px,5.6vw,72px);}
+  .sec-answered{padding-top:20px;}
+  .sec-answered + div > .rec-answer-wrap{padding-top:40px;}
   .rec-change > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:16px 20px;}
   .rec-change > summary::-webkit-details-marker{display:none;}
   .rec-change-k{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);}
@@ -591,6 +590,10 @@ export const recCss = captureCss + kitCss + `
   /* The answer */
   .rec-answer-wrap{scroll-margin-top:24px;}
   .rec-ans{border-top:3px solid var(--ink);padding-top:28px;}
+  .rec-ans-under{border-top:0;padding-top:0;}
+  .rec-ans-under > .rec-title:first-child{margin-top:0;}
+  .rec-board-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);max-width:820px;}
+  .kit-board{margin-top:0;}
   .rec-seekers{border-top-color:var(--indigo);}
   .rec-hiring{border-top-color:var(--coral);}
   .rec-title{font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-0.025em;margin:14px 0 14px;}
@@ -599,7 +602,7 @@ export const recCss = captureCss + kitCss + `
   .rec-pick{margin-top:36px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,36px);display:grid;gap:22px;max-width:820px;box-shadow:var(--shadow);}
   .rec-id{display:flex;align-items:center;gap:18px;}
   .rec-id b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
-  .rec-score{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-top:6px;}
+  .rec-score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:nowrap;font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-top:6px;}
   .rec-bar{display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--rule-soft);overflow:hidden;}
   .rec-bar i{display:block;height:100%;border-radius:4px;background:var(--ink);}
   .rec-seekers .rec-bar i{background:var(--indigo);}
@@ -639,10 +642,6 @@ export const recCss = captureCss + kitCss + `
   .rec-more summary span{font-weight:600;font-size:15px;color:var(--ink-3);}
   .rec-more summary::after{content:"+";margin-left:auto;font-weight:400;font-size:24px;line-height:1;color:var(--ink-3);}
   .rec-more[open] summary::after{content:"\\2212";}
-  .rec-out{list-style:none;display:grid;gap:12px;padding-bottom:20px;}
-  .rec-out li{color:var(--ink-2);font-size:15.5px;}
-  .rec-out li b{color:var(--ink);margin-right:6px;}
-  .rec-out-k{font-size:14px;font-weight:800;color:var(--ink-3);margin:4px 0 10px;}
 
   .rec-share{margin-top:28px;min-height:28px;}
   .rec-copy{font:inherit;font-size:15px;font-weight:800;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--rule-2);padding:4px 0;cursor:pointer;}

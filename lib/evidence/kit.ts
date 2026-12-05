@@ -181,6 +181,10 @@ export const NEXT_STEP: Record<string, { free: string; paid: string }> = {
     free: 'Start {name}’s free plan with one open role, and run it next to what you use today for a week.',
     paid: 'Book a demo of {name} with one of your real open roles, and ask for the price in writing first.',
   },
+  'cant-find-people': {
+    free: 'Open {name}’s free plan with one open role and run a search for it every day for a week.',
+    paid: 'Try {name} on one open role before you pick a plan.',
+  },
   'too-many-applicants': {
     free: 'Start {name}’s free plan with your busiest open role.',
     paid: 'Book a demo of {name} with your busiest open role, and ask for the price in writing first.',
@@ -188,4 +192,4 @@ export const NEXT_STEP: Record<string, { free: string; paid: string }> = {
 }
 
 /** The picker's intro line, used everywhere the picker is introduced. */
-export const PICKER_INTRO = 'Pick what you’re dealing with. We’ll show you the best match and a couple of alternatives, and tell you what we ruled out.'
+export const PICKER_INTRO = 'Pick what you’re dealing with. We’ll show you the best match and a couple of alternatives.'
