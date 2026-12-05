@@ -254,6 +254,7 @@ ${builders.map(tool).join('\n\n')}
 ## Applicant tracking systems, ranked (data as of ${ats.as_of})
 
 Guide: ${BASE}/guides/best-ats-for-small-teams
+Every price in one table: ${BASE}/applicant-tracking-system-cost
 
 ${atsRanked
   .map((t, i) => {
