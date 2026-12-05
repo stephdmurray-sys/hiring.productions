@@ -7,7 +7,7 @@ import { freeToolCount } from '@/lib/free-tools'
 /**
  * The top of the homepage (Stephanie picked option A, "Clapperboards", Nov 16, 2026): the headline
  * with four trust lines, two solid clapperboards (indigo for job seekers, coral for hiring teams)
- * that snap shut on hover, then Where are you stuck? on the split lavender and pink band, with the
+ * that snap shut on hover, then Where are you stuck?, one clapperboard panel per side, with the
  * four questions each side searches for most. Now playing was cut Dec 4, 2026 to shorten the page.
  * Also shown at /mockups/home-a. Needs retroCss on the page.
  */
@@ -63,7 +63,7 @@ export function HomeTop() {
           <div className="ha-groups">
             {(['seekers', 'hiring'] as const).map((side) => (
               <div className={`ha-group ha-group-${side}`} key={side}>
-                <p className={`pill pill-${side} ha-group-k`}>{sideName(side)}</p>
+                <h3 className="ha-group-k">{sideName(side)}</h3>
                 <div className="ha-tiles">
                   {STUCK[side].map((c) => (
                     <a className={`ha-tile ha-${side}`} href={c.href} key={c.id}>
@@ -127,13 +127,20 @@ export const homeTopCss = `
   .clap:focus-visible{outline:3px solid var(--ink);outline-offset:6px;}
 
   /* Where are you stuck? */
-  .ha-stuck{position:relative;background:linear-gradient(90deg,var(--indigo-tint) 50%,var(--coral-tint) 50%);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:clamp(64px,8vw,104px) 0;}
+  .ha-stuck{position:relative;background:var(--paper-2);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:clamp(64px,8vw,104px) 0;}
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
   .ha-groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);margin-top:44px;}
-  .ha-group{display:flex;flex-direction:column;}
-  .ha-group-k{align-self:flex-start;margin:0 0 16px;}
+  /* Each side is its own panel, built like the hero's clapperboards (Stephanie, Dec 5, 2026: the
+     side labels were too hard to see): a striped band, a big header in the side's color, then the
+     questions on the side's tint. */
+  .ha-group{--side:var(--indigo);--tint:var(--indigo-tint);display:flex;flex-direction:column;background:var(--tint);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;}
+  .ha-group-hiring{--side:var(--coral);--tint:var(--coral-tint);}
+  .ha-group::before{content:"";height:22px;flex:none;background:repeating-linear-gradient(135deg,var(--ink) 0 18px,#fff 18px 36px);border-bottom:3px solid var(--ink);}
+  .ha-group-k{margin:0;padding:18px 26px 20px;background:var(--side);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(26px,2.6vw,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
+  .ha-group-hiring .ha-group-k{color:var(--ink);}
+  .ha-group .ha-tiles{padding:26px 26px 30px;}
   /* Four questions a side, two by two, every tile the same height. */
   .ha-tiles{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;}
   .ha-tile{--fti-accent:var(--indigo);display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 14px 20px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--indigo);text-align:center;text-decoration:none;transition:transform .14s ease,box-shadow .14s ease;}
@@ -152,10 +159,9 @@ export const homeTopCss = `
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
     .ha-groups{grid-template-columns:1fr;}
-    .ha-stuck{background:var(--paper);}
-    .ha-group{padding:22px 18px;border:3px solid var(--ink);border-radius:20px;}
-    .ha-group-seekers{background:var(--indigo-tint);}
-    .ha-group-hiring{background:var(--coral-tint);}
+    .ha-group{border-radius:20px;box-shadow:6px 6px 0 var(--ink);}
+    .ha-group-k{padding:14px 18px 16px;font-size:24px;}
+    .ha-group .ha-tiles{padding:18px 16px 22px;}
   }
   @media(max-width:640px){
     /* Phone first screen: headline, one line, then the first clapperboard and its button. The four
