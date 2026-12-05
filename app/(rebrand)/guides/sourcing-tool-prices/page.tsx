@@ -15,16 +15,11 @@ import { sourcingAsOf, sourcingRanked } from '@/lib/evidence/sourcing'
  * things out"). One table: every rated sourcing tool, what one recruiter pays for a month and for a
  * year, the free option, and the score. The same table is the answer to "We need to find people who
  * aren't applying" on /what-should-i-use. Prices live in lib/scorecards/sourcing-tools.json.
+ * No "How we price" section (Stephanie, Dec 5, 2026: "we don't need to explain what humans already know").
  */
 
 const PATH = '/guides/sourcing-tool-prices'
 const DEK = 'What one recruiter pays for a month or a year, for every sourcing tool we rate, read on each company’s own pricing page.'
-
-const HOW = [
-  'For a month is the cheapest way to pay for one month. Yearly only means the company doesn’t sell a single month.',
-  'For a year is the cheapest way to pay for twelve months.',
-  'Quote means the company prices by quote. Not listed means its pricing page doesn’t show a price. Tap a tool for its pricing page and the date we read it.',
-]
 
 const css = `
   .ph.ph-answer{padding:clamp(28px,4vw,48px) 0 clamp(28px,3.5vw,44px);}
@@ -32,8 +27,6 @@ const css = `
   .sp-note{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);max-width:820px;}
   .sp-board{padding-top:28px;}
   .sp-in{max-width:880px;}
-  .sp-how{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px;max-width:720px;}
-  .sp-how li{font-size:18px;line-height:1.55;color:var(--ink);text-wrap:pretty;}
 `
 
 export const metadata: Metadata = {
@@ -83,18 +76,9 @@ export default function Page() {
 
       <section className="wrap sp-board" aria-label="Sourcing tool prices">
         <div className="sp-in">
-        <p className="sp-note">{keepLast(`${DEK} Ranked by score. Stephanie’s face marks her pick, which never changes a score.`)}</p>
+        <p className="sp-note">{keepLast('Prices come from each company’s own pricing page. Stephanie’s pick never changes a score.')}</p>
         <SourcingBoard rows={rows} pickId={hiringPick.id} />
         </div>
-      </section>
-
-      <section className="wrap sec" id="how">
-        <h2>How we price</h2>
-        <ul className="sp-how">
-          {HOW.map((h) => (
-            <li key={h}>{keepLast(h)}</li>
-          ))}
-        </ul>
       </section>
 
       <NextStep side="hiring" line="Not sure sourcing is the fix? Tell us what’s going wrong and get the tool that fits." button="Find the right tool" href="/what-should-i-use?side=hiring" />
