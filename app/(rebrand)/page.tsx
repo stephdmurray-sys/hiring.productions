@@ -5,7 +5,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { EvidenceSignup } from '@/app/(rebrand)/_components/evidence-signup'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
 import { boardCss } from '@/app/(rebrand)/_components/scoreboard'
-import { ScoreCards, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
+import { ScoreBoard, ScoreBoards, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
 import { retroCss } from '@/app/(rebrand)/_components/retro'
 import { atsAsOf, atsTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
 import { listReason, STATUS_LABEL, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     'hiring.productions ranks hiring tools for job seekers and hiring teams: resume builders, ATS checkers and applicant tracking systems. Every score is dated and nobody pays to be featured.',
 }
 
-/** The podium holds the number one tool and two columns of three beside it. */
-const HIRING_ON_HOME = 7
+/** Each board shows its number one and the next three, so both sides line up row for row. */
+const ON_HOME = 4
 
 export default function Home() {
   const { all } = resumeTools()
@@ -64,46 +64,44 @@ export default function Home() {
             <p className="lead">Open any tool for the full review.</p>
           </div>
         </div>
-        <div className="boards">
-          <input type="radio" name="board" id="b-seek" className="sr-only" defaultChecked />
-          <input type="radio" name="board" id="b-hire" className="sr-only" />
-          <div className="board-tabs">
-            <label htmlFor="b-seek">
-              <i />
-              Resume tools
-            </label>
-            <label htmlFor="b-hire">
-              <i />
-              Applicant tracking
-            </label>
-          </div>
-          <div className="p-seek">
-            <ScoreCards
-              side="seekers"
-              title="Resume builders and checkers"
-              checked={`checked ${shortDate(checked)}`}
-              rows={seekerBoard().map((r) => ({ ...r, tag: TAGS[r.id] }))}
-              foot={
-                <>
-                  {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to
-                  cancel.{' '}
-                  <a className="tl" href="/guides/best-resume-tools#cost">
-                    What will your search cost?
-                  </a>
-                </>
-              }
-            />
-          </div>
-          <div className="p-hire">
-            <ScoreCards
-              side="hiring"
-              title="Applicant tracking systems"
-              checked={`data as of ${shortDate(atsAsOf)} · next check ${formatMonth(guide.nextCheck)}`}
-              rows={hiringBoard(HIRING_ON_HOME).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
-              foot={<>Top {HIRING_ON_HOME} of {atsTools.length}. <a className="tl" href="/guides/best-ats-for-small-teams">The guide ranks all of them by team size</a>: small, growing and scaling.</>}
-            />
-          </div>
-        </div>
+        <ScoreBoards>
+          <ScoreBoard
+            side="seekers"
+            label="For job seekers"
+            title="Resume builders and checkers"
+            checked={`Checked ${shortDate(checked)}`}
+            rows={seekerBoard()
+              .slice(0, ON_HOME)
+              .map((r) => ({ ...r, tag: TAGS[r.id] }))}
+            foot={
+              <>
+                <span>
+                  {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to&nbsp;cancel.
+                </span>
+                <a className="tl" href="/guides/best-resume-tools#cost">
+                  What will your search cost? <span className="arr">&rarr;</span>
+                </a>
+              </>
+            }
+          />
+          <ScoreBoard
+            side="hiring"
+            label="For hiring teams"
+            title="Applicant tracking systems"
+            checked={`Data as of ${shortDate(atsAsOf)}`}
+            rows={hiringBoard(ON_HOME).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
+            foot={
+              <>
+                <span>
+                  The top {ON_HOME} of {atsTools.length}. Next check: {formatMonth(guide.nextCheck)}.
+                </span>
+                <a className="tl" href="/guides/best-ats-for-small-teams">
+                  All {atsTools.length}, ranked by team size <span className="arr">&rarr;</span>
+                </a>
+              </>
+            }
+          />
+        </ScoreBoards>
       </section>
 
       <section className="band" id="lists">

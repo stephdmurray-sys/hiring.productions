@@ -66,20 +66,6 @@ export const homeCss = `
   .sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;}
   .sec-head .lead{margin-top:4px;}
 
-  /* Scoreboard tabs: plain text tabs, one board visible */
-  .boards{margin-top:36px;}
-  .board-tabs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;}
-  .board-tabs label{font-weight:800;font-size:16px;padding:10px 18px 10px 15px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:background .15s ease,color .15s ease;}
-  .board-tabs label:hover{box-shadow:inset 0 0 0 2px currentColor;}
-  .board-tabs label i{width:9px;height:9px;border-radius:50%;background:currentColor !important;}
-  .board-tabs label[for=b-seek] i{background:var(--indigo);}
-  .board-tabs label[for=b-hire] i{background:var(--coral);}
-  .board-tabs label[for=b-seek]{background:var(--indigo-tint);color:var(--indigo-text);}
-  .board-tabs label[for=b-hire]{background:var(--coral-tint);color:var(--coral-text);}
-  #b-seek:checked ~ .board-tabs label[for=b-seek]{background:var(--indigo);color:#fff;}
-  #b-hire:checked ~ .board-tabs label[for=b-hire]{background:var(--coral);color:var(--coral-deep);}
-  #b-seek:focus-visible ~ .board-tabs label[for=b-seek],#b-hire:focus-visible ~ .board-tabs label[for=b-hire]{outline:2px solid var(--indigo);outline-offset:2px;}
-  #b-seek:checked ~ .p-hire,#b-hire:checked ~ .p-seek{display:none;}
   .board-note{font-size:14px;color:var(--ink-3);margin-top:14px;max-width:860px;}
 
   /* The backstage band: who's behind the lists */

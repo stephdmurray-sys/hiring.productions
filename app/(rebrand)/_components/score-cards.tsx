@@ -3,22 +3,21 @@ import { WEIGHTS } from '@/lib/evidence'
 import type { BoardRow } from './scoreboard'
 
 /**
- * The homepage scoreboard as a podium (Stephanie, Dec 5, 2026: "the page swallows" the logos; then
- * she wanted it to feel like an award-winning site). The number one tool gets the big card, its logo
- * on a solid block in the side's color that pops in as the board scrolls in (the dark stage and
- * spotlight beam were cut the same day: it read as a stray triangle). Every other tool lines up beside
- * it as a row: rank sticker, logo, name, tag, score and a bar that fills. Three rows deep on both
- * tabs (one column of resume tools, two of applicant tracking systems), so switching tabs never
- * changes the board's height. Hovering a card splits its bar into the public data the score is built
- * from. Takes the same rows as the table scoreboard, which the longer lists on other pages still use.
+ * The homepage scoreboard: two boards side by side, job seekers on the left in indigo, hiring teams on
+ * the right in coral, both always in view (Stephanie, Dec 5, 2026: the applicant tracking board sat
+ * behind a small tab and hiring teams missed it). Each board is one white card: who it's for, what it
+ * ranks and the date, then the number one tool on a solid block in the side's color, then the next
+ * tools as rows, then one line of money or coverage and one link. The two cards share their row
+ * heights (CSS subgrid), so every row lines up across the page whatever the names and tags are.
+ * Hovering a card splits its bar into the public data the score is built from.
  */
 
 /** Google only has a 40-48px icon for these, so they sit smaller in their tile to stay sharp. */
 const SMALL_ICONS = new Set(['jobscan.co', 'bamboohr.com'])
 
 /**
- * The line under each bar, always on two lines (Stephanie, Dec 5, 2026): "Growing teams · reviews up
- * 38% in a year" splits at the dot, anything else at the space nearest its middle.
+ * The line under the number one bar, always on two lines (Stephanie, Dec 5, 2026): "Growing teams ·
+ * reviews up 38% in a year" splits at the dot, anything else at the space nearest its middle.
  */
 function twoLines(sub: string): [string, string] {
   const dot = sub.indexOf(' · ')
@@ -29,20 +28,27 @@ function twoLines(sub: string): [string, string] {
   const mid = sub.length / 2
   let at = -1
   for (let i = 0; i < sub.length; i++) if (sub[i] === ' ' && (at < 0 || Math.abs(i - mid) < Math.abs(at - mid))) at = i
-  return at < 0 ? [sub, ' '] : [sub.slice(0, at), sub.slice(at + 1)]
+  return at < 0 ? [sub, ' '] : [sub.slice(0, at), sub.slice(at + 1)]
 }
 
 /** Hyphens in a tag never break a line ("up-and-coming" stays whole). */
-const tagText = (tag?: string) => (tag ? tag.replace(/-/g, '‑') : ' ')
+const noBreak = (s: string) => s.replace(/-/g, '‑')
+
+/** A row's second line: its tag, or when it has none, one plain fact so no row has a hole in it. */
+function rowLine(t: BoardRow): { text: string; tag: boolean } {
+  if (t.tag) return { text: noBreak(t.tag), tag: true }
+  if (t.lists && t.lists.length > 0) return { text: `Named on ${t.lists.length} independent list${t.lists.length === 1 ? '' : 's'}`, tag: false }
+  return { text: twoLines(t.sub)[1], tag: false }
+}
 
 function Meter({ t }: { t: BoardRow }) {
   return (
-    <span className="sc-meter">
-      <span className="sc-score">
+    <span className="sb-meter">
+      <span className="sb-score">
         {t.score.toFixed(2)}
         <small>/5</small>
       </span>
-      <span className="board-bar sc-bar" aria-hidden="true">
+      <span className="board-bar sb-bar" aria-hidden="true">
         <span className="bar-fill" style={{ width: `${(t.score / 5) * 100}%` }}>
           {t.parts ? (
             <>
@@ -60,13 +66,14 @@ function Meter({ t }: { t: BoardRow }) {
   )
 }
 
+/** Who else names the number one tool, swapping to the parts of its score on hover. */
 function Sub({ t }: { t: BoardRow }) {
   return (
-    <span className="sc-sub">
+    <span className="sb-sub">
       <span className="sub-main">
         {t.lists && t.lists.length > 0 ? (
           <>
-            <span className="sc-l1">
+            <span className="sb-l">
               <span className="lg-stack">
                 {t.lists.map((l) => (
                   <Logo key={l.publication} domain={l.domain} name={l.publication} size={20} round />
@@ -74,13 +81,13 @@ function Sub({ t }: { t: BoardRow }) {
               </span>
               Named on
             </span>
-            <span className="sc-l2">
+            <span className="sb-l">
               {t.lists.length} independent list{t.lists.length === 1 ? '' : 's'}
             </span>
           </>
         ) : (
           twoLines(t.sub).map((l, k) => (
-            <span key={k} className={k ? 'sc-l2' : 'sc-l1'}>
+            <span key={k} className="sb-l">
               {l}
             </span>
           ))
@@ -89,21 +96,21 @@ function Sub({ t }: { t: BoardRow }) {
       {t.parts && (
         <span className="sub-parts" aria-hidden="true">
           <span>
-            <i className="k-u" />
+            <i className="p-u" />
             Users <b>{t.parts.users.toFixed(2)}</b>
           </span>
           <span>
-            <i className="k-m" />
+            <i className="p-m" />
             Popularity <b>{t.parts.market.toFixed(2)}</b>
           </span>
           {t.parts.critics !== undefined && (
             <span>
-              <i className="k-c" />
+              <i className="p-c" />
               Lists <b>{t.parts.critics.toFixed(2)}</b>
             </span>
           )}
           <span>
-            <i className="k-v" />
+            <i className="p-v" />
             Value <b>{t.parts.value.toFixed(2)}</b>
           </span>
         </span>
@@ -112,194 +119,229 @@ function Sub({ t }: { t: BoardRow }) {
   )
 }
 
-function LogoTile({ t }: { t: BoardRow }) {
+function LogoTile({ t, size }: { t: BoardRow; size: number }) {
   return (
-    <span className={`sc-logo${SMALL_ICONS.has(t.domain) ? ' sc-small' : ''}`}>
-      <Logo domain={t.domain} name={t.name} size={112} />
+    <span className={`sb-logo${SMALL_ICONS.has(t.domain) ? ' sb-small' : ''}`}>
+      <Logo domain={t.domain} name={t.name} size={size} />
     </span>
   )
 }
 
-export function ScoreCards({ title, checked, rows, side, foot }: { title: string; checked: string; rows: BoardRow[]; side: 'seekers' | 'hiring'; foot?: React.ReactNode }) {
+export function ScoreBoard({
+  side,
+  label,
+  title,
+  checked,
+  rows,
+  foot,
+}: {
+  side: 'seekers' | 'hiring'
+  label: string
+  title: string
+  checked: string
+  rows: BoardRow[]
+  foot: React.ReactNode
+}) {
   const [star, ...rest] = rows
   if (!star) return null
-  // Three rows deep beside the star: one column for up to three tools, two for up to six.
-  const cols = Math.max(1, Math.ceil(rest.length / 3))
+  const id = `sb-${side}`
   return (
-    <div className={`sc sc-${side}`}>
-      <p className="sc-head">
-        <b>{title}</b>
-        <span>{checked}</span>
-      </p>
-      <ol className="sc-grid" aria-label={title} data-cols={cols}>
-        <li className="sc-li-star">
-          <a className={`sc-card sc-star${star.trap ? ' trap' : ''}`} href={star.href}>
-            <span className="sc-rank" aria-hidden="true">
-              1
+    <section className={`sb sb-${side}`} aria-labelledby={id} style={{ gridRow: `span ${rows.length + 2}` }}>
+      <header className="sb-head">
+        <span className="sb-label">{label}</span>
+        <h3 className="sb-title" id={id}>
+          {title}
+        </h3>
+        <span className="sb-date">{checked}</span>
+      </header>
+      <ol className="sc-grid sb-list" aria-labelledby={id} style={{ gridRow: `span ${rows.length}` }}>
+        <li>
+          <a className={`sb-card sb-star${star.trap ? ' trap' : ''}`} href={star.href}>
+            <span className="sb-star-top">
+              <span className="sb-star-logo">
+                <span className="sb-rank sb-rank-1" aria-label="Number 1">
+                  1
+                </span>
+                <LogoTile t={star} size={96} />
+              </span>
+              <span className="sb-id">
+                <b className="sb-name">{star.name}</b>
+                <span className="sb-tag">{star.tag ? noBreak(star.tag) : ' '}</span>
+              </span>
             </span>
-            <span className="sc-stage" aria-hidden="true">
-              <LogoTile t={star} />
-            </span>
-            <span className="sc-info">
-              <b className="sc-name">{star.name}</b>
-              <span className="sc-tag">{tagText(star.tag)}</span>
-              <Meter t={star} />
-              <Sub t={star} />
-            </span>
+            <Meter t={star} />
+            <Sub t={star} />
           </a>
         </li>
-        {rest.map((t, i) => (
-          <li key={t.id} className="sc-li-row">
-            <a className={`sc-card sc-row${t.trap ? ' trap' : ''}`} href={t.href}>
-              <span className="sc-rank" aria-hidden="true">
-                {i + 2}
-              </span>
-              <LogoTile t={t} />
-              <b className="sc-name">{t.name}</b>
-              <span className="sc-tag">{tagText(t.tag)}</span>
-              <Sub t={t} />
-              <Meter t={t} />
-            </a>
-          </li>
-        ))}
+        {rest.map((t, i) => {
+          const line = rowLine(t)
+          return (
+            <li key={t.id}>
+              <a className={`sb-card sb-row${t.trap ? ' trap' : ''}`} href={t.href}>
+                <span className="sb-rank" aria-label={`Number ${i + 2}`}>
+                  {i + 2}
+                </span>
+                <LogoTile t={t} size={56} />
+                <b className="sb-name">{t.name}</b>
+                <span className={line.tag ? 'sb-tag' : 'sb-fact'}>{line.text}</span>
+                <Meter t={t} />
+              </a>
+            </li>
+          )
+        })}
       </ol>
-      {foot && <p className="sc-foot">{foot}</p>}
-    </div>
+      <div className="sb-foot">{foot}</div>
+    </section>
   )
 }
 
-/** Needs boardCss on the page too: the bar, its fill animation and the hover split come from there. */
+/** Holds the two boards so their rows line up. */
+export function ScoreBoards({ children }: { children: React.ReactNode }) {
+  return <div className="sb-pair">{children}</div>
+}
+
+/** Needs boardCss on the page too: the bar, its fill animation and the scroll-in wait come from there. */
 export const scoreCardsCss = `
-  .sc-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-bottom:36px;}
-  .sc-head b{font-size:clamp(22px,2.2vw,26px);font-weight:900;letter-spacing:-0.015em;}
-  .sc-head span{font-family:var(--mono);font-size:13px;color:var(--ink-3);}
+  /* Two cards side by side. Each card and its list are subgrids, so the header, the number one block,
+     every row and the foot share one height across both cards. */
+  .sb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,44px);row-gap:0;margin-top:48px;}
+  .sb{--side:var(--indigo);--side-text:var(--indigo-text);--tint:var(--indigo-tint);--on-side:#fff;
+    display:grid;grid-template-rows:subgrid;container-type:inline-size;min-width:0;
+    background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:9px 9px 0 var(--side);overflow:hidden;}
+  .sb-hiring{--side:var(--coral);--side-text:var(--coral-text);--tint:var(--coral-tint);--on-side:var(--ink);}
+  .sb-list{display:grid;grid-template-rows:subgrid;list-style:none;margin:0;padding:0;}
+  .sb-list > li{display:grid;min-width:0;}
 
-  /* The podium: the star on the left, three rows deep, every other tool lined up beside it. */
-  .sc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-auto-rows:1fr;gap:22px clamp(28px,3vw,40px);}
-  .sc-grid[data-cols="2"]{grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,.55fr));column-gap:clamp(24px,2.4vw,32px);}
-  .sc-grid > li{display:flex;min-width:0;container-type:inline-size;}
-  .sc-li-star{grid-row:span 3;}
+  /* Who it's for, what it ranks, when it was checked */
+  .sb-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:30px 32px 26px;}
+  .sb-label{font-size:15px;font-weight:800;color:var(--side-text);}
+  .sb-title{margin:0;font-size:clamp(17px,6.2cqi,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;white-space:nowrap;}
+  .sb-date{margin-top:4px;font-family:var(--mono);font-size:13px;color:var(--ink-3);white-space:nowrap;}
 
-  .sc-card{--side:var(--indigo);--tint:var(--indigo-tint);position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--side);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease;}
-  .sc-hiring .sc-card{--side:var(--coral);--tint:var(--coral-tint);}
-  .sc-card:hover,.sc-card:focus-visible{transform:translate(-4px,-4px);box-shadow:11px 11px 0 var(--ink);}
-  .sc-card:focus-visible{outline:3px solid var(--ink);outline-offset:6px;}
+  .sb-card{position:relative;color:var(--ink);text-decoration:none;transition:background-color .15s ease;}
+  .sb-card:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;}
+  .sb-name{font-weight:900;letter-spacing:-0.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sb-card:hover .sb-name,.sb-card:focus-visible .sb-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;}
+  .sb-tag,.sb-fact{font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;}
+  .sb-tag{color:var(--side-text);}
+  .sb-fact{font-weight:600;color:var(--ink-3);}
 
-  /* The rank: a sticker in the side's color, half off the card's corner */
-  .sc-rank{position:absolute;z-index:3;top:-16px;left:-14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--side);color:#fff;border:3px solid var(--ink);font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;transform:rotate(-8deg);box-shadow:3px 3px 0 var(--ink);}
-  .sc-hiring .sc-rank{color:var(--ink);}
-  .sc-star .sc-rank{top:-22px;left:-18px;width:64px;height:64px;font-size:30px;}
+  .sb-logo{display:block;flex:none;}
+  .sb-logo .lg{border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .2s cubic-bezier(.3,1.5,.6,1);}
+  .sb-logo .lg img{inset:14%;width:72%;height:72%;}
+  .sb-logo.sb-small .lg img{inset:26%;width:48%;height:48%;}
+  .sb-card:hover .sb-logo .lg,.sb-card:focus-visible .sb-logo .lg{transform:rotate(-5deg) scale(1.06);}
 
-  .sc-logo .lg{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s cubic-bezier(.3,1.5,.6,1);}
-  .sc-logo .lg img{inset:14%;width:72%;height:72%;}
-  .sc-logo.sc-small .lg img{inset:26%;width:48%;height:48%;}
-  .sc-card:hover .sc-logo .lg,.sc-card:focus-visible .sc-logo .lg{transform:rotate(-4deg) scale(1.05);}
+  .sb-meter{display:flex;align-items:center;gap:14px;min-width:0;}
+  .sb-score{flex:none;font-weight:900;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .sb-score small{margin-left:2px;font-size:14px;font-weight:800;letter-spacing:0;opacity:.7;}
+  .sb .sb-bar{display:block;flex:1;min-width:40px;}
 
-  .sc-name{font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
-  .sc-card:hover .sc-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;}
-  .sc-tag{font-size:14px;font-weight:800;line-height:1.3;color:var(--indigo-text);}
-  .sc-hiring .sc-tag{color:var(--coral-text);}
-  .sc-score{font-weight:900;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;}
-  .sc-score small{margin-left:3px;font-size:17px;font-weight:800;letter-spacing:0;color:var(--ink-3);}
-  .sc-bar{width:100%;}
+  /* Number one: a solid block in the side's color across the card */
+  .sb-star{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:28px 32px 26px;background:var(--side);color:var(--on-side);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);}
+  .sb-star-top{display:flex;align-items:center;gap:22px;min-width:0;}
+  .sb-star-logo{position:relative;flex:none;}
+  .sb-star .sb-logo .lg{border-radius:24px;box-shadow:5px 5px 0 var(--ink);font-size:40px!important;animation:sb-pop .55s cubic-bezier(.3,1.6,.5,1) .15s backwards;}
+  .sb-id{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .sb-star .sb-name{font-size:clamp(24px,7cqi,34px);}
+  .sb-star .sb-tag{color:var(--on-side);}
+  .sb-star .sb-score{font-size:clamp(38px,9cqi,50px);}
+  .sb-star .sb-score small{font-size:17px;}
+  .sb-star .board-bar{height:12px;border-radius:6px;background:rgba(255,255,255,.28);}
+  .sb-hiring .sb-star .board-bar{background:rgba(26,26,34,.16);}
 
-  /* The star: its logo on a solid block in the side's color, then the name, score and bar. */
-  .sc-star{padding:0;}
-  .sc-stage{position:relative;display:grid;place-items:center;width:100%;min-height:clamp(210px,19vw,250px);flex:1 0 auto;background:var(--side);border-radius:21px 21px 0 0;border-bottom:3px solid var(--ink);}
-  .sc-star .sc-rank{background:#fff;color:var(--ink);}
-  .sc-star .sc-logo .lg{width:clamp(112px,10vw,144px)!important;height:clamp(112px,10vw,144px)!important;border-radius:30px;box-shadow:6px 6px 0 var(--ink);font-size:56px!important;animation:sc-pop .55s cubic-bezier(.3,1.6,.5,1) .15s backwards;}
-  .sc-info{display:flex;flex-direction:column;align-items:center;width:100%;padding:22px 26px 24px;}
-  .sc-star .sc-name{font-size:clamp(28px,2.6vw,34px);}
-  .sc-star .sc-tag{margin-top:6px;min-height:1.3em;}
-  .sc-star .sc-meter{display:contents;}
-  .sc-star .sc-score{margin-top:16px;font-size:clamp(52px,4.6vw,64px);}
-  .sc-star .sc-score small{font-size:20px;}
-  .sc-star .sc-bar{height:12px;margin-top:16px;}
-  .sc-star .sc-sub{margin-top:14px;}
-  /* The number one logo pops in as the board scrolls in. */
-  @keyframes sc-pop{from{transform:scale(.5) rotate(-12deg);opacity:0;}}
-  .sc-grid.rv-wait .sc-star .sc-logo .lg{animation:none;opacity:0;}
-  /* A star card as wide as a tablet lays out sideways: stage on the left, the rest on the right. */
-  @container (min-width:600px){
-    .sc-star{flex-direction:row;align-items:stretch;}
-    .sc-star .sc-stage{width:46%;flex:none;border-radius:21px 0 0 21px;border-bottom:0;border-right:3px solid var(--ink);}
-    .sc-star .sc-info{justify-content:center;padding:28px;}
-  }
+  /* The rank: a round sticker. Number one sits on its logo's corner. */
+  .sb-rank{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--side);color:var(--on-side);border:3px solid var(--ink);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .sb-rank-1{position:absolute;z-index:2;top:-14px;left:-14px;width:42px;height:42px;font-size:21px;background:#fff;color:var(--ink);transform:rotate(-8deg);box-shadow:2px 2px 0 var(--ink);}
 
-  /* A row: logo on the left, name and tag, score, then the bar across the bottom. */
-  .sc-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo name score" "logo tag score" "bar bar bar";column-gap:18px;row-gap:3px;align-items:center;align-content:center;padding:20px 22px 18px 30px;text-align:left;}
-  .sc-row .sc-logo{grid-area:logo;}
-  .sc-row .sc-logo .lg{width:64px!important;height:64px!important;border-radius:16px;box-shadow:3px 3px 0 var(--ink);font-size:26px!important;}
-  .sc-row .sc-name{grid-area:name;align-self:end;font-size:22px;white-space:nowrap;}
-  .sc-row .sc-tag{grid-area:tag;align-self:start;white-space:nowrap;}
-  .sc-row .sc-meter{display:contents;}
-  .sc-row .sc-score{grid-area:score;font-size:38px;}
-  .sc-row .sc-score small{font-size:15px;}
-  .sc-row .sc-bar{grid-area:bar;margin-top:14px;}
-  .sc-row .sc-sub{grid-area:sub;display:none;}
-  /* Wide rows (tablets) have room for the two-line line beside the score with every tag on one line. */
-  @container (min-width:680px){
-    .sc-row{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"logo name sub score" "logo tag sub score" "bar bar bar bar";column-gap:22px;}
-    .sc-row .sc-sub{display:grid;margin:0;justify-items:end;}
-    .sc-row .sc-sub > span{justify-content:flex-end;}
-    .sc-row .sc-l1,.sc-row .sc-l2{justify-content:flex-end;}
-    .sc-row .sub-parts{justify-content:end;}
-  }
-  /* Narrow rows: the score moves down beside its bar. */
-  @container (max-width:380px){
-    .sc-row{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo name" "logo tag" "meter meter";column-gap:16px;padding:20px 18px 16px 26px;}
-    .sc-row .sc-meter{grid-area:meter;display:flex;align-items:center;gap:14px;margin-top:12px;}
-    .sc-row .sc-score{font-size:30px;}
-    .sc-row .sc-score small{font-size:14px;}
-    .sc-row .sc-bar{margin:0;flex:1;}
-  }
+  /* Rows: rank, logo, then name, tag and the score beside its bar */
+  .sb-row{display:grid;grid-template-columns:34px 56px minmax(0,1fr);grid-template-areas:"rank logo name" "rank logo tag" "rank logo meter";column-gap:18px;row-gap:3px;align-content:center;align-items:center;padding:20px 32px;}
+  .sb-list > li + li + li .sb-row{border-top:1px solid var(--rule);}
+  .sb-row:hover,.sb-row:focus-visible{background:var(--tint);}
+  .sb-row .sb-rank{grid-area:rank;}
+  .sb-row .sb-logo{grid-area:logo;}
+  .sb-row .sb-logo .lg{border-radius:15px;font-size:24px!important;}
+  .sb-row .sb-name{grid-area:name;font-size:21px;}
+  .sb-row .sb-tag,.sb-row .sb-fact{grid-area:tag;}
+  .sb-row .sb-meter{grid-area:meter;margin-top:5px;}
+  .sb-row .sb-score{font-size:24px;min-width:68px;}
 
-  /* The line under the bar: who else names it, swapping to the score's parts on hover */
-  .sc-sub{display:grid;width:100%;}
-  .sc-sub > span{grid-area:1 / 1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;line-height:1.35;color:var(--ink-3);transition:opacity .2s ease,transform .2s ease;}
-  .sc-sub .sub-main{flex-direction:column;gap:2px;}
-  .sc-l1,.sc-l2{display:flex;align-items:center;justify-content:center;gap:7px;min-height:22px;white-space:nowrap;}
-  .sc-sub .sub-parts{display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 14px;opacity:0;transform:translateY(4px);text-align:left;}
-  .sc-card:hover .sub-main,.sc-card:focus-visible .sub-main{opacity:0;transform:translateY(-4px);}
-  .sc-card:hover .sub-parts,.sc-card:focus-visible .sub-parts{opacity:1;transform:none;}
-  .sc-card:hover .bar-fill,.sc-card:focus-visible .bar-fill{gap:3px;}
-  .sc-seekers .sc-card:not(.trap):hover .bar-fill i.p-m{background:var(--lavender);}
-  .sc-seekers .sc-card:not(.trap):hover .bar-fill i.p-c{background:var(--indigo-ink);}
-  .sc-seekers .sc-card:not(.trap):hover .bar-fill i.p-v{background:#CFC3FF;}
-  .sc-hiring .sc-card:hover .bar-fill i.p-m{background:#FFB3C0;}
-  .sc-hiring .sc-card:hover .bar-fill i.p-v{background:#FFD9E0;}
-  .sc-seekers .bar-fill i{background:var(--indigo);}
-  .sc-hiring .bar-fill i,.sc-card.trap .bar-fill i{background:var(--coral);}
-  .sc-seekers .sub-parts .k-u{background:var(--indigo);}.sc-seekers .sub-parts .k-m{background:var(--lavender);}.sc-seekers .sub-parts .k-c{background:var(--indigo-ink);}.sc-seekers .sub-parts .k-v{background:#CFC3FF;}
-  .sc-hiring .sub-parts .k-u{background:var(--coral);}.sc-hiring .sub-parts .k-m{background:#FFB3C0;}.sc-hiring .sub-parts .k-v{background:#FFD9E0;}
-  .sc-card .lg-stack .lg{transition:margin .25s ease;}
-  .sc-card:hover .lg-stack .lg{margin-right:3px;}
-  .sc-grid li:nth-child(2) .bar-fill{animation-delay:.08s}.sc-grid li:nth-child(3) .bar-fill{animation-delay:.16s}.sc-grid li:nth-child(4) .bar-fill{animation-delay:.24s}.sc-grid li:nth-child(n+5) .bar-fill{animation-delay:.32s}
+  /* Bars: the side's color on white, white (or ink) on the number one block */
+  .sb .bar-fill i{background:var(--side);}
+  .sb-star .bar-fill i{background:var(--on-side);}
+  .sb-card.trap .bar-fill i{background:var(--coral);}
+  .sb-list > li:nth-child(2) .bar-fill{animation-delay:.1s}.sb-list > li:nth-child(3) .bar-fill{animation-delay:.2s}.sb-list > li:nth-child(n+4) .bar-fill{animation-delay:.3s}
   .sc-grid.rv-wait .bar-fill{animation:none;transform:scaleX(0);}
+  @keyframes sb-pop{from{transform:scale(.5) rotate(-12deg);opacity:0;}}
+  .sc-grid.rv-wait .sb-star .sb-logo .lg{animation:none;opacity:0;}
 
-  .sc-foot{margin-top:36px;font-size:16px;color:var(--ink-2);}
-  .sc-foot b{color:var(--coral-text);}
+  /* Number one on hover: the bar splits into the parts of the score and the line under it names them */
+  .sb-sub{display:grid;font-size:14px;line-height:1.4;}
+  .sb-sub > span{grid-area:1 / 1;transition:opacity .2s ease,transform .2s ease;}
+  .sb-sub .sub-main{display:flex;flex-direction:column;gap:1px;}
+  .sb-l{display:flex;align-items:center;gap:7px;min-height:21px;white-space:nowrap;font-weight:600;}
+  .sb-sub .sub-parts{display:grid;grid-template-columns:auto auto;justify-content:start;gap:1px 22px;opacity:0;transform:translateY(4px);font-weight:600;}
+  .sb-sub .sub-parts > span{display:flex;align-items:center;gap:7px;white-space:nowrap;}
+  .sb-sub .sub-parts i{width:11px;height:11px;border-radius:3px;box-shadow:0 0 0 1.5px var(--ink);}
+  .sb-star:hover .sub-main,.sb-star:focus-visible .sub-main{opacity:0;transform:translateY(-4px);}
+  .sb-star:hover .sub-parts,.sb-star:focus-visible .sub-parts{opacity:1;transform:none;}
+  .sb-star:hover .bar-fill,.sb-star:focus-visible .bar-fill{gap:3px;}
+  .sb-seekers .sb-star:not(.trap):is(:hover,:focus-visible) .bar-fill .p-m,.sb-seekers .sub-parts .p-m{background:#CFC3FF;}
+  .sb-seekers .sb-star:not(.trap):is(:hover,:focus-visible) .bar-fill .p-c,.sb-seekers .sub-parts .p-c{background:var(--indigo-ink);}
+  .sb-seekers .sb-star:not(.trap):is(:hover,:focus-visible) .bar-fill .p-v,.sb-seekers .sub-parts .p-v{background:#9F87FF;}
+  .sb-seekers .sub-parts .p-u{background:#fff;}
+  .sb-hiring .sub-parts .p-u{background:var(--ink);}
+  .sb-hiring .sb-star:is(:hover,:focus-visible) .bar-fill .p-m,.sb-hiring .sub-parts .p-m{background:#fff;}
+  .sb-hiring .sb-star:is(:hover,:focus-visible) .bar-fill .p-c,.sb-hiring .sub-parts .p-c{background:#8E1F33;}
+  .sb-hiring .sb-star:is(:hover,:focus-visible) .bar-fill .p-v,.sb-hiring .sub-parts .p-v{background:#FFD0D8;}
+  .sb-star .lg-stack .lg{transition:margin .25s ease;box-shadow:0 0 0 2px var(--on-side);}
+  .sb-star:hover .lg-stack .lg{margin-right:3px;}
 
-  @media(max-width:1000px){
-    .sc-grid,.sc-grid[data-cols="2"]{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;}
-    .sc-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .sc-li-star{grid-row:auto;grid-column:1 / -1;}
+  /* One fact, one link, pinned to the bottom of the card */
+  .sb-foot{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px 32px 28px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45;color:var(--ink-2);}
+  .sb-foot > span{white-space:nowrap;}
+  .sb-foot b{color:var(--coral-text);}
+  .sb-foot .tl{font-weight:800;}
+
+  /* Tablets and phones: one board under the other */
+  @media(max-width:1080px){
+    .sb-pair{display:flex;flex-direction:column;gap:44px;}
+    .sb,.sb-list{display:flex;flex-direction:column;}
+    .sb-list > li{display:flex;flex-direction:column;}
+    .sb-list > li > a{flex:1;}
   }
   @media(max-width:640px){
-    .sc-grid,.sc-grid[data-cols="2"]{grid-template-columns:minmax(0,1fr);gap:18px;}
-    .sc-card{border-radius:20px;box-shadow:5px 5px 0 var(--side);}
-    .sc-stage{min-height:190px;border-radius:17px 17px 0 0;}
-    .sc-star .sc-rank{width:54px;height:54px;font-size:25px;top:-18px;left:-12px;}
-    .sc-row .sc-rank{width:36px;height:36px;font-size:17px;top:-12px;left:-10px;}
-    .sc-row .sc-logo .lg{width:56px!important;height:56px!important;border-radius:14px;}
-    .sc-row .sc-name{font-size:20px;}
-    .sc-tag{font-size:13px;}
-    .sc .sc-bar{display:block;height:10px;}
+    .sb-pair{gap:36px;margin-top:36px;}
+    .sb{border-radius:22px;box-shadow:6px 6px 0 var(--side);}
+    .sb-head{padding:24px 20px 20px;}
+    .sb-label{font-size:14px;}
+    .sb-star{padding:24px 20px 22px;gap:16px;}
+    .sb-star-top{gap:18px;}
+    .sb-star .sb-logo .lg{width:76px!important;height:76px!important;border-radius:20px;font-size:32px!important;}
+    .sb-rank-1{width:36px;height:36px;font-size:18px;top:-12px;left:-12px;}
+    .sb-row{grid-template-columns:30px 48px minmax(0,1fr);column-gap:13px;padding:18px 20px;}
+    .sb-rank{width:30px;height:30px;font-size:14px;border-width:2.5px;}
+    .sb-row .sb-logo .lg{width:48px!important;height:48px!important;border-radius:13px;}
+    .sb-row .sb-name{font-size:19px;}
+    .sb-tag,.sb-fact{font-size:13px;}
+    .sb-row .sb-score{font-size:21px;min-width:60px;}
+    .sb-foot{padding:20px 20px 24px;font-size:14.5px;}
+    .sb-foot > span{white-space:normal;}
   }
+  /* The smallest phones: a little less room around each row so every tag stays on one line */
+  @media(max-width:380px){
+    .sb-head,.sb-star,.sb-foot{padding-left:16px;padding-right:16px;}
+    .sb-row{grid-template-columns:28px 44px minmax(0,1fr);column-gap:10px;padding:16px;}
+    .sb-rank{width:28px;height:28px;font-size:13px;}
+    .sb-row .sb-logo .lg{width:44px!important;height:44px!important;border-radius:12px;}
+    .sb-tag,.sb-fact{font-size:12.5px;}
+  }
+  /* 320px phones are too narrow for the longest tag on one line */
+  @media(max-width:340px){.sb-tag,.sb-fact{white-space:normal;}}
   @media(prefers-reduced-motion:reduce){
-    .sc-card,.sc-logo .lg,.sc-sub > span{transition:none;}
-    .sc-star .sc-logo .lg{animation:none;}
+    .sb-card,.sb-logo .lg,.sb-sub > span{transition:none;}
+    .sb-star .sb-logo .lg{animation:none;}
     .sc-grid.rv-wait .bar-fill{transform:none;}
-    .sc-grid.rv-wait .sc-star .sc-logo .lg{opacity:1;}
+    .sc-grid.rv-wait .sb-star .sb-logo .lg{opacity:1;}
   }
 `

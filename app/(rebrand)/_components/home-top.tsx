@@ -165,7 +165,8 @@ export const homeTopCss = `
 
   /* Where are you stuck? (Dec 5, 2026: Stephanie found the striped, tinted panels on beige busy.) Each
      side is a solid panel in its color, built like the hero cards she picked, with white question cards. */
-  .ha-stuck{position:relative;padding:clamp(48px,6vw,80px) 0 clamp(96px,12vw,160px);}
+  /* No bottom padding: the scoreboard's own top padding is the one gap between the two sections. */
+  .ha-stuck{position:relative;padding:clamp(48px,6vw,80px) 0 0;}
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
