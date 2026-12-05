@@ -31,11 +31,11 @@
       "publicPrice": true,
       "g2": {
         "rating": 4.8,
-        "reviews": 27,
+        "reviews": 30,
         "date": "2026-12-05",
-        "read": "search-listing",
+        "read": "live-page",
         "url": "https://www.g2.com/products/pin/reviews",
-        "note": "Search listings on Dec 5, 2026 showed 23 to 29 reviews across Pin's G2 pages."
+        "note": "Read by Stephanie on the live G2 page Dec 5, 2026."
       },
       "tranco": {
         "rank": 304116,
@@ -116,11 +116,11 @@
       "publicPrice": true,
       "g2": {
         "rating": 4.8,
-        "reviews": 103,
-        "date": "2026-11-13",
+        "reviews": 117,
+        "date": "2026-12-05",
         "read": "live-page",
         "url": "https://www.g2.com/products/juicebox-ai/reviews",
-        "note": "Read by Stephanie on the live page Nov 13, 2026. Search listings on Dec 5, 2026 showed 19 to 62 across two Juicebox pages on G2; re-read at the next check."
+        "note": "Read by Stephanie on the live G2 page Dec 5, 2026."
       },
       "tranco": {
         "rank": 158730,
@@ -237,11 +237,11 @@
       "suiteDomain": true,
       "g2": {
         "rating": 4.5,
-        "reviews": 439,
+        "reviews": 443,
         "date": "2026-12-05",
-        "read": "search-listing",
+        "read": "live-page",
         "url": "https://www.g2.com/products/linkedin-recruiter/reviews",
-        "note": "G2 has one listing for every LinkedIn Recruiter plan. Search listings on Dec 5, 2026 showed 424 to 440."
+        "note": "Read by Stephanie on the live G2 page Dec 5, 2026. G2 has one listing for every LinkedIn Recruiter plan."
       },
       "tryFree": "Lite: free trial",
       "month": "Not listed",
@@ -321,9 +321,9 @@
         "rating": 4.5,
         "reviews": 25,
         "date": "2026-12-05",
-        "read": "search-listing",
+        "read": "live-page",
         "url": "https://www.g2.com/products/amazinghiring/reviews",
-        "note": "One search listing on Dec 5, 2026: exactly at the 25-review minimum."
+        "note": "Read by Stephanie on the live G2 page Dec 5, 2026: exactly at the 25-review minimum."
       },
       "tranco": {
         "rank": 719793,
