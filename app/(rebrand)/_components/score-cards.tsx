@@ -14,6 +14,22 @@ import type { BoardRow } from './scoreboard'
 /** Google only has a 40-48px icon for these, so they sit smaller in their tile to stay sharp. */
 const SMALL_ICONS = new Set(['jobscan.co', 'bamboohr.com'])
 
+/**
+ * The line under each bar, always on two lines (Stephanie, Dec 5, 2026): "Growing teams · reviews up
+ * 38% in a year" splits at the dot, anything else at the space nearest its middle.
+ */
+function twoLines(sub: string): [string, string] {
+  const dot = sub.indexOf(' · ')
+  if (dot > 0) {
+    const rest = sub.slice(dot + 3)
+    return [sub.slice(0, dot), rest.charAt(0).toUpperCase() + rest.slice(1)]
+  }
+  const mid = sub.length / 2
+  let at = -1
+  for (let i = 0; i < sub.length; i++) if (sub[i] === ' ' && (at < 0 || Math.abs(i - mid) < Math.abs(at - mid))) at = i
+  return at < 0 ? [sub, '\u00a0'] : [sub.slice(0, at), sub.slice(at + 1)]
+}
+
 export function ScoreCards({ title, checked, rows, side, foot }: { title: string; checked: string; rows: BoardRow[]; side: 'seekers' | 'hiring'; foot?: React.ReactNode }) {
   return (
     <div className={`sc sc-${side}`}>
@@ -55,18 +71,24 @@ export function ScoreCards({ title, checked, rows, side, foot }: { title: string
                 <span className="sub-main">
                   {t.lists && t.lists.length > 0 ? (
                     <>
-                      <span className="lg-stack">
-                        {t.lists.map((l) => (
-                          <Logo key={l.publication} domain={l.domain} name={l.publication} size={22} round />
-                        ))}
+                      <span className="sc-l1">
+                        <span className="lg-stack">
+                          {t.lists.map((l) => (
+                            <Logo key={l.publication} domain={l.domain} name={l.publication} size={20} round />
+                          ))}
+                        </span>
+                        Named on
                       </span>
-                      <span>
-                        <span className="sc-long">named on </span>
+                      <span className="sc-l2">
                         {t.lists.length} independent list{t.lists.length === 1 ? '' : 's'}
                       </span>
                     </>
                   ) : (
-                    t.sub
+                    twoLines(t.sub).map((l, k) => (
+                      <span key={k} className={k ? 'sc-l2' : 'sc-l1'}>
+                        {l}
+                      </span>
+                    ))
                   )}
                 </span>
                 {t.parts && (
@@ -135,8 +157,10 @@ export const scoreCardsCss = `
   .sc-bar{width:100%;margin-top:14px;}
 
   /* The line under the bar: who else names it, swapping to the score's parts on hover */
-  .sc-sub{display:grid;width:100%;margin-top:12px;min-height:2.7em;}
+  .sc-sub{display:grid;width:100%;margin-top:12px;}
   .sc-sub > span{grid-area:1 / 1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;line-height:1.35;color:var(--ink-3);transition:opacity .2s ease,transform .2s ease;}
+  .sc-sub .sub-main{flex-direction:column;gap:2px;}
+  .sc-l1,.sc-l2{display:flex;align-items:center;justify-content:center;gap:7px;min-height:22px;white-space:nowrap;}
   .sc-sub .sub-parts{display:grid;grid-template-columns:auto auto;justify-content:center;gap:2px 14px;opacity:0;transform:translateY(4px);text-align:left;}
   .sc-card:hover .sub-main,.sc-card:focus-visible .sub-main{opacity:0;transform:translateY(-4px);}
   .sc-card:hover .sub-parts,.sc-card:focus-visible .sub-parts{opacity:1;transform:none;}
@@ -158,6 +182,7 @@ export const scoreCardsCss = `
   .sc-foot{margin-top:32px;font-size:16px;color:var(--ink-2);}
   .sc-foot b{color:var(--coral-text);}
 
+  @media(max-width:1240px) and (min-width:1001px){.sc-card{padding-left:14px;padding-right:14px;}.sc-sub > span{font-size:12.5px;}}
   @media(max-width:1000px){.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
   @media(max-width:640px){
     .sc-grid{gap:16px 14px;}
@@ -170,12 +195,8 @@ export const scoreCardsCss = `
     .sc-score{padding-top:12px;font-size:32px;}
     .sc-score small{font-size:14px;}
     .sc .sc-bar{display:block;margin-top:10px;height:8px;}
-    /* Two lines for every card, so the scores in a row line up. */
-    .sc-sub{min-height:2.75em;margin-top:10px;}
-    .sc-sub .sub-parts{display:none;}
-    .sc-sub > span{font-size:12.5px;flex-wrap:wrap;}
-    .sc-long{display:none;}
-    .sc-card:hover .sub-main{opacity:1;transform:none;}
+    /* Too narrow for two whole lines: the card keeps its logo, name, tag, score and bar. */
+    .sc-sub{display:none;}
   }
   @media(prefers-reduced-motion:reduce){.sc-card,.sc-logo,.sc-logo .lg,.sc-sub > span{transition:none;}.sc-grid.rv-wait .bar-fill{transform:none;}}
 `

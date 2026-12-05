@@ -47,7 +47,11 @@ export function HomeTop() {
                 <mark>{l.title[1]}</mark>
                 {l.title[2]}
               </span>
-              <span className="clap-line">{keepLast(l.line)}</span>
+              <span className="clap-line">
+                {l.lines.map((x, k) => (
+                  <span key={k}>{x}{k < l.lines.length - 1 ? ' ' : ''}</span>
+                ))}
+              </span>
               <span className="btn clap-go">
                 {l.cta} <span className="arr">&rarr;</span>
               </span>
@@ -70,7 +74,9 @@ export function HomeTop() {
                       <span className="ha-icon">
                         <ToolIcon name={c.icon} />
                       </span>
-                      <span className="ha-q">{keepLast(c.title)}</span>
+                      <span className="ha-q">
+                        <span>{c.lines[0]}</span> <span>{c.lines[1]}</span>
+                      </span>
                     </a>
                   ))}
                 </div>
@@ -120,7 +126,10 @@ export const homeTopCss = `
   .clap-title{font-size:clamp(28px,2.7vw,38px);font-weight:900;line-height:1.02;letter-spacing:-0.025em;text-wrap:balance;}
   .clap-title mark{display:inline-block;background:#fff;color:var(--ink);padding:0 8px;border-radius:10px;transform:rotate(-2deg);}
   .clap-hiring .clap-title mark{transform:rotate(2deg);}
-  .clap-line{font-size:17px;line-height:1.5;}
+  /* Both clapperboard lines sit on the same three lines (breaks set in lib/home-top.ts); the size follows the card so no line wraps. */
+  .clap{container-type:inline-size;}
+  .clap-line{font-size:clamp(13px,7.4cqi,17px);line-height:1.5;}
+  .clap-line > span{display:block;white-space:nowrap;}
   .clap-go{align-self:flex-start;margin-top:6px;background:#fff;color:var(--ink);}
   .clap:hover .clap-go,.clap:focus-visible .clap-go{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
   /* Keyboard focus: a thick ink ring set off from the card, so it never blends into the card's own color. */
@@ -151,7 +160,9 @@ export const homeTopCss = `
   .ha-tile:nth-child(odd) .ha-icon{transform:rotate(-4deg);}
   .ha-tile:nth-child(even) .ha-icon{transform:rotate(3deg);}
   .ha-icon .fti{width:46px;height:46px;}
-  .ha-q{font-size:18.5px;font-weight:900;line-height:1.2;letter-spacing:-0.01em;}
+  /* Every question sits on exactly two lines, at every width: the break is set in lib/home-top.ts and the size shrinks with the tile so neither line wraps. */
+  .ha-q{font-size:clamp(15px,1.3vw,18.5px);font-weight:900;line-height:1.2;letter-spacing:-0.01em;}
+  .ha-q > span{display:block;white-space:nowrap;}
   .ha-all{margin-top:48px;text-align:center;}
 
   .ha-rest{margin-top:48px;padding:16px 20px;border:2px dashed var(--rule-2);border-radius:12px;font-size:15px;color:var(--ink-3);text-align:center;}
@@ -180,6 +191,7 @@ export const homeTopCss = `
     .ha-tiles{grid-template-columns:1fr;grid-template-rows:none;}
     .ha-tile{flex-direction:row;text-align:left;padding:16px;}
     .ha-icon{width:60px;height:60px;}
+    .ha-q{font-size:18px;}
     .ha-icon .fti{width:38px;height:38px;}
   }
   @media(prefers-reduced-motion:reduce){.clap-stick,.ha-tile{transition:none;}}
