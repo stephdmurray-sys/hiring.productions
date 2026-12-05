@@ -45,7 +45,9 @@ function Meter({ t }: { t: BoardRow }) {
   return (
     <span className="sb-meter">
       <span className="sb-score">
-        {t.score.toFixed(2)}
+        <span className="sb-num" data-n={t.score.toFixed(2)}>
+          {t.score.toFixed(2)}
+        </span>
         <small>/5</small>
       </span>
       <span className="board-bar sb-bar" aria-hidden="true">
@@ -195,6 +197,37 @@ export function ScoreBoard({
   )
 }
 
+/**
+ * The tape across the top of the scoreboard stage: every scored tool and its score this month, rolling
+ * past like a stock ticker (Stephanie, Dec 5, 2026: the top of the page needed movement and a break).
+ * The same scores are on the boards and review pages, so the tape is hidden from screen readers.
+ */
+export function ScoreTicker({ groups }: { groups: { side: 'seekers' | 'hiring'; label: string; rows: BoardRow[] }[] }) {
+  const set = (k: string) => (
+    <span className="tk-set" key={k}>
+      {groups.map((g) => (
+        <span className={`tk-group tk-${g.side}`} key={g.side}>
+          <b className="tk-label">{g.label}</b>
+          {g.rows.map((r) => (
+            <span className="tk-item" key={r.id}>
+              <i />
+              {r.name} <b>{r.score.toFixed(2)}</b>
+            </span>
+          ))}
+        </span>
+      ))}
+    </span>
+  )
+  return (
+    <div className="tk" aria-hidden="true">
+      <div className="tk-track">
+        {set('a')}
+        {set('b')}
+      </div>
+    </div>
+  )
+}
+
 /** Holds the two boards so their rows line up. */
 export function ScoreBoards({ children }: { children: React.ReactNode }) {
   return <div className="sb-pair">{children}</div>
@@ -202,6 +235,31 @@ export function ScoreBoards({ children }: { children: React.ReactNode }) {
 
 /** Needs boardCss on the page too: the bar, its fill animation and the scroll-in wait come from there. */
 export const scoreCardsCss = `
+  /* The stage: the scoreboard on the dark backstage color, between the color fields above and the
+     lavender band below, with the score tape across its top edge. */
+  .sb-stage{position:relative;overflow-x:clip;margin-top:clamp(96px,11vw,140px);padding:clamp(104px,12vw,160px) 0 clamp(96px,12vw,160px);background:var(--indigo-ink);color:#fff;scroll-margin-top:64px;}
+  .sb-stage .sec-head h2{color:#fff;}
+  .sb-stage .sec-head .lead{color:#D6CEFF;}
+  .sb-stage :focus-visible{outline-color:#fff;}
+
+  .tk{--side:var(--indigo);position:absolute;z-index:2;top:0;left:-3%;right:-3%;transform:translateY(-50%) rotate(-1.4deg);background:#fff;color:var(--ink);border-block:3px solid var(--ink);overflow:hidden;}
+  .tk-track{display:flex;width:max-content;animation:tk-roll 90s linear infinite;}
+  .tk:hover .tk-track{animation-play-state:paused;}
+  .tk-set,.tk-group{display:flex;flex:none;align-items:stretch;}
+  .tk-hiring{--side:var(--coral);}
+  .tk-label{display:flex;align-items:center;padding:0 22px;background:var(--side);color:#fff;font-size:14px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;border-inline:3px solid var(--ink);}
+  .tk-hiring .tk-label{color:var(--ink);}
+  .tk-item{display:flex;align-items:center;gap:10px;padding:15px 24px;font-size:18px;font-weight:800;white-space:nowrap;}
+  .tk-item i{width:11px;height:11px;border-radius:50%;background:var(--side);box-shadow:0 0 0 2px var(--ink);}
+  .tk-item b{font-weight:900;font-variant-numeric:tabular-nums;}
+  @keyframes tk-roll{to{transform:translateX(-50%);}}
+  @media(max-width:640px){
+    .sb-stage{margin-top:96px;padding:88px 0 80px;}
+    .tk-item{padding:12px 18px;font-size:16px;}
+    .tk-label{font-size:12.5px;padding:0 16px;}
+  }
+  @media(prefers-reduced-motion:reduce){.tk-track{animation:none;}}
+
   /* Two cards side by side. Each card and its list are subgrids, so the header, the number one block,
      every row and the foot share one height across both cards. */
   .sb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,44px);row-gap:0;margin-top:48px;}

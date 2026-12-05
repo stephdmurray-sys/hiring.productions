@@ -5,7 +5,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { EvidenceSignup } from '@/app/(rebrand)/_components/evidence-signup'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
 import { boardCss } from '@/app/(rebrand)/_components/scoreboard'
-import { ScoreBoard, ScoreBoards, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
+import { ScoreBoard, ScoreBoards, ScoreTicker, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
 import { retroCss } from '@/app/(rebrand)/_components/retro'
 import { atsAsOf, atsTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
 import { listReason, STATUS_LABEL, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
@@ -57,51 +57,59 @@ export default function Home() {
           each side searches for most, with one button to all of them) and The guides (they're in the nav). */}
       <HomeTop />
 
-      <section className="wrap sec" id="scoreboard">
-        <div className="sec-head">
-          <div>
-            <h2>This month&rsquo;s&nbsp;scoreboard</h2>
-            <p className="lead">Open any tool for the full review.</p>
+      <section className="sb-stage" id="scoreboard">
+        <ScoreTicker
+          groups={[
+            { side: 'seekers', label: 'Resume tools', rows: seekerBoard() },
+            { side: 'hiring', label: 'Applicant tracking', rows: hiringBoard() },
+          ]}
+        />
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <h2>This month&rsquo;s&nbsp;scoreboard</h2>
+              <p className="lead">Open any tool for the full review.</p>
+            </div>
           </div>
+          <ScoreBoards>
+            <ScoreBoard
+              side="seekers"
+              label="For job seekers"
+              title="Resume builders and checkers"
+              checked={`Checked ${shortDate(checked)}`}
+              rows={seekerBoard()
+                .slice(0, ON_HOME)
+                .map((r) => ({ ...r, tag: TAGS[r.id] }))}
+              foot={
+                <>
+                  <span>
+                    {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to&nbsp;cancel.
+                  </span>
+                  <a className="tl" href="/guides/best-resume-tools#cost">
+                    What will your search cost? <span className="arr">&rarr;</span>
+                  </a>
+                </>
+              }
+            />
+            <ScoreBoard
+              side="hiring"
+              label="For hiring teams"
+              title="Applicant tracking systems"
+              checked={`Data as of ${shortDate(atsAsOf)}`}
+              rows={hiringBoard(ON_HOME).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
+              foot={
+                <>
+                  <span>
+                    The top {ON_HOME} of {atsTools.length}. Next check: {formatMonth(guide.nextCheck)}.
+                  </span>
+                  <a className="tl" href="/guides/best-ats-for-small-teams">
+                    All {atsTools.length}, ranked by team size <span className="arr">&rarr;</span>
+                  </a>
+                </>
+              }
+            />
+          </ScoreBoards>
         </div>
-        <ScoreBoards>
-          <ScoreBoard
-            side="seekers"
-            label="For job seekers"
-            title="Resume builders and checkers"
-            checked={`Checked ${shortDate(checked)}`}
-            rows={seekerBoard()
-              .slice(0, ON_HOME)
-              .map((r) => ({ ...r, tag: TAGS[r.id] }))}
-            foot={
-              <>
-                <span>
-                  {resumeIo.name} costs <b>{money(resumeIo.yearCost!.amount)}</b> a year if you forget to&nbsp;cancel.
-                </span>
-                <a className="tl" href="/guides/best-resume-tools#cost">
-                  What will your search cost? <span className="arr">&rarr;</span>
-                </a>
-              </>
-            }
-          />
-          <ScoreBoard
-            side="hiring"
-            label="For hiring teams"
-            title="Applicant tracking systems"
-            checked={`Data as of ${shortDate(atsAsOf)}`}
-            rows={hiringBoard(ON_HOME).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
-            foot={
-              <>
-                <span>
-                  The top {ON_HOME} of {atsTools.length}. Next check: {formatMonth(guide.nextCheck)}.
-                </span>
-                <a className="tl" href="/guides/best-ats-for-small-teams">
-                  All {atsTools.length}, ranked by team size <span className="arr">&rarr;</span>
-                </a>
-              </>
-            }
-          />
-        </ScoreBoards>
       </section>
 
       <section className="band" id="lists">

@@ -84,6 +84,48 @@ export function Motion() {
     }
   }, [])
 
+  // The homepage scoreboard: scores count up from zero as their board scrolls in, alongside the bars
+  // (scoreCardsCss). A board already on screen keeps its numbers as they are.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lists = Array.from(document.querySelectorAll<HTMLElement>('.sb-list'))
+    if (!lists.length) return
+    const frames: number[] = []
+    const run = (list: HTMLElement) => {
+      Array.from(list.querySelectorAll<HTMLElement>('.sb-num')).forEach((el, i) => {
+        const to = Number(el.dataset.n)
+        const start = performance.now() + i * 100
+        const step = (now: number) => {
+          const p = Math.min(1, Math.max(0, (now - start) / 1100))
+          el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(2)
+          if (p < 1) frames.push(requestAnimationFrame(step))
+          else el.textContent = el.dataset.n ?? el.textContent
+        }
+        frames.push(requestAnimationFrame(step))
+      })
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          run(e.target as HTMLElement)
+        }
+      },
+      { threshold: 0.2 },
+    )
+    const vh = window.innerHeight
+    for (const list of lists) {
+      if (list.getBoundingClientRect().top <= vh * 0.9) continue
+      for (const n of Array.from(list.querySelectorAll<HTMLElement>('.sb-num'))) n.textContent = '0.00'
+      io.observe(list)
+    }
+    return () => {
+      io.disconnect()
+      for (const f of frames) cancelAnimationFrame(f)
+    }
+  }, [])
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const io = new IntersectionObserver(

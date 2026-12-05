@@ -163,17 +163,18 @@ export const homeTopCss = `
   /* Keyboard focus: a thick ink ring set off from the card, so it never blends into the card's own color. */
   .clap:focus-visible{outline:3px solid var(--ink);outline-offset:6px;}
 
-  /* Where are you stuck? (Dec 5, 2026: Stephanie found the striped, tinted panels on beige busy.) Each
-     side is a solid panel in its color, built like the hero cards she picked, with white question cards. */
-  /* No bottom padding: the scoreboard's own top padding is the one gap between the two sections. */
-  .ha-stuck{position:relative;padding:clamp(48px,6vw,80px) 0 0;}
+  /* Where are you stuck? (Dec 5, 2026, second pass: the page repeated one look, indigo card left and coral
+     card right, three times.) The two sides are now color fields that run to the edges of the screen and
+     meet in the middle, with the white question cards on top and the button sitting on the bottom edge. */
+  .ha-stuck{position:relative;padding:clamp(48px,6vw,80px) 0 0;overflow-x:clip;}
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
-  .ha-groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);margin-top:48px;}
-  .ha-group{--side:var(--indigo);display:flex;flex-direction:column;padding:clamp(26px,2.8vw,38px);background:var(--side);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);}
-  .ha-group-hiring{--side:var(--coral);}
-  .ha-group-k{margin:0 0 24px;color:#fff;font-size:clamp(28px,2.8vw,38px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
+  .ha-groups{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,5vw,56px);}
+  /* The field runs past the page edge: a wide shadow in the side's color, cut off at the middle seam. */
+  .ha-group{--side:var(--indigo);display:flex;flex-direction:column;padding:clamp(48px,5.5vw,76px) clamp(24px,3vw,44px) clamp(72px,7vw,100px) 0;background:var(--side);box-shadow:0 0 0 100vmax var(--side);clip-path:inset(0 0 0 -100vmax);}
+  .ha-group-hiring{--side:var(--coral);padding-left:clamp(24px,3vw,44px);padding-right:0;clip-path:inset(0 -100vmax 0 0);}
+  .ha-group-k{margin:0 0 28px;color:#fff;font-size:clamp(28px,2.8vw,38px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
   .ha-group-hiring .ha-group-k{color:var(--ink);}
   /* Four questions a side, two by two, every tile the same height. */
   .ha-tiles{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;}
@@ -181,23 +182,27 @@ export const homeTopCss = `
   .ha-hiring.ha-tile{--fti-accent:var(--coral);}
   .ha-tile:hover,.ha-tile:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);}
   .ha-tile:focus-visible{outline:3px solid #fff;outline-offset:3px;}
-  .ha-icon{flex:none;display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--ink);border-radius:18px;background:var(--indigo-tint);}
+  .ha-icon{flex:none;display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--ink);border-radius:18px;background:var(--indigo-tint);transition:transform .22s cubic-bezier(.3,1.6,.5,1);}
   .ha-hiring .ha-icon{background:var(--coral-tint);}
   .ha-tile:nth-child(odd) .ha-icon{transform:rotate(-4deg);}
   .ha-tile:nth-child(even) .ha-icon{transform:rotate(3deg);}
+  .ha-tile:hover .ha-icon,.ha-tile:focus-visible .ha-icon{transform:rotate(-9deg) scale(1.08);}
   .ha-icon .fti{width:46px;height:46px;}
   /* Every question sits on exactly two lines, at every width: the break is set in lib/home-top.ts and the size shrinks with the tile so neither line wraps. */
   .ha-q{font-size:clamp(15px,1.3vw,18.5px);font-weight:900;line-height:1.2;letter-spacing:-0.01em;}
   .ha-q > span{display:block;white-space:nowrap;}
-  .ha-all{margin-top:48px;text-align:center;}
+  /* The button sits on the fields' bottom edge, half on the color and half on the white. */
+  .ha-all{position:relative;z-index:1;margin:-27px 0 0;text-align:center;}
+  .ha-all .btn{font-size:17px;padding:17px 26px;}
 
   .ha-rest{margin-top:48px;padding:16px 20px;border:2px dashed var(--rule-2);border-radius:12px;font-size:15px;color:var(--ink-3);text-align:center;}
 
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
     .ha-groups{grid-template-columns:1fr;}
-    .ha-group{border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px 24px;}
-    .ha-group-k{margin-bottom:18px;font-size:26px;}
+    .ha-group,.ha-group-hiring{padding:44px 0 52px;clip-path:inset(0 -100vmax);}
+    .ha-group-hiring{padding-bottom:72px;}
+    .ha-group-k{margin-bottom:20px;font-size:28px;}
   }
   @media(max-width:640px){
     /* Phone first screen: headline, one line, then the first clapperboard and its button. The four
@@ -220,5 +225,5 @@ export const homeTopCss = `
     .ha-q{font-size:18px;}
     .ha-icon .fti{width:38px;height:38px;}
   }
-  @media(prefers-reduced-motion:reduce){.clap-stick,.ha-tile{transition:none;}.clap:hover,.clap:focus-visible,.clap:hover .clap-pow,.clap:focus-visible .clap-pow{animation:none;}}
+  @media(prefers-reduced-motion:reduce){.clap-stick,.ha-tile,.ha-icon{transition:none;}.clap:hover,.clap:focus-visible,.clap:hover .clap-pow,.clap:focus-visible .clap-pow{animation:none;}}
 `
