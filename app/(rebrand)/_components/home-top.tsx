@@ -2,8 +2,9 @@ import { Dots, Squiggle, Swash, Zigzag } from './retro'
 import { ToolIcon } from './free-tools'
 import Image from 'next/image'
 import { keepLast, keepLastHead } from '@/lib/site-line'
-import { HERO, STUCK, sideName } from '@/lib/home-top'
-import { freeToolCount } from '@/lib/free-tools'
+import { HERO, STUCK, sideName, sideShort } from '@/lib/home-top'
+import { FREE_TOOL_CARDS, freeToolCount } from '@/lib/free-tools'
+import { Tape } from './score-cards'
 
 /**
  * The top of the homepage (Stephanie picked option A, "Clapperboards", Nov 16, 2026): the headline
@@ -12,6 +13,17 @@ import { freeToolCount } from '@/lib/free-tools'
  * four questions each side searches for most. Now playing was cut Dec 4, 2026 to shorten the page.
  * Also shown at /mockups/home-a. Needs retroCss on the page.
  */
+/**
+ * The tape above Where are you stuck? (Stephanie, Dec 5, 2026): the other questions the free tools
+ * answer, the ones that aren't on the tiles below it. "really" comes out of the tape's wording.
+ */
+const TILE_LINKS = new Set([...STUCK.seekers, ...STUCK.hiring].map((c) => c.href))
+const questionTape = (['seekers', 'hiring'] as const).map((side) => ({
+  side,
+  label: sideShort(side),
+  items: FREE_TOOL_CARDS[side].filter((c) => !TILE_LINKS.has(c.href)).map((c) => ({ id: c.id, text: c.title.replace(/ really\b/, '') })),
+}))
+
 export function HomeTop() {
   const lanes = [HERO.seekers, HERO.hiring].map((l, i) => ({ ...l, side: (i === 0 ? 'seekers' : 'hiring') as 'seekers' | 'hiring' }))
   return (
@@ -65,6 +77,7 @@ export function HomeTop() {
       </header>
 
       <section className="ha-stuck" id="stuck" aria-labelledby="stuck-h">
+        <Tape groups={questionTape} tilt="down" />
         <div className="wrap">
           <Squiggle className="ha-squig" />
           {/* Stephanie, Dec 5, 2026: one of her faces on the left, pointing at the heading. None of her
@@ -182,6 +195,7 @@ export const homeTopCss = `
      card right, three times.) The two sides are now color fields that run to the edges of the screen and
      meet in the middle, with the white question cards on top and the button sitting on the bottom edge. */
   .ha-stuck{position:relative;padding:clamp(48px,6vw,80px) 0 0;overflow-x:clip;}
+  .ha-stuck > .tk{margin-bottom:clamp(64px,8vw,112px);}
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}

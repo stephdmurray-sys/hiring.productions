@@ -197,21 +197,29 @@ export function ScoreBoard({
   )
 }
 
+type TapeGroup = { side: 'seekers' | 'hiring'; label: string; items: { id: string; text: string; value?: string }[] }
+
 /**
- * The tape across the top of the scoreboard stage: every scored tool and its score this month, rolling
- * past like a stock ticker (Stephanie, Dec 5, 2026: the top of the page needed movement and a break).
- * The same scores are on the boards and review pages, so the tape is hidden from screen readers.
+ * A strip of tape rolling across the page: a colored label chip for each side, then its items. Shown
+ * twice in a row so the roll loops without a jump. Everything on a tape is on the page or a click away,
+ * so tapes are hidden from screen readers. tilt "down" runs high on the left and low on the right.
  */
-export function ScoreTicker({ groups }: { groups: { side: 'seekers' | 'hiring'; label: string; rows: BoardRow[] }[] }) {
+export function Tape({ groups, tilt = 'up' }: { groups: TapeGroup[]; tilt?: 'up' | 'down' }) {
   const set = (k: string) => (
     <span className="tk-set" key={k}>
       {groups.map((g) => (
         <span className={`tk-group tk-${g.side}`} key={g.side}>
           <b className="tk-label">{g.label}</b>
-          {g.rows.map((r) => (
-            <span className="tk-item" key={r.id}>
+          {g.items.map((it) => (
+            <span className="tk-item" key={it.id}>
               <i />
-              {r.name} <b>{r.score.toFixed(2)}</b>
+              {it.text}
+              {it.value && (
+                <>
+                  {' '}
+                  <b>{it.value}</b>
+                </>
+              )}
             </span>
           ))}
         </span>
@@ -219,13 +227,21 @@ export function ScoreTicker({ groups }: { groups: { side: 'seekers' | 'hiring'; 
     </span>
   )
   return (
-    <div className="tk" aria-hidden="true">
+    <div className={`tk${tilt === 'down' ? ' tk-down' : ''}`} aria-hidden="true">
       <div className="tk-track">
         {set('a')}
         {set('b')}
       </div>
     </div>
   )
+}
+
+/**
+ * The tape across the top of the scoreboard stage: every scored tool and its score this month, rolling
+ * past like a stock ticker (Stephanie, Dec 5, 2026: the top of the page needed movement and a break).
+ */
+export function ScoreTicker({ groups }: { groups: { side: 'seekers' | 'hiring'; label: string; rows: BoardRow[] }[] }) {
+  return <Tape groups={groups.map((g) => ({ side: g.side, label: g.label, items: g.rows.map((r) => ({ id: r.id, text: r.name, value: r.score.toFixed(2) })) }))} />
 }
 
 /** Holds the two boards so their rows line up. */
@@ -258,6 +274,11 @@ export const scoreCardsCss = `
     .tk-item{padding:12px 18px;font-size:16px;}
     .tk-label{font-size:12.5px;padding:0 16px;}
   }
+  /* The second tape (Stephanie, Dec 5, 2026) sits in the page flow above Where are you stuck?, tilted
+     the other way: high on the left, low on the right. */
+  .tk.tk-down{position:relative;top:auto;left:auto;right:auto;width:106%;margin-left:-3%;transform:rotate(1.4deg);}
+  /* Its questions run longer than the scores, so it rolls for longer to keep the same speed. */
+  .tk-down .tk-track{animation-duration:104s;}
   @media(prefers-reduced-motion:reduce){.tk-track{animation:none;}}
 
   /* Two cards side by side. Each card and its list are subgrids, so the header, the number one block,
