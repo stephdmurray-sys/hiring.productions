@@ -165,8 +165,9 @@ export const homeTopCss = `
   .clap.is-clapping .clap-stick{animation:clap-stick 1.15s both;}
   .clap.is-clapping .clap-pow{animation:clap-pow 1.15s linear both;}
   .clap-k{font-size:14px;font-weight:800;opacity:.92;}
-  .clap-title{font-size:clamp(28px,2.7vw,38px);font-weight:900;line-height:1.02;letter-spacing:-0.025em;text-wrap:balance;}
-  .clap-title mark{display:inline-block;background:#fff;color:var(--ink);padding:0 8px;border-radius:10px;transform:rotate(-2deg);}
+  .clap-title{font-size:clamp(28px,2.7vw,38px);font-weight:900;line-height:1.1;letter-spacing:-0.025em;text-wrap:balance;}
+  /* The pill sits a little lower than the line so the g in "building" above it is never covered (Dec 5, 2026). */
+  .clap-title mark{display:inline-block;margin-top:.2em;background:#fff;color:var(--ink);padding:0 8px;border-radius:10px;transform:rotate(-2deg);}
   .clap-hiring .clap-title mark{transform:rotate(2deg);}
   /* Both clapperboard lines sit on the same three lines (breaks set in lib/home-top.ts); the size follows the card so no line wraps. */
   .clap{container-type:inline-size;}
@@ -185,13 +186,15 @@ export const homeTopCss = `
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
   /* The heading stays centered; her face and the arrow sit in the space to its left. */
-  .ha-stuck-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(6px,1vw,14px);}
-  .ha-stuck-head h2{grid-column:2;margin:0;}
-  .ha-point{grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:center;gap:2px;}
-  .ha-face{position:relative;display:block;flex:none;width:clamp(104px,10.4vw,150px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--lavender);overflow:hidden;transform:rotate(-4deg);transition:transform .22s cubic-bezier(.3,1.6,.5,1);}
-  .ha-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 54%;transform:scale(1.42) translate(2%,4%);}
+  /* Dec 5, 2026: her circle went 75% larger with less zoom so her face isn't cropped tight, so the face,
+     the arrow and the heading now sit together as one centered group at every width. */
+  .ha-stuck-head{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(8px,1vw,14px);}
+  .ha-stuck-head h2{grid-column:2;margin:0;text-align:left;}
+  .ha-point{grid-column:1;grid-row:1;display:flex;align-items:center;gap:4px;}
+  .ha-face{position:relative;display:block;flex:none;width:clamp(182px,18.2vw,262px);aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:var(--lavender);overflow:hidden;transform:rotate(-4deg);transition:transform .22s cubic-bezier(.3,1.6,.5,1);}
+  .ha-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;transform:scale(1.06) translate(-7%,5%);}
   .ha-face:hover{transform:rotate(4deg) scale(1.06);}
-  .ha-arrow{flex:none;width:clamp(84px,8.4vw,124px);height:auto;margin-top:-14%;overflow:visible;animation:pt-nudge 3.4s ease-in-out 2.2s infinite;}
+  .ha-arrow{flex:none;width:clamp(96px,9.4vw,136px);height:auto;margin-top:-12%;overflow:visible;animation:pt-nudge 3.4s ease-in-out 2.2s infinite;}
   .ha-arrow path{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;}
   /* Motion adds pt-wait, then is-pointing when the heading scrolls in: the face pops in, the arrow
      draws itself toward the heading, then nudges at it every few seconds. */
@@ -231,21 +234,18 @@ export const homeTopCss = `
 
   .ha-rest{margin-top:48px;padding:16px 20px;border:2px dashed var(--rule-2);border-radius:12px;font-size:15px;color:var(--ink-3);text-align:center;}
 
-  /* Below 1180px there isn't room beside a centered heading, so her face, the arrow and the heading
-     sit together as one centered group. */
-  @media(max-width:1180px){
-    .ha-stuck-head{grid-template-columns:auto auto;justify-content:center;column-gap:10px;}
-    .ha-stuck-head h2{text-align:left;}
-    .ha-point{justify-self:start;}
+  @media(max-width:900px){
+    .ha-face{width:150px;box-shadow:6px 6px 0 var(--ink);}
+    .ha-arrow{width:82px;}
   }
-  @media(max-width:640px){
-    .ha-face{width:72px;box-shadow:4px 4px 0 var(--ink);}
-    .ha-arrow{width:50px;margin-top:-10%;}
-    .ha-arrow path{stroke-width:5.5;}
-  }
-  @media(max-width:350px){
-    .ha-face{width:62px;}
-    .ha-arrow{display:none;}
+  /* Phones: her face and the arrow sit above the heading, the arrow turned down toward it. */
+  @media(max-width:760px){
+    .ha-stuck-head{grid-template-columns:1fr;justify-items:center;row-gap:6px;}
+    .ha-stuck-head h2{grid-column:1;grid-row:2;text-align:center;}
+    .ha-point{padding-right:24px;}
+    .ha-face{width:128px;box-shadow:5px 5px 0 var(--ink);}
+    .ha-arrow{width:70px;margin:96px 0 0 -14px;rotate:82deg;}
+    .ha-arrow path{stroke-width:5;}
   }
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
