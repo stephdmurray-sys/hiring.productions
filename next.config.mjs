@@ -2,9 +2,11 @@
 // The old paid product (Pro, pricing, sign-in, the AI tools behind the Pro
 // wall, and the recruiter answers built on that template) is retired from
 // the site. Its code stays in the repo. Every old address goes to its
-// closest free page instead of a 404. Temporary (307) so a later version
-// can bring pages back. Kept live on purpose: /consider-me (consulting
-// roles), /admin, /privacy, /terms.
+// closest free page instead of a 404. Permanent (308) since Dec 5, 2026:
+// a temporary 307 told Google and Bing to keep the old pages listed, so
+// Bing still showed the old $14.99 pricing page under the brand name.
+// Bringing a page back later means deleting its line here. Kept live on
+// purpose: /consider-me (consulting roles), /admin, /privacy, /terms.
 const SEEKERS = '/for-job-seekers'
 const HIRING = '/for-hiring-teams'
 const RESUME_GUIDE = '/guides/best-resume-tools'
@@ -78,7 +80,7 @@ const map = {
   '/q/how-recruiters-spot-ai-cover-letters': RESUME_GUIDE,
   '/q/what-does-culture-fit-actually-mean': '/interview-practice',
 }
-const RETIRED = Object.entries(map).map(([source, destination]) => ({ source, destination, permanent: false }))
+const RETIRED = Object.entries(map).map(([source, destination]) => ({ source, destination, permanent: true }))
 // One address for Google (Nov 26, 2026): www.hiring.productions served a full copy of the site,
 // so every page existed twice. Send www to the same page on the main address for good (308).
 const WWW = [
@@ -149,14 +151,14 @@ const GUESSES = [
 
 // Whole sections: anything left under these goes to the closest hub.
 const RETIRED_PREFIXES = [
-  { source: '/membership/:path*', destination: '/', permanent: false },
-  { source: '/pro/:path*', destination: '/', permanent: false },
-  { source: '/auth/:path*', destination: '/', permanent: false },
-  { source: '/dashboard/:path*', destination: '/', permanent: false },
-  { source: '/rank/:path*', destination: SEEKERS, permanent: false },
-  { source: '/q/:path*', destination: SEEKERS, permanent: false },
+  { source: '/membership/:path*', destination: '/', permanent: true },
+  { source: '/pro/:path*', destination: '/', permanent: true },
+  { source: '/auth/:path*', destination: '/', permanent: true },
+  { source: '/dashboard/:path*', destination: '/', permanent: true },
+  { source: '/rank/:path*', destination: SEEKERS, permanent: true },
+  { source: '/q/:path*', destination: SEEKERS, permanent: true },
   // One or more segments: /tools itself is the free tools page (Nov 15, 2026).
-  { source: '/tools/:path+', destination: '/what-should-i-use', permanent: false },
+  { source: '/tools/:path+', destination: '/what-should-i-use', permanent: true },
 ]
 
 /** @type {import('next').NextConfig} */
