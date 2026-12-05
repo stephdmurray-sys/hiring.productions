@@ -1,7 +1,7 @@
 import { Logo } from './logo'
 import { PickMark } from './pick-face'
 import { pickFaceCss } from './pick-face-css'
-import { PICK_VERDICT, verdictFor } from '@/lib/picks'
+import { verdictFor } from '@/lib/picks'
 import { SourcingBoard, sourcingBoardCss } from './sourcing-board'
 import { risingPick } from '@/lib/evidence'
 import { keepLast } from '@/lib/site-line'
@@ -212,6 +212,10 @@ function CostLine({ r, ask }: { r: Recommendation; ask: Ask }) {
   )
 }
 
+const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth']
+/** "Third of 9 by score". */
+const rankText = (rank: number, of: number) => `${ORDINALS[rank - 1] ?? `Number ${rank}`} of ${of} by score`
+
 /** A section of the kit: a small heading and its content. */
 export function Kit({ k, children, className, id }: { k: string; children: React.ReactNode; className?: string; id?: string }) {
   return (
@@ -286,17 +290,16 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
       )}
 
       {r.pick && (
-        <Kit k="Best match for you" className="kit-best">
+        <Kit k={r.pickBy === 'stephanie' ? 'Stephanie’s pick' : 'Best match for you'} className="kit-best">
           <div className="rec-pick">
             <div className="rec-id">
               <Logo domain={r.pick.domain} name={r.pick.name} size={64} />
               <div>
                 <b>{r.pick.name}</b>
-                {/* Sourcing (Dec 5, 2026): her pick can also be the top-rated tool; her mark sits beside the score and never changes it. */}
-                {r.board && PICK_VERDICT[r.pick.id] && (
+                {/* Sourcing (Dec 5, 2026): her top pick leads, labeled as hers. The one place her face shows on the answer. */}
+                {r.pickBy === 'stephanie' && (
                   <span className="rec-pickmark">
-                    <span className="kit-label kit-label-hiring">Stephanie&rsquo;s pick</span>
-                    <PickMark verdict={PICK_VERDICT[r.pick.id]} />
+                    <PickMark verdict={verdictFor(r.pick.id)} />
                   </span>
                 )}
                 <span className="rec-score">
@@ -304,6 +307,8 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
                     <i style={{ width: `${(r.pick.score / 5) * 100}%` }} />
                   </span>
                   Our score: {r.pick.score.toFixed(2)} out of 5
+                  {/* Her pick isn't always the top score; say where it ranks so the list below doesn't read as a contradiction. */}
+                  {r.pickBy === 'stephanie' && r.board && <span className="rec-rank">{rankText(r.board.findIndex((t) => t.id === r.pick!.id) + 1, r.board.length)}</span>}
                 </span>
               </div>
             </div>
@@ -392,8 +397,8 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
       )}
 
       {r.board && (
-        <Kit k={`Every sourcing tool we rate, best first`} id="sourcing-board">
-          <SourcingBoard rows={r.board} />
+        <Kit k="Every sourcing tool we rate, by score" id="sourcing-board">
+          <SourcingBoard rows={r.board} pickId={r.pickBy === 'stephanie' ? r.pick?.id : undefined} />
         </Kit>
       )}
 
@@ -525,7 +530,6 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + sourcingBoa
   .kit-go .money{margin-top:8px;}
   .rec-pick > .tl{justify-self:start;font-weight:800;}
   .rec-pickmark{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px;}
-  .rec-pickmark .kit-label{white-space:nowrap;}
   .kit-also{display:grid;gap:0;border-top:1px solid var(--rule);}
   .kit-also-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--rule);}
   .kit-also-row:last-child{border-bottom:0;padding-bottom:0;}
@@ -615,7 +619,8 @@ export const recCss = captureCss + kitCss + `
   .rec-pick{margin-top:36px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,36px);display:grid;gap:22px;max-width:820px;box-shadow:var(--shadow);}
   .rec-id{display:flex;align-items:center;gap:18px;}
   .rec-id b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
-  .rec-score{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-top:6px;}
+  .rec-score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:nowrap;font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-top:6px;}
+  .rec-rank{flex-basis:100%;}
   .rec-bar{display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--rule-soft);overflow:hidden;}
   .rec-bar i{display:block;height:100%;border-radius:4px;background:var(--ink);}
   .rec-seekers .rec-bar i{background:var(--indigo);}

@@ -30,6 +30,8 @@ export interface SourcingTool {
   tranco?: { rank: number; date: string }
   watch?: { text: string; srcs: Src[] }
   reviewsCover?: string
+  /** One line for the list row: free option and starting price. */
+  short?: string
 }
 
 export interface SourcingScores {

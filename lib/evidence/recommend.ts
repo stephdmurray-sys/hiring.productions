@@ -110,6 +110,8 @@ export interface Recommendation {
   considered: number
   /** Sourcing answers: every rated sourcing tool, best first, shown in full under the answer. */
   board?: SourcingRow[]
+  /** Who chose the pick: Stephanie (her top sourcing pick, labeled as hers) or the scores. Unset means the scores. */
+  pickBy?: 'stephanie' | 'score'
   /** What the pick's cost covers: "for 3 months" or "a year". */
   costSpan: string
   checked: string
@@ -507,49 +509,38 @@ function atsAlso(j: Judged<AtsTool>, label: AlsoLabel): Also {
 
 // ---------------------------------------------------------------- sourcing
 
-function sourcingAlso(j: Judged<SourcingRow>, label: AlsoLabel): Also {
-  const t = j.tool
-  const line =
-    label === 'Best free option' && t.free
-      ? `Free: ${t.free}`
-      : label === 'Stephanie’s pick' && t.id === hiringPick.id
-        ? hiringPick.line
-        : label === 'Backup'
-          ? `The next-highest rated sourcing tool. ${t.line}`
-          : t.line
-  return { label, id: t.id, name: t.name, domain: t.domain, score: t.scores.overall, line, href: null, linkText: null }
-}
-
 /**
- * The right people aren't applying (Dec 5, 2026): the best match is the top-rated sourcing tool, her
- * pick is the labeled alternative, and the whole board sits under the answer. No limits are asked: no
- * sourcing tool is ruled out by team size, and prices are shown in full on the board instead.
+ * The right people aren't applying (Dec 5, 2026). Her top sourcing pick leads, labeled as hers
+ * (Stephanie: "I like Juicebox as my top pick!"), and every rated sourcing tool sits under it in
+ * score order. Her pick never changes a score. No alternatives are added: the board is the list.
+ * No limits are asked: no sourcing tool is ruled out by team size, and prices are on the board.
  */
 function sourcingFor(r: Recommendation): Recommendation {
   const ranked = sourcingRanked()
-  const judged: Judged<SourcingRow>[] = ranked.map((t) => ({ tool: t, name: t.name, fails: [], unknown: [], score: t.scores.overall, cost: null }))
-  const top = ranked[0]
-  const year = top.yearCost && top.yearHow ? { total: top.yearCost, how: top.yearHow, ifYouForget: null } : undefined
-  const cost: Cost | null = top.freePlan ? { total: 0, how: 'The free plan', ifYouForget: null, upgrade: year } : (year ?? null)
-  const first = `The top-rated of the ${ranked.length} sourcing tools we rate, at ${top.scores.overall.toFixed(2)} out of 5.`
+  const pick = ranked.find((t) => t.id === hiringPick.id) ?? ranked[0]
+  const hers = pick.id === hiringPick.id
+  const year = pick.yearCost && pick.yearHow ? { total: pick.yearCost, how: pick.yearHow, ifYouForget: null } : undefined
+  const cost: Cost | null = pick.freePlan ? { total: 0, how: 'The free plan', ifYouForget: null, upgrade: year } : (year ?? null)
+  const first = hers ? hiringPick.line : `The top-rated of the ${ranked.length} sourcing tools we rate, at ${pick.scores.overall.toFixed(2)} out of 5.`
   r.checked = sourcingAsOf
   r.considered = ranked.length
   r.costSpan = 'a year'
   r.board = ranked
+  r.pickBy = hers ? 'stephanie' : 'score'
   r.pick = {
-    id: top.id,
-    name: top.name,
-    domain: top.domain,
+    id: pick.id,
+    name: pick.name,
+    domain: pick.domain,
     href: '#sourcing-board',
-    linkText: `See all ${ranked.length} sourcing tools we rate`,
-    score: top.scores.overall,
+    linkText: `See all ${ranked.length} sourcing tools by score`,
+    score: pick.scores.overall,
     reasons: [first],
     cost,
   }
-  r.also = alsoWorth(judged, { isFree: (j) => j.tool.freePlan, stephanieId: hiringPick.id, toAlso: sourcingAlso })
+  r.also = []
   r.ruledOut = sourcingLeftOut.map((t) => ({ name: t.name, reasons: [t.reason] }))
   r.couldNotCheck = sourcingNotRated.map((t) => ({ name: t.name, reasons: [`Not rated yet: ${t.reviews} of the 25 G2 reviews we need.`] }))
-  r.headline = `${top.name}. ${first}`
+  r.headline = `${pick.name}. ${first}`
   return r
 }
 

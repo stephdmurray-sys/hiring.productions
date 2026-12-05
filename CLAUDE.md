@@ -105,6 +105,26 @@ explanation. Instead of "First six seconds: I notice X, Y, Z, then
 she stays..." just write what you'd say if someone asked for the
 one-line verdict. People who want depth will click in.
 
+## Before showing Stephanie any change
+
+Added Dec 5, 2026, after a sourcing page made an "add it as an option"
+tool the headline and showed it twice as a heavy card. Do all four,
+every time, before sending her a link or a screenshot.
+
+1. **Quote her request and build only that.** Write her words at the
+   top of your notes. "Add X as an option" means a plain row in the
+   list. Never infer emphasis, rank or a pick she didn't state.
+2. **Look at the whole page zoomed out**, on desktop (1280) and phone
+   (390), as full-page screenshots. Parts checked one at a time hide
+   what goes wrong between them.
+3. **Check the page as a whole:** one focal point per section; no tool,
+   card or face shown twice at full weight; at most one pick face per
+   section; lists are light rows with details on tap, not a stack of
+   heavy cards.
+4. **Have a separate reviewer check the screenshots** against her
+   request and the five design rules above, then fix what it finds
+   before she sees anything.
+
 ## Visual rules
 
 - **Dark backgrounds** — backstage feeling. Not because dark is trendy.

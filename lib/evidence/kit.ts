@@ -183,7 +183,7 @@ export const NEXT_STEP: Record<string, { free: string; paid: string }> = {
   },
   'cant-find-people': {
     free: 'Open {name}’s free plan with one open role and run a search for it every day for a week.',
-    paid: 'Start {name}’s trial with one open role, and ask for the price in writing before you sign.',
+    paid: 'Try {name} on one open role before you pick a plan.',
   },
   'too-many-applicants': {
     free: 'Start {name}’s free plan with your busiest open role.',
