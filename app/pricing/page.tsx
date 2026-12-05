@@ -74,7 +74,7 @@ function CellContent({ value }: { value: Cell }) {
 
 export default function PricingPage() {
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       {/* HERO */}
@@ -687,7 +687,7 @@ export default function PricingPage() {
       </section>
 
       {/* CLOSING CTA */}
-      <section style={{ padding: '60px 24px 100px', background: '#FAF8F3' }}>
+      <section style={{ padding: '60px 24px 100px', background: '#FFFFFF' }}>
         <div style={{ maxWidth: '700px', margin: '0 auto', textAlign: 'center' }}>
           <h2
             style={{

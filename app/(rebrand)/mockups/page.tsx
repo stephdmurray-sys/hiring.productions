@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: 'Design directions', robots: { index:
 
 const css = `
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{background:#FAF8F3;color:#1A1A22;font-family:inherit;}
+  body{background:#FFFFFF;color:#1A1A22;font-family:inherit;}
   .m{max-width:900px;margin:0 auto;padding:64px 32px;}
   h1{font-weight:900;font-size:48px;letter-spacing:-0.02em;}
   p.l{font-size:18px;color:#4A4A5A;margin-top:10px;}

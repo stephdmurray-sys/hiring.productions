@@ -163,26 +163,23 @@ export const homeTopCss = `
   /* Keyboard focus: a thick ink ring set off from the card, so it never blends into the card's own color. */
   .clap:focus-visible{outline:3px solid var(--ink);outline-offset:6px;}
 
-  /* Where are you stuck? */
-  .ha-stuck{position:relative;background:var(--paper-2);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:clamp(64px,8vw,104px) 0;}
+  /* Where are you stuck? (Dec 5, 2026: Stephanie found the striped, tinted panels on beige busy.) Each
+     side is a solid panel in its color, built like the hero cards she picked, with white question cards. */
+  .ha-stuck{position:relative;padding:clamp(48px,6vw,80px) 0 clamp(96px,12vw,160px);}
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
-  .ha-groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);margin-top:44px;}
-  /* Each side is its own panel, built like the hero's clapperboards (Stephanie, Dec 5, 2026: the
-     side labels were too hard to see): a striped band, a big header in the side's color, then the
-     questions on the side's tint. */
-  .ha-group{--side:var(--indigo);--tint:var(--indigo-tint);display:flex;flex-direction:column;background:var(--tint);border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;}
-  .ha-group-hiring{--side:var(--coral);--tint:var(--coral-tint);}
-  .ha-group::before{content:"";height:22px;flex:none;background:repeating-linear-gradient(135deg,var(--ink) 0 18px,#fff 18px 36px);border-bottom:3px solid var(--ink);}
-  .ha-group-k{margin:0;padding:18px 26px 20px;background:var(--side);color:#fff;border-bottom:3px solid var(--ink);font-size:clamp(26px,2.6vw,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
+  .ha-groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);margin-top:48px;}
+  .ha-group{--side:var(--indigo);display:flex;flex-direction:column;padding:clamp(26px,2.8vw,38px);background:var(--side);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);}
+  .ha-group-hiring{--side:var(--coral);}
+  .ha-group-k{margin:0 0 24px;color:#fff;font-size:clamp(28px,2.8vw,38px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
   .ha-group-hiring .ha-group-k{color:var(--ink);}
-  .ha-group .ha-tiles{padding:26px 26px 30px;}
   /* Four questions a side, two by two, every tile the same height. */
   .ha-tiles{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;}
-  .ha-tile{--fti-accent:var(--indigo);display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 14px 20px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--indigo);text-align:center;text-decoration:none;transition:transform .14s ease,box-shadow .14s ease;}
-  .ha-hiring.ha-tile{--fti-accent:var(--coral);box-shadow:6px 6px 0 var(--coral);}
-  .ha-tile:hover,.ha-tile:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
+  .ha-tile{--fti-accent:var(--indigo);display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 14px 20px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);text-align:center;text-decoration:none;transition:transform .14s ease,box-shadow .14s ease;}
+  .ha-hiring.ha-tile{--fti-accent:var(--coral);}
+  .ha-tile:hover,.ha-tile:focus-visible{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);}
+  .ha-tile:focus-visible{outline:3px solid #fff;outline-offset:3px;}
   .ha-icon{flex:none;display:grid;place-items:center;width:72px;height:72px;border:3px solid var(--ink);border-radius:18px;background:var(--indigo-tint);}
   .ha-hiring .ha-icon{background:var(--coral-tint);}
   .ha-tile:nth-child(odd) .ha-icon{transform:rotate(-4deg);}
@@ -198,9 +195,8 @@ export const homeTopCss = `
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
     .ha-groups{grid-template-columns:1fr;}
-    .ha-group{border-radius:20px;box-shadow:6px 6px 0 var(--ink);}
-    .ha-group-k{padding:14px 18px 16px;font-size:24px;}
-    .ha-group .ha-tiles{padding:18px 16px 22px;}
+    .ha-group{border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:22px 18px 24px;}
+    .ha-group-k{margin-bottom:18px;font-size:26px;}
   }
   @media(max-width:640px){
     /* Phone first screen: headline, one line, then the first clapperboard and its button. The four

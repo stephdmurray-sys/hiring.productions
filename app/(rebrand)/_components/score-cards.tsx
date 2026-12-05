@@ -4,8 +4,9 @@ import type { BoardRow } from './scoreboard'
 
 /**
  * The homepage scoreboard as a podium (Stephanie, Dec 5, 2026: "the page swallows" the logos; then
- * she wanted it to feel like an award-winning site). The number one tool stands alone on a dark
- * stage under a spotlight that switches on as the board scrolls in. Every other tool lines up beside
+ * she wanted it to feel like an award-winning site). The number one tool gets the big card, its logo
+ * on a solid block in the side's color that pops in as the board scrolls in (the dark stage and
+ * spotlight beam were cut the same day: it read as a stray triangle). Every other tool lines up beside
  * it as a row: rank sticker, logo, name, tag, score and a bar that fills. Three rows deep on both
  * tabs (one column of resume tools, two of applicant tracking systems), so switching tabs never
  * changes the board's height. Hovering a card splits its bar into the public data the score is built
@@ -137,8 +138,6 @@ export function ScoreCards({ title, checked, rows, side, foot }: { title: string
               1
             </span>
             <span className="sc-stage" aria-hidden="true">
-              <span className="sc-beam" />
-              <span className="sc-pool" />
               <LogoTile t={star} />
             </span>
             <span className="sc-info">
@@ -181,8 +180,8 @@ export const scoreCardsCss = `
   .sc-grid > li{display:flex;min-width:0;container-type:inline-size;}
   .sc-li-star{grid-row:span 3;}
 
-  .sc-card{--side:var(--indigo);--tint:var(--indigo-tint);--stage:var(--indigo-ink);position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--side);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease;}
-  .sc-hiring .sc-card{--side:var(--coral);--tint:var(--coral-tint);--stage:var(--coral-deep);}
+  .sc-card{--side:var(--indigo);--tint:var(--indigo-tint);position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--side);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease;}
+  .sc-hiring .sc-card{--side:var(--coral);--tint:var(--coral-tint);}
   .sc-card:hover,.sc-card:focus-visible{transform:translate(-4px,-4px);box-shadow:11px 11px 0 var(--ink);}
   .sc-card:focus-visible{outline:3px solid var(--ink);outline-offset:6px;}
 
@@ -204,14 +203,11 @@ export const scoreCardsCss = `
   .sc-score small{margin-left:3px;font-size:17px;font-weight:800;letter-spacing:0;color:var(--ink-3);}
   .sc-bar{width:100%;}
 
-  /* The star: a dark stage with a spotlight on the logo, then the name, score and bar. */
+  /* The star: its logo on a solid block in the side's color, then the name, score and bar. */
   .sc-star{padding:0;}
-  .sc-stage{position:relative;display:grid;place-items:center;width:100%;min-height:clamp(210px,19vw,250px);flex:1 0 auto;background:var(--stage);border-radius:21px 21px 0 0;border-bottom:3px solid var(--ink);overflow:hidden;isolation:isolate;}
-  .sc-beam{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(238,234,255,.34) 45%,rgba(167,139,250,.14) 100%);clip-path:polygon(43% 0,57% 0,88% 100%,12% 100%);animation:sc-lights 1s linear .15s both;}
-  .sc-hiring .sc-beam{background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,232,236,.34) 45%,rgba(255,79,106,.18) 100%);}
-  .sc-pool{position:absolute;z-index:-1;left:14%;right:14%;bottom:7%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.5),rgba(255,255,255,0));animation:sc-lights 1s linear .15s both;}
-  .sc-star .sc-logo{position:relative;transition:filter .35s ease .25s;}
-  .sc-star .sc-logo .lg{width:clamp(112px,10vw,144px)!important;height:clamp(112px,10vw,144px)!important;border-radius:30px;box-shadow:6px 6px 0 var(--side);font-size:56px!important;}
+  .sc-stage{position:relative;display:grid;place-items:center;width:100%;min-height:clamp(210px,19vw,250px);flex:1 0 auto;background:var(--side);border-radius:21px 21px 0 0;border-bottom:3px solid var(--ink);}
+  .sc-star .sc-rank{background:#fff;color:var(--ink);}
+  .sc-star .sc-logo .lg{width:clamp(112px,10vw,144px)!important;height:clamp(112px,10vw,144px)!important;border-radius:30px;box-shadow:6px 6px 0 var(--ink);font-size:56px!important;animation:sc-pop .55s cubic-bezier(.3,1.6,.5,1) .15s backwards;}
   .sc-info{display:flex;flex-direction:column;align-items:center;width:100%;padding:22px 26px 24px;}
   .sc-star .sc-name{font-size:clamp(28px,2.6vw,34px);}
   .sc-star .sc-tag{margin-top:6px;min-height:1.3em;}
@@ -220,10 +216,9 @@ export const scoreCardsCss = `
   .sc-star .sc-score small{font-size:20px;}
   .sc-star .sc-bar{height:12px;margin-top:16px;}
   .sc-star .sc-sub{margin-top:14px;}
-  /* Lights off until the board scrolls in, then a flicker and on. */
-  @keyframes sc-lights{0%{opacity:0}10%{opacity:.85}15%{opacity:.1}24%{opacity:1}30%{opacity:.35}40%,100%{opacity:1}}
-  .sc-grid.rv-wait .sc-beam,.sc-grid.rv-wait .sc-pool{animation:none;opacity:0;}
-  .sc-grid.rv-wait .sc-star .sc-logo{filter:brightness(.35);transition:none;}
+  /* The number one logo pops in as the board scrolls in. */
+  @keyframes sc-pop{from{transform:scale(.5) rotate(-12deg);opacity:0;}}
+  .sc-grid.rv-wait .sc-star .sc-logo .lg{animation:none;opacity:0;}
   /* A star card as wide as a tablet lays out sideways: stage on the left, the rest on the right. */
   @container (min-width:600px){
     .sc-star{flex-direction:row;align-items:stretch;}
@@ -302,10 +297,9 @@ export const scoreCardsCss = `
     .sc .sc-bar{display:block;height:10px;}
   }
   @media(prefers-reduced-motion:reduce){
-    .sc-card,.sc-logo .lg,.sc-sub > span,.sc-star .sc-logo{transition:none;}
-    .sc-beam,.sc-pool{animation:none;}
+    .sc-card,.sc-logo .lg,.sc-sub > span{transition:none;}
+    .sc-star .sc-logo .lg{animation:none;}
     .sc-grid.rv-wait .bar-fill{transform:none;}
-    .sc-grid.rv-wait .sc-beam,.sc-grid.rv-wait .sc-pool{opacity:1;}
-    .sc-grid.rv-wait .sc-star .sc-logo{filter:none;}
+    .sc-grid.rv-wait .sc-star .sc-logo .lg{opacity:1;}
   }
 `

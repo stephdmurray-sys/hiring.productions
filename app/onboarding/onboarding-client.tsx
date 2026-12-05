@@ -107,7 +107,7 @@ export function OnboardingClient({ userEmail }: { userEmail: string }) {
   }
 
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <Navigation variant="light" />
 
       <section

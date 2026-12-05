@@ -138,7 +138,7 @@ export default function LinkedinRewritePage() {
   const fieldInput: React.CSSProperties = {
     width: '100%',
     padding: '14px 16px',
-    background: '#FAF8F3',
+    background: '#FFFFFF',
     border: '1px solid #ECECF2',
     borderRadius: '8px',
     color: '#1A1A22',

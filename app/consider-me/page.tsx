@@ -35,7 +35,7 @@ const STEPS = [
 
 export default function ConsiderMeIndexPage() {
   return (
-    <div style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <div style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <style dangerouslySetInnerHTML={{ __html: chromeCss + CHROME_WRAP }} />
       <SiteNav />
 

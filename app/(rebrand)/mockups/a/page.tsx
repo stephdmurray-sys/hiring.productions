@@ -6,7 +6,7 @@ import { formatCount } from '@/lib/evidence'
 export const metadata: Metadata = { title: 'Mockup A: Center stage', robots: { index: false, follow: false } }
 
 const css = `
-  :root{--stage:#170F3A;--stage-2:#21165A;--indigo:#6C47FF;--lav:#A78BFA;--coral:#FF4F6A;--ink:#1A1A22;--ink-2:#4A4A5A;--ink-3:#77778A;--paper:#FAF8F3;--rule:#E6E2D8;--ok:#5EE6A8;}
+  :root{--stage:#170F3A;--stage-2:#21165A;--indigo:#6C47FF;--lav:#A78BFA;--coral:#FF4F6A;--ink:#1A1A22;--ink-2:#4A4A5A;--ink-3:#77778A;--paper:#FFFFFF;--rule:#E6E2D8;--ok:#5EE6A8;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--paper);color:var(--ink);font-family:inherit;-webkit-font-smoothing:antialiased;}
   a{color:inherit;text-decoration:none;}

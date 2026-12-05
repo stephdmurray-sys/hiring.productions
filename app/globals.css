@@ -8,7 +8,7 @@
      success-green elevated to a load-bearing platform color. */
 
   /* Surfaces */
-  --bg: #FAF8F3;           /* page background — warm cream (Wellfound/Anthropic pattern) */
+  --bg: #FFFFFF;           /* page background: white (Stephanie, Dec 5, 2026: no beige) */
   --bg-surface: #FFFFFF;   /* card surface — pure white with shadows */
   --bg-subtle: #F4F1FF;    /* very-light indigo wash for callouts */
   --border: #ECECF2;       /* almost-invisible separation between surfaces */

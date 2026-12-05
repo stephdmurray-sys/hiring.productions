@@ -85,7 +85,7 @@ export default async function RoleRankPage({
   }
 
   return (
-    <main style={{ background: '#FAF8F3', color: '#1A1A22' }}>
+    <main style={{ background: '#FFFFFF', color: '#1A1A22' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -97,7 +97,7 @@ export default async function RoleRankPage({
         style={{
           position: 'relative',
           overflow: 'hidden',
-          background: '#FAF8F3',
+          background: '#FFFFFF',
           padding: 'clamp(80px, 12vh, 120px) clamp(20px, 5vw, 40px) clamp(56px, 8vh, 90px)',
         }}
       >
@@ -283,7 +283,7 @@ export default async function RoleRankPage({
               <div
                 key={idx}
                 style={{
-                  background: '#FAF8F3',
+                  background: '#FFFFFF',
                   border: '1px solid #ECECF2',
                   borderRadius: 14,
                   padding: '20px 22px',
@@ -363,7 +363,7 @@ export default async function RoleRankPage({
       {/* ───────────── WHAT YOU GET BACK ───────────── */}
       <section
         style={{
-          background: '#FAF8F3',
+          background: '#FFFFFF',
           padding: 'clamp(56px, 8vw, 90px) clamp(20px, 5vw, 40px)',
         }}
       >
@@ -576,7 +576,7 @@ export default async function RoleRankPage({
       */}
       <section
         style={{
-          background: '#FAF8F3',
+          background: '#FFFFFF',
           borderTop: '1px solid rgba(255,255,255,0.06)',
           padding: 'clamp(56px, 8vw, 90px) clamp(20px, 5vw, 40px)',
         }}

@@ -161,7 +161,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={figtree.className} style={{ backgroundColor: '#FAF8F3' }}>
+    <html lang="en" className={figtree.className} style={{ backgroundColor: '#FFFFFF' }}>
       <head>
         {/* Structured data for search engines — Organization + WebSite schema
             so Google/Bing can pull a knowledge panel and sitelinks search box. */}
@@ -173,7 +173,7 @@ export default function RootLayout({
           html, body { color: #1A1A22; }
         `}} />
       </head>
-      <body style={{ backgroundColor: '#FAF8F3', color: '#1A1A22' }}>
+      <body style={{ backgroundColor: '#FFFFFF', color: '#1A1A22' }}>
         <UsageProvider>{children}</UsageProvider>
         {/* Fixes scroll position persisting across navigations — see component. */}
         <ScrollReset />

@@ -5,7 +5,7 @@ import { STATUS_LABEL, formatCount } from '@/lib/evidence'
 export const metadata: Metadata = { title: 'Mockup B: Both sides', robots: { index: false, follow: false } }
 
 const css = `
-  :root{--indigo:#6C47FF;--indigo-deep:#4B2BD6;--coral:#FF4F6A;--coral-deep:#2A0B14;--ink:#1A1A22;--ink-2:#4A4A5A;--ink-3:#77778A;--paper:#FAF8F3;--rule:#E6E2D8;--ok:#1F8A55;}
+  :root{--indigo:#6C47FF;--indigo-deep:#4B2BD6;--coral:#FF4F6A;--coral-deep:#2A0B14;--ink:#1A1A22;--ink-2:#4A4A5A;--ink-3:#77778A;--paper:#FFFFFF;--rule:#E6E2D8;--ok:#1F8A55;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--paper);color:var(--ink);font-family:inherit;-webkit-font-smoothing:antialiased;}
   a{color:inherit;text-decoration:none;}

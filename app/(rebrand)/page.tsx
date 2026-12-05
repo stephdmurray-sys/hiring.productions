@@ -150,18 +150,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The monthly email is the page's first goal, so it gets the closing moment (Dec 5, 2026): a
-          ticket in the indigo to coral gradient, with the form on a white stub past a perforation. */}
+      {/* The monthly email is the page's first goal, so it gets the closing moment (Dec 5, 2026): one card,
+          the heading on the indigo to coral gradient and the form on white beside it. */}
       <section className="wrap sec" id="signup">
-        <div className="ticket">
-          <div className="ticket-main">
-            <span className="ticket-shadow" aria-hidden="true" />
+        <div className="sg">
+          <div className="sg-main">
             <h2>{keepLastHead('Get an email when these rankings change')}</h2>
             <p>One email a month: the tools that moved and the prices that went&nbsp;up.</p>
           </div>
-          <div className="ticket-stub">
-            <span className="ticket-shadow" aria-hidden="true" />
-            <span className="ticket-perf" aria-hidden="true" />
+          <div className="sg-form">
             <EvidenceSignup />
           </div>
         </div>

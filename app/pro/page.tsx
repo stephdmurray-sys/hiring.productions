@@ -109,7 +109,7 @@ export default function MembershipPage() {
   }, [])
 
   return (
-    <div style={{ background: '#FAF8F3', color: '#1A1A22', minHeight: '100vh' }}>
+    <div style={{ background: '#FFFFFF', color: '#1A1A22', minHeight: '100vh' }}>
       <style>{`
         .membership-tool-card:hover {
           border-color: rgba(167,139,250,0.45) !important;
@@ -363,7 +363,7 @@ export default function MembershipPage() {
       <section
         style={{
           padding: 'clamp(56px, 8vw, 96px) 24px',
-          background: '#FAF8F3',
+          background: '#FFFFFF',
         }}
       >
         <div style={{ maxWidth: 880, margin: '0 auto' }}>
@@ -499,7 +499,7 @@ export default function MembershipPage() {
       <section
         style={{
           padding: 'clamp(56px, 8vw, 96px) 24px',
-          background: '#FAF8F3',
+          background: '#FFFFFF',
         }}
       >
         <div style={{ maxWidth: 1080, margin: '0 auto' }}>

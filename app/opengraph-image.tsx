@@ -23,7 +23,7 @@ export default async function Image() {
           alignItems: 'flex-start',
           justifyContent: 'center',
           padding: '80px 96px',
-          background: '#FAF8F3',
+          background: '#FFFFFF',
           position: 'relative',
           overflow: 'hidden',
         }}
