@@ -44,6 +44,7 @@ Evidence last checked: ${latestCheck()}. Every number below has a source on the 
 
 - [The best resume tools of 2026](${BASE}/guides/best-resume-tools): builders and ATS checkers ranked on public reviews and real prices, the agreement grid against other lists, demo videos and what a search really costs.
 - [Applicant tracking systems by team size](${BASE}/guides/best-ats-for-small-teams): small, growing and scaling teams, ranked within each tier.
+- [How much does an applicant tracking system cost?](${BASE}/applicant-tracking-system-cost): every published ATS price in one table, the cost of a year, which have a free plan, and which only quote through sales.
 - [Recruiter training and certifications](${BASE}/guides/best-recruiter-training)
 - [For job seekers](${BASE}/for-job-seekers): where a search goes wrong and the tools that fix it.
 - [For hiring teams](${BASE}/for-hiring-teams): applicant tracking, sourcing and strategic guidance.

@@ -89,6 +89,8 @@ Run `pnpm check:evidence` and `pnpm check:videos` before you commit.
 
 Set `nextCheck` to the first day of next month. Commit with a message naming the month, push the branch, and send the report.
 
+Once the refresh is live on hiring.productions, run `pnpm indexnow`. It tells Bing the pages changed, and Bing is what ChatGPT search and Copilot read. The sitemap dates follow the evidence dates on their own, so there's nothing else to update.
+
 ## House rules for anything a visitor reads
 
 No em dashes. No emojis. No invented numbers: every figure is dated and sourced. Cite ratings as facts, never copy review text.
@@ -132,6 +134,8 @@ AI assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot) read the site three
 - Structured data (schema.org JSON-LD) on every page, from `app/(rebrand)/_components/structured.tsx`: each review page carries the tool, its four parts and our score as a Review; the guides, hubs and homepage carry the rankings; /who-to-follow carries the people and their profile links. Users' ratings from other sites are listed as plain facts, never as an aggregateRating we didn't collect.
 
 Check after a build: fetch a page as an AI crawler and confirm it returns 200 with the text in the raw HTML, e.g. `curl -A "ClaudeBot/1.0" localhost:3000/reviews/teal`.
+
+Bing, and through it ChatGPT search and Copilot, hears about changed pages through IndexNow (`pnpm indexnow`, key file in `public/`). The sitemap carries the real evidence check date on every data page, never the time of the request.
 
 Vercel preview links are marked noindex and may sit behind Vercel's login, so AI tools can't read them. They read the production domain.
 

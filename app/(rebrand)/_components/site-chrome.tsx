@@ -209,6 +209,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
           <div className="flinks">
             <p className="fh">Hiring teams</p>
             <a href="/guides/best-ats-for-small-teams">Applicant tracking systems</a>
+            <a href="/applicant-tracking-system-cost">What an ATS costs</a>
             <a href="/guides/best-recruiter-training">Recruiter training</a>
             <a href="/interview-scorecard">Interview scorecard builder</a>
             <a href="/hiring-costs">What a hire costs</a>
