@@ -1,139 +1,225 @@
+import Image from 'next/image'
 import { Logo } from './logo'
+import { VERDICTS, verdictFor } from '@/lib/picks'
 import { formatDate } from '@/lib/evidence'
 import { keepLast } from '@/lib/site-line'
 import { moneyLine } from '@/lib/money'
 import type { SourcingRow } from '@/lib/evidence/sourcing'
 
 /**
- * Every rated sourcing tool, by score, under the "find people who aren't applying" answer
- * (Stephanie, Dec 5, 2026: "why don't we rate sourcing tools???"). One light card with a row per
- * tool: rank, name, one line on price, score. Tap a row for what it does, what's free, what it
- * costs, its G2 numbers with the date, and any catch, each with a source.
+ * Every rated sourcing tool in one table, by score, with what one recruiter pays for a month or a
+ * year (Stephanie, Dec 5, 2026: "what you'll pay for a month, or a year ... easy on the user's eyes
+ * and they shouldn't have to scroll to figure things out"). Shown on the sourcing answer and on
+ * /guides/sourcing-tool-prices.
  *
- * Her pick leads the answer above this list in its own card, so here it only gets a small text tag
- * (Stephanie, Dec 5, 2026: "look how ugly you designed it with an overly heavy Pin at the top then
- * again below!"). No row is highlighted, no faces: the list is the data.
+ * Her pick gets her face beside its name and nothing more: no highlighted row, no card above
+ * (Stephanie: "just add my face down next to Juicebox by the table").
+ *
+ * Desktop shows both price columns. On a phone the row has room for one, so a For a month / For a
+ * year switch picks which (radio buttons and CSS, no script). Tap a row for what it does, the free
+ * option and prices in full, G2 numbers with the date, any catch, and sources.
  */
-export function SourcingBoard({ rows, pickId }: { rows: SourcingRow[]; pickId?: string }) {
+const money = (n: number) => `$${n.toLocaleString('en-US')}`
+
+function Price({ v, per }: { v: number | string; per: 'm' | 'y' }) {
+  const label = per === 'm' ? 'For a month: ' : 'For a year: '
   return (
-    <>
-      <p className="kit-know-note">
-        {keepLast('Scores come from public data only: what users rate each tool on G2, how widely it’s used, and whether the price is public. Stephanie’s pick doesn’t change them.')}{' '}
-        <a className="tl" href="/how-we-review">
+    <span className={`sbd-p sbd-p${per}${typeof v === 'number' ? '' : ' sbd-p-word'}`}>
+      <span className="sr">{label}</span>
+      {typeof v === 'number' ? money(v) : v}
+    </span>
+  )
+}
+
+export function SourcingBoard({ rows, pickId, scoreHref = '/how-we-review' }: { rows: SourcingRow[]; pickId?: string; scoreHref?: string }) {
+  const face = pickId ? VERDICTS[verdictFor(pickId)].face : null
+  return (
+    <div className="sbd-wrap">
+      <div className="sbd-per" role="radiogroup" aria-label="Show prices">
+        <input type="radio" name="sbd-per" id="sbd-per-m" defaultChecked />
+        <label htmlFor="sbd-per-m">For a month</label>
+        <input type="radio" name="sbd-per" id="sbd-per-y" />
+        <label htmlFor="sbd-per-y">For a year</label>
+      </div>
+      <div className="sbd">
+        <div className="sbd-head" aria-hidden="true">
+          <span className="sbd-h-tool">Tool</span>
+          <span className="sbd-h-free">Free to try</span>
+          <span className="sbd-h-m">For a month</span>
+          <span className="sbd-h-y">For a year</span>
+          <span className="sbd-h-score">Score</span>
+        </div>
+        <ol>
+          {rows.map((t, i) => (
+            <li key={t.id}>
+              <details className="sbd-row">
+                <summary>
+                  <span className="sbd-rank">{i + 1}</span>
+                  <Logo domain={t.domain} name={t.name} size={28} className="sbd-logo" />
+                  <span className="sbd-name">
+                    <b>{t.name}</b>
+                    {t.id === pickId && face && (
+                      <span className="sbd-face" role="img" aria-label="Stephanie’s pick" title="Stephanie’s pick">
+                        <Image src={face} alt="" width={56} height={56} sizes="28px" />
+                      </span>
+                    )}
+                    {t.watch && <span className="sbd-tag">Watch out</span>}
+                  </span>
+                  <span className="sbd-free">
+                    <span className="sr">Free to try: </span>
+                    {t.tryFree}
+                  </span>
+                  <Price v={t.month} per="m" />
+                  <Price v={t.year} per="y" />
+                  <span className="sbd-score">
+                    <span className="sr">Score: </span>
+                    <b>{t.scores.overall.toFixed(2)}</b>
+                    <span className="sbd-of">/5</span>
+                  </span>
+                  <span className="sbd-chev" aria-hidden="true" />
+                </summary>
+                <div className="sbd-more">
+                  <p className="sbd-line">{keepLast(t.line)}</p>
+                  <p>
+                    <b>Free: </b>
+                    {keepLast(t.free ?? 'No free plan or trial listed.')}
+                  </p>
+                  {t.paid && (
+                    <p>
+                      <b>If you pay: </b>
+                      {keepLast(t.paid)}
+                    </p>
+                  )}
+                  {t.watch && (
+                    <p>
+                      <b>Watch out: </b>
+                      {keepLast(t.watch.text)}{' '}
+                      {t.watch.srcs.map((s, k) => (
+                        <a className="sbd-cite" key={s.url} href={s.url} rel="nofollow noopener" target="_blank">
+                          {k === 0 ? (t.watch!.srcs.length > 1 ? 'Sources: ' : 'Source: ') : ', '}
+                          {s.label}
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                  <p className="sbd-src">
+                    <a href={t.g2.url} rel="nofollow noopener" target="_blank">
+                      G2: {t.g2.rating.toFixed(1)} from {t.g2.reviews} reviews, {formatDate(t.g2.date)}
+                    </a>
+                    {t.reviewsCover && <> {t.reviewsCover}</>}
+                    {' · '}
+                    <a href={t.priceSrc.url} rel="nofollow noopener" target="_blank">
+                      Prices: {t.priceSrc.label}, {formatDate(t.priceSrc.date)}
+                    </a>
+                  </p>
+                  <span className="sbd-go">
+                    <a href={`/go/${t.id}`} rel="nofollow noopener">
+                      Go to {t.name} <span className="arr">&#8599;</span>
+                    </a>
+                    <span className="money">{moneyLine(t.id)}</span>
+                  </span>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <ul className="sbd-key">
+        {face && (
+          <li>
+            <span className="sbd-face sbd-face-key" aria-hidden="true">
+              <Image src={face} alt="" width={40} height={40} sizes="20px" />
+            </span>
+            Stephanie&rsquo;s pick
+          </li>
+        )}
+        <li>Prices are for one recruiter.</li>
+        <li>Yearly only: you can&rsquo;t buy a single month.</li>
+        <li>Quote or Not listed: no published price.</li>
+        <li>Watch out: tap the row for the catch.</li>
+      </ul>
+      <p className="sbd-foot">
+        <a className="tl" href={scoreHref}>
           How we score <span className="arr">&rarr;</span>
         </a>
+        <a className="tl" href="/guides/sourcing-tool-prices#how">
+          How we price <span className="arr">&rarr;</span>
+        </a>
       </p>
-      <ol className="sbd">
-        {rows.map((t, i) => (
-          <li key={t.id}>
-            <details className="sbd-row">
-              <summary>
-                <span className="sbd-rank">{i + 1}</span>
-                <Logo domain={t.domain} name={t.name} size={32} className="sbd-logo" />
-                <span className="sbd-name">
-                  <b>{t.name}</b>
-                  {t.id === pickId && <span className="sbd-tag">Stephanie&rsquo;s pick</span>}
-                  {t.watch && <span className="sbd-tag sbd-tag-watch">Watch out</span>}
-                </span>
-                <span className="sbd-short">{t.short && keepLast(t.short)}</span>
-                <span className="sbd-score">
-                  <b>{t.scores.overall.toFixed(2)}</b>
-                  <span className="rec-bar" aria-hidden="true">
-                    <i style={{ width: `${(t.scores.overall / 5) * 100}%` }} />
-                  </span>
-                </span>
-                <span className="sbd-chev" aria-hidden="true" />
-              </summary>
-              <div className="sbd-more">
-                <p className="sbd-line">{keepLast(t.line)}</p>
-                <p>
-                  <b>Free: </b>
-                  {keepLast(t.free ?? 'No free plan or trial listed.')}
-                </p>
-                {t.paid && (
-                  <p>
-                    <b>If you pay: </b>
-                    {keepLast(t.paid)}
-                  </p>
-                )}
-                {t.watch && (
-                  <p>
-                    <b>Watch out: </b>
-                    {keepLast(t.watch.text)}{' '}
-                    {t.watch.srcs.map((s, k) => (
-                      <a className="sbd-cite" key={s.url} href={s.url} rel="nofollow noopener" target="_blank">
-                        {k === 0 ? (t.watch!.srcs.length > 1 ? 'Sources: ' : 'Source: ') : ', '}
-                        {s.label}
-                      </a>
-                    ))}
-                  </p>
-                )}
-                <p className="sbd-src">
-                  <a href={t.g2.url} rel="nofollow noopener" target="_blank">
-                    G2: {t.g2.rating.toFixed(1)} from {t.g2.reviews} reviews, {formatDate(t.g2.date)}
-                  </a>
-                  {t.reviewsCover && <> {t.reviewsCover}</>}
-                  {' · '}
-                  <a href={t.priceSrc.url} rel="nofollow noopener" target="_blank">
-                    Prices: {t.priceSrc.label}, {formatDate(t.priceSrc.date)}
-                  </a>
-                </p>
-                <span className="know-go">
-                  <a href={`/go/${t.id}`} rel="nofollow noopener">
-                    Go to {t.name} <span className="arr">&#8599;</span>
-                  </a>
-                  <span className="money">{moneyLine(t.id)}</span>
-                </span>
-              </div>
-            </details>
-          </li>
-        ))}
-      </ol>
-    </>
+    </div>
   )
 }
 
 export const sourcingBoardCss = `
-  .sbd{list-style:none;margin:24px 0 0;padding:0;background:#fff;border:1px solid rgba(20,16,40,.18);border-radius:16px;overflow:hidden;}
-  .sbd > li + li{border-top:1px solid rgba(20,16,40,.12);}
-  .sbd-row > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:24px 32px minmax(0,1fr) auto 14px;grid-template-areas:"rank logo name score chev" "rank logo short score chev";align-items:center;column-gap:14px;row-gap:2px;min-height:76px;padding:12px 20px;}
+  .sbd-wrap .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .sbd{margin:20px 0 0;background:#fff;border:1px solid rgba(20,16,40,.18);border-radius:16px;overflow:hidden;}
+  .sbd ol{list-style:none;margin:0;padding:0;}
+  .sbd ol > li{border-top:1px solid rgba(20,16,40,.1);}
+  /* rank | logo | name | free to try | month | year | score | arrow */
+  .sbd-head,.sbd-row > summary{display:grid;grid-template-columns:18px 28px minmax(0,1fr) 196px 84px 84px 64px 10px;align-items:center;column-gap:12px;padding:0 18px;}
+  .sbd-head{min-height:40px;font-size:12.5px;font-weight:700;color:var(--ink-3);background:rgba(20,16,40,.025);}
+  .sbd-h-tool{grid-column:1 / 4;padding-left:58px;}
+  .sbd-h-free{grid-column:4;}
+  .sbd-h-m{grid-column:5;text-align:right;}
+  .sbd-h-y{grid-column:6;text-align:right;}
+  .sbd-h-score{grid-column:7;text-align:right;}
+  .sbd-row > summary{list-style:none;cursor:pointer;min-height:50px;}
   .sbd-row > summary::-webkit-details-marker{display:none;}
-  .sbd-row > summary:hover{background:rgba(108,71,255,.04);}
+  @media(hover:hover){.sbd-row > summary:hover{background:rgba(108,71,255,.04);}}
   .sbd-row > summary:focus-visible{outline:3px solid var(--indigo);outline-offset:-3px;}
-  .sbd-rank{grid-area:rank;font-size:15px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right;}
-  .sbd-logo{grid-area:logo;}
-  .sbd-name{grid-area:name;align-self:end;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;min-width:0;}
-  .sbd-name > b{font-size:18px;font-weight:900;color:var(--ink);}
-  .sbd-tag{font-size:12.5px;font-weight:800;color:var(--coral-text);white-space:nowrap;}
-  .sbd-tag-watch{color:var(--ink-3);font-weight:700;}
-  .sbd-short{grid-area:short;align-self:start;font-size:14.5px;line-height:1.4;color:var(--ink-2);}
-  .sbd-score{grid-area:score;display:grid;justify-items:end;gap:5px;}
-  .sbd-score b{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1;}
-  .sbd-score .rec-bar{width:64px;}
-  .rec-ans .sbd .rec-bar i{background:var(--ink-3);}
-  .sbd-chev{grid-area:chev;width:9px;height:9px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);margin-top:-5px;transition:transform .2s;}
+  .sbd-rank{font-size:14px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right;}
+  .sbd-name{display:flex;align-items:center;gap:8px;min-width:0;min-height:28px;}
+  .sbd-name > b{font-size:16.5px;font-weight:900;color:var(--ink);white-space:nowrap;}
+  .sbd-face{flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--coral);border:2px solid var(--ink);}
+  .sbd-face img{display:block;width:100%;height:100%;object-fit:cover;}
+  .sbd-tag{font-size:12px;font-weight:700;color:var(--ink-3);white-space:nowrap;}
+  .sbd-free{font-size:14px;line-height:1.35;color:var(--ink-2);}
+  .sbd-p{font-size:16px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .sbd-p-word{font-size:13.5px;font-weight:600;color:var(--ink-3);}
+  .sbd-score{text-align:right;white-space:nowrap;}
+  .sbd-score b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);}
+  .sbd-of{display:none;}
+  .sbd-chev{width:8px;height:8px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg);margin-top:-4px;transition:transform .2s;}
   .sbd-row[open] .sbd-chev{transform:rotate(-135deg);margin-top:4px;}
-  .sbd-more{display:grid;gap:8px;padding:0 20px 22px 104px;}
-  .sbd-more p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
+  .sbd-more{display:grid;gap:8px;padding:2px 18px 22px 76px;}
+  .sbd-more p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-2);max-width:620px;text-wrap:pretty;}
   .sbd-more b{color:var(--ink);}
   .sbd-more .sbd-line{font-size:16px;color:var(--ink);}
   .sbd-cite,.sbd-src a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
   .sbd-more .sbd-src{font-size:13px;color:var(--ink-3);}
-  .sbd-more .know-go{margin-top:4px;padding-top:0;}
-  .sbd .know-go a{color:var(--coral-text);}
+  .sbd-go{display:grid;gap:4px;justify-items:start;margin-top:4px;}
+  .sbd-go a{font-weight:800;color:var(--coral-text);text-decoration:underline;text-underline-offset:3px;}
+  .sbd-key{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:14px 0 0;padding:0;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
+  .sbd-key li{display:inline-flex;align-items:center;gap:6px;}
+  .sbd-face.sbd-face-key{width:20px;height:20px;border-width:1.5px;}
+  .sbd-foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;font-size:15px;}
+  .sbd-per{display:none;}
   @media(prefers-reduced-motion:reduce){.sbd-chev{transition:none;}}
-  @media(max-width:560px){
-    /* The price line runs under the score too, so it gets the full width and the rows stay even. */
-    .sbd-row > summary{grid-template-columns:16px 32px minmax(0,1fr) auto;grid-template-areas:"rank logo name score" "rank logo short short";column-gap:8px;padding:14px 14px;min-height:80px;}
-    /* The open arrow shares the score cell, so the price line keeps the full width. */
-    .sbd-chev{grid-area:score;justify-self:end;width:8px;height:8px;}
-    .sbd-score{padding-right:15px;}
-    .sbd-name{align-self:center;}
-    .sbd-name > b{font-size:17px;}
-    .sbd-short{font-size:14px;}
-    .sbd-score{grid-template-columns:auto;}
-    .sbd-score b{font-size:17px;}
-    .sbd-score .rec-bar{width:38px;}
-    .sbd-more{padding:0 14px 20px;}
+  @media(max-width:720px){
+    /* Two lines a row: name and score, then the free option and one price. */
+    .sbd-head{display:none;}
+    .sbd-per{display:inline-flex;margin-top:18px;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;}
+    .sbd-per input{position:absolute;opacity:0;pointer-events:none;}
+    .sbd-per label{padding:7px 16px;border-radius:999px;font-size:14.5px;font-weight:800;color:var(--ink-2);cursor:pointer;}
+    .sbd-per input:checked + label{background:var(--ink);color:#fff;}
+    .sbd-per input:focus-visible + label{outline:3px solid var(--indigo);outline-offset:2px;}
+    .sbd{margin-top:12px;}
+    .sbd-row > summary{grid-template-columns:16px 28px minmax(0,1fr) auto;grid-template-areas:"rank logo name score" "rank logo free price";column-gap:10px;row-gap:2px;padding:10px 14px;min-height:70px;}
+    .sbd-name > b{font-size:15.5px;}
+    .sbd-p,.sbd-free{line-height:20px;}
+    .sbd-rank{grid-area:rank;}
+    .sbd-logo{grid-area:logo;}
+    .sbd-name{grid-area:name;}
+    .sbd-free{grid-area:free;font-size:13.5px;}
+    .sbd-p{grid-area:price;padding-right:16px;}
+    /* Score reads as a score, lighter than the price under it. */
+    .sbd-score{grid-area:score;padding-right:16px;}
+    .sbd-score b{font-size:14.5px;font-weight:800;color:var(--ink-2);}
+    .sbd-of{display:inline;font-size:12.5px;font-weight:700;color:var(--ink-3);}
+    .sbd-key{gap:4px 16px;}
+    .sbd-chev{grid-area:score;justify-self:end;align-self:center;}
+    .sbd-wrap:has(#sbd-per-m:checked) .sbd-py{display:none;}
+    .sbd-wrap:has(#sbd-per-y:checked) .sbd-pm{display:none;}
+    .sbd-more{padding:2px 14px 20px;}
   }
 `

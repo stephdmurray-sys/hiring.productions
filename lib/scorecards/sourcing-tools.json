@@ -21,7 +21,7 @@
       "domain": "pin.com",
       "line": "Describe who you’re hiring and it searches 850 million profiles, emails people from your inbox and books the interviews.",
       "free": "No time limit: one seat, one open role, 3 searches a day and 5 contact lookups a week.",
-      "paid": "$100 a month for one person, billed yearly. Teams pay $135 a person a month billed yearly, or $179 month to month.",
+      "paid": "Solo: $100 a month, sold yearly only, so $1,200 a year. Professional: $135 a person a month billed yearly, or $179 month to month.",
       "priceSrc": {
         "label": "Pin pricing",
         "url": "https://www.pin.com/pricing",
@@ -29,8 +29,6 @@
       },
       "freePlan": true,
       "publicPrice": true,
-      "yearCost": 1200,
-      "yearHow": "The Solo plan, $100 a month billed yearly",
       "g2": {
         "rating": 4.8,
         "reviews": 27,
@@ -58,7 +56,9 @@
           }
         ]
       },
-      "short": "Free plan. Paid from $100 a month."
+      "tryFree": "Free plan",
+      "month": 179,
+      "year": 1200
     },
     {
       "id": "gem",
@@ -66,7 +66,7 @@
       "domain": "gem.com",
       "line": "Searches 800 million profiles from a plain-language brief, finds emails and sends email, text and InMail sequences.",
       "free": "Under 30 employees: six months free, then half off.",
-      "paid": "1 to 10 employees: $130 a month, billed yearly. Bigger teams get a quote based on headcount.",
+      "paid": "1 to 10 employees: $130 a month, sold yearly only. Bigger teams get a quote based on headcount.",
       "priceSrc": {
         "label": "Gem pricing",
         "url": "https://www.gem.com/pricing",
@@ -74,8 +74,6 @@
       },
       "freePlan": false,
       "publicPrice": true,
-      "yearCost": 1560,
-      "yearHow": "The startup plan for 1 to 10 employees, $130 a month billed yearly",
       "g2": {
         "rating": 4.7,
         "reviews": 287,
@@ -98,7 +96,9 @@
           }
         ]
       },
-      "short": "Free for 6 months under 30 people."
+      "tryFree": "6 months, under 30 staff",
+      "month": "Yearly only",
+      "year": 1560
     },
     {
       "id": "juicebox",
@@ -114,8 +114,6 @@
       },
       "freePlan": false,
       "publicPrice": true,
-      "yearCost": 1188,
-      "yearHow": "The Starter plan, $99 a month billed yearly",
       "g2": {
         "rating": 4.8,
         "reviews": 103,
@@ -128,7 +126,9 @@
         "rank": 158730,
         "date": "2026-12-04"
       },
-      "short": "5 free searches. Paid from $99 a month."
+      "tryFree": "5 free searches",
+      "month": 119,
+      "year": 1188
     },
     {
       "id": "contactout",
@@ -136,7 +136,7 @@
       "domain": "contactout.com",
       "line": "Finds personal emails and phone numbers for people you find on LinkedIn, with 20 search filters and email campaigns.",
       "free": "5 emails and 5 phone numbers a day for one person, offered for a limited time.",
-      "paid": "$79 a month billed yearly for emails and phone numbers, or $39 a month for emails only.",
+      "paid": "Email: $49 a month, marked down from $99. Email and phone: $99 a month, marked down from $199. The page doesn’t say if these are billed monthly or yearly.",
       "priceSrc": {
         "label": "ContactOut pricing",
         "url": "https://contactout.com/pricing",
@@ -144,8 +144,6 @@
       },
       "freePlan": false,
       "publicPrice": true,
-      "yearCost": 948,
-      "yearHow": "Emails and phone numbers, $79 a month billed yearly",
       "g2": {
         "rating": 4.5,
         "reviews": 111,
@@ -158,7 +156,9 @@
         "rank": 17903,
         "date": "2026-12-04"
       },
-      "short": "Paid from $39 a month."
+      "tryFree": "Free for a limited time",
+      "month": 49,
+      "year": 588
     },
     {
       "id": "hireez",
@@ -166,7 +166,7 @@
       "domain": "hireez.com",
       "line": "Searches more than 1 billion profiles from 45 sites using your job description, finds emails and phone numbers and sends outreach.",
       "free": "A 7-day free trial for solo recruiters.",
-      "paid": "Solo recruiters start at $494 a month. Teams get a quote.",
+      "paid": "Solo recruiters start at $494 a month. The page doesn’t say if that’s billed monthly or yearly. Teams get a quote.",
       "priceSrc": {
         "label": "hireEZ pricing",
         "url": "https://hireez.com/pricing/",
@@ -174,8 +174,6 @@
       },
       "freePlan": false,
       "publicPrice": true,
-      "yearCost": 5928,
-      "yearHow": "The solo plan, $494 a month",
       "g2": {
         "rating": 4.6,
         "reviews": 264,
@@ -188,7 +186,9 @@
         "rank": 182785,
         "date": "2026-12-04"
       },
-      "short": "7-day trial. Paid from $494 a month."
+      "tryFree": "7-day trial",
+      "month": 494,
+      "year": 5928
     },
     {
       "id": "seekout",
@@ -204,8 +204,6 @@
       },
       "freePlan": false,
       "publicPrice": true,
-      "yearCost": 2148,
-      "yearHow": "The Self-Serve plan, $179 a month",
       "g2": {
         "rating": 4.5,
         "reviews": 759,
@@ -218,7 +216,9 @@
         "rank": 545340,
         "date": "2026-12-04"
       },
-      "short": "14-day trial. Paid from $179 a month."
+      "tryFree": "14-day trial",
+      "month": 179,
+      "year": 2148
     },
     {
       "id": "linkedin-recruiter-lite",
@@ -244,7 +244,9 @@
         "note": "G2 reviews cover every LinkedIn Recruiter plan, not Lite alone. Search listings on Dec 5, 2026 showed 424 to 440."
       },
       "reviewsCover": "G2 reviews cover every LinkedIn Recruiter plan, not Lite alone.",
-      "short": "Free trial. Price not listed."
+      "tryFree": "Free trial",
+      "month": "Not listed",
+      "year": "Not listed"
     },
     {
       "id": "findem",
@@ -287,7 +289,9 @@
           }
         ]
       },
-      "short": "Price by quote."
+      "tryFree": "Free credits",
+      "month": "Quote",
+      "year": "Quote"
     },
     {
       "id": "amazinghiring",
@@ -314,7 +318,9 @@
         "rank": 719793,
         "date": "2026-12-04"
       },
-      "short": "Price by quote."
+      "tryFree": "None",
+      "month": "Quote",
+      "year": "Quote"
     }
   ],
   "notRated": [

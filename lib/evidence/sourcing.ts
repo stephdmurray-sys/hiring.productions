@@ -23,15 +23,16 @@ export interface SourcingTool {
   priceSrc: Src
   freePlan: boolean
   publicPrice: boolean
-  yearCost?: number
-  yearHow?: string
+  /** What one recruiter pays, read on the vendor's pricing page: a dollar amount, or a word like "Yearly only", "Quote" or "Not listed". */
+  month: number | string
+  year: number | string
+  /** The free option in a few words, for the table. */
+  tryFree: string
   suiteDomain?: boolean
   g2: { rating: number; reviews: number; date: string; read: string; url: string; note?: string }
   tranco?: { rank: number; date: string }
   watch?: { text: string; srcs: Src[] }
   reviewsCover?: string
-  /** One line for the list row: free option and starting price. */
-  short?: string
 }
 
 export interface SourcingScores {

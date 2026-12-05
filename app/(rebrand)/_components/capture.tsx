@@ -113,7 +113,7 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
         </p>
       )}
       <p className="cap-fine">
-        {OWNERSHIP_DISCLOSURE} Unsubscribe in one click. <a href="/privacy">Privacy</a>
+        {OWNERSHIP_DISCLOSURE} Unsubscribe in one{'\u00a0'}click.{'\u00a0'}<a href="/privacy">Privacy</a>
       </p>
     </form>
   )

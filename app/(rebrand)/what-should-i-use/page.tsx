@@ -13,7 +13,7 @@ import { ScrollToAnswer } from '@/app/(rebrand)/_components/rec-form'
 import { askFromState, recFramework, recommend, situationFor, stateFromParams, withStartingAnswers } from '@/lib/evidence/recommend'
 import { latestCheck } from '@/lib/evidence'
 import { atsAsOf, shortDate } from '@/app/(rebrand)/_components/data'
-import { keepLast } from '@/lib/site-line'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { repveraFillCss } from '@/app/(rebrand)/_components/repvera-fill-css'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
@@ -52,21 +52,27 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   const backStep = state.side && state.problem ? (from === 'all' ? 'all' : from ?? stepFor(state.side, state.problem.id) ?? 'q1') : null
   // Once there is an answer it leads the page; the questions fold into one line above it.
   const answered = Boolean((r && ask) || repvera)
+  // With an answer showing, the visitor's problem is the page's headline (Stephanie, Dec 5, 2026: the
+  // one-line summary "is so tiny it's not acting as a header"). The rest of their answers stay in the bar.
+  const problemHead = answered ? (r?.problem.label ?? state.problem?.label ?? null) : null
+  const rest = r && ask ? askSummary(ask, { withProblem: false }) : ''
 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss + guidedCss + slToolCss + retroCss + repveraFillCss }} />
       <SiteNav active="recommend" side={state.side ?? undefined} />
 
-      <header className="ph">
+      <header className={problemHead ? 'ph ph-answer' : 'ph'}>
         <div className="wrap">
           <p className="crumbs">
-            <a href="/">Home</a> / What should I use?
+            <a href="/">Home</a> / {problemHead ? <a href={REC_PATH}>What should I use?</a> : 'What should I use?'}
           </p>
-          <h1 className="display">What should I use?</h1>
+          {problemHead ? <h1 className="display ph-problem">{keepLastHead(problemHead)}</h1> : <h1 className="display">What should I use?</h1>}
           {!answered && <p className="dek">{keepLast(PICKER_INTRO)}</p>}
           <p className="dateline">
-            {state.side === 'hiring'
+            {r && ask
+              ? `Your answer, checked ${shortDate(r.checked)}.`
+              : state.side === 'hiring'
               ? `Hiring tool data as of ${shortDate(atsAsOf)}.`
               : state.side === 'seekers'
                 ? `Resume tool ratings and prices checked ${shortDate(latestCheck())}.`
@@ -76,7 +82,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
         </div>
       </header>
 
-      <section className="wrap sec-tight" id="questions" aria-label="Your situation">
+      <section className={answered ? 'wrap sec-answered' : 'wrap sec-tight'} id="questions" aria-label="Your situation">
         <div className={state.side ? `rec-${state.side}-q` : undefined}>
           {!state.side ? (
             <RecQuestions state={state} only="side" />
@@ -99,10 +105,14 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
           ) : r && ask ? (
             <>
               <TrackOnce event="picker_start" side={state.side ?? undefined} />
-              <details className="rec-change">
+              <details className={rest ? 'rec-change' : 'rec-change rec-change-plain'}>
                 <summary>
-                  <span className="rec-change-k">Your answers</span>
-                  <span className="rec-change-v">{askSummary(ask)}</span>
+                  {rest && (
+                    <>
+                      <span className="rec-change-k">Your answers</span>
+                      <span className="rec-change-v">{rest}</span>
+                    </>
+                  )}
                   <span className="rec-change-btn">Change your answers</span>
                 </summary>
                 <div className="rec-change-body">
@@ -134,7 +144,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
         )}
         {r && ask && (
           <section className="wrap sec-tight rec-answer-wrap" id="answer" aria-labelledby="answer-h">
-            <RecAnswer r={r} ask={ask} />
+            <RecAnswer r={r} ask={ask} underHeadline />
             <ScrollToAnswer />
           </section>
         )}

@@ -39,9 +39,10 @@ function limitLabel(side: 'seekers' | 'hiring', id: string, value: number | null
 }
 
 /** A plain-language line of what the visitor told us. */
-export function askSummary(ask: Ask): string {
+/** The visitor's answers in one line. withProblem=false leaves out the problem, for pages that show it as the headline. */
+export function askSummary(ask: Ask, { withProblem = true }: { withProblem?: boolean } = {}): string {
   const p = problemsFor(ask.side).find((x) => x.id === ask.problem)!
-  if (p.kind !== 'tool') return p.label
+  if (p.kind !== 'tool') return withProblem ? p.label : ''
   const must = ask.must.map((m) => data[ask.side].mustHaves.find((x) => x.id === m)?.label.toLowerCase()).filter(Boolean)
   const parts =
     ask.side === 'seekers'
@@ -53,7 +54,7 @@ export function askSummary(ask: Ask): string {
           `${limitLabel('hiring', 'seats', ask.seats).toLowerCase()} using it`,
           `budget: ${limitLabel('hiring', 'budget', ask.budget).toLowerCase()}`,
         ]
-  return [...parts, ...must.map((m) => `must have ${m}`)].join(' · ')
+  return [...(withProblem ? parts : parts.slice(1)), ...must.map((m) => `must have ${m}`)].join(' · ')
 }
 
 // ---------------------------------------------------------------- questions
@@ -212,10 +213,6 @@ function CostLine({ r, ask }: { r: Recommendation; ask: Ask }) {
   )
 }
 
-const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth']
-/** "Third of 9 by score". */
-const rankText = (rank: number, of: number) => `${ORDINALS[rank - 1] ?? `Number ${rank}`} of ${of} by score`
-
 /** A section of the kit: a small heading and its content. */
 export function Kit({ k, children, className, id }: { k: string; children: React.ReactNode; className?: string; id?: string }) {
   return (
@@ -244,7 +241,7 @@ function GoButton({ id, name, className }: { id: string; name: string; className
  * to follow on this, what the other side sees. A part with nothing in it
  * is left out; the last two stay hidden until Stephanie supplies them.
  */
-export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommendation; ask: Ask; headingLevel?: 2 | 3; editHref?: string }) {
+export function RecAnswer({ r, ask, headingLevel = 2, editHref, underHeadline = false }: { r: Recommendation; ask: Ask; headingLevel?: 2 | 3; editHref?: string; underHeadline?: boolean }) {
   const { title, lead } = verdictTitle(r)
   const H = headingLevel === 2 ? 'h2' : 'h3'
   const btn = r.side === 'seekers' ? 'btn btn-indigo' : 'btn btn-coral'
@@ -263,17 +260,18 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
     ...r.ratedLower,
   ]
   // A guidance link that isn't already the free tool below: the training guide, the job seeker guides, a stack recommendation.
-  const guidance = r.guidance && !r.pick && r.guidance.href !== free?.href ? r.guidance : null
+  // Board answers lead with the table, so nothing sits above it.
+  const guidance = r.guidance && !r.pick && !r.board && r.guidance.href !== free?.href ? r.guidance : null
 
   return (
-    <div className={`rec-ans rec-${r.side}`}>
-      <p className="dateline">
-        Your answer, checked {shortDate(r.checked)}.
-      </p>
-      <H className="rec-title" id="answer-h">
+    <div className={`rec-ans rec-${r.side}${underHeadline ? ' rec-ans-under' : ''}`}>
+      {/* underHeadline: the page header already shows the problem and the check date, so the answer starts right away. */}
+      {!underHeadline && <p className="dateline">Your answer, checked {shortDate(r.checked)}.</p>}
+      {/* Board answers: the table is the answer, so its title is for screen readers and the intro line leads. */}
+      <H className={r.board ? 'rec-title sr-only' : 'rec-title'} id="answer-h">
         {title}
       </H>
-      {lead && !r.pick && <p className="rec-lead">{keepLast(lead)}</p>}
+      {lead && !r.pick && <p className={r.board ? 'rec-board-lead' : 'rec-lead'}>{keepLast(lead)}</p>}
 
       {/* No path ends with nothing to use (Nov 16, 2026 value audit): where nothing can be scored, the top options with plain facts. */}
       {!r.pick && know && (
@@ -290,25 +288,17 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
       )}
 
       {r.pick && (
-        <Kit k={r.pickBy === 'stephanie' ? 'Stephanie’s pick' : 'Best match for you'} className="kit-best">
+        <Kit k="Best match for you" className="kit-best">
           <div className="rec-pick">
             <div className="rec-id">
               <Logo domain={r.pick.domain} name={r.pick.name} size={64} />
               <div>
                 <b>{r.pick.name}</b>
-                {/* Sourcing (Dec 5, 2026): her top pick leads, labeled as hers. The one place her face shows on the answer. */}
-                {r.pickBy === 'stephanie' && (
-                  <span className="rec-pickmark">
-                    <PickMark verdict={verdictFor(r.pick.id)} />
-                  </span>
-                )}
                 <span className="rec-score">
                   <span className="rec-bar" aria-hidden="true">
                     <i style={{ width: `${(r.pick.score / 5) * 100}%` }} />
                   </span>
                   Our score: {r.pick.score.toFixed(2)} out of 5
-                  {/* Her pick isn't always the top score; say where it ranks so the list below doesn't read as a contradiction. */}
-                  {r.pickBy === 'stephanie' && r.board && <span className="rec-rank">{rankText(r.board.findIndex((t) => t.id === r.pick!.id) + 1, r.board.length)}</span>}
                 </span>
               </div>
             </div>
@@ -397,9 +387,10 @@ export function RecAnswer({ r, ask, headingLevel = 2, editHref }: { r: Recommend
       )}
 
       {r.board && (
-        <Kit k="Every sourcing tool we rate, by score" id="sourcing-board">
-          <SourcingBoard rows={r.board} pickId={r.pickBy === 'stephanie' ? r.pick?.id : undefined} />
-        </Kit>
+        // The comparison is the answer: it sits right under the title, with no card above it.
+        <section className="kit kit-board" id="sourcing-board" aria-label="Every sourcing tool we rate">
+          <SourcingBoard rows={r.board} pickId={r.boardPick} />
+        </section>
       )}
 
       {out.length > 0 && (
@@ -529,7 +520,6 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + sourcingBoa
   .rec-hiring .kit-next{background:var(--coral-tint);}
   .kit-go .money{margin-top:8px;}
   .rec-pick > .tl{justify-self:start;font-weight:800;}
-  .rec-pickmark{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px;}
   .kit-also{display:grid;gap:0;border-top:1px solid var(--rule);}
   .kit-also-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--rule);}
   .kit-also-row:last-child{border-bottom:0;padding-bottom:0;}
@@ -558,6 +548,15 @@ export const kitCss = moneyCss + followCss + pickFaceCss + knowCss + sourcingBoa
 export const recCss = captureCss + kitCss + `
   .rec-hint{margin:-6px 0 16px;font-size:16px;line-height:1.5;color:var(--ink-2);font-weight:600;max-width:640px;}
   .rec-change{border:2px solid var(--ink);border-radius:var(--r-lg);background:var(--surface);box-shadow:4px 4px 0 var(--ink);}
+  /* Only the link when the headline already says everything they answered. */
+  .rec-change-plain:not([open]){border:0;background:none;box-shadow:none;}
+  .rec-change-plain:not([open]) > summary{padding:0;}
+  /* Answer pages: the problem is the headline, and the header is shorter so the answer shows on the first screen. */
+  .ph.ph-answer{padding:clamp(28px,4vw,48px) 0 clamp(28px,3.5vw,44px);}
+  .ph-answer .dateline{margin-top:20px;}
+  .ph .ph-problem{font-size:clamp(40px,5.6vw,72px);}
+  .sec-answered{padding-top:20px;}
+  .sec-answered + div > .rec-answer-wrap{padding-top:40px;}
   .rec-change > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:16px 20px;}
   .rec-change > summary::-webkit-details-marker{display:none;}
   .rec-change-k{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);}
@@ -611,6 +610,10 @@ export const recCss = captureCss + kitCss + `
   /* The answer */
   .rec-answer-wrap{scroll-margin-top:24px;}
   .rec-ans{border-top:3px solid var(--ink);padding-top:28px;}
+  .rec-ans-under{border-top:0;padding-top:0;}
+  .rec-ans-under > .rec-title:first-child{margin-top:0;}
+  .rec-board-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);max-width:820px;}
+  .kit-board{margin-top:0;}
   .rec-seekers{border-top-color:var(--indigo);}
   .rec-hiring{border-top-color:var(--coral);}
   .rec-title{font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-0.025em;margin:14px 0 14px;}
@@ -620,7 +623,6 @@ export const recCss = captureCss + kitCss + `
   .rec-id{display:flex;align-items:center;gap:18px;}
   .rec-id b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
   .rec-score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:nowrap;font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-top:6px;}
-  .rec-rank{flex-basis:100%;}
   .rec-bar{display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--rule-soft);overflow:hidden;}
   .rec-bar i{display:block;height:100%;border-radius:4px;background:var(--ink);}
   .rec-seekers .rec-bar i{background:var(--indigo);}

@@ -39,6 +39,7 @@ const SEEKERS: Item[] = [
 const HIRING: Item[] = [
   { href: '/guides/best-ats-for-small-teams', kind: 'Guide', title: 'Applicant tracking systems by team size', detail: 'Small, growing and scaling teams, each with their own rankings.' },
   { href: '/guides/best-recruiter-training', kind: 'Guide', title: 'Recruiter training and certifications', detail: 'From sourcing and closing to SHRM and HRCI exam prep.' },
+  { href: '/guides/sourcing-tool-prices', kind: 'Prices', title: 'What does a sourcing tool cost?', detail: 'What one recruiter pays for a month or a year, for every sourcing tool we rate.' },
   { href: '/what-should-i-use?side=hiring#questions', kind: 'Free tool', title: 'What should we use?', detail: PICKER_INTRO },
   { href: '/build-your-stack/hiring', kind: 'Free tool', title: 'What will your hiring tools cost?', detail: 'Click tools into your hiring stack and see the year’s cost for your team size.' },
   { href: '/interview-scorecard', kind: 'Free tool', title: 'Interview scorecard builder', detail: 'The same questions for every candidate, sent as a PDF and a spreadsheet.' },

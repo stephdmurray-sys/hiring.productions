@@ -60,7 +60,7 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
         </p>
       )}
       <p className="signup-fine">
-        {OWNERSHIP_DISCLOSURE} {page ? 'Only when this page changes.' : 'One email a month.'} Unsubscribe in one click. <a href="/privacy">Privacy</a>
+        {OWNERSHIP_DISCLOSURE} {page ? 'Only when this page changes.' : 'One email a month.'} Unsubscribe in one{'\u00a0'}click.{'\u00a0'}<a href="/privacy">Privacy</a>
       </p>
     </form>
   )
