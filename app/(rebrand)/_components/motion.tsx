@@ -84,6 +84,29 @@ export function Motion() {
     }
   }, [])
 
+  // Her face beside Where are you stuck? pops in and the arrow draws itself once the heading is in view (homeTopCss).
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const points = Array.from(document.querySelectorAll<HTMLElement>('.ha-point'))
+    if (!points.length) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          e.target.classList.remove('pt-wait')
+          e.target.classList.add('is-pointing')
+        }
+      },
+      { threshold: 0.6 },
+    )
+    for (const p of points) {
+      p.classList.add('pt-wait')
+      io.observe(p)
+    }
+    return () => io.disconnect()
+  }, [])
+
   // The homepage scoreboard: scores count up from zero as their board scrolls in, alongside the bars
   // (scoreCardsCss). A board already on screen keeps its numbers as they are.
   useEffect(() => {

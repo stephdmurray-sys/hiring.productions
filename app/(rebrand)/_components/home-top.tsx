@@ -1,6 +1,7 @@
 import { Dots, Squiggle, Swash, Zigzag } from './retro'
 import { ToolIcon } from './free-tools'
-import { keepLast } from '@/lib/site-line'
+import Image from 'next/image'
+import { keepLast, keepLastHead } from '@/lib/site-line'
 import { HERO, STUCK, sideName } from '@/lib/home-top'
 import { freeToolCount } from '@/lib/free-tools'
 
@@ -66,7 +67,20 @@ export function HomeTop() {
       <section className="ha-stuck" id="stuck" aria-labelledby="stuck-h">
         <div className="wrap">
           <Squiggle className="ha-squig" />
-          <h2 id="stuck-h">Where are you stuck?</h2>
+          {/* Stephanie, Dec 5, 2026: one of her faces on the left, pointing at the heading. None of her
+              photos has her pointing, so her laughing face looks toward it and a drawn arrow does the pointing. */}
+          <div className="ha-stuck-head">
+            <span className="ha-point" aria-hidden="true">
+              <span className="ha-face">
+                <Image src="/people/stephanie-love.webp" alt="" width={288} height={288} sizes="144px" />
+              </span>
+              <svg className="ha-arrow" viewBox="0 0 104 72">
+                <path className="ha-arrow-line" pathLength={1} d="M4 50 C 22 62, 44 60, 52 44 C 58 30, 44 24, 40 36 C 36 50, 64 56, 98 30" />
+                <path className="ha-arrow-head" pathLength={1} d="M83 32 L98 30 L92 44" />
+              </svg>
+            </span>
+            <h2 id="stuck-h">{keepLastHead('Where are you stuck?')}</h2>
+          </div>
           <div className="ha-groups">
             {(['seekers', 'hiring'] as const).map((side) => (
               <div className={`ha-group ha-group-${side}`} key={side}>
@@ -170,6 +184,26 @@ export const homeTopCss = `
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
+  /* The heading stays centered; her face and the arrow sit in the space to its left. */
+  .ha-stuck-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(6px,1vw,14px);}
+  .ha-stuck-head h2{grid-column:2;margin:0;}
+  .ha-point{grid-column:1;grid-row:1;justify-self:end;display:flex;align-items:center;gap:2px;}
+  .ha-face{position:relative;display:block;flex:none;width:clamp(104px,10.4vw,150px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--lavender);overflow:hidden;transform:rotate(-4deg);transition:transform .22s cubic-bezier(.3,1.6,.5,1);}
+  .ha-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 54%;transform:scale(1.42) translate(2%,4%);}
+  .ha-face:hover{transform:rotate(4deg) scale(1.06);}
+  .ha-arrow{flex:none;width:clamp(84px,8.4vw,124px);height:auto;margin-top:-14%;overflow:visible;animation:pt-nudge 3.4s ease-in-out 2.2s infinite;}
+  .ha-arrow path{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;}
+  /* Motion adds pt-wait, then is-pointing when the heading scrolls in: the face pops in, the arrow
+     draws itself toward the heading, then nudges at it every few seconds. */
+  .ha-point.pt-wait .ha-face{transform:scale(0);}
+  .ha-point.pt-wait .ha-arrow path{opacity:0;}
+  .ha-point.is-pointing .ha-face{animation:pt-pop .6s cubic-bezier(.3,1.6,.5,1) backwards;}
+  .ha-point.is-pointing .ha-arrow path{stroke-dasharray:1;}
+  .ha-point.is-pointing .ha-arrow-line{animation:pt-draw .75s ease-out .4s backwards;}
+  .ha-point.is-pointing .ha-arrow-head{animation:pt-draw .25s ease-out 1.1s backwards;}
+  @keyframes pt-pop{from{transform:scale(.3) rotate(-18deg);opacity:0;}}
+  @keyframes pt-draw{0%{stroke-dashoffset:1;opacity:0;}1%{opacity:1;}100%{stroke-dashoffset:0;}}
+  @keyframes pt-nudge{0%,72%,100%{transform:translate(0,0);}80%{transform:translate(7px,-3px);}88%{transform:translate(1px,0);}}
   .ha-groups{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,5vw,56px);}
   /* The field runs past the page edge: a wide shadow in the side's color, cut off at the middle seam. */
   .ha-group{--side:var(--indigo);display:flex;flex-direction:column;padding:clamp(48px,5.5vw,76px) clamp(24px,3vw,44px) clamp(72px,7vw,100px) 0;background:var(--side);box-shadow:0 0 0 100vmax var(--side);clip-path:inset(0 0 0 -100vmax);}
@@ -197,6 +231,22 @@ export const homeTopCss = `
 
   .ha-rest{margin-top:48px;padding:16px 20px;border:2px dashed var(--rule-2);border-radius:12px;font-size:15px;color:var(--ink-3);text-align:center;}
 
+  /* Below 1180px there isn't room beside a centered heading, so her face, the arrow and the heading
+     sit together as one centered group. */
+  @media(max-width:1180px){
+    .ha-stuck-head{grid-template-columns:auto auto;justify-content:center;column-gap:10px;}
+    .ha-stuck-head h2{text-align:left;}
+    .ha-point{justify-self:start;}
+  }
+  @media(max-width:640px){
+    .ha-face{width:72px;box-shadow:4px 4px 0 var(--ink);}
+    .ha-arrow{width:50px;margin-top:-10%;}
+    .ha-arrow path{stroke-width:5.5;}
+  }
+  @media(max-width:350px){
+    .ha-face{width:62px;}
+    .ha-arrow{display:none;}
+  }
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
     .ha-groups{grid-template-columns:1fr;}
@@ -225,5 +275,5 @@ export const homeTopCss = `
     .ha-q{font-size:18px;}
     .ha-icon .fti{width:38px;height:38px;}
   }
-  @media(prefers-reduced-motion:reduce){.clap-stick,.ha-tile,.ha-icon{transition:none;}.clap:hover,.clap:focus-visible,.clap:hover .clap-pow,.clap:focus-visible .clap-pow{animation:none;}}
+  @media(prefers-reduced-motion:reduce){.ha-arrow{animation:none;}.ha-face{transition:none;}.clap-stick,.ha-tile,.ha-icon{transition:none;}.clap:hover,.clap:focus-visible,.clap:hover .clap-pow,.clap:focus-visible .clap-pow{animation:none;}}
 `
