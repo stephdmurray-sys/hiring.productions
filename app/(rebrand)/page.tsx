@@ -4,7 +4,8 @@ import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { EvidenceSignup } from '@/app/(rebrand)/_components/evidence-signup'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
-import { Scoreboard, boardCss } from '@/app/(rebrand)/_components/scoreboard'
+import { boardCss } from '@/app/(rebrand)/_components/scoreboard'
+import { ScoreCards, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
 import { retroCss } from '@/app/(rebrand)/_components/retro'
 import { atsAsOf, atsTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
 import { listReason, STATUS_LABEL, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
@@ -42,7 +43,7 @@ export default function Home() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + scoreCardsCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss }} />
       <JsonLd data={graph(resumeRankingLd(), atsRankingLd())} />
       <SiteNav />
 
@@ -73,7 +74,7 @@ export default function Home() {
             </label>
           </div>
           <div className="p-seek">
-            <Scoreboard
+            <ScoreCards
               side="seekers"
               title="Resume builders and checkers"
               checked={`checked ${shortDate(checked)}`}
@@ -90,12 +91,12 @@ export default function Home() {
             />
           </div>
           <div className="p-hire">
-            <Scoreboard
+            <ScoreCards
               side="hiring"
               title="Applicant tracking systems"
               checked={`data as of ${shortDate(atsAsOf)} · next check ${formatMonth(guide.nextCheck)}`}
               rows={hiringBoard(8).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
-              foot={<>Top 8 of {atsTools.length}. The guide ranks all of them by team size: small, growing and scaling.</>}
+              foot={<>Top 8 of {atsTools.length}. <a className="tl" href="/guides/best-ats-for-small-teams">The guide ranks all of them by team size</a>: small, growing and scaling.</>}
             />
           </div>
         </div>
