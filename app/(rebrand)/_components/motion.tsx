@@ -53,6 +53,37 @@ export function Motion() {
     return () => window.removeEventListener('scroll', mark)
   }, [])
 
+  // The homepage clapperboards clap once as each comes into view (homeTopCss, .is-clapping).
+  // Two arriving together clap one after the other.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const claps = Array.from(document.querySelectorAll<HTMLElement>('.clap'))
+    if (!claps.length) return
+    const timers: number[] = []
+    const io = new IntersectionObserver(
+      (entries) => {
+        let n = 0
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          io.unobserve(e.target)
+          const el = e.target as HTMLElement
+          timers.push(
+            window.setTimeout(() => {
+              el.classList.add('is-clapping')
+              timers.push(window.setTimeout(() => el.classList.remove('is-clapping'), 1250))
+            }, 450 + n++ * 420),
+          )
+        }
+      },
+      { threshold: 0.6 },
+    )
+    for (const c of claps) io.observe(c)
+    return () => {
+      io.disconnect()
+      for (const t of timers) window.clearTimeout(t)
+    }
+  }, [])
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const io = new IntersectionObserver(

@@ -7,7 +7,7 @@ import { freeToolCount } from '@/lib/free-tools'
 /**
  * The top of the homepage (Stephanie picked option A, "Clapperboards", Nov 16, 2026): the headline
  * with four trust lines, two solid clapperboards (indigo for job seekers, coral for hiring teams)
- * that snap shut on hover, then Where are you stuck?, one clapperboard panel per side, with the
+ * that clap once as they come into view (Motion adds .is-clapping) and snap shut on hover, then Where are you stuck?, one clapperboard panel per side, with the
  * four questions each side searches for most. Now playing was cut Dec 4, 2026 to shorten the page.
  * Also shown at /mockups/home-a. Needs retroCss on the page.
  */
@@ -41,6 +41,9 @@ export function HomeTop() {
             <a className={`clap clap-${l.side}`} href={l.href} key={l.side}>
               <span className="clap-stick" aria-hidden="true" />
               <span className="clap-band" aria-hidden="true" />
+              <svg className="clap-pow" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M14 34h16M13 26l13-13M6 22V7" />
+              </svg>
               <span className="clap-k">{l.k}</span>
               <span className="clap-title">
                 {l.title[0]}
@@ -119,9 +122,34 @@ export const homeTopCss = `
   .clap-hiring{--side:var(--coral);color:var(--ink);}
   .clap-band,.clap-stick{position:absolute;left:-3px;right:-3px;height:30px;border:3px solid var(--ink);background:repeating-linear-gradient(135deg,var(--ink) 0 22px,#fff 22px 44px);}
   .clap-band{top:-3px;border-radius:18px 18px 0 0;}
-  .clap-stick{top:-34px;border-radius:8px;transform-origin:3px 100%;transform:rotate(-11deg);transition:transform .22s cubic-bezier(.3,1.6,.6,1);}
+  .clap-stick{top:-34px;border-radius:8px;transform-origin:3px 100%;transform:rotate(var(--rest,-11deg));transition:transform .22s cubic-bezier(.3,1.6,.6,1);}
   .clap-stick::before{content:"";position:absolute;left:-2px;bottom:-12px;width:14px;height:14px;border-radius:50%;background:var(--ink);}
-  .clap:hover .clap-stick,.clap:focus-visible .clap-stick{transform:rotate(0deg);}
+  .clap:hover .clap-stick,.clap:focus-visible .clap-stick,.clap:active .clap-stick{transform:rotate(0deg);}
+  /* The clap (Dec 5, 2026): the stick lifts, snaps shut, the board jolts and three ink marks flash off
+     the tip. Once as each board comes into view, and a quicker snap on every hover. */
+  .clap{--rest:-11deg;--lift:-24deg;}
+  .clap-pow{position:absolute;z-index:3;top:-50px;right:-56px;width:52px;height:52px;fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;opacity:0;pointer-events:none;transform-origin:0 100%;}
+  @keyframes clap-stick{
+    0%{transform:rotate(var(--rest));animation-timing-function:cubic-bezier(.2,.7,.3,1);}
+    38%{transform:rotate(var(--lift));animation-timing-function:cubic-bezier(.7,0,1,1);}
+    52%{transform:rotate(0deg);animation-timing-function:ease-out;}
+    58%{transform:rotate(-3deg);animation-timing-function:ease-in;}
+    64%{transform:rotate(0deg);}
+    82%{transform:rotate(0deg);animation-timing-function:ease-in-out;}
+    100%{transform:rotate(var(--rest));}
+  }
+  @keyframes clap-jolt{0%,51%{transform:none;}55%{transform:translateY(6px) rotate(var(--tip,.7deg));}63%{transform:translateY(-2px);}72%,100%{transform:none;}}
+  @keyframes clap-pow{0%,51%{opacity:0;transform:scale(.3);}56%{opacity:1;transform:scale(1.12);}72%{opacity:1;transform:scale(1);}88%,100%{opacity:0;transform:scale(1.2);}}
+  @keyframes clap-jolt-hit{0%{transform:none;}35%{transform:translateY(4px) rotate(var(--tip,.7deg));}70%{transform:translateY(-1px);}100%{transform:none;}}
+  @keyframes clap-pow-hit{0%{opacity:0;transform:scale(.3);}25%{opacity:1;transform:scale(1.12);}60%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1.2);}}
+  .clap-hiring{--tip:-.7deg;}
+  .clap:hover,.clap:focus-visible{animation:clap-jolt-hit .32s ease .12s;}
+  .clap:hover .clap-pow,.clap:focus-visible .clap-pow{animation:clap-pow-hit .55s linear .12s both;}
+  .clap.is-clapping{animation:clap-jolt 1.15s linear both;}
+  /* The board that's clapping sits over its neighbor, so its marks are never hidden. */
+  .clap:hover,.clap:focus-visible,.clap.is-clapping{z-index:4;}
+  .clap.is-clapping .clap-stick{animation:clap-stick 1.15s both;}
+  .clap.is-clapping .clap-pow{animation:clap-pow 1.15s linear both;}
   .clap-k{font-size:14px;font-weight:800;opacity:.92;}
   .clap-title{font-size:clamp(28px,2.7vw,38px);font-weight:900;line-height:1.02;letter-spacing:-0.025em;text-wrap:balance;}
   .clap-title mark{display:inline-block;background:#fff;color:var(--ink);padding:0 8px;border-radius:10px;transform:rotate(-2deg);}
@@ -186,7 +214,8 @@ export const homeTopCss = `
     /* The tilted stick rises about 50px at its right end, so the stacked cards need room or it overlaps the card above. */
     .ha-claps{grid-template-columns:1fr;gap:108px;padding-top:64px;}
     .clap{padding:52px 22px 24px;gap:12px;}
-    .clap-stick{transform:rotate(-6deg);}
+    .clap{--rest:-6deg;--lift:-15deg;}
+    .clap-pow{right:-12px;top:-80px;width:44px;height:44px;}
     .ha-claps::before{inset:20px -12px -24px -12px;border-radius:32px;}
     .ha-tiles{grid-template-columns:1fr;grid-template-rows:none;}
     .ha-tile{flex-direction:row;text-align:left;padding:16px;}
@@ -194,5 +223,5 @@ export const homeTopCss = `
     .ha-q{font-size:18px;}
     .ha-icon .fti{width:38px;height:38px;}
   }
-  @media(prefers-reduced-motion:reduce){.clap-stick,.ha-tile{transition:none;}}
+  @media(prefers-reduced-motion:reduce){.clap-stick,.ha-tile{transition:none;}.clap:hover,.clap:focus-visible,.clap:hover .clap-pow,.clap:focus-visible .clap-pow{animation:none;}}
 `

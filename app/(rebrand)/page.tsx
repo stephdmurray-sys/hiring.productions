@@ -13,6 +13,7 @@ import { homeCss } from './home-css'
 import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
+import { keepLastHead } from '@/lib/site-line'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   description:
     'hiring.productions ranks hiring tools for job seekers and hiring teams: resume builders, ATS checkers and applicant tracking systems. Every score is dated and nobody pays to be featured.',
 }
+
+/** The podium holds the number one tool and two columns of three beside it. */
+const HIRING_ON_HOME = 7
 
 export default function Home() {
   const { all } = resumeTools()
@@ -95,8 +99,8 @@ export default function Home() {
               side="hiring"
               title="Applicant tracking systems"
               checked={`data as of ${shortDate(atsAsOf)} · next check ${formatMonth(guide.nextCheck)}`}
-              rows={hiringBoard(8).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
-              foot={<>Top 8 of {atsTools.length}. <a className="tl" href="/guides/best-ats-for-small-teams">The guide ranks all of them by team size</a>: small, growing and scaling.</>}
+              rows={hiringBoard(HIRING_ON_HOME).map((r) => ({ ...r, tag: ATS_TAGS[r.id] }))}
+              foot={<>Top {HIRING_ON_HOME} of {atsTools.length}. <a className="tl" href="/guides/best-ats-for-small-teams">The guide ranks all of them by team size</a>: small, growing and scaling.</>}
             />
           </div>
         </div>
@@ -146,15 +150,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The monthly email is the page's first goal, so it gets the closing moment (Dec 5, 2026): a
+          ticket in the indigo to coral gradient, with the form on a white stub past a perforation. */}
       <section className="wrap sec" id="signup">
-        <div className="signup-card">
-          <div>
-            <h2>Get an email when these rankings change</h2>
-            <p className="sublead">
-              One email a month: the tools that moved and the prices that went&nbsp;up.
-            </p>
+        <div className="ticket">
+          <div className="ticket-main">
+            <span className="ticket-shadow" aria-hidden="true" />
+            <h2>{keepLastHead('Get an email when these rankings change')}</h2>
+            <p>One email a month: the tools that moved and the prices that went&nbsp;up.</p>
           </div>
-          <EvidenceSignup />
+          <div className="ticket-stub">
+            <span className="ticket-shadow" aria-hidden="true" />
+            <span className="ticket-perf" aria-hidden="true" />
+            <EvidenceSignup />
+          </div>
         </div>
       </section>
 

@@ -132,6 +132,70 @@ export const homeCss = `
   @media(max-width:900px){.who.who-follow{grid-template-columns:1fr;gap:56px;}}
 
   /* Signup */
+  /* The signup ticket: two pieces, each with an ink layer and a fill layer cut by the same notches, so
+     the outline follows the notch and the drop shadow follows the whole ticket. --r is the notch. */
+  .ticket{--r:20px;--rf:23px;--sx:10px;--sy:10px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}
+  /* Each piece casts its own hard shadow, with the notch cut at the notch itself so the hole stays clear. */
+  .ticket-shadow{position:absolute;z-index:-3;inset:0;background:var(--ink);transform:translate(var(--sx),var(--sy));pointer-events:none;}
+  .ticket-main .ticket-shadow{border-radius:28px 0 0 28px;
+    -webkit-mask:radial-gradient(circle at calc(100% - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at calc(100% - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;}
+  .ticket-stub .ticket-shadow{border-radius:0 28px 28px 0;
+    -webkit-mask:radial-gradient(circle at calc(0px - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(0px - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at calc(0px - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at calc(0px - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;}
+  .ticket-main,.ticket-stub{position:relative;isolation:isolate;}
+  .ticket-main::before,.ticket-main::after,.ticket-stub::before,.ticket-stub::after{content:"";position:absolute;pointer-events:none;}
+  .ticket-main::before,.ticket-stub::before{z-index:-2;inset:0;background:var(--ink);}
+  .ticket-main::after{z-index:-1;inset:3px 0 3px 3px;border-radius:25px 0 0 25px;background:linear-gradient(125deg,var(--indigo) 25%,var(--coral) 150%);}
+  .ticket-stub::after{z-index:-1;inset:3px 3px 3px 0;border-radius:0 25px 25px 0;background:#fff;}
+  .ticket-main::before{border-radius:28px 0 0 28px;
+    -webkit-mask:radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;}
+  .ticket-main::after{
+    -webkit-mask:radial-gradient(circle at 100% -3px,#0000 var(--rf),#000 calc(var(--rf) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 100% calc(100% + 3px),#0000 var(--rf),#000 calc(var(--rf) + .5px)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at 100% -3px,#0000 var(--rf),#000 calc(var(--rf) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 100% calc(100% + 3px),#0000 var(--rf),#000 calc(var(--rf) + .5px)) bottom/100% 51% no-repeat;}
+  .ticket-stub::before{border-radius:0 28px 28px 0;
+    -webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) bottom/100% 51% no-repeat;}
+  .ticket-stub::after{
+    -webkit-mask:radial-gradient(circle at 0 -3px,#0000 var(--rf),#000 calc(var(--rf) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 calc(100% + 3px),#0000 var(--rf),#000 calc(var(--rf) + .5px)) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle at 0 -3px,#0000 var(--rf),#000 calc(var(--rf) + .5px)) top/100% 51% no-repeat,radial-gradient(circle at 0 calc(100% + 3px),#0000 var(--rf),#000 calc(var(--rf) + .5px)) bottom/100% 51% no-repeat;}
+  .ticket-perf{position:absolute;z-index:1;left:-1.5px;top:calc(var(--r) + 12px);bottom:calc(var(--r) + 12px);border-left:3px dashed var(--ink);}
+  .ticket-main{padding:clamp(40px,5vw,64px);color:#fff;}
+  .ticket-main h2{font-size:clamp(40px,4.6vw,60px);color:#fff;text-wrap:balance;}
+  /* White on the gradient: bold at 19px or more counts as large text, so it clears 3:1 on every
+     screen (measured Dec 5, 2026: 4.0 or better on phones, 4.5 or better on desktops). */
+  .ticket-main p{margin-top:18px;max-width:460px;font-size:clamp(19px,1.6vw,20px);font-weight:700;line-height:1.5;color:#fff;}
+  .ticket-stub{display:grid;align-content:center;padding:clamp(32px,4vw,52px);}
+  .ticket .signup{max-width:none;}
+  .ticket .signup input{border:2.5px solid var(--ink);}
+  .ticket .signup button{flex:1 1 100%;}
+  @media(max-width:860px){
+    .ticket{--sx:6px;--sy:6px;grid-template-columns:minmax(0,1fr);}
+    .ticket-main .ticket-shadow{border-radius:28px 28px 0 0;
+      -webkit-mask:radial-gradient(circle at calc(0px - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at calc(0px - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% - var(--sx)) calc(100% - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;}
+    .ticket-stub .ticket-shadow{border-radius:0 0 28px 28px;
+      -webkit-mask:radial-gradient(circle at calc(0px - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at calc(0px - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% - var(--sx)) calc(0px - var(--sy)),#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;}
+    .ticket-main::after{inset:3px 3px 0 3px;border-radius:25px 25px 0 0;}
+    .ticket-stub::after{inset:0 3px 3px 3px;border-radius:0 0 25px 25px;}
+    .ticket-main::before{border-radius:28px 28px 0 0;
+      -webkit-mask:radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at 0 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;}
+    .ticket-main::after{
+      -webkit-mask:radial-gradient(circle at -3px 100%,#0000 var(--rf),#000 calc(var(--rf) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% + 3px) 100%,#0000 var(--rf),#000 calc(var(--rf) + .5px)) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at -3px 100%,#0000 var(--rf),#000 calc(var(--rf) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% + 3px) 100%,#0000 var(--rf),#000 calc(var(--rf) + .5px)) right/51% 100% no-repeat;}
+    .ticket-stub::before{border-radius:0 0 28px 28px;
+      -webkit-mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at 0 0,#0000 var(--r),#000 calc(var(--r) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),#000 calc(var(--r) + .5px)) right/51% 100% no-repeat;}
+    .ticket-stub::after{
+      -webkit-mask:radial-gradient(circle at -3px 0,#0000 var(--rf),#000 calc(var(--rf) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% + 3px) 0,#0000 var(--rf),#000 calc(var(--rf) + .5px)) right/51% 100% no-repeat;
+      mask:radial-gradient(circle at -3px 0,#0000 var(--rf),#000 calc(var(--rf) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at calc(100% + 3px) 0,#0000 var(--rf),#000 calc(var(--rf) + .5px)) right/51% 100% no-repeat;}
+    .ticket-perf{left:calc(var(--r) + 12px);right:calc(var(--r) + 12px);top:-1.5px;bottom:auto;border-left:0;border-top:3px dashed var(--ink);}
+    .ticket-main{padding:36px 26px 34px;}
+    .ticket-stub{padding:32px 26px 30px;}
+  }
   .signup-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;border-top:1px solid var(--ink);padding-top:40px;}
   .signup-card h2{font-size:clamp(32px,4vw,44px);margin-bottom:8px;}
 
