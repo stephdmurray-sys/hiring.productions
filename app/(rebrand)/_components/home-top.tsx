@@ -214,7 +214,7 @@ export const homeTopCss = `
     /* The tilted stick rises about 50px at its right end, so the stacked cards need room or it overlaps the card above. */
     .ha-claps{grid-template-columns:1fr;gap:108px;padding-top:64px;}
     .clap{padding:52px 22px 24px;gap:12px;}
-    .clap{--rest:-6deg;--lift:-15deg;}
+    .clap{--rest:-6deg;--lift:-11deg;}
     .clap-pow{right:-12px;top:-80px;width:44px;height:44px;}
     .ha-claps::before{inset:20px -12px -24px -12px;border-radius:32px;}
     .ha-tiles{grid-template-columns:1fr;grid-template-rows:none;}
