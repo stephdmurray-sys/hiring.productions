@@ -38,6 +38,7 @@ const SEEKERS: Item[] = [
 
 const HIRING: Item[] = [
   { href: '/guides/best-ats-for-small-teams', kind: 'Guide', title: 'Applicant tracking systems by team size', detail: 'Small, growing and scaling teams, each with their own rankings.' },
+  { href: '/applicant-tracking-system-cost', kind: 'Prices', title: 'What does an ATS cost?', detail: 'Every published applicant tracking system price in one table, and which ones hide it.' },
   { href: '/guides/best-recruiter-training', kind: 'Guide', title: 'Recruiter training and certifications', detail: 'From sourcing and closing to SHRM and HRCI exam prep.' },
   { href: '/guides/sourcing-tool-prices', kind: 'Prices', title: 'What does a sourcing tool cost?', detail: 'What one recruiter pays for a month or a year, for every sourcing tool we rate.' },
   { href: '/what-should-i-use?side=hiring#questions', kind: 'Free tool', title: 'What should we use?', detail: PICKER_INTRO },

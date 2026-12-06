@@ -45,6 +45,13 @@ export default function Page() {
           logos: atsTools.slice(0, 6).map((t) => ({ domain: t.domain, name: t.name })),
         },
         {
+          href: '/applicant-tracking-system-cost',
+          title: 'How much does an applicant tracking system cost?',
+          detail: 'Every published price in one table, cheapest year first, and which systems make you call sales to find out.',
+          meta: `Prices checked ${shortDate(atsAsOf)}`,
+          logos: [],
+        },
+        {
           href: '/guides/best-recruiter-training',
           title: 'Recruiter training and certifications',
           detail: '19 programs, from sourcing and closing craft to SHRM and HRCI exam prep.',
