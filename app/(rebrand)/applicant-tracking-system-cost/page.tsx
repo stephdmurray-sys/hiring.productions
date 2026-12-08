@@ -69,6 +69,12 @@ const ANSWER = `Published prices run from ${money(cheapest.price!.amount, 'USD')
   'USD',
 )}${unit(priciest)} a month (${priciest.name}). Of the ${rows.length} systems we track, ${quoteOnly.length} won't show you a price at all, so you're on a sales call before you find out.`
 
+// Kept under 160 characters so Bing and Google show it whole.
+const META_DESCRIPTION = `ATS prices run from ${money(cheapest.price!.amount, 'USD')}${unit(cheapest)} a month (${cheapest.name}) to ${money(
+  priciest.price!.perYear / 12,
+  'USD',
+)}${unit(priciest)} a month (${priciest.name}). ${quoteOnly.length} of the ${rows.length} we track won't show a price until you get on a sales call.`
+
 const FREE_ANSWER = freeOnes.length
   ? `${list(freeOnes.map((r) => r.name))} ${freeOnes.length === 1 ? 'has' : 'have'} a free plan. ${freeOnes
       .map((r) => r.plain.split('. ').slice(1).join('. '))
@@ -96,8 +102,8 @@ const FAQS = [
 ].filter((f) => f.a)
 
 export const metadata: Metadata = {
-  title: 'How Much Does an Applicant Tracking System Cost? Every Published ATS Price',
-  description: ANSWER,
+  title: 'How Much Does an Applicant Tracking System Cost?',
+  description: META_DESCRIPTION,
   alternates: { canonical: PATH },
 }
 
