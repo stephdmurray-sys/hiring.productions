@@ -134,16 +134,11 @@ export function SourcingBoard({ rows, pickId, scoreHref = '/how-we-review' }: { 
           </li>
         )}
         <li>Prices are for one recruiter.</li>
-        <li>Yearly only: you can&rsquo;t buy a single month.</li>
-        <li>Quote or Not listed: no published price.</li>
         <li>Watch out: tap the row for the catch.</li>
       </ul>
       <p className="sbd-foot">
         <a className="tl" href={scoreHref}>
           How we score <span className="arr">&rarr;</span>
-        </a>
-        <a className="tl" href="/guides/sourcing-tool-prices#how">
-          How we price <span className="arr">&rarr;</span>
         </a>
       </p>
     </div>

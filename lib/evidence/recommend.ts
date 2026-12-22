@@ -526,7 +526,7 @@ function sourcingFor(r: Recommendation): Recommendation {
   r.also = []
   r.ruledOut = sourcingLeftOut.map((t) => ({ name: t.name, reasons: [t.reason] }))
   r.couldNotCheck = sourcingNotRated.map((t) => ({ name: t.name, reasons: [`Not rated yet: ${t.reviews} of the 25 G2 reviews we need.`] }))
-  r.headline = `Compare ${ranked.length} sourcing tools. Ranked by score from public data. Stephanie’s face marks her pick, which never changes a score.`
+  r.headline = `Compare ${ranked.length} sourcing tools. Stephanie’s pick never changes a score.`
   return r
 }
 
