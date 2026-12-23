@@ -216,5 +216,23 @@ export const sourcingBoardCss = `
     .sbd-wrap:has(#sbd-per-m:checked) .sbd-py{display:none;}
     .sbd-wrap:has(#sbd-per-y:checked) .sbd-pm{display:none;}
     .sbd-more{padding:2px 14px 20px;}
+    /* A long name shortens with an ellipsis before it can ever run into the score. */
+    .sbd-name > b{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  }
+  /* Small phones, 360 to 374 wide (Dec 23, 2026): tighter spacing keeps every row on two lines. */
+  @media(max-width:374px){
+    .sbd-row > summary{grid-template-columns:12px 28px minmax(0,1fr) auto;column-gap:8px;padding:10px 12px;}
+    .sbd-free{font-size:13px;}
+  }
+  /* The smallest phones, under 360 wide: three lines a row (name, free option, then price and score), so nothing collides or wraps. */
+  @media(max-width:359px){
+    .sbd-row > summary{grid-template-areas:"rank logo name name" "rank logo free free" "rank logo price score";}
+    .sbd-name{padding-right:20px;}
+    .sbd-chev{grid-area:name;}
+    /* Rank and logo sit beside the tool name, the line they belong to. */
+    .sbd-rank,.sbd-logo{align-self:start;}
+    .sbd-rank{line-height:28px;}
+    .sbd-p{text-align:left;padding-right:0;}
+    .sbd-score{padding-right:0;}
   }
 `
