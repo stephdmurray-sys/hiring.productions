@@ -46,9 +46,12 @@ export const chromeCss = `
     /* Phones: Free tools sits in the bar itself, next to Menu, so it is never hidden. */
     .site-nav .links a.nav-free{display:none;}
     .site-nav .nav-free-m{display:inline-flex;align-items:center;margin-left:auto;padding:9px 14px;font-weight:900;font-size:15px;color:var(--ink,#1A1A22);background:var(--coral,#FF4F6A);border:2px solid var(--ink,#1A1A22);border-radius:999px;box-shadow:3px 3px 0 var(--ink,#1A1A22);white-space:nowrap;}
-    .site-nav .nav-free-m + .nav-toggle + .nav-menu{margin-left:10px;}
-    @media(max-width:420px){.site-nav .wordmark{font-size:18px;}.site-nav .nav-free-m{padding:8px 11px;font-size:14px;}.site-nav .nav-menu{padding:8px 11px;font-size:14px;}}
+    .site-nav .nav-free-m + .nav-toggle + .nav-menu{margin-left:8px;}
+    /* 375 wide (iPhone mini and SE) is the tightest fit at this size: keep a few pixels spare so Menu never drops a line. */
+    @media(max-width:420px){.site-nav .wordmark{font-size:18px;}.site-nav .nav-free-m{padding:8px 10px;font-size:14px;}.site-nav .nav-menu{padding:8px 10px;font-size:14px;}}
     @media(max-width:374px){.site-nav .wordmark{font-size:16px;}.site-nav .nav-free-m{padding:7px 9px;font-size:13px;}.site-nav .nav-free-m + .nav-toggle + .nav-menu{margin-left:6px;}.site-nav .nav-menu{padding:7px 9px;font-size:13px;gap:6px;}}
+    /* The smallest phones, under 360 wide (Dec 23, 2026): a little smaller again, so Menu stays on the same line as Free tools. */
+    @media(max-width:359px){.site-nav .wordmark{font-size:15px;}.site-nav .nav-free-m{padding:7px 7px;font-size:12.5px;}.site-nav .nav-menu{padding:7px 7px;font-size:12.5px;gap:4px;}.site-nav .nav-menu i{width:14px;}}
   }
 
   /* Phones: data tables stack into one card per row, each value with its column name (labels set by motion.tsx). */
@@ -96,7 +99,9 @@ export const chromeCss = `
   .frate-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px;}
   .frate-links a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
   @media(max-width:900px){.frate{grid-template-columns:1fr;gap:20px;}.frate-parts{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  @media(max-width:760px){.site-footer .fgrid{grid-template-columns:1fr 1fr;}.site-footer .fgrid > div:first-child{grid-column:1 / -1;}}
+  /* minmax(0,1fr): both link columns share the width evenly and never push past the edge of a small phone.
+     The About column sits alone on its row here, so it takes the full width and the email address stays on one line. */
+  @media(max-width:760px){.site-footer .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));}.site-footer .fgrid > div:first-child,.site-footer .fgrid > div:last-child{grid-column:1 / -1;}.site-footer .flinks a{overflow-wrap:break-word;}}
 `
 
 type NavKey = 'hiring' | 'seekers' | 'resume' | 'ats' | 'guides' | 'review' | 'vendors' | 'consulting' | 'recommend' | 'tools' | null
