@@ -599,10 +599,14 @@ export const recCss = captureCss + kitCss + `
   .rec-title{font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-0.025em;margin:14px 0 14px;}
   .rec-lead{font-size:clamp(19px,1.8vw,22px);line-height:1.5;color:var(--ink-2);max-width:780px;}
 
-  .rec-pick{margin-top:36px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,36px);display:grid;gap:22px;max-width:820px;box-shadow:var(--shadow);}
+  /* minmax(0,1fr): the card's one column never grows past the card, so long text inside wraps on a small phone. */
+  .rec-pick{margin-top:36px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:820px;box-shadow:var(--shadow);}
   .rec-id{display:flex;align-items:center;gap:18px;}
+  .rec-id > div{min-width:0;}
   .rec-id b{display:block;font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;}
   .rec-score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:nowrap;font-family:var(--mono);font-size:14px;color:var(--ink-2);margin-top:6px;}
+  /* Small phones: "Our score: 3.72 out of 5" wraps under the name, so the card never runs past the edge. */
+  @media(max-width:420px){.rec-score{white-space:normal;}}
   .rec-bar{display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--rule-soft);overflow:hidden;}
   .rec-bar i{display:block;height:100%;border-radius:4px;background:var(--ink);}
   .rec-seekers .rec-bar i{background:var(--indigo);}

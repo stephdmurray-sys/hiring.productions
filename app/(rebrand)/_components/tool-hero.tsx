@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Dots, Squiggle, Zigzag, retroCss } from './retro'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { headParts, keepLast, keepLastHead } from '@/lib/site-line'
 import type { FreeTool } from '@/lib/evidence/kit'
 
 /**
@@ -28,6 +28,21 @@ export function ToolHero({ side, crumbs, sticker, title, dek, dateline }: { side
   )
 }
 
+/**
+ * A section heading's words with the last two held together, released only on phones too narrow for them
+ * (headParts works out where). Above that width the heading never ends on one word; below it, it never runs off the screen.
+ */
+export function KeepLastHead({ text, besideBadge }: { text: string; besideBadge: boolean }) {
+  const { head, pair, releaseBelow } = headParts(text, besideBadge)
+  if (!pair) return <>{head}</>
+  return (
+    <>
+      {head}
+      <span className={releaseBelow ? `kl kl-${releaseBelow}` : 'kl'}>{pair}</span>
+    </>
+  )
+}
+
 /** A numbered section heading, the same as on the short lists. */
 export function StepHead({ n, title, sub }: { n?: number; title: string; sub?: string }) {
   // Numbers only where the sections are steps a visitor takes in order.
@@ -39,7 +54,9 @@ export function StepHead({ n, title, sub }: { n?: number; title: string; sub?: s
         </span>
       ) : null}
       <div>
-        <h2 className="sl-h">{keepLastHead(title)}</h2>
+        <h2 className="sl-h">
+          <KeepLastHead text={title} besideBadge={!!n} />
+        </h2>
         {sub && <p className="lead">{keepLast(sub)}</p>}
       </div>
     </div>
@@ -98,6 +115,11 @@ export const stepCss = `
   .sl-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);font-weight:900;font-size:17px;line-height:1;font-variant-numeric:tabular-nums;}
   .sl-num-big{width:64px;height:64px;font-size:28px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg);flex-shrink:0;}
   .sl-head{display:flex;align-items:flex-start;gap:22px;}
+  /* The heading column may shrink beside the badge on a small phone, so the heading wraps there. */
+  .sl-head > div{min-width:0;}
+  /* KeepLastHead: the last two words stay on one line, except below the width where they no longer fit. */
+  .kl{white-space:nowrap;}
+  ${Array.from({ length: 24 }, (_, i) => 330 + i * 10).map((w) => `@media(max-width:${w - 1}px){.kl-${w}{white-space:normal;}}`).join('\n  ')}
   .sl-h{font-size:clamp(40px,5.4vw,60px);line-height:1.1;letter-spacing:-0.02em;max-width:900px;margin:4px 0 0;}
   .sl-head .lead{margin-top:12px;}
   .sl-num-big{background:var(--indigo);color:#fff;}
