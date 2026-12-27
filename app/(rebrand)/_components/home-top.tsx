@@ -200,8 +200,6 @@ export const homeTopCss = `
   .ha-stuck .wrap{position:relative;}
   .ha-squig{top:-18px;right:4%;color:var(--coral);}
   .ha-stuck h2{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-0.025em;line-height:1.05;text-align:center;}
-  /* Centered, so its last two words get no extra room on the right (see .kl in globals.css). */
-  .ha-stuck h2 .kl{margin-right:0;}
   /* The heading stays centered; her face and the arrow sit in the space to its left. */
   /* Dec 5, 2026: her circle went 75% larger with less zoom so her face isn't cropped tight, so the face,
      the arrow and the heading now sit together as one centered group at every width. */

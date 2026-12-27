@@ -7,7 +7,7 @@ import { keepLastClass } from '@/lib/site-line'
  *
  * size and inset say where the heading sits on a phone: its font size there, and the room beside it (18px page
  * padding each side by default, more beside a number badge or inside a card). On a phone too narrow for both
- * words they wrap like any other words; the .kl box (app/globals.css) can't grow wider than its line either way.
+ * words they wrap like any other words (app/globals.css).
  * ls is the heading's letter spacing in em, when it isn't the section heading's -0.025em.
  */
 export function KeepLast({ text, size = 40, inset = 36, ls }: { text: string; size?: number; inset?: number; ls?: number }) {

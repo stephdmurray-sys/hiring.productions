@@ -74,6 +74,8 @@ export const repveraFillCss = `
   .rfw-traits b{font-weight:900;color:var(--ink);}
   .rfw-detail{margin-top:2px !important;font-size:12.5px;line-height:1.45;color:var(--ink-3);}
   .rfw-marks{display:inline-flex;gap:4px;}
+  /* Under 380 wide the card is too narrow for "Conscientiousness" and its marks side by side, so every row puts its marks under the name. */
+  @media(max-width:379px){.rfw-traits > div > p:first-child{flex-direction:column;align-items:flex-start;gap:6px;}}
   .rfw-marks i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff;}
   .rfw-marks .rfw-mark-on{background:var(--ok-bright);}
   .rfw-values{display:grid;gap:10px;margin:0;padding:0;list-style:none;}

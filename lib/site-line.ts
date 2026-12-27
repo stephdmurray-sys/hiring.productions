@@ -18,7 +18,7 @@ const W40 = [9.2,13,19.9,25.3,21.8,33.5,26,11.5,16.4,16.4,19.8,25.6,11.4,16,11.4
 
 /**
  * The CSS class for a heading's last two words (see KeepLast). Where both words fit side by side they stay
- * together in a .kl box. size is the heading's font size on a phone and inset the room beside it there (page
+ * together in a .kl span. size is the heading's font size on a phone and inset the room beside it there (page
  * padding, a number badge, a card's padding); from them, r-W lets the words wrap like any others on a screen
  * under W pixels wide, where they no longer fit (app/globals.css). ls is the heading's letter spacing in em
  * (section headings -0.025em, page titles -0.03em). The estimate matched the browser within a pixel; the pair may

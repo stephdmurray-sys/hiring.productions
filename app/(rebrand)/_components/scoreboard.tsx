@@ -85,8 +85,6 @@ export const boardCss = `
     .board-bar{display:none;}
     /* The tag sits under the name and wraps, so a long one like "Stephanie's up-and-coming fav" stays inside the card. */
     .board-tag{display:block;margin-left:0;margin-top:2px;white-space:normal;font-size:12.5px;}
-    /* Its last two words may reach into the gap before the score, so "up-and-coming fav" stays on one line. */
-    .board-tag .kl{margin-right:-10px;}
     .board-long{display:none;}
     .board-sub .sub-parts{display:none;}
     .board-sub .sub-main{white-space:normal;overflow:visible;line-height:1.35;}
