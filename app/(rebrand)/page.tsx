@@ -163,7 +163,7 @@ export default function Home() {
       <section className="wrap sec" id="signup">
         <div className="sg">
           <div className="sg-main">
-            <h2><KeepLast text="Get an email when these rankings change" /></h2>
+            <h2><KeepLast text="Get an email when these rankings change" inset={94} /></h2>
             <p>One email a month: the tools that moved and the prices that went&nbsp;up.</p>
           </div>
           <div className="sg-form">

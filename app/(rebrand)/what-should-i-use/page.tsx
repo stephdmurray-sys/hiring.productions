@@ -155,7 +155,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       <>
       <section className="wrap sec" id="common">
         <h2 className="common-h">
-          <KeepLast text="Common questions, answered" />
+          <KeepLast text="Common questions, answered" size={36} />
         </h2>
         <RecSituations />
         <p className="lead" style={{ marginTop: 28 }}>

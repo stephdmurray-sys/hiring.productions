@@ -153,7 +153,7 @@ export default function AtsCostPage() {
           <p className="crumbs">
             <a href="/">Home</a> / <a href="/for-hiring-teams">For hiring teams</a> / What an ATS costs
           </p>
-          <h1 className="display"><KeepLast text="How much does an applicant tracking system cost?" /></h1>
+          <h1 className="display"><KeepLast text="How much does an applicant tracking system cost?" size={44} ls={-0.03} /></h1>
           <p className="cost-answer">{keepLast(ANSWER)}</p>
           <p className="dateline">
             Prices from each company&rsquo;s own pricing page, checked {CHECKED}. Nobody pays to be on this page.

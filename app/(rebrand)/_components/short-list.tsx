@@ -102,7 +102,7 @@ export function ShortListPage({ list }: { list: ShortList }) {
             </span>
             <div>
               <h2 className="sl-h">
-                <KeepLast text={s.heading} />
+                <KeepLast text={s.heading} inset={98} ls={-0.02} />
               </h2>
               {s.sub && <p className="lead">{keepLast(s.sub)}</p>}
             </div>

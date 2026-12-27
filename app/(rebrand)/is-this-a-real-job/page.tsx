@@ -196,7 +196,9 @@ export default function Page() {
       <section className="wrap sec" id="signup" style={{ paddingBottom: 'clamp(96px,11vw,150px)' }}>
         <div className="job-signup">
           <Dots />
-          <h2>Get an email when this page&nbsp;changes.</h2>
+          <h2>
+            <KeepLast text="Get an email when this page changes." inset={98} />
+          </h2>
           <EvidenceSignup source="real_job" page />
         </div>
       </section>

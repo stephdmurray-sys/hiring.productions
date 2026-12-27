@@ -100,7 +100,7 @@ export function GuidedFirst({ side }: { side: Side }) {
   return (
     <div className={`g-first g-${side}`} style={{ gridRow: `span ${rows}` }}>
       <span className={`pill pill-${side}`}>{side === 'seekers' ? 'I\u2019m a job seeker' : 'I\u2019m hiring'}</span>
-      <h3 className="g-first-q"><KeepLast text={step.question} /></h3>
+      <h3 className="g-first-q"><KeepLast text={step.question} size={24} /></h3>
       {step.options.map((o) => (
         <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
           <span>{keepLast(o.label)}</span>

@@ -80,7 +80,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
           <p className="crumbs">
             <a href="/">Home</a> / <a href={REC_PATH}>What should I use?</a> / {s.question}
           </p>
-          <h1 className="display"><KeepLast text={s.question} /></h1>
+          <h1 className="display"><KeepLast text={s.question} size={44} ls={-0.03} /></h1>
           <p className="dek">
             Answered from public reviews and real prices, for this situation: {askSummary(s.ask).replace(/^(?!I[ \u2019'])\w/, (c) => c.toLowerCase())}.{' '}
             <a className="tl" href={`${REC_PATH}?${askToQuery(s.ask)}`}>

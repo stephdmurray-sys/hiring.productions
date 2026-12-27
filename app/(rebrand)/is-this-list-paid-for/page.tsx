@@ -95,7 +95,7 @@ export default function Page() {
               <span className="lc-n" aria-hidden="true">
                 {i + 1}
               </span>
-              <h3><KeepLast text={c.q} /></h3>
+              <h3><KeepLast text={c.q} size={20} inset={90} /></h3>
               <p className="lc-a">{keepLast(c.a)}</p>
               {c.eg && <p className="lc-eg">{keepLast(c.eg)}</p>}
             </article>

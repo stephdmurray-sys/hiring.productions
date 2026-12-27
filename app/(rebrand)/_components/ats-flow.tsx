@@ -73,7 +73,7 @@ export function AtsFlow({ steps }: { steps: FlowStep[] }) {
             <div className="af-card">
               {s.auto && <span className="af-tag">The automatic no</span>}
               <h3>
-                <KeepLast text={s.title} />
+                <KeepLast text={s.title} size={21} inset={136} />
               </h3>
               <p className="af-todo">
                 <b>Do this: </b>

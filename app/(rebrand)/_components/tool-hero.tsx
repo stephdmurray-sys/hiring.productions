@@ -21,7 +21,9 @@ export function ToolHero({ side, crumbs, sticker, title, dek, dateline }: { side
         <Squiggle className="slh-squig" />
         <p className="crumbs">{crumbs}</p>
         {sticker && <p className="sl-sticker">{sticker}</p>}
-        <h1 className="display"><KeepLast text={title} /></h1>
+        <h1 className="display">
+          <KeepLast text={title} size={44} ls={-0.03} />
+        </h1>
         <p className="dek">{keepLast(dek)}</p>
         {dateline && <p className="dateline">{dateline}</p>}
       </div>
@@ -41,7 +43,7 @@ export function StepHead({ n, title, sub }: { n?: number; title: string; sub?: s
       ) : null}
       <div>
         <h2 className="sl-h">
-          <KeepLast text={title} />
+          <KeepLast text={title} inset={n ? 98 : 36} ls={-0.02} />
         </h2>
         {sub && <p className="lead">{keepLast(sub)}</p>}
       </div>

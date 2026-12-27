@@ -425,7 +425,7 @@ export default function Page() {
           <div className="ax-hire">
             <Dots className="ax-hire-dots" />
             <p className="ax-pill">If you’re hiring</p>
-            <h2 className="sl-h"><KeepLast text="Your own rules may be screening out people you’d hire." /></h2>
+            <h2 className="sl-h"><KeepLast text="Your own rules may be screening out people you’d hire." inset={98} ls={-0.02} /></h2>
             <p className="ax-hire-lead">
               {keepLast('88% of employers agreed qualified candidates get screened out for not matching a job description’s exact criteria.')}
             </p>

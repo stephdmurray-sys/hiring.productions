@@ -310,3 +310,34 @@
     margin-right: -10px;
   }
 }
+
+/* KeepLast: on a screen too narrow for a heading's last two words (r-W: under W pixels wide), they wrap like any
+   other words, so the word before them doesn't end up alone on a line above a box of their own. */
+@media (max-width: 329px) { .kl.r-330 { display: inline; margin-right: 0; } }
+@media (max-width: 339px) { .kl.r-340 { display: inline; margin-right: 0; } }
+@media (max-width: 349px) { .kl.r-350 { display: inline; margin-right: 0; } }
+@media (max-width: 359px) { .kl.r-360 { display: inline; margin-right: 0; } }
+@media (max-width: 369px) { .kl.r-370 { display: inline; margin-right: 0; } }
+@media (max-width: 379px) { .kl.r-380 { display: inline; margin-right: 0; } }
+@media (max-width: 389px) { .kl.r-390 { display: inline; margin-right: 0; } }
+@media (max-width: 399px) { .kl.r-400 { display: inline; margin-right: 0; } }
+@media (max-width: 409px) { .kl.r-410 { display: inline; margin-right: 0; } }
+@media (max-width: 419px) { .kl.r-420 { display: inline; margin-right: 0; } }
+@media (max-width: 429px) { .kl.r-430 { display: inline; margin-right: 0; } }
+@media (max-width: 439px) { .kl.r-440 { display: inline; margin-right: 0; } }
+@media (max-width: 449px) { .kl.r-450 { display: inline; margin-right: 0; } }
+@media (max-width: 459px) { .kl.r-460 { display: inline; margin-right: 0; } }
+@media (max-width: 469px) { .kl.r-470 { display: inline; margin-right: 0; } }
+@media (max-width: 479px) { .kl.r-480 { display: inline; margin-right: 0; } }
+@media (max-width: 489px) { .kl.r-490 { display: inline; margin-right: 0; } }
+@media (max-width: 499px) { .kl.r-500 { display: inline; margin-right: 0; } }
+@media (max-width: 509px) { .kl.r-510 { display: inline; margin-right: 0; } }
+@media (max-width: 519px) { .kl.r-520 { display: inline; margin-right: 0; } }
+@media (max-width: 529px) { .kl.r-530 { display: inline; margin-right: 0; } }
+@media (max-width: 539px) { .kl.r-540 { display: inline; margin-right: 0; } }
+@media (max-width: 549px) { .kl.r-550 { display: inline; margin-right: 0; } }
+@media (max-width: 559px) { .kl.r-560 { display: inline; margin-right: 0; } }
+@media (max-width: 569px) { .kl.r-570 { display: inline; margin-right: 0; } }
+@media (max-width: 579px) { .kl.r-580 { display: inline; margin-right: 0; } }
+@media (max-width: 589px) { .kl.r-590 { display: inline; margin-right: 0; } }
+@media (max-width: 599px) { .kl.r-600 { display: inline; margin-right: 0; } }
