@@ -204,7 +204,6 @@ export const html = `<style>
       <tr><td>8</td><td><img src="https://www.google.com/s2/favicons?domain=mometrix.com&sz=64" width="16" height="16" alt="" style="vertical-align:-3px;border-radius:4px;margin-right:6px;"><b>Mometrix</b></td><td>Practice-heavy prep with printed guides</td><td>$129.99/mo</td><td>Online + books</td><td>Prep for both</td><td><span class="tstars">&#9733;</span> <span class="tscore">3.7</span></td></tr>
     </table></div>
     <p style="text-align:center;color:var(--gray-lt);font-size:12px;line-height:1.6;margin-top:16px;">Data as of August 23, 2026, verified on each provider&rsquo;s own pages. Public review data is thin in this category, so every row is <b>Research based</b> and rankings lean on the Practitioner score. *Practitioner scores are in final review.</p>
-    <div style="border-left:3px solid var(--purple);background:var(--card);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13px;color:var(--gray);line-height:1.65;margin-top:22px;"><b style="color:var(--ink);">What we cut, and why.</b> Recruiter.com Academy (discontinued), Pathrise (wound down 2025), upstartHR courses (site compromised, content dated to 2014 exam windows), HR University (catalog last updated December 2023, review counts unverifiable), Moore eSSentials (founders retiring from live training end of 2026), Interview Kickstart (hidden pricing, complaint patterns). A guide you can trust has a graveyard.</div>
   </section>
   <section class="wrap narrow">
     <h2>The full reviews</h2>
