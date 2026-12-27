@@ -1,10 +1,11 @@
 import { Dots, Squiggle, Swash, Zigzag } from './retro'
 import { ToolIcon } from './free-tools'
 import Image from 'next/image'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { HERO, STUCK, sideName, sideShort } from '@/lib/home-top'
 import { FREE_TOOL_CARDS, freeToolCount } from '@/lib/free-tools'
 import { Tape } from './score-cards'
+import { KeepLast } from './keep-last'
 
 /**
  * The top of the homepage (Stephanie picked option A, "Clapperboards", Nov 16, 2026): the headline
@@ -92,7 +93,7 @@ export function HomeTop() {
                 <path className="ha-arrow-head" pathLength={1} d="M83 32 L98 30 L92 44" />
               </svg>
             </span>
-            <h2 id="stuck-h">{keepLastHead('Where are you stuck?')}</h2>
+            <h2 id="stuck-h"><KeepLast text="Where are you stuck?" /></h2>
           </div>
           <div className="ha-groups">
             {(['seekers', 'hiring'] as const).map((side) => (

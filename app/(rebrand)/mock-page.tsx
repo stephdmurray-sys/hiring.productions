@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { BRAND_SWAPS } from '@/app/(rebrand)/_components/brand'
+import { keepLastClass } from '@/lib/site-line'
 
 /**
  * Staging renderer for the rebrand pages that are still approved mockup
@@ -120,7 +121,14 @@ export function MockPage({ html, active = null, ratings = 'short', after }: { ht
   let body = html.replace(NAV_RE, '').replace(FOOTER_RE, '')
   for (const [re, to] of BRAND_SWAPS) body = body.replace(re, to)
   // No single word alone on the last line: the last two words of a heading, paragraph or list item stay together.
-  body = body.replace(/(>[^<]*?)([^\s<>]+)\s+([^\s<>]+)\s*(<\/(?:h1|h2|h3|p|li)>)/g, (_m, pre: string, a: string, b: string, close: string) => `${pre}${a.replace(/-/g, '\u2011')}&nbsp;${b.replace(/-/g, '\u2011')}${close}`)
+  // In a heading they sit in a .kl span (see KeepLast), which wraps on a phone too narrow for both words.
+  body = body.replace(/(>[^<]*?)([^\s<>]+)\s+([^\s<>]+)\s*(<\/(h1|h2|h3|p|li)>)/g, (_m, pre: string, a: string, b: string, close: string, tag: string) => {
+    const [x, y] = [a.replace(/-/g, '\u2011'), b.replace(/-/g, '\u2011')]
+    if (!tag.startsWith('h')) return `${pre}${x}&nbsp;${y}${close}`
+    // Phone font sizes of these pages' headings; entities are read as the characters they show, for the width estimate.
+    const shown = `${a} ${b}`.replace(/&[lr]squo;|&#8217;/g, '\u2019').replace(/&[lr]dquo;/g, '"').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
+    return `${pre}<span class="${tag === 'h1' ? keepLastClass(shown, 44, 36, -0.03) : keepLastClass(shown, tag === 'h2' ? 40 : 22)}">${x} ${y}</span>${close}`
+  })
   return (
     <>
       {hasNav && <SiteNav active={active} />}

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { Dots, Squiggle, Zigzag, retroCss } from './retro'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import type { FreeTool } from '@/lib/evidence/kit'
+import { KeepLast } from './keep-last'
 
 /**
  * The colored hero for the free tool pages: the side's color, the 80s
@@ -20,7 +21,9 @@ export function ToolHero({ side, crumbs, sticker, title, dek, dateline }: { side
         <Squiggle className="slh-squig" />
         <p className="crumbs">{crumbs}</p>
         {sticker && <p className="sl-sticker">{sticker}</p>}
-        <h1 className="display">{keepLastHead(title)}</h1>
+        <h1 className="display">
+          <KeepLast text={title} size={44} ls={-0.03} />
+        </h1>
         <p className="dek">{keepLast(dek)}</p>
         {dateline && <p className="dateline">{dateline}</p>}
       </div>
@@ -39,7 +42,9 @@ export function StepHead({ n, title, sub }: { n?: number; title: string; sub?: s
         </span>
       ) : null}
       <div>
-        <h2 className="sl-h">{keepLastHead(title)}</h2>
+        <h2 className="sl-h">
+          <KeepLast text={title} inset={n ? 98 : 36} ls={-0.02} />
+        </h2>
         {sub && <p className="lead">{keepLast(sub)}</p>}
       </div>
     </div>
@@ -98,6 +103,8 @@ export const stepCss = `
   .sl-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);font-weight:900;font-size:17px;line-height:1;font-variant-numeric:tabular-nums;}
   .sl-num-big{width:64px;height:64px;font-size:28px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg);flex-shrink:0;}
   .sl-head{display:flex;align-items:flex-start;gap:22px;}
+  /* The heading column may shrink beside the badge on a small phone, so the heading wraps there. */
+  .sl-head > div{min-width:0;}
   .sl-h{font-size:clamp(40px,5.4vw,60px);line-height:1.1;letter-spacing:-0.02em;max-width:900px;margin:4px 0 0;}
   .sl-head .lead{margin-top:12px;}
   .sl-num-big{background:var(--indigo);color:#fff;}

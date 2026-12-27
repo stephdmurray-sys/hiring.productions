@@ -3,9 +3,10 @@ import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { formatDate } from '@/lib/evidence'
 import { ATS_TIER, atsAsOfDate, atsProfiles, atsReviewHref } from '@/lib/ats-profiles'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 /**
  * "How much does an applicant tracking system cost?": every price in the
@@ -152,7 +153,7 @@ export default function AtsCostPage() {
           <p className="crumbs">
             <a href="/">Home</a> / <a href="/for-hiring-teams">For hiring teams</a> / What an ATS costs
           </p>
-          <h1 className="display">{keepLastHead('How much does an applicant tracking system cost?')}</h1>
+          <h1 className="display"><KeepLast text="How much does an applicant tracking system cost?" size={44} ls={-0.03} /></h1>
           <p className="cost-answer">{keepLast(ANSWER)}</p>
           <p className="dateline">
             Prices from each company&rsquo;s own pricing page, checked {CHECKED}. Nobody pays to be on this page.
@@ -161,7 +162,7 @@ export default function AtsCostPage() {
       </header>
 
       <section className="wrap sec-tight" id="prices" aria-labelledby="prices-h">
-        <h2 id="prices-h">{keepLastHead('Every price we could find')}</h2>
+        <h2 id="prices-h"><KeepLast text="Every price we could find" /></h2>
         <p className="lead">{keepLast('Cheapest year first. The ones that hide their price are at the bottom, because you can’t budget for a number you can’t see.')}</p>
         <div className="tscroll">
           <table className="ledger cost-tbl">
@@ -210,7 +211,7 @@ export default function AtsCostPage() {
       </section>
 
       <section className="wrap sec" id="what-changes-the-price">
-        <h2>{keepLastHead('What actually changes the price')}</h2>
+        <h2><KeepLast text="What actually changes the price" /></h2>
         <div className="rows">
           {perUser.length > 0 && (
             <div className="row">
@@ -234,7 +235,7 @@ export default function AtsCostPage() {
       </section>
 
       <section className="wrap sec" id="faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">{keepLastHead('Questions people ask')}</h2>
+        <h2 id="faq-h"><KeepLast text="Questions people ask" /></h2>
         <div className="faq">
           {FAQS.map((f) => (
             <details className="faq-item" key={f.q}>

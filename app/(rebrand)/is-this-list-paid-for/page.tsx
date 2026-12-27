@@ -4,8 +4,9 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { shortListCss } from '@/app/(rebrand)/_components/short-list'
 import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/tool-hero'
 import { Logo, PUBLISHER_DOMAINS } from '@/app/(rebrand)/_components/logo'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { formatDate, listReason, resumeLists } from '@/lib/evidence'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 /**
  * "Is this best-of list paid for?" (Stephanie approved, Nov 15, 2026): the
@@ -94,7 +95,7 @@ export default function Page() {
               <span className="lc-n" aria-hidden="true">
                 {i + 1}
               </span>
-              <h3>{keepLastHead(c.q)}</h3>
+              <h3><KeepLast text={c.q} size={20} inset={90} /></h3>
               <p className="lc-a">{keepLast(c.a)}</p>
               {c.eg && <p className="lc-eg">{keepLast(c.eg)}</p>}
             </article>

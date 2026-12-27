@@ -13,8 +13,9 @@ import { ScrollToAnswer } from '@/app/(rebrand)/_components/rec-form'
 import { askFromState, recFramework, recommend, situationFor, stateFromParams, withStartingAnswers } from '@/lib/evidence/recommend'
 import { latestCheck } from '@/lib/evidence'
 import { atsAsOf, shortDate } from '@/app/(rebrand)/_components/data'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { repveraFillCss } from '@/app/(rebrand)/_components/repvera-fill-css'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -67,7 +68,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
           <p className="crumbs">
             <a href="/">Home</a> / {problemHead ? <a href={REC_PATH}>What should I use?</a> : 'What should I use?'}
           </p>
-          {problemHead ? <h1 className="display ph-problem">{keepLastHead(problemHead)}</h1> : <h1 className="display">What should I use?</h1>}
+          {problemHead ? <h1 className="display ph-problem"><KeepLast text={problemHead} /></h1> : <h1 className="display">What should I use?</h1>}
           {!answered && <p className="dek">{keepLast(PICKER_INTRO)}</p>}
           <p className="dateline">
             {r && ask
@@ -153,7 +154,9 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       {!(r && ask) && !repvera && (
       <>
       <section className="wrap sec" id="common">
-        <h2 className="common-h">Common questions,&nbsp;answered</h2>
+        <h2 className="common-h">
+          <KeepLast text="Common questions, answered" size={36} />
+        </h2>
         <RecSituations />
         <p className="lead" style={{ marginTop: 28 }}>
           Every answer follows the same rules, and nobody can pay to be in one.{' '}

@@ -67,12 +67,15 @@ export const repveraFillCss = `
   .rfw-patterns b{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .9s cubic-bezier(.2,.8,.2,1);}
   .rfw-chips{display:flex;flex-wrap:wrap;gap:7px;}
   .rfw-chips span{padding:5px 11px;border:1.5px solid var(--rule-2);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink);background:var(--paper);}
-  .rfw-traits{display:grid;gap:12px;}
+  /* minmax(0,1fr): the list is as wide as its card, so a long detail line wraps on a phone instead of crossing the border. */
+  .rfw-traits{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
   .rfw-traits p{margin:0;}
   .rfw-traits > div > p:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;}
   .rfw-traits b{font-weight:900;color:var(--ink);}
   .rfw-detail{margin-top:2px !important;font-size:12.5px;line-height:1.45;color:var(--ink-3);}
   .rfw-marks{display:inline-flex;gap:4px;}
+  /* Under 380 wide the card is too narrow for "Conscientiousness" and its marks side by side, so every row puts its marks under the name. */
+  @media(max-width:379px){.rfw-traits > div > p:first-child{flex-direction:column;align-items:flex-start;gap:6px;}}
   .rfw-marks i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff;}
   .rfw-marks .rfw-mark-on{background:var(--ok-bright);}
   .rfw-values{display:grid;gap:10px;margin:0;padding:0;list-style:none;}

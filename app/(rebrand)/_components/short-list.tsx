@@ -5,9 +5,10 @@ import { verdictFor } from '@/lib/picks'
 import { Kit, kitCss } from './recommender'
 import { Dots, Squiggle, Zigzag, retroCss } from './retro'
 import { heroCss, stepCss } from './tool-hero'
+import { KeepLast } from './keep-last'
 import { FollowOn } from './follow'
 import { PickerArrival, TrackedLink } from './picker-track'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { moneyLine, PAYS_US } from '@/lib/money'
 import { formatDate } from '@/lib/evidence'
 import type { ShortList, ShortTool } from '@/lib/evidence/shortlists'
@@ -100,7 +101,9 @@ export function ShortListPage({ list }: { list: ShortList }) {
               {n(i)}
             </span>
             <div>
-              <h2 className="sl-h">{keepLastHead(s.heading)}</h2>
+              <h2 className="sl-h">
+                <KeepLast text={s.heading} inset={98} ls={-0.02} />
+              </h2>
               {s.sub && <p className="lead">{keepLast(s.sub)}</p>}
             </div>
           </div>

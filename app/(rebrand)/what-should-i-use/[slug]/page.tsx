@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { keepLast, keepLastHead } from '@/lib/site-line'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { RepveraNote, repveraNoteCss } from '@/app/(rebrand)/_components/repvera-note'
 
@@ -11,6 +10,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { RecAnswer, RecSituations, RecHow, recCss, askSummary, REC_PATH } from '@/app/(rebrand)/_components/recommender'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { answerText, askToQuery, recommend, situations } from '@/lib/evidence/recommend'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 /**
  * A permanent page for a common situation: the question people actually
@@ -80,7 +80,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
           <p className="crumbs">
             <a href="/">Home</a> / <a href={REC_PATH}>What should I use?</a> / {s.question}
           </p>
-          <h1 className="display">{keepLastHead(s.question)}</h1>
+          <h1 className="display"><KeepLast text={s.question} size={44} ls={-0.03} /></h1>
           <p className="dek">
             Answered from public reviews and real prices, for this situation: {askSummary(s.ask).replace(/^(?!I[ \u2019'])\w/, (c) => c.toLowerCase())}.{' '}
             <a className="tl" href={`${REC_PATH}?${askToQuery(s.ask)}`}>

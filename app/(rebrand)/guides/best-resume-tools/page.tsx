@@ -50,6 +50,7 @@ import {
   type Appearance,
   type ToolEvidence,
 } from '@/lib/evidence'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/guides/best-resume-tools' },
@@ -486,7 +487,9 @@ export default function Page() {
       </nav>
 
       <section className="wrap sec" id="short">
-        <h2>This month&rsquo;s&nbsp;scoreboard</h2>
+        <h2>
+          <KeepLast text="This month’s scoreboard" />
+        </h2>
         <p className="lead">Point at a tool to see what went into its score, or open it for the full&nbsp;review.</p>
         <div className="rb-boards">
           <Scoreboard

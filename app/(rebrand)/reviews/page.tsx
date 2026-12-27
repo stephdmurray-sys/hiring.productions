@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
-import { keepLast, keepLastHead } from '@/lib/site-line'
 import { REPVERA_CATEGORY } from '@/lib/repvera'
 import { REPVERA_ANSWER } from '@/lib/evidence/guided'
 import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
@@ -12,6 +11,7 @@ import { OnTheRise, risingCss } from '@/app/(rebrand)/_components/rising'
 import { atsAsOf, hiringBoard, seekerRow, shortDate } from '@/app/(rebrand)/_components/data'
 import { MIN_REVIEWS, formatCount, formatMonth, guide, latestCheck, resumeTools } from '@/lib/evidence'
 import { JsonLd, graph, resumeRankingLd } from '@/app/(rebrand)/_components/structured'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/reviews' },
@@ -81,7 +81,7 @@ export default function ReviewsIndex() {
       </section>
 
       <section className="wrap sec" id="verified-reputation">
-        <h2>{keepLastHead(REPVERA_CATEGORY)}</h2>
+        <h2><KeepLast text={REPVERA_CATEGORY} /></h2>
         <p className="lead">This category has no scores and no ranks.</p>
         <div className="rv-list">
           <div className="rv-list-id">

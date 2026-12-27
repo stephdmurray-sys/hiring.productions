@@ -114,6 +114,8 @@ const css = `
   .ab-quote .ab-cite{margin-top:20px;font-size:15px;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--ink-3);}
   .ab-quote .ab-cite a{text-decoration:underline;text-underline-offset:3px;}
 
+  /* "hiring.productions" is one word, 333px wide at 40px. Under 370 wide it would be cut off, so the heading scales to fit. */
+  @media(max-width:369px){.ab-why h2{font-size:10.5vw;}}
   .ab-why p{font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--ink-2);max-width:760px;}
   .ab-why p + p{margin-top:18px;}
 
@@ -123,6 +125,8 @@ const css = `
   /* Follow Stephanie: the title on the left, her phones on the right, so the row has no dead space. */
   .ab-follow .fs{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,80px);}
   .ab-follow .fs-k{white-space:nowrap;}
+  /* Under 360 wide the one-line heading scales with the screen, so it fits a 320px phone. */
+  @media(max-width:359px){.ab-follow .fs-k2{font-size:11vw;}}
   .ab-follow .fs-phones{margin-top:0;justify-content:end;}
   @media(max-width:900px){.ab-follow .fs{grid-template-columns:1fr;gap:0;}.ab-follow .fs-phones{margin-top:28px;}}
   .ab-close{text-align:left;padding-bottom:clamp(64px,7vw,96px);}

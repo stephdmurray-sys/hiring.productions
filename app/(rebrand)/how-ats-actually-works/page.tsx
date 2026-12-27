@@ -8,7 +8,7 @@ import { Logo } from '@/app/(rebrand)/_components/logo'
 import { Dots } from '@/app/(rebrand)/_components/retro'
 import { AtsFlow, type FlowStep } from '@/app/(rebrand)/_components/ats-flow'
 import { atsFlowCss } from '@/app/(rebrand)/_components/ats-flow-css'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { moneyLine } from '@/lib/money'
 import { formatDate, latestCheck, resumeTools } from '@/lib/evidence'
 import { recFramework } from '@/lib/evidence/recommend'
@@ -27,6 +27,7 @@ import {
   allSources,
   type Source,
 } from '@/lib/evidence/ats-explainer'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 /**
  * "What does the screening software do to my resume?" Rebuilt Nov 15, 2026
@@ -142,7 +143,7 @@ export default function Page() {
       why: 'Recruiters often start interviewing from the first strong applicants before they reach the rest.',
       more: { href: '#pile', label: 'What recruiters do with the stack of applicants' },
     },
-  ].map((st) => ({ ...st, title: keepLastHead(st.title), todo: keepLast(st.todo), why: keepLast(st.why) }))
+  ].map((st) => ({ ...st, todo: keepLast(st.todo), why: keepLast(st.why) }))
 
   const hiringTodo = [
     'Keep knockout questions to legal and license requirements.',
@@ -424,7 +425,7 @@ export default function Page() {
           <div className="ax-hire">
             <Dots className="ax-hire-dots" />
             <p className="ax-pill">If you’re hiring</p>
-            <h2 className="sl-h">{keepLastHead('Your own rules may be screening out people you’d hire.')}</h2>
+            <h2 className="sl-h"><KeepLast text="Your own rules may be screening out people you’d hire." inset={98} ls={-0.02} /></h2>
             <p className="ax-hire-lead">
               {keepLast('88% of employers agreed qualified candidates get screened out for not matching a job description’s exact criteria.')}
             </p>

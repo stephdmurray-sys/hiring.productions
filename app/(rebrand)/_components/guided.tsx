@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { Logo } from './logo'
 import { quotes, type RepveraQuote } from '@/lib/repvera-quotes'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 import { PickerFeedback, PickerSuggest, TrackOnce, TrackedLink } from './picker-track'
 import { CopyLink } from './rec-form'
 import { Capture } from './capture'
@@ -15,6 +15,7 @@ import { SEE_HOW } from '@/lib/evidence/tools-to-know'
 import { RepveraFill } from './repvera-fill'
 import { RepveraWork } from './repvera-work'
 import { REPVERA_EXAMPLE } from '@/lib/repvera-example'
+import { KeepLast } from './keep-last'
 
 /**
  * The guided picker screens (lib/evidence/guided.ts holds the copy). Every
@@ -68,7 +69,7 @@ export function GuidedStepView({ side, stepId, back }: { side: Side; stepId?: st
     <div className={`g g-${side}`}>
       {step.depth === 1 && <TrackOnce event="picker_start" side={side} />}
       <Progress side={side} at={step.depth} />
-      <h2 className="g-q">{keepLastHead(step.question)}</h2>
+      <h2 className="g-q"><KeepLast text={step.question} /></h2>
       <div className="g-cards">
         {step.options.map((o) => (
           <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
@@ -99,7 +100,7 @@ export function GuidedFirst({ side }: { side: Side }) {
   return (
     <div className={`g-first g-${side}`} style={{ gridRow: `span ${rows}` }}>
       <span className={`pill pill-${side}`}>{side === 'seekers' ? 'I\u2019m a job seeker' : 'I\u2019m hiring'}</span>
-      <h3 className="g-first-q">{keepLastHead(step.question)}</h3>
+      <h3 className="g-first-q"><KeepLast text={step.question} size={24} /></h3>
       {step.options.map((o) => (
         <a className="g-card" href={targetHref(side, o.to, step.id)} key={o.label}>
           <span>{keepLast(o.label)}</span>
@@ -123,7 +124,7 @@ export function GuidedFirst({ side }: { side: Side }) {
 function WholeList({ side }: { side: Side }) {
   return (
     <div className={`g g-${side}`}>
-      <h2 className="g-q">{keepLastHead(side === 'seekers' ? 'What’s breaking your search?' : 'Where is hiring going wrong?')}</h2>
+      <h2 className="g-q"><KeepLast text={side === 'seekers' ? 'What’s breaking your search?' : 'Where is hiring going wrong?'} /></h2>
       <div className="g-cards g-cards-list">
         {wholeList(side).map((p) => (
           <a className="g-card" href={problemHref(side, p.id, 'all')} key={p.id}>
