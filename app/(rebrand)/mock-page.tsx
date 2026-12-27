@@ -120,7 +120,11 @@ export function MockPage({ html, active = null, ratings = 'short', after }: { ht
   let body = html.replace(NAV_RE, '').replace(FOOTER_RE, '')
   for (const [re, to] of BRAND_SWAPS) body = body.replace(re, to)
   // No single word alone on the last line: the last two words of a heading, paragraph or list item stay together.
-  body = body.replace(/(>[^<]*?)([^\s<>]+)\s+([^\s<>]+)\s*(<\/(?:h1|h2|h3|p|li)>)/g, (_m, pre: string, a: string, b: string, close: string) => `${pre}${a.replace(/-/g, '\u2011')}&nbsp;${b.replace(/-/g, '\u2011')}${close}`)
+  // In a heading they sit in a .kl box (see KeepLast), which wraps on a phone too narrow for both words.
+  body = body.replace(/(>[^<]*?)([^\s<>]+)\s+([^\s<>]+)\s*(<\/(h1|h2|h3|p|li)>)/g, (_m, pre: string, a: string, b: string, close: string, tag: string) => {
+    const [x, y] = [a.replace(/-/g, '\u2011'), b.replace(/-/g, '\u2011')]
+    return tag.startsWith('h') ? `${pre}<span class="kl">${x} ${y}</span>${close}` : `${pre}${x}&nbsp;${y}${close}`
+  })
   return (
     <>
       {hasNav && <SiteNav active={active} />}

@@ -1,5 +1,6 @@
 import { Logo } from './logo'
 import { WEIGHTS } from '@/lib/evidence'
+import { KeepLast } from './keep-last'
 
 /**
  * The scoreboard: rank, logo, name, who else names it, a filling bar and
@@ -82,6 +83,8 @@ export const boardCss = `
   @media(max-width:640px){
     .board-row{grid-template-columns:20px 40px minmax(0,1fr) 46px;gap:12px;padding:12px 16px;}
     .board-bar{display:none;}
+    /* The tag sits under the name and wraps, so a long one like "Stephanie's up-and-coming fav" stays inside the card. */
+    .board-tag{display:block;margin-left:0;margin-top:2px;white-space:normal;}
     .board-long{display:none;}
     .board-sub .sub-parts{display:none;}
     .board-sub .sub-main{white-space:normal;overflow:visible;line-height:1.35;}
@@ -121,7 +124,11 @@ export function Scoreboard({
           <span className="board-name">
             <b>
               {t.name}
-              {t.tag && <em className="board-tag">{t.tag}</em>}
+              {t.tag && (
+                <em className="board-tag">
+                  <KeepLast text={t.tag} />
+                </em>
+              )}
             </b>
             <span className="board-sub">
               <span className="sub-main">

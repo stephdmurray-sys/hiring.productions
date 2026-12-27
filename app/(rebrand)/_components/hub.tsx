@@ -1,4 +1,3 @@
-import { keepLast, keepLastHead } from '@/lib/site-line'
 import type { ReactNode } from 'react'
 import { wholeList } from '@/lib/evidence/guided'
 import { StartHere, retroCss } from './retro'
@@ -12,6 +11,7 @@ import { calcCss } from '@/app/(rebrand)/_components/widgets-css'
 import { homeCss } from '@/app/(rebrand)/home-css'
 import { JsonLd, graph, rankingLd, SITE } from '@/app/(rebrand)/_components/structured'
 import { problemsFor } from '@/lib/evidence/recommend'
+import { KeepLast } from './keep-last'
 
 /**
  * Shared layout for the two audience hubs. The hero is a full block of the
@@ -131,7 +131,7 @@ export function Hub(props: HubProps) {
       </header>
 
       <section className="wrap sec" id="scoreboard">
-        <h2>{keepLastHead(props.board.heading ?? 'This month\u2019s scoreboard')}</h2>
+        <h2><KeepLast text={props.board.heading ?? 'This month\u2019s scoreboard'} /></h2>
         <p className="lead">{props.board.lead ?? 'Our picks are marked. Open any tool for the full review.'}</p>
         <div style={{ marginTop: 32 }}>
           <Scoreboard side={props.side} title={props.board.title} checked={props.board.checked} rows={props.board.rows} foot={props.board.foot} />

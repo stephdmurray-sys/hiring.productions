@@ -8,7 +8,7 @@ import { AtsFlow, type FlowStep } from '@/app/(rebrand)/_components/ats-flow'
 import { atsFlowCss } from '@/app/(rebrand)/_components/ats-flow-css'
 import { ValuePropBuilder } from '@/app/(rebrand)/_components/value-prop-builder'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
-import { keepLast, keepLastHead } from '@/lib/site-line'
+import { keepLast } from '@/lib/site-line'
 
 /**
  * "What's our employer value proposition?" The hiring mirror of
@@ -46,7 +46,7 @@ export default function Page() {
       todo: 'The job post, your first message, the interview close and the offer.',
       why: 'When the same reason shows up at every step, a candidate hears one clear reason to say yes.',
     },
-  ].map((s) => ({ ...s, title: keepLastHead(s.title), todo: keepLast(s.todo), why: keepLast(s.why) }))
+  ].map((s) => ({ ...s, todo: keepLast(s.todo), why: keepLast(s.why) }))
 
   const url = `${SITE}${PATH}`
   const ld = graph(

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { KeepLast } from './keep-last'
 
 /**
  * The "what happens after you click apply" flow chart (Stephanie, Nov 15,
@@ -71,7 +72,9 @@ export function AtsFlow({ steps }: { steps: FlowStep[] }) {
             </span>
             <div className="af-card">
               {s.auto && <span className="af-tag">The automatic no</span>}
-              <h3>{s.title}</h3>
+              <h3>
+                <KeepLast text={s.title} />
+              </h3>
               <p className="af-todo">
                 <b>Do this: </b>
                 {s.todo}

@@ -13,7 +13,7 @@ import { homeCss } from './home-css'
 import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
-import { keepLastHead } from '@/lib/site-line'
+import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -67,7 +67,9 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <div>
-              <h2>This month&rsquo;s&nbsp;scoreboard</h2>
+              <h2>
+                <KeepLast text="This month’s scoreboard" />
+              </h2>
               <p className="lead">Open any tool for the full review.</p>
             </div>
           </div>
@@ -161,7 +163,7 @@ export default function Home() {
       <section className="wrap sec" id="signup">
         <div className="sg">
           <div className="sg-main">
-            <h2>{keepLastHead('Get an email when these rankings change')}</h2>
+            <h2><KeepLast text="Get an email when these rankings change" /></h2>
             <p>One email a month: the tools that moved and the prices that went&nbsp;up.</p>
           </div>
           <div className="sg-form">
