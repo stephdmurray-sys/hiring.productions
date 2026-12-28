@@ -6,7 +6,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { AutoForm, PrintButton } from '@/app/(rebrand)/_components/tool-forms'
 import { Capture } from '@/app/(rebrand)/_components/capture'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
-import { REPVERA_NOTE_LABEL, REPVERA_WHAT, repveraLink } from '@/lib/repvera'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 import { SCORECARD_MAX, SCORECARD_PATH, cleanRole, pickCompetencies, scorecardUrl } from '@/lib/scorecard'
 import { KnowList, knowCss } from '@/app/(rebrand)/_components/know-list'
 import { moneyCss } from '@/lib/money'
@@ -95,10 +95,6 @@ const css = `
   .sc-empty{font-size:18px;color:var(--ink-2);}
   .sc-rules{list-style:disc;padding-left:20px;display:grid;gap:6px;color:var(--ink-2);}
 
-  .ours{max-width:760px;border-left:4px solid var(--indigo);padding:4px 0 4px 24px;}
-  .ours-k{display:block;font-size:14px;font-weight:800;color:var(--indigo-text);}
-  .ours p{font-size:18px;line-height:1.55;color:var(--ink);margin-top:6px;}
-  .ours a{display:inline-block;margin-top:10px;}
 
   @media(max-width:760px){
     .sheet-head,.probes,.final{grid-template-columns:1fr;}
@@ -321,6 +317,8 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Se
         </section>
       )}
 
+      <RepveraNote side="hiring" page="interview-scorecard" line="Walk into the interview already knowing what to ask about." className="no-print" />
+
       <section className="wrap sec no-print" id="tools">
         <h2>Tools that keep every interview on the scorecard</h2>
         <p className="lead">Both take notes during the interview and fill in the scorecard in the applicant tracking system you already&nbsp;have.</p>
@@ -340,16 +338,6 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Se
             </ul>
           </div>
         </div>
-      </section>
-
-      <section className="wrap sec no-print" id="repvera">
-        <aside className="ours" aria-label={REPVERA_NOTE_LABEL}>
-          <span className="ours-k">{REPVERA_NOTE_LABEL}</span>
-          <p>{REPVERA_WHAT}</p>
-          <a className="tl tl-strong" href={repveraLink('interview-scorecard')} rel="noopener">
-            See how RepVera works <span className="arr">&#8599;</span>
-          </a>
-        </aside>
       </section>
 
       <NextStep side="hiring" line="Want to know how someone works before the interview?" button="Show me how" href={"/what-should-i-use?side=hiring&problem=see-how-they-work"} />

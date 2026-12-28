@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { Logo } from '@/app/(rebrand)/_components/logo'
-import { RepveraNote, repveraNoteCss } from '@/app/(rebrand)/_components/repvera-note'
+import { REPVERA_BESIDE_ATS } from '@/lib/repvera'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 import { VideoEmbed } from '@/app/(rebrand)/_components/video-embed'
 import { videoCardCss } from '@/app/(rebrand)/_components/widgets-css'
 import { shortDate } from '@/app/(rebrand)/_components/data'
@@ -202,7 +203,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
 
   return (
     <div className={resume ? 'k-resume' : 'k-ats'}>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + videoCardCss + css + repveraNoteCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + videoCardCss + css }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteNav active={resume ? 'seekers' : 'hiring'} />
 
@@ -310,7 +311,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
         </p>
       </section>
 
-      <RepveraNote campaign="compare" />
+      <RepveraNote side={resume ? 'seekers' : 'hiring'} page="compare" line={resume ? undefined : REPVERA_BESIDE_ATS} />
 
       <section className="wrap sec" id="next">
         <div className="cmp-cta">

@@ -145,8 +145,15 @@ export async function GET(request: NextRequest) {
   }
   const visitorSources = Object.entries(sourceCounts).sort((a, b) => b[1] - a[1])
 
-  // Clicks over to RepVera (logged by TrackedLink through /api/track).
+  // Clicks over to RepVera (logged by TrackedLink through /api/track), and which page each came from.
+  const repveraPages: Record<string, number> = {}
+  for (const e of events) {
+    if (e.type !== 'repvera_profile_click') continue
+    const page = String(e.meta?.page ?? 'other')
+    repveraPages[page] = (repveraPages[page] ?? 0) + 1
+  }
   const repvera = {
+    byPage: Object.entries(repveraPages).sort((a, b) => b[1] - a[1]),
     profileClicks: byType.repvera_profile_click ?? 0,
     callClicks: byType.repvera_call_click ?? 0,
     answerViews: byType.repvera_answer_view ?? 0,

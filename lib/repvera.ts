@@ -12,11 +12,35 @@
 
 export const REPVERA_URL = 'https://www.repvera.com'
 
-/** A RepVera link tagged with where on hiring.productions it was clicked. */
-export function repveraLink(campaign: string): string {
+/** A RepVera link tagged with where on hiring.productions it was clicked. `path` is the RepVera page it opens. */
+export function repveraLink(campaign: string, path: '/' | '/professionals' | '/hiring-teams' = '/'): string {
   const q = new URLSearchParams({ utm_source: 'hiring.productions', utm_medium: 'referral', utm_campaign: campaign })
-  return `${REPVERA_URL}/?${q.toString()}`
+  return `${REPVERA_URL}${path}?${q.toString()}`
 }
+
+/**
+ * What each side gets from RepVera, and the RepVera page that side lands on (Stephanie, Dec 27, 2026: the site
+ * leads people to RepVera, "to help them stand out and for companies to find it as an option to see what they're
+ * like sooner"). It's about bringing the proof, in the words of others. Never pitch it as references, and never
+ * say it verifies what someone is like to work with.
+ */
+export const REPVERA_SIDES = {
+  seekers: {
+    path: '/professionals',
+    line: 'Set yourself apart by bringing the proof.',
+    body: 'RepVera is one link with the receipts on how you work and the impact you bring, in the words of others. Send it with your application.',
+    button: 'Start your RepVera',
+  },
+  hiring: {
+    path: '/hiring-teams',
+    line: 'See what someone’s like to work with sooner.',
+    body: 'RepVera is one link with the receipts on how a candidate works and the impact they bring, in the words of others. Ask for it when they apply.',
+    button: 'See how teams use it',
+  },
+} as const
+
+/** The note's line on the applicant tracking pages: what each one is for, with no score and no comparison. */
+export const REPVERA_BESIDE_ATS = 'An ATS keeps your candidates organized. RepVera shows you what they’re like to work with.'
 
 /** Shown at every email ask and in the footer. */
 export const OWNERSHIP_DISCLOSURE = 'Made by Stephanie Murray, who also built RepVera. We never share your email with any vendor.'

@@ -6,6 +6,8 @@ import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/too
 import { Capture } from '@/app/(rebrand)/_components/capture'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { Dots, Squiggle } from '@/app/(rebrand)/_components/retro'
+import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
+import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
 import { keepLast } from '@/lib/site-line'
 import { PORTFOLIO_PICKS, PORTFOLIO_SITES } from '@/lib/evidence/shortlists'
 import { PROOF, REPVERA_QUESTIONS } from '@/lib/evidence/guided'
@@ -63,6 +65,9 @@ export default function Page() {
             See the whole profile <span className="arr">&#8599;</span>
           </a>
         </p>
+        <TrackedLink href={repveraLink('show-how-you-work', '/professionals')} className="btn btn-indigo pk-start" event="repvera_profile_click" side="seekers" page="show-how-you-work" newTab>
+          {REPVERA_SIDES.seekers.button} <span className="arr">&#8599;</span>
+        </TrackedLink>
       </section>
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="work">
@@ -116,6 +121,7 @@ const css = `
   .pk-prof-k{margin:48px 0 0;font-size:clamp(22px,2.4vw,26px);font-weight:900;letter-spacing:-0.01em;line-height:1.2;color:var(--ink);}
   .pk-prof-src{margin:22px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
   .pk-prof-src .tl{font-size:13.5px;}
+  .pk-start{margin-top:28px;}
   .pk-more{margin-top:24px;font-size:17px;font-weight:700;}
   .pk-email{align-items:center;}
 `

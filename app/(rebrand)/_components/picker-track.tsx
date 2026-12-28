@@ -9,7 +9,7 @@ import { useEffect, useState, type ReactNode } from 'react'
  * no personal data. If the post fails, nothing on the page changes.
  */
 
-type Payload = { event: string; side?: string; problem?: string; step?: string; answer?: string; text?: string }
+type Payload = { event: string; side?: string; problem?: string; step?: string; answer?: string; text?: string; page?: string }
 
 function send(p: Payload) {
   try {
@@ -36,9 +36,9 @@ export function TrackOnce(p: Payload) {
   return null
 }
 
-export function TrackedLink({ href, className, event, side, newTab, children }: { href: string; className?: string; event: string; side?: string; newTab?: boolean; children: ReactNode }) {
+export function TrackedLink({ href, className, event, side, page, newTab, children }: { href: string; className?: string; event: string; side?: string; page?: string; newTab?: boolean; children: ReactNode }) {
   return (
-    <a href={href} className={className} rel="noopener" {...(newTab ? { target: '_blank' } : {})} onClick={() => send({ event, side })}>
+    <a href={href} className={className} rel="noopener" {...(newTab ? { target: '_blank' } : {})} onClick={() => send({ event, side, page })}>
       {children}
     </a>
   )

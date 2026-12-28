@@ -4,7 +4,7 @@ import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { CostPerHire } from '@/app/(rebrand)/_components/cost-per-hire'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
-import { REPVERA_NOTE_LABEL, REPVERA_TEAMS_LINE, REPVERA_WHAT, repveraLink } from '@/lib/repvera'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 
 /**
  * "What does a hire really cost?": cost per hire on SHRM's own definition,
@@ -46,10 +46,6 @@ const css = `
   .cph-empty{font-size:17px;color:var(--ink-2);line-height:1.5;}
   .cph-keep{margin-top:26px;}
   .cph-keep .cap{border-top:1px solid var(--rule);}
-  .ours{max-width:760px;border-left:4px solid var(--indigo);padding:4px 0 4px 24px;}
-  .ours-k{display:block;font-size:14px;font-weight:800;color:var(--indigo-text);}
-  .ours p{font-size:18px;line-height:1.55;color:var(--ink);margin-top:6px;}
-  .ours a{display:inline-block;margin-top:10px;}
   @media(max-width:900px){.cph{grid-template-columns:1fr;}.cph-out{position:static;}}
   @media(max-width:520px){.cph-row{grid-template-columns:1fr;gap:6px;}}
 `
@@ -84,6 +80,8 @@ export default function HiringCostsPage() {
         <CostPerHire />
       </section>
 
+      <RepveraNote side="hiring" page="hiring-costs" line="Before you spend all that on a hire, see what they’re like to work with." />
+
       <section className="wrap sec" id="method">
         <h2>How it&rsquo;s counted</h2>
         <div className="rows">
@@ -110,18 +108,6 @@ export default function HiringCostsPage() {
             </p>
           </div>
         </div>
-      </section>
-
-      <section className="wrap sec" id="repvera">
-        <aside className="ours" aria-label={REPVERA_NOTE_LABEL}>
-          <span className="ours-k">{REPVERA_NOTE_LABEL}</span>
-          <p>
-            {REPVERA_TEAMS_LINE} {REPVERA_WHAT}
-          </p>
-          <a className="tl tl-strong" href={repveraLink('hiring-costs')} rel="noopener">
-            See how RepVera works <span className="arr">&#8599;</span>
-          </a>
-        </aside>
       </section>
 
       <NextStep side="hiring" line="Ready to pick a system that fits your team and budget?" button="Help me choose" href="/what-should-i-use?side=hiring#questions" />

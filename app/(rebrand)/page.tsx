@@ -14,6 +14,9 @@ import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
+import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
+import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
+import { keepLast } from '@/lib/site-line'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -150,6 +153,19 @@ export default function Home() {
               tools like the ones on this&nbsp;site.
             </p>
             <p className="who-later">I also built RepVera. It&rsquo;s listed here, and it&rsquo;s the only tool I don&rsquo;t&nbsp;score.</p>
+            <ul className="who-rv">
+              {(['seekers', 'hiring'] as const).map((side) => (
+                <li key={side}>
+                  <TrackedLink href={repveraLink(`home-${side}`, REPVERA_SIDES[side].path)} className={`who-rv-a who-rv-${side}`} event="repvera_profile_click" side={side} page={`home-${side}`} newTab>
+                    <span>
+                      <b>{side === 'seekers' ? 'Job seekers' : 'Hiring teams'}</b>
+                      <span>{keepLast(REPVERA_SIDES[side].line)}</span>
+                    </span>
+                    <span className="arr" aria-hidden="true">&#8599;</span>
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
             <a className="tl tl-strong" href="/about/stephanie">
               More about Stephanie <span className="arr">&rarr;</span>
             </a>

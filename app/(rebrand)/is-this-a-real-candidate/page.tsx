@@ -8,7 +8,7 @@ import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { atsCapability } from '@/lib/evidence/recommend'
 import ats from '@/lib/scorecards/ats-small-teams.json'
-import { REPVERA_NOTE_LABEL, REPVERA_WHAT, repveraLink } from '@/lib/repvera'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 import { ShortToolRow, shortListCss } from '@/app/(rebrand)/_components/short-list'
 import { FRAUD_TOOLS } from '@/lib/evidence/shortlists'
 import { KnowList, knowCss } from '@/app/(rebrand)/_components/know-list'
@@ -78,10 +78,6 @@ const css = `
   .other-k{display:block;font-size:15px;font-weight:800;color:var(--indigo-text);}
   .other p{font-size:clamp(19px,1.9vw,22px);line-height:1.5;color:var(--ink);font-weight:600;margin-top:8px;}
   .other a{display:inline-block;margin-top:10px;font-size:14px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;}
-  .ours{max-width:760px;border-left:4px solid var(--indigo);padding:4px 0 4px 24px;}
-  .ours-k{display:block;font-size:14px;font-weight:800;color:var(--indigo-text);}
-  .ours p{font-size:18px;line-height:1.55;color:var(--ink);margin-top:6px;}
-  .ours a{display:inline-block;margin-top:10px;}
   .fr-stage{margin-top:44px;}
   .fr-stage-h{margin:0;font-size:clamp(22px,2.4vw,28px);line-height:1.2;font-weight:900;letter-spacing:-0.01em;}
   .fr-stage-sub{margin:8px 0 0;font-size:17px;color:var(--ink-2);}
@@ -282,15 +278,7 @@ export default function RealCandidatePage() {
         </aside>
       </section>
 
-      <section className="wrap sec" id="repvera">
-        <aside className="ours" aria-label={REPVERA_NOTE_LABEL}>
-          <span className="ours-k">{REPVERA_NOTE_LABEL}</span>
-          <p>{REPVERA_WHAT}</p>
-          <a className="tl tl-strong" href={repveraLink('real-candidate')} rel="noopener">
-            See how RepVera works <span className="arr">&#8599;</span>
-          </a>
-        </aside>
-      </section>
+      <RepveraNote side="hiring" page="real-candidate" line="Once you know they’re real, see what they’re like to work with." />
 
       <NextStep side="hiring" line="See the fraud tools, sorted by where the fraud shows up." button="Fraud tools to know" href="/guides/hiring-fraud-tools" />
       <SiteFooter />

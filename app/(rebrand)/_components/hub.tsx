@@ -12,6 +12,7 @@ import { homeCss } from '@/app/(rebrand)/home-css'
 import { JsonLd, graph, rankingLd, SITE } from '@/app/(rebrand)/_components/structured'
 import { problemsFor } from '@/lib/evidence/recommend'
 import { KeepLast } from './keep-last'
+import { RepveraNote } from './repvera-note'
 
 /**
  * Shared layout for the two audience hubs. The hero is a full block of the
@@ -143,6 +144,8 @@ export function Hub(props: HubProps) {
         <p className="lead">This is Stephanie&rsquo;s opinion, and it has no effect on the score.</p>
         <OnTheRise side={props.side} showPicks />
       </section>
+
+      <RepveraNote side={props.side} page={props.side === 'seekers' ? 'for-job-seekers' : 'for-hiring-teams'} />
 
       <section className="wrap sec" id="guides">
         <h2>The guides</h2>

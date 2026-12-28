@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
-import { RepveraNote, repveraNoteCss } from '@/app/(rebrand)/_components/repvera-note'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 
 /** Answers where Stephanie's RepVera note sits in the page body (Nov 26, 2026): the questions RepVera speaks to. */
-const REPVERA_ANSWERS = new Set(['interviews-but-no-offers', 'inconsistent-interviews'])
+const REPVERA_ANSWERS = new Map([
+  ['interviews-but-no-offers', 'Put the proof in their hands before your next interview.'],
+  ['inconsistent-interviews', 'Walk into the interview already knowing what to ask about.'],
+])
 import { notFound } from 'next/navigation'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
@@ -71,7 +74,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss + (REPVERA_ANSWERS.has(s.slug) ? repveraNoteCss : '') }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss }} />
       <JsonLd data={ld} />
       <SiteNav active="recommend" side={s.ask.side} />
 
@@ -94,7 +97,7 @@ export default async function SituationPage({ params }: { params: Promise<Params
         <RecAnswer r={r} ask={s.ask} editHref={`${REC_PATH}?${askToQuery(s.ask)}#questions`} />
       </section>
 
-      {REPVERA_ANSWERS.has(s.slug) && <RepveraNote campaign={`answer-${s.slug}`} />}
+      {REPVERA_ANSWERS.has(s.slug) && <RepveraNote side={s.ask.side} page={`answer-${s.slug}`} line={REPVERA_ANSWERS.get(s.slug)} />}
 
       <section className="wrap sec" id="common">
         <h2>More questions</h2>

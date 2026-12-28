@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/tool-hero'
-import { RepveraNote, repveraNoteCss } from '@/app/(rebrand)/_components/repvera-note'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { keepLast } from '@/lib/site-line'
@@ -107,7 +107,7 @@ export default function Page() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + toolPageCss + repveraNoteCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + toolPageCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="seekers" />
       <ToolHero
@@ -148,7 +148,7 @@ export default function Page() {
           {keepLast('A referral puts their name next to yours, so they’ll want to know what you’re like to work with. Receipts from people you’ve worked with give them something real to look at.')}
         </p>
       </section>
-      <RepveraNote campaign="linkedin_alumni" />
+      <RepveraNote side="seekers" page="linkedin_alumni" line="Give them the proof to back up that referral." />
 
       <NextStep side="seekers" line="Before the coffee chat, practice the questions they’re likely to ask about your work." button="Practice interview questions" href="/interview-practice" />
       <SiteFooter />

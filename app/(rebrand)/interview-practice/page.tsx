@@ -5,7 +5,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { AutoForm, PrintButton } from '@/app/(rebrand)/_components/tool-forms'
 import { Capture } from '@/app/(rebrand)/_components/capture'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
-import { REPVERA_NOTE_LABEL, REPVERA_WHAT, repveraLink } from '@/lib/repvera'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 import { SCORECARD_MAX, cleanRole, pickCompetencies, scorecardData as data } from '@/lib/scorecard'
 import { keepLast } from '@/lib/site-line'
 import { KnowList, knowCss } from '@/app/(rebrand)/_components/know-list'
@@ -89,10 +89,6 @@ const css = `
   .other-k{display:block;font-size:15px;font-weight:800;color:var(--coral-text);}
   .other p{font-size:clamp(19px,1.9vw,22px);line-height:1.5;color:var(--ink);font-weight:600;margin-top:8px;}
   .other a{display:inline-block;margin-top:10px;}
-  .ours{max-width:760px;border-left:4px solid var(--indigo);padding:4px 0 4px 24px;}
-  .ours-k{display:block;font-size:14px;font-weight:800;color:var(--indigo-text);}
-  .ours p{font-size:18px;line-height:1.55;color:var(--ink);margin-top:6px;}
-  .ours a{display:inline-block;margin-top:10px;}
   @media(max-width:760px){.ip-list,.ip-rules,.q-levels,.q-plan{grid-template-columns:1fr;}}
   @media print{
     .site-nav,.site-footer,.ph,#build,#how,.ip-top .btn,.no-print{display:none !important;}
@@ -278,6 +274,8 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
         </section>
       )}
 
+      <RepveraNote side="seekers" page="interview-practice" line="Bring the receipts that back up your stories." className="no-print" />
+
       {/* Nov 15, 2026: questions to ask the interviewer, the most searched interview topic (Ciphr, Semrush data). Built from the method above. */}
       <section className="wrap sec no-print" id="out-loud">
         <h2>Practice it out loud</h2>
@@ -318,16 +316,6 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
           <p>These are the same questions hiring teams get when they build a scorecard here, and they score each answer on the same 1 to 5 scale.</p>
           <a className="tl" href="/interview-scorecard">
             See the interviewer&rsquo;s scorecard <span className="arr">&rarr;</span>
-          </a>
-        </aside>
-      </section>
-
-      <section className="wrap sec no-print" id="repvera">
-        <aside className="ours" aria-label={REPVERA_NOTE_LABEL}>
-          <span className="ours-k">{REPVERA_NOTE_LABEL}</span>
-          <p>{REPVERA_WHAT}</p>
-          <a className="tl tl-strong" href={repveraLink('interview-practice')} rel="noopener">
-            See how RepVera works <span className="arr">&#8599;</span>
           </a>
         </aside>
       </section>

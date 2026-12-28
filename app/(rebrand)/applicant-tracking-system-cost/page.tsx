@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
+import { REPVERA_BESIDE_ATS } from '@/lib/repvera'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
@@ -233,6 +235,8 @@ export default function AtsCostPage() {
           </div>
         </div>
       </section>
+
+      <RepveraNote side="hiring" page="ats-cost" line={REPVERA_BESIDE_ATS} />
 
       <section className="wrap sec" id="faq" aria-labelledby="faq-h">
         <h2 id="faq-h"><KeepLast text="Questions people ask" /></h2>

@@ -278,7 +278,7 @@ interface Stats {
   }
   uniquesByDay: Record<string, number>
   visitorSources?: [string, number][]
-  repvera?: { profileClicks: number; callClicks: number; answerViews: number }
+  repvera?: { profileClicks: number; callClicks: number; answerViews: number; byPage?: [string, number][] }
   topPages: [string, number][]
   byType: Record<string, number>
   byDay: Record<string, Record<string, number>>
@@ -353,9 +353,14 @@ function StatsView({ data }: { data: Stats }) {
       <Section title="Clicks over to RepVera">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
           <FunnelCard label="Saw the RepVera answer" value={data.repvera?.answerViews ?? 0} />
-          <FunnelCard label="Clicked to a RepVera profile" value={data.repvera?.profileClicks ?? 0} accent="#5EE6A8" />
+          <FunnelCard label="Clicked over to RepVera" value={data.repvera?.profileClicks ?? 0} accent="#5EE6A8" />
           <FunnelCard label="Clicked to book a call" value={data.repvera?.callClicks ?? 0} />
         </div>
+        {(data.repvera?.byPage?.length ?? 0) > 0 && (
+          <div style={{ marginTop: 18 }}>
+            <SimpleTable rows={data.repvera!.byPage!.map(([page, count]) => [page, count.toString()])} headers={['Clicked from', 'Clicks']} />
+          </div>
+        )}
       </Section>
 
       {/* Top pages */}

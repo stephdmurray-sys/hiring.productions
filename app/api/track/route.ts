@@ -32,6 +32,9 @@ export async function POST(req: NextRequest) {
   if (problem) meta.problem = problem
   const step = clean(body.step, 10)
   if (step) meta.step = step
+  // Which page a RepVera link was clicked on (Dec 27, 2026), so she can see which spots send people over.
+  const page = clean(body.page)
+  if (page) meta.page = page
   if (event === 'picker_suggest') {
     // The visitor's own words: plain text only, short, with anything that looks like an email or a link removed.
     const raw = typeof body.text === 'string' ? body.text : ''

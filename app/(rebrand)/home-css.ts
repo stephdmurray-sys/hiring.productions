@@ -115,6 +115,14 @@ export const homeCss = `
   .who-photo{width:clamp(88px,10vw,120px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);}
   .who p{font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--ink-2);margin-top:14px;max-width:680px;text-wrap:pretty;}
   .who p.who-later{margin-top:clamp(40px,5vw,56px);}
+  /* The two doors to RepVera under her line about it: one ruled row a side. */
+  .who-rv{list-style:none;margin:22px 0 0;padding:0;max-width:680px;border-bottom:1px solid var(--rule);}
+  .who-rv-a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;}
+  .who-rv-a b{display:block;font-size:15px;font-weight:800;line-height:1.4;color:var(--indigo-text);}
+  .who-rv-a.who-rv-hiring b{color:var(--coral-text);}
+  .who-rv-a > span > span{display:block;margin-top:2px;font-size:clamp(18px,1.7vw,20px);font-weight:800;line-height:1.35;text-wrap:balance;}
+  .who-rv-a .arr{flex:none;font-size:20px;font-weight:800;}
+  .who-rv-a:hover > span > span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .who .tl{display:inline-block;margin-top:22px;font-size:17px;}
   @media(max-width:640px){.who{grid-template-columns:1fr;gap:18px;}}
   /* Who makes this with her channels as phones beside her words (Dec 4, 2026). */

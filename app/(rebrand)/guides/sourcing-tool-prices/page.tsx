@@ -3,6 +3,7 @@ import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { SourcingBoard, sourcingBoardCss } from '@/app/(rebrand)/_components/sourcing-board'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
+import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { moneyCss } from '@/lib/money'
 import { keepLast } from '@/lib/site-line'
@@ -80,6 +81,8 @@ export default function Page() {
         <SourcingBoard rows={rows} pickId={hiringPick.id} />
         </div>
       </section>
+
+      <RepveraNote side="hiring" page="sourcing-prices" line="Before the first call, see what they’re like to work with." />
 
       <NextStep side="hiring" line="Not sure sourcing is the fix? Tell us what’s going wrong and get the tool that fits." button="Find the right tool" href="/what-should-i-use?side=hiring" />
       <SiteFooter />
