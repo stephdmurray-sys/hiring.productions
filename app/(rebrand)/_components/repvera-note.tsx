@@ -20,10 +20,12 @@ export function RepveraNote({ side, page, line, className = '' }: { side: 'seeke
           <h2 className="rvn-h" id="rvn-h">
             {keepLast(line ?? s.line)}
           </h2>
-          <p className="rvn-p">{keepLast(s.body)}</p>
-          <TrackedLink className="rvn-btn" href={repveraLink(page, s.path)} event="repvera_profile_click" side={side} page={page} newTab>
-            {s.button} <span aria-hidden="true">&#8599;</span>
-          </TrackedLink>
+          <div className="rvn-side">
+            <p className="rvn-p">{keepLast(s.body)}</p>
+            <TrackedLink className="rvn-btn" href={repveraLink(page, s.path)} event="repvera_profile_click" side={side} page={page} newTab>
+              {s.button} <span aria-hidden="true">&#8599;</span>
+            </TrackedLink>
+          </div>
         </div>
       </div>
     </section>
@@ -33,7 +35,7 @@ export function RepveraNote({ side, page, line, className = '' }: { side: 'seeke
 const RVN_CSS = `
   .rvn{padding:clamp(72px,9vw,120px) 0 0;scroll-margin-top:64px;}
   .rvn-in{max-width:1200px;margin:0 auto;padding:0 32px;}
-  .rvn-note{max-width:760px;border-left:4px solid #6C47FF;padding:4px 0 8px 28px;}
+  .rvn-note{border-left:4px solid #6C47FF;padding:4px 0 8px 28px;}
   .rvn-hiring .rvn-note{border-left-color:#FF4F6A;}
   .rvn .rvn-in .rvn-k{margin:0;font-size:15px;line-height:1.4;font-weight:800;color:#5432E0;}
   .rvn.rvn-hiring .rvn-in .rvn-k{color:#C42E48;}
@@ -45,6 +47,13 @@ const RVN_CSS = `
   .rvn.rvn-hiring .rvn-in .rvn-btn:hover{background:#FF3A59;color:#2A0B14;}
   .rvn .rvn-in .rvn-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1A1A22;}
   .rvn .rvn-in .rvn-btn:focus-visible{outline:3px solid #1A1A22;outline-offset:4px;}
+  /* Desktop: the line on the left and what it is beside it, so the note fills the same width as the page. */
+  @media(min-width:900px){
+    .rvn-note{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px clamp(40px,5vw,72px);align-items:start;}
+    .rvn-k{grid-column:1 / -1;}
+    .rvn .rvn-in h2.rvn-h{margin-top:0;}
+    .rvn .rvn-in .rvn-p{margin-top:4px;}
+  }
   @media(max-width:760px){.rvn-in{padding:0 18px;}.rvn-note{padding-left:20px;}}
   @media (prefers-reduced-motion: reduce){.rvn .rvn-in .rvn-btn,.rvn .rvn-in .rvn-btn:hover,.rvn .rvn-in .rvn-btn:active{transition:none;transform:none;}}
 `
