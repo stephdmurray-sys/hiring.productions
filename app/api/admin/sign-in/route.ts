@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ ok: false, error: 'Type a full email address.' }, { status: 400 })
+    return NextResponse.json({ ok: false, error: 'Type your full email address.' }, { status: 400 })
   }
 
   if (!(await underLimit(`ip:${clientIp(request.headers)}`, 5, 15 * 60))) {

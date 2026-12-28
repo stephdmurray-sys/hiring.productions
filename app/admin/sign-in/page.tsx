@@ -17,12 +17,16 @@ export default function AdminSignInPage() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Type your full email address.')
+      return
+    }
     setSending(true)
     try {
       const res = await fetch('/api/admin/sign-in', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: email.trim() }),
       })
       const json = (await res.json().catch(() => ({}))) as { error?: string }
       if (!res.ok) {
@@ -42,10 +46,9 @@ export default function AdminSignInPage() {
       <SignInShell>
         <h1 style={titleStyle}>Check your email</h1>
         <p style={bodyStyle}>
-          If this address can open the dashboard, a sign-in link is on its way. It works once and stops working in 15
-          minutes.
+          If this address can open the dashboard, a sign-in link is on its way. It works once, for 15&nbsp;minutes.
         </p>
-        <p style={{ ...bodyStyle, fontSize: 14 }}>Open the link in the browser you want to stay signed in on.</p>
+        <p style={{ ...bodyStyle, fontSize: 14 }}>Open it in the browser you want to stay signed in&nbsp;on.</p>
         <button type="button" className="adm-btn" onClick={() => setSent(false)}>
           Send another link
         </button>
@@ -56,7 +59,7 @@ export default function AdminSignInPage() {
   return (
     <SignInShell>
       <h1 style={titleStyle}>Sign in to your dashboard</h1>
-      <p style={bodyStyle}>Type your email and we&apos;ll send you a link that opens it.</p>
+      <p style={bodyStyle}>Type your email and we&apos;ll send you a link that opens&nbsp;it.</p>
       <form onSubmit={submit} noValidate>
         <label htmlFor="adm-email" style={{ display: 'block', fontWeight: 700, fontSize: 14, marginBottom: 8 }}>
           Email
@@ -83,7 +86,7 @@ export default function AdminSignInPage() {
         <button
           type="submit"
           className="adm-primary"
-          disabled={sending || !email.trim()}
+          disabled={sending}
           style={{ width: '100%', marginTop: 16 }}
         >
           {sending ? 'Sending...' : 'Email me a sign-in link'}

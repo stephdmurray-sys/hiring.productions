@@ -43,7 +43,7 @@ export default function AdminSignInLinkPage() {
     return (
       <SignInShell>
         <h1 style={titleStyle}>This link doesn&apos;t work anymore</h1>
-        <p style={bodyStyle}>Each link works once, for 15 minutes. Ask for a new one and use the newest email.</p>
+        <p style={bodyStyle}>Each link works once, for 15 minutes. Ask for a new one and open the newest&nbsp;email.</p>
         <a className="adm-primary" href="/admin/sign-in" style={{ width: '100%', textDecoration: 'none', boxSizing: 'border-box' }}>
           Get a new link
         </a>
@@ -54,7 +54,7 @@ export default function AdminSignInLinkPage() {
   return (
     <SignInShell>
       <h1 style={titleStyle}>Open your dashboard</h1>
-      <p style={bodyStyle}>This browser will stay signed in for 30 days.</p>
+      <p style={bodyStyle}>This browser stays signed in for 30&nbsp;days.</p>
       <button type="button" className="adm-primary" onClick={open} disabled={state === 'opening'} style={{ width: '100%' }}>
         {state === 'opening' ? 'Opening...' : 'Open my dashboard'}
       </button>
