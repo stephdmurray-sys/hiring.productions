@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { updateSession } from '@/lib/supabase/middleware'
+import { SESSION_COOKIE, isValidSession } from '@/lib/admin-auth'
 
 /**
  * Edge middleware. Does TWO things:
@@ -10,13 +11,9 @@ import { updateSession } from '@/lib/supabase/middleware'
  *    back. Without this, users would silently sign out after the access
  *    token TTL (~1 hour).
  *
- * 2. Admin gating — for /admin routes only. Requires the ADMIN_TOKEN to
- *    arrive via ?token=XXX or the hp_admin_token cookie; otherwise 404
- *    (not 401 — we hide that an admin area exists at all).
- *
- * The two interact: the admin response carries the refreshed Supabase
- * cookies so Stephanie's admin session stays live alongside her
- * platform session.
+ * 2. Admin gating, for /admin pages only. Needs a signed-in browser
+ *    (email sign-in, see lib/admin-auth.ts); otherwise it sends the
+ *    visitor to /admin/sign-in.
  */
 export async function middleware(request: NextRequest) {
   // Always refresh the Supabase session first, regardless of route.
@@ -25,32 +22,17 @@ export async function middleware(request: NextRequest) {
   const supabaseResponse = await updateSession(request)
 
   // Only the admin gate layers extra logic on top of the Supabase response.
-  if (request.nextUrl.pathname.startsWith('/admin')) {
-    const expected = process.env.ADMIN_TOKEN
-    if (!expected) {
-      return new NextResponse('Not found', { status: 404 })
-    }
-
-    const urlToken = request.nextUrl.searchParams.get('token')
-    const cookieToken = request.cookies.get('hp_admin_token')?.value
-    const authed = urlToken === expected || cookieToken === expected
-
-    if (!authed) {
-      return new NextResponse('Not found', { status: 404 })
-    }
-
-    // First-time URL-based auth: plant a cookie so the visitor can
-    // bookmark just /admin (no token in the URL) and still get in.
-    // Copy the cookie onto the Supabase-refreshed response so we don't
-    // lose either the admin cookie or the refreshed auth cookies.
-    if (urlToken === expected && cookieToken !== expected) {
-      supabaseResponse.cookies.set('hp_admin_token', expected, {
-        httpOnly: false,
-        secure: true,
-        sameSite: 'lax',
-        path: '/admin',
-        maxAge: 60 * 60 * 24 * 30, // 30 days
-      })
+  // Dec 28, 2026: email sign-in replaced the ADMIN_TOKEN code. A browser
+  // without a live session goes to the sign-in page; the sign-in pages
+  // themselves stay open.
+  const path = request.nextUrl.pathname
+  if (path.startsWith('/admin') && !path.startsWith('/admin/sign-in')) {
+    const ok = await isValidSession(request.cookies.get(SESSION_COOKIE)?.value)
+    if (!ok) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/admin/sign-in'
+      url.search = ''
+      return NextResponse.redirect(url)
     }
   }
 
