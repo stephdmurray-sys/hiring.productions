@@ -317,13 +317,13 @@ export default async function ScorecardPage({ searchParams }: { searchParams: Se
         </section>
       )}
 
-      <RepveraNote side="hiring" page="interview-scorecard" line="Walk into the interview already knowing what to ask about." className="no-print" />
-
       <section className="wrap sec no-print" id="tools">
         <h2>Tools that keep every interview on the scorecard</h2>
         <p className="lead">Both take notes during the interview and fill in the scorecard in the applicant tracking system you already&nbsp;have.</p>
         <KnowList tools={INTERVIEW_CONSISTENCY} side="hiring" />
       </section>
+
+      <RepveraNote side="hiring" page="interview-scorecard" line="Walk into the interview already knowing what to ask about." className="no-print" />
 
       <section className="wrap sec no-print" id="why">
         <h2>Why structure</h2>

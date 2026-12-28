@@ -274,8 +274,6 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
         </section>
       )}
 
-      <RepveraNote side="seekers" page="interview-practice" line="Bring the receipts that back up your stories." className="no-print" />
-
       {/* Nov 15, 2026: questions to ask the interviewer, the most searched interview topic (Ciphr, Semrush data). Built from the method above. */}
       <section className="wrap sec no-print" id="out-loud">
         <h2>Practice it out loud</h2>
@@ -309,6 +307,8 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
           </li>
         </ul>
       </section>
+
+      <RepveraNote side="seekers" page="interview-practice" line="Bring the receipts that back up your stories." className="no-print" />
 
       <section className="wrap sec no-print" id="other-side">
         <aside className="other" aria-label="What the hiring side sees">
