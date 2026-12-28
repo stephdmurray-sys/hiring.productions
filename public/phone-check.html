@@ -1,0 +1,8 @@
+<!doctype html><meta name="robots" content="noindex"><title>Phone check</title>
+<style>body{margin:0;background:#999;display:flex;gap:16px;padding:8px;font:12px sans-serif}iframe{border:0;background:#fff;height:940px}</style>
+<script>
+const q=new URLSearchParams(location.search),at=q.get('at')||'repvera',dy=+(q.get('dy')||120);
+document.write((q.get('w')||'320,390,768').split(',').map((w,i)=>`<div><div id=o${i}>${w}</div><iframe id=f${i} width=${w} src="${q.get('p')}"></iframe></div>`).join(''));
+document.querySelectorAll('iframe').forEach((f,i)=>f.onload=()=>{const go=()=>{const d=f.contentDocument,e=d.getElementById(at);if(e)f.contentWindow.scrollTo({top:e.getBoundingClientRect().top+f.contentWindow.scrollY-dy,behavior:'instant'});
+document.getElementById('o'+i).textContent=f.width+' scrollWidth '+d.documentElement.scrollWidth+(e?'':' NO TARGET')};setTimeout(go,900);setTimeout(go,2200)});
+</script>
