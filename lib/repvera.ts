@@ -34,7 +34,7 @@ export const REPVERA_SIDES = {
   hiring: {
     path: '/hiring-teams',
     line: 'See what someone’s like to work with sooner.',
-    body: 'RepVera is one link with the receipts on how a candidate works and the impact they bring, in the words of others. Ask for it when they apply.',
+    body: 'RepVera is one link with the receipts on how a candidate works and the impact they bring, in the words of others. Ask for it before the first interview.',
     button: 'See how teams use it',
   },
 } as const

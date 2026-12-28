@@ -121,7 +121,7 @@ export const homeCss = `
   .who-rv-a b{display:block;font-size:15px;font-weight:800;line-height:1.4;color:var(--indigo-text);}
   .who-rv-a.who-rv-hiring b{color:var(--coral-text);}
   .who-rv-a > span > span{display:block;margin-top:2px;font-size:clamp(18px,1.7vw,20px);font-weight:800;line-height:1.35;text-wrap:balance;}
-  .who-rv-a .arr{flex:none;font-size:20px;font-weight:800;}
+  .who-rv-a .arr{flex:none;margin-right:6px;font-size:20px;font-weight:800;}
   .who-rv-a:hover > span > span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .who .tl{display:inline-block;margin-top:22px;font-size:17px;}
   @media(max-width:640px){.who{grid-template-columns:1fr;gap:18px;}}
