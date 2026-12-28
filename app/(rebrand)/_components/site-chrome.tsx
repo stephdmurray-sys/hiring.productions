@@ -242,7 +242,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
           </span>
           <span>
             Nobody pays to be featured, ranked or scored. Made by <a href="/about/stephanie">Stephanie Murray</a>, who also built{' '}
-            <a href={repveraLink('footer')} rel="noopener">RepVera</a>. It&rsquo;s listed here without a score.
+            <a href={repveraLink('footer')} rel="noopener">RepVera</a> and <a href="https://voicearoo.com" rel="noopener">VoiceaRoo</a>. RepVera is listed here without&nbsp;a&nbsp;score.
           </span>
         </div>
       </div>
