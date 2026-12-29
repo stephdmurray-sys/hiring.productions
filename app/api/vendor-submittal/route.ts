@@ -3,7 +3,8 @@
  * requests, and early-stage "put us on your radar" requests.
  *
  * On submit:
- *   1. Stores the submission in Redis (vendor:{emailHash})
+ *   1. Stores the submission in Redis (lib/vendor-submissions.ts), where the
+ *      private dashboard lists it under "Tools to review"
  *   2. Emails Stephanie a notification with every field
  *   3. Emails the vendor a short confirmation that restates what a
  *      submittal can and cannot change
@@ -14,8 +15,8 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { Redis } from '@upstash/redis'
-import { hash } from '@/lib/usage'
 import { logEvent } from '@/lib/event-log'
+import { saveSubmission } from '@/lib/vendor-submissions'
 import { VENDOR_ASKS, VENDOR_CATEGORIES } from '@/lib/vendor-options'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -62,9 +63,16 @@ export async function POST(request: NextRequest) {
 
     const submission = { name, email, product, website, category, ask, note, submittedAt: new Date().toISOString() }
 
+    let kept = false
     const redis = getRedis()
     if (redis) {
-      await redis.set(`vendor:${hash(email)}`, JSON.stringify(submission)).catch(() => undefined)
+      // The email to Stephanie still goes out if this fails.
+      kept = await saveSubmission(redis, submission)
+        .then(() => true)
+        .catch(() => {
+          console.error('[vendor-submittal] could not save a submission')
+          return false
+        })
     }
 
     const resendApiKey = process.env.RESEND_API_KEY
@@ -85,7 +93,7 @@ export async function POST(request: NextRequest) {
         )
         .join('')
 
-      await fetch('https://api.resend.com/emails', {
+      const notified = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${resendApiKey}` },
         body: JSON.stringify({
@@ -95,6 +103,9 @@ export async function POST(request: NextRequest) {
           html: `<div style="font-family:sans-serif;font-size:14px;color:#1A1A22;"><p><b>New vendor submission.</b></p><table>${rows}</table></div>`,
         }),
       }).catch(() => undefined)
+      kept = kept || Boolean(notified?.ok)
+      // Neither saved nor emailed: say so, so the vendor can send it again.
+      if (!kept) return NextResponse.json({ error: 'That did not go through. Try again in a minute.' }, { status: 503 })
 
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -107,6 +118,8 @@ export async function POST(request: NextRequest) {
         }),
       }).catch(() => undefined)
     }
+
+    if (!kept) return NextResponse.json({ error: 'That did not go through. Try again in a minute.' }, { status: 503 })
 
     await logEvent('email_capture', { meta: { source: 'vendor_submittal', product, ask } }).catch(() => undefined)
     await logEvent('vendor_submit', { source: 'for-vendors', meta: { ask } }).catch(() => undefined)

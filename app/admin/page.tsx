@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { ADMIN_CSS } from './admin-css'
+import { NewsletterEmails, ToolsToReview } from './inbox'
 
 /**
- * /admin: Stephanie's private dashboard for hiring.productions. Reads from
- * /api/admin/stats and shows visitors, where they came from, clicks over
- * to RepVera, top pages and the tool funnel.
+ * /admin: Stephanie's private dashboard for hiring.productions. First the
+ * tools waiting for her review and the newsletter emails (./inbox.tsx), then
+ * the site numbers from /api/admin/stats: visitors, where they came from,
+ * clicks over to RepVera, top pages and the tool funnel.
  *
  * Dec 28, 2026: the ADMIN_TOKEN code is gone. The middleware only lets a
  * browser signed in by email (lib/admin-auth.ts) reach this page, and the
@@ -83,7 +85,7 @@ export default function AdminPage() {
     >
       <style>{ADMIN_CSS}</style>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <header style={{ marginBottom: 32, display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <header style={{ marginBottom: 24, display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <div>
             <div
               style={{
@@ -95,24 +97,39 @@ export default function AdminPage() {
                 marginBottom: 6,
               }}
             >
-              hiring.productions dashboard
+              hiring.productions
             </div>
             <h1
               style={{
                 fontWeight: 900,
-                fontSize: 'clamp(28px, 4vw, 38px)',
+                fontSize: 'clamp(24px, 6.5vw, 38px)',
                 letterSpacing: '-0.02em',
+                lineHeight: 1.2,
                 margin: 0,
               }}
             >
-              {days === 1 ? 'Your site today' : `Your site, last ${days} days`}
+              Your dashboard
             </h1>
           </div>
-          <button type="button" className="adm-btn" onClick={signOut}>
+          <button type="button" className="adm-btn" style={{ flexShrink: 0 }} onClick={signOut}>
             Sign out
           </button>
         </header>
 
+        <nav className="adm-jump" aria-label="On this page">
+          <a href="#tools">Tools to review</a>
+          <a href="#newsletter">Newsletter</a>
+          <a href="#numbers">Numbers</a>
+        </nav>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginBottom: 56 }}>
+          <ToolsToReview />
+          <NewsletterEmails />
+        </div>
+
+        <h2 id="numbers" className="adm-h2" style={{ margin: '0 0 16px', scrollMarginTop: 24 }}>
+          {days === 1 ? 'Your site today' : `Your site, last ${days} days`}
+        </h2>
         <div role="group" aria-label="Time range" style={{ display: 'flex', gap: 8, marginBottom: 28, flexWrap: 'wrap' }}>
           {RANGES.map((r) => (
             <button

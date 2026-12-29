@@ -22,6 +22,15 @@ function siteOrigin(request: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  // A preview has no email key, so saying "check your email" there would be wrong.
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+    const error =
+      process.env.VERCEL_ENV === 'production'
+        ? "Sign-in emails can't go out right now."
+        : "This is a preview, and it can't send email. Sign in at hiring.productions/admin instead."
+    return NextResponse.json({ ok: false, error }, { status: 503 })
+  }
+
   let email = ''
   try {
     const body = await request.json()
