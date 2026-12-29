@@ -14,8 +14,8 @@ export const css = `
   .ba-toc li + li{border-top:1px solid var(--rule);}
   .ba-toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;font-weight:800;font-size:17px;line-height:1.35;color:var(--ink);}
   .ba-toc-n{font-weight:900;color:var(--coral-text);font-variant-numeric:tabular-nums;}
-  .ba-toc a:hover{color:var(--coral-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
-  .ba-toc a:hover .ba-toc-n{text-decoration:none;}
+  .ba-toc a:hover{color:var(--coral-text);}
+  .ba-toc a:hover span:last-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .ba .ba-toc a:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:4px;}
   @media(max-width:900px){.ba-hero{grid-template-columns:minmax(0,1fr);}.ba-toc-box{margin-right:8px;}.ba-toc{padding:6px 20px;}.ba-toc-box .m-dots{right:-8px;}.ba-toc-box .m-zig{right:-8px;}}
   @media(max-width:359px){.ba .sl-h{font-size:34px;}}
@@ -42,10 +42,19 @@ export const css = `
   .ws textarea.input{min-height:84px;resize:vertical;field-sizing:content;}
   .ws .input::placeholder{color:var(--ink-3);opacity:1;}
   .ws .input:focus-visible{border-color:var(--ink);outline:3px solid var(--indigo);outline-offset:1px;}
+  /* The ring clears the button's hard shadow. */
+  .ba .btn:focus-visible,.ba-clear:focus-visible{outline:3px solid var(--indigo);outline-offset:7px;}
   .ws-set{margin-top:22px;border:0;min-width:0;}
   .ws-num{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center;margin-top:12px;font-weight:900;color:var(--coral-text);}
   .ws-num .input{margin-top:0;font-weight:400;}
-  .ws-job{max-width:340px;}
+  .ws-cols > div:first-child:has(> .ws-field){display:flex;flex-direction:column;}
+  .ws-cols > div:first-child > .ws-field:last-child:has(textarea){flex:1;display:flex;flex-direction:column;}
+  .ws-cols > div:first-child > .ws-field:last-child textarea{flex:1;}
+  .ws textarea.ws-one{min-height:52px;resize:none;}
+  .ws-job select{max-width:340px;}
+  .ws-job .ws-hint:empty{display:none;}
+  .ws-job .ws-hint{margin-top:8px;}
+  .ws-grid{display:none;}
   .ws-job select.input{appearance:auto;}
   .ws-rules{margin-top:22px;border-top:1px solid var(--rule);}
   .ws-rule{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px 28px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start;}
@@ -89,11 +98,16 @@ export const css = `
   .ba-cleared{font-size:16px;font-weight:700;color:var(--ok);}
 
   @media print{
-    .site-nav,.site-footer,.demo-note,.sl-hero,#video,#keep,.ns,.rvn,.ba-slot,.ba-more,.ba-src,.ba-tool,.ws-copy,.sl-head .lead,.sl-num,.no-print{display:none !important;}
+    .site-nav,.site-footer,.demo-note,.sl-hero,#video,#keep,.ns,.rvn,.ba-slot,.ba-more,.ba-src,.ba-tool,.ws-copy,.sl-head .lead,.no-print{display:none !important;}
     html,body{background:#fff !important;}
     .ba .rv-hide{opacity:1 !important;transform:none !important;}
     .ba .sec{padding:0 0 24px !important;}
     .ba .sl-h{font-size:22px;}
+    .ba .sl-head{gap:8px;align-items:baseline;}
+    .ba .sl-num-big{width:auto;height:auto;border:0;box-shadow:none;transform:none;background:none;color:var(--ink);font-size:22px;}
+    .ws-grid{display:table;margin-top:18px;table-layout:fixed;}
+    .ws-grid th,.ws-grid td{height:26px;padding:2px 6px;border:1px solid var(--rule-2);font-size:13px;text-align:left;}
+    .ws-grid th:first-child{width:36%;}
     .ws{margin:10px 0 0;padding:18px;border-width:1px;box-shadow:none;break-inside:avoid;}
     .ws-cols,.ws-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;}
     .ws-rule{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);padding:10px 0;}

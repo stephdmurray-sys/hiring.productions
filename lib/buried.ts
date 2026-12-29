@@ -17,9 +17,9 @@ export interface SheetState {
 }
 
 export const RULES: { rule: string; todo: string }[] = [
-  { rule: 'Permission to work in this country', todo: 'Keep it if you can’t sponsor a visa for this job.' },
+  { rule: 'Permission to work in this country', todo: 'Keep it if you can’t sponsor a visa for this job, and ask everyone the same question.' },
   { rule: 'A license or certification', todo: 'Keep it if nobody can legally do the job without one.' },
-  { rule: 'Where they live', todo: 'Turn it off if the job is remote or they’d move for it.' },
+  { rule: 'Where they live', todo: 'Turn it off if they could work from anywhere you can hire. If they’d need to move, ask them first.' },
   { rule: 'Years of experience', todo: 'Turn it off and read their two answers from step 3.' },
 ]
 
@@ -121,7 +121,7 @@ export function rulesText(s: SheetState): string {
   return [
     'Who did our own rules turn away?',
     '',
-    'Open the last 20 people each rule turned away. If you would have called even one of them, change the rule.',
+    'Open the last 20 people each rule turned away. If you would have called even one of them, change the rule, unless the law requires it.',
     '',
     ...RULES.flatMap((r, i) => [
       `${i + 1}. ${r.rule}`,
@@ -138,13 +138,14 @@ export function questionsText(s: SheetState): string {
   return s.questions.map((q, i) => `${i + 1}. ${or(q)}`).join('\n')
 }
 
-/** What each column of the scoring sheet is called. Falls back to a plain name until they fill in step 1. */
+/** What each column of the scoring sheet is called: the must haves they filled in, or four plain names until they do. */
 export function scoreColumns(s: SheetState): string[] {
-  return [...s.musts.map((m, i) => m.trim() || `${ORDER[i]} must have`), 'Answer to question 1', 'Answer to question 2']
+  const filled = s.musts.map((m) => m.trim()).filter(Boolean)
+  return [...(filled.length ? filled : ORDER.map((o) => `${o} must have`)), 'Answer to question 1', 'Answer to question 2']
 }
 
 /** One spreadsheet cell: no tabs or line breaks, and nothing at the start a spreadsheet would read as a formula. */
-const cell = (v: string) => v.replace(/\s+/g, ' ').trim().replace(/^[=+\-@]+\s*/, '')
+const cell = (v: string) => v.replace(/\s+/g, ' ').trim().replace(/^[=+\-@"“”]+\s*/, '')
 
 /** Tab-separated, meant for cell A1 of an empty sheet: a header, a row per applicant with its total, then the scale. */
 export function scoreText(s: SheetState): string {
@@ -173,7 +174,7 @@ export function noText(s: SheetState): string {
   return [
     'Hi [first name],',
     `Thanks for applying for the ${roleOr(s)} job. I read your application, and we’re going ahead with other people.`,
-    'The people we’re talking to have more experience with [the must have that decided it].',
+    'We went with people whose applications showed more of [the must have that decided it].',
     'I wanted you to hear that from me now so you’re not left waiting.',
     '[Your name]',
   ].join('\n\n')
@@ -183,7 +184,7 @@ export function noAfterTalkText(s: SheetState): string {
   return [
     'Hi [first name],',
     `Thank you for the time you spent talking with us about the ${roleOr(s)} job. We’ve chosen someone else.`,
-    'It came down to [the honest reason]. What we liked most about you was [one specific thing they said or did].',
+    'It came down to [the must have that decided it]. What we liked most about you was [one specific thing they said or did].',
     'I’m sorry it isn’t better news.',
     '[Your name]',
   ].join('\n\n')

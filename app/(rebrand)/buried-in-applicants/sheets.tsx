@@ -94,7 +94,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
         {state === 'copied' ? 'Copied' : ''}
       </span>
       {state === 'failed' && (
-        <label className="ws-hand">
+        <label className="ws-hand" role="alert">
           Your browser blocked the copy. Select the text here and copy it yourself.
           <textarea className="input" readOnly rows={6} value={text} onFocus={(e) => e.currentTarget.select()} />
         </label>
@@ -157,7 +157,7 @@ export function GoodSheet() {
               <label className="ws-num" key={i}>
                 <span aria-hidden="true">{i + 1}</span>
                 <span className="sr-only">Must have {i + 1}</span>
-                <input className="input" type="text" maxLength={200} value={m} onChange={(e) => set({ musts: swap(s.musts, i, e.target.value) })} />
+                <textarea className="input ws-one" rows={1} maxLength={200} value={m} onChange={(e) => set({ musts: swap(s.musts, i, e.target.value.replace(/\n+/g, ' ')) })} />
               </label>
             ))}
           </fieldset>
@@ -173,7 +173,7 @@ export function RulesSheet() {
   return (
     <Sheet
       title="Who did your rules turn away?"
-      note="Open the last 20 people each rule turned away. If you’d have called even one of them, change the rule."
+      note="Open the last 20 people each rule turned away. If you’d have called even one of them, change the rule, unless the law requires it."
       copy={{ text: rulesText(s), label: 'Copy this sheet' }}
     >
       <div className="ws-rules">
@@ -195,6 +195,9 @@ export function RulesSheet() {
 export function QuestionsSheet() {
   const { s, set } = useSheets()
   const id = useId()
+  // A new job swaps in its examples, but never over a question someone wrote themselves.
+  const theirs = (q: string) => !!q.trim() && !EXAMPLES.some((x) => x.questions.includes(q))
+  const kept = s.questions.filter(theirs).length
   return (
     <Sheet title="Your two questions" screenNote note="Pick a job to see examples, then change the words to fit yours." copy={{ text: questionsText(s), label: 'Copy the questions' }}>
       <div className="ws-field ws-job no-print">
@@ -205,13 +208,16 @@ export function QuestionsSheet() {
           value={s.job}
           onChange={(e) => {
             const pick = EXAMPLES.find((x) => x.job === e.target.value) ?? EXAMPLES[0]
-            set({ job: pick.job, questions: [...pick.questions] })
+            set({ job: pick.job, questions: s.questions.map((q, i) => (theirs(q) ? q : pick.questions[i])) })
           }}
         >
           {EXAMPLES.map((x) => (
             <option key={x.job}>{x.job}</option>
           ))}
         </select>
+        <p className="ws-hint" role="status">
+          {kept ? keepLast('Questions you’ve changed stay the way you wrote them. Empty the box to see an example again.') : ''}
+        </p>
       </div>
       <div className="ws-cols">
         {s.questions.map((q, i) => (
@@ -251,9 +257,29 @@ export function ScoreSheet() {
               </div>
             ))}
           </dl>
-          <p className="ws-tie">{keepLast('If two people tie, compare them on the must have that matters most for the job.')}</p>
+          <p className="ws-tie">{keepLast('Before you call someone with a high total, check that they didn’t get a 0 on a must have.')}</p>
         </div>
       </div>
+      <table className="ws-grid tbl-keep">
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            {cols.map((_, i) => (
+              <th key={i}>{i + 1}</th>
+            ))}
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Array.from({ length: 12 }, (_, r) => (
+            <tr key={r}>
+              {Array.from({ length: cols.length + 2 }, (_, c) => (
+                <td key={c} />
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </Sheet>
   )
 }
@@ -272,7 +298,7 @@ function Mail({ text }: { text: string }) {
 export function AskSheet() {
   const { s } = useSheets()
   return (
-    <Sheet title="Ask the shortlist, for free" note="Send the same note to everyone, then write down one thing to ask each person about." copy={{ text: askText(s), label: 'Copy the email' }}>
+    <Sheet title="The note to your shortlist" note="This part costs nothing. Send the same note to everyone, then write down one thing to ask each person about." copy={{ text: askText(s), label: 'Copy the email' }}>
       <Mail text={askText(s)} />
     </Sheet>
   )
@@ -294,24 +320,30 @@ export function NoSheets() {
 
 export function KeepSheets() {
   const { clear } = useSheets()
-  const [cleared, setCleared] = useState(false)
+  const [step, setStep] = useState<'idle' | 'sure' | 'cleared'>('idle')
+  useEffect(() => {
+    if (step === 'idle') return
+    const t = window.setTimeout(() => setStep('idle'), step === 'sure' ? 8000 : 3000)
+    return () => window.clearTimeout(t)
+  }, [step])
   return (
     <div className="ba-keep">
-      <button type="button" className="btn" onClick={() => window.print()}>
+      <button type="button" className="btn btn-coral" onClick={() => window.print()}>
         Print all six sheets
       </button>
       <button
         type="button"
         className="ba-clear"
         onClick={() => {
+          if (step !== 'sure') return setStep('sure')
           clear()
-          setCleared(true)
+          setStep('cleared')
         }}
       >
-        Clear what I typed
+        {step === 'sure' ? 'Yes, clear all six sheets' : 'Clear what I typed'}
       </button>
       <span role="status" className="ba-cleared">
-        {cleared ? 'Cleared.' : ''}
+        {step === 'cleared' ? 'Cleared.' : ''}
       </span>
     </div>
   )

@@ -153,7 +153,7 @@ export default function Page() {
           </section>
 
           <section className="wrap sec" id="step-3">
-            <StepHead n={3} title={STEPS[2]} sub="Put them on the application and ask for a few sentences each. Stop at two, because long applications make people quit." />
+            <StepHead n={3} title={STEPS[2]} sub="Put them on the application, and email them to anyone who already applied and looks close. Stop at two, because long applications make people quit." />
             <Slot what="Your words go here" ask="Your two favorite application questions, and what a great answer sounds like." />
             <QuestionsSheet />
             <p className="ba-more">{keepLast('Some answers will come from AI. Look for details only someone who did the work would know, and ask about that same answer on the first call.')}</p>
@@ -184,13 +184,13 @@ export default function Page() {
             <AskSheet />
           </section>
 
-          <RepveraNote side="hiring" page="buried-in-applicants" />
+          <RepveraNote side="hiring" page="buried-in-applicants" line="You can ask your shortlist for their RepVera, too." />
 
           <section className="wrap sec" id="step-6">
             <StepHead n={6} title={STEPS[5]} sub="Of every 1,000 applications, 5 end in a hire. Everyone else should hear from you too, as soon as you know." />
             <Slot what="Your words go here" ask="How do you tell someone no in a way you’d want to hear it?" />
             <NoSheets />
-            <p className="ba-more">{keepLast('Turn on the rejection email for people your rules turn away as well. In some systems nobody tells them.')}</p>
+            <p className="ba-more">{keepLast('Turn on the rejection email for people your rules turn away as well, and say which requirement it was. In Workable, for example, they don’t know they were turned away.')}</p>
             <Sources items={[volume, { source: 'Workable Help', url: SILENT.url }]} />
           </section>
 
