@@ -190,7 +190,7 @@ export default function Page() {
             <StepHead n={6} title={STEPS[5]} sub="Of every 1,000 applications, 5 end in a hire. Everyone else should hear from you too, as soon as you know." />
             <Slot what="Your words go here" ask="How do you tell someone no in a way you’d want to hear it?" />
             <NoSheets />
-            <p className="ba-more">{keepLast('Want to tell them why? Ask whoever handles legal at your company first, because plenty of lawyers say to keep it general. If they’re fine with it, name one thing the job needs and don’t compare them to anyone else.')}</p>
+            <p className="ba-more">{keepLast('Want to tell them why? Ask whoever handles legal at your company first, because the usual legal advice is to keep it general. If they’re fine with it, name one thing the job needs and don’t compare them to anyone else.')}</p>
             <p className="ba-more">{keepLast('Turn on the rejection email for people your rules turn away as well. In Workable, for example, they don’t know they were turned away.')}</p>
             <Sources
               items={[
