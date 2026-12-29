@@ -91,8 +91,10 @@ function toMs(v: unknown): number {
  */
 function isUnsubscribed(lead: LeadRecord, unsubscribedAt: number): boolean {
   if (!unsubscribedAt) return false
-  const cameBack =
-    toMs(lead.ts) > unsubscribedAt && newsletterSource({ source: lead.source, extras: lead.extras }) !== null
+  // Only the latest form counts here: extras keep old answers, so an old tick
+  // is no proof they signed up again. An answer by email isn't either.
+  const latest = String(lead.source ?? '')
+  const cameBack = toMs(lead.ts) > unsubscribedAt && latest !== 'recommender' && Boolean(NEWSLETTER_SOURCES[latest])
   return !cameBack
 }
 
@@ -129,7 +131,7 @@ export function buildNewsletterList(
 /** A spreadsheet file of the list. A leading =, +, - or @ can't run as a formula. */
 export function toCsv(rows: ListEntry[]): string {
   const cell = (v: string) => `"${(/^[=+\-@\t\r]/.test(v) ? `'${v}` : v).replace(/"/g, '""')}"`
-  return [['Email', 'Signed up from', 'Date'], ...rows.map((r) => [r.email, r.from, r.date.slice(0, 10)])]
+  return [['Email', 'Signed up from', 'Date'], ...rows.map((r) => [r.email, r.from, r.date ? new Date(r.date).toLocaleDateString('en-CA') : ''])]
     .map((r) => r.map(cell).join(','))
     .join('\r\n')
 }
