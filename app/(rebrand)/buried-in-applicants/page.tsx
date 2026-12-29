@@ -50,7 +50,7 @@ function Sources({ items }: { items: Src[] }) {
         <span key={s.url}>
           {i > 0 && '; '}
           <a href={s.url} rel="nofollow noopener" target="_blank">
-            {s.source}
+            {keepLast(s.source)}
           </a>
         </span>
       ))}
@@ -92,8 +92,6 @@ export default function Page() {
       <main className="ba">
         <header className="sl-hero sl-hero-hiring">
           <div className="wrap sl-hero-in ba-hero">
-            <Dots className="slh-dots" />
-            <Zigzag className="slh-zig" />
             <div>
               <p className="crumbs">
                 <a href="/">Home</a> / <a href="/for-hiring-teams">For hiring teams</a> / Buried in applicants
@@ -104,20 +102,24 @@ export default function Page() {
               <p className="dek">{keepLast('Do these six things in order. Each one has a sheet to copy, and you can start with the stack of applicants you already have.')}</p>
               <p className="dateline">Free, no sign-up. What you type stays in your&nbsp;browser.</p>
             </div>
-            <nav className="ba-toc" aria-label="The six steps">
-              <ol>
-                {STEPS.map((t, i) => (
-                  <li key={t}>
-                    <a href={`#step-${i + 1}`}>
-                      <span className="ba-toc-n" aria-hidden="true">
-                        {i + 1}
-                      </span>
-                      <span>{keepLast(t.replace(/\.$/, ''))}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
+            <div className="ba-toc-box">
+              <Dots />
+              <Zigzag />
+              <nav className="ba-toc" aria-label="The six steps">
+                <ol>
+                  {STEPS.map((t, i) => (
+                    <li key={t}>
+                      <a href={`#step-${i + 1}`}>
+                        <span className="ba-toc-n" aria-hidden="true">
+                          {i + 1}
+                        </span>
+                        <span>{keepLast(t.replace(/\.$/, ''))}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </div>
           </div>
         </header>
 
@@ -202,7 +204,7 @@ export default function Page() {
         </SheetProvider>
       </main>
 
-      <NextStep side="hiring" line="Got your shortlist? Ask all of them the same questions." button="Build a free scorecard" href="/interview-scorecard" />
+      <NextStep side="hiring" line="Got your shortlist? Ask all of them the same questions." button="Build a scorecard" href="/interview-scorecard" />
       <SiteFooter />
     </>
   )

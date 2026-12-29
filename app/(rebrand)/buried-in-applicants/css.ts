@@ -6,6 +6,9 @@ export const css = `
   /* Hero: the title on the left, the six steps as links on the right */
   .ba-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center;}
   .ba-hero h1.display{font-size:clamp(44px,5.6vw,72px);}
+  .ba-toc-box{position:relative;}
+  .ba-toc-box .m-dots{top:-42px;right:-34px;color:var(--ink);opacity:.5;}
+  .ba-toc-box .m-zig{bottom:-46px;right:-22px;color:var(--indigo);}
   .ba-toc{position:relative;z-index:2;padding:8px 26px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);}
   .ba-toc ol{list-style:none;}
   .ba-toc li + li{border-top:1px solid var(--rule);}
@@ -14,7 +17,8 @@ export const css = `
   .ba-toc a:hover{color:var(--coral-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .ba-toc a:hover .ba-toc-n{text-decoration:none;}
   .ba .ba-toc a:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:4px;}
-  @media(max-width:900px){.ba-hero{grid-template-columns:minmax(0,1fr);}.ba-toc{margin-right:8px;padding:6px 20px;}}
+  @media(max-width:900px){.ba-hero{grid-template-columns:minmax(0,1fr);}.ba-toc-box{margin-right:8px;}.ba-toc{padding:6px 20px;}.ba-toc-box .m-dots{right:-8px;}.ba-toc-box .m-zig{right:-8px;}}
+  @media(max-width:359px){.ba .sl-h{font-size:34px;}}
 
   /* Places held for Stephanie. Preview only. */
   .ba-slot{margin-top:32px;padding:20px 24px;background:#FFF6D6;border:2px dashed #8A6D00;border-radius:14px;color:#3D2F00;}

@@ -103,14 +103,15 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   )
 }
 
-function Sheet({ title, note, children, copy }: { title: string; note?: string; children: ReactNode; copy: { text: string; label: string } }) {
+/** screenNote: the note is about using the page, so it stays off the printed sheet. */
+function Sheet({ title, note, screenNote, children, copy }: { title: string; note?: string; screenNote?: boolean; children: ReactNode; copy: { text: string; label: string } }) {
   const id = useId()
   return (
     <div className="ws" role="group" aria-labelledby={id}>
       <h3 className="ws-h" id={id}>
         {keepLast(title)}
       </h3>
-      {note && <p className="ws-note">{keepLast(note)}</p>}
+      {note && <p className={screenNote ? 'ws-note no-print' : 'ws-note'}>{keepLast(note)}</p>}
       {children}
       <CopyButton {...copy} />
     </div>
@@ -195,8 +196,8 @@ export function QuestionsSheet() {
   const { s, set } = useSheets()
   const id = useId()
   return (
-    <Sheet title="Your two questions" note="Pick a job to see examples, then change the words to fit yours." copy={{ text: questionsText(s), label: 'Copy the questions' }}>
-      <div className="ws-field ws-job">
+    <Sheet title="Your two questions" screenNote note="Pick a job to see examples, then change the words to fit yours." copy={{ text: questionsText(s), label: 'Copy the questions' }}>
+      <div className="ws-field ws-job no-print">
         <label htmlFor={id}>Show me examples for</label>
         <select
           id={id}
@@ -227,6 +228,7 @@ export function ScoreSheet() {
   return (
     <Sheet
       title="The scoring sheet"
+      screenNote
       note={`Paste it into the first cell of an empty Excel or Google sheet. It has room for ${SCORE_ROWS} applicants and adds up the totals for you.`}
       copy={{ text: scoreText(s), label: 'Copy it as a spreadsheet' }}
     >
