@@ -3,7 +3,8 @@
  * requests, and early-stage "put us on your radar" requests.
  *
  * On submit:
- *   1. Stores the submission in Redis (vendor:{emailHash})
+ *   1. Stores the submission in Redis (lib/vendor-submissions.ts), where the
+ *      private dashboard lists it under "Tools to review"
  *   2. Emails Stephanie a notification with every field
  *   3. Emails the vendor a short confirmation that restates what a
  *      submittal can and cannot change
@@ -14,8 +15,8 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { Redis } from '@upstash/redis'
-import { hash } from '@/lib/usage'
 import { logEvent } from '@/lib/event-log'
+import { saveSubmission } from '@/lib/vendor-submissions'
 import { VENDOR_ASKS, VENDOR_CATEGORIES } from '@/lib/vendor-options'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -64,7 +65,8 @@ export async function POST(request: NextRequest) {
 
     const redis = getRedis()
     if (redis) {
-      await redis.set(`vendor:${hash(email)}`, JSON.stringify(submission)).catch(() => undefined)
+      // The email to Stephanie still goes out if this fails.
+      await saveSubmission(redis, submission).catch(() => console.error('[vendor-submittal] could not save a submission'))
     }
 
     const resendApiKey = process.env.RESEND_API_KEY
