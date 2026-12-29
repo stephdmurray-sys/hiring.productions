@@ -84,6 +84,7 @@ export const css = `
   }
 
   .ba-more{margin-top:28px;font-size:18px;line-height:1.55;color:var(--ink);}
+  .ba-more + .ba-more{margin-top:14px;}
   .ba-src{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-3);}
   .ba-src a{text-decoration:underline;text-underline-offset:3px;}
   .ba-src a:hover{color:var(--ink);}

@@ -174,7 +174,6 @@ export function noText(s: SheetState): string {
   return [
     'Hi [first name],',
     `Thanks for applying for the ${roleOr(s)} job. I read your application, and we’re going ahead with other people.`,
-    'We went with people whose applications showed more of [the must have that decided it].',
     'I wanted you to hear that from me now so you’re not left waiting.',
     '[Your name]',
   ].join('\n\n')
@@ -184,7 +183,7 @@ export function noAfterTalkText(s: SheetState): string {
   return [
     'Hi [first name],',
     `Thank you for the time you spent talking with us about the ${roleOr(s)} job. We’ve chosen someone else.`,
-    'It came down to [the must have that decided it]. What we liked most about you was [one specific thing they said or did].',
+    'What we liked most about you was [one specific thing they said or did].',
     'I’m sorry it isn’t better news.',
     '[Your name]',
   ].join('\n\n')
