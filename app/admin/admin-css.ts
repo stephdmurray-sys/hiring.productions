@@ -28,7 +28,7 @@ export const ADMIN_CSS = `
 .adm-tool-name{font-weight:800;font-size:18px;line-height:1.3;color:#F2F0FF;overflow-wrap:anywhere}
 .adm-link{color:#F2F0FF;text-decoration:underline;text-decoration-color:rgba(196,181,255,0.6);text-decoration-thickness:1px;text-underline-offset:4px;border-radius:4px}
 .adm-link:hover{color:#C4B5FF;text-decoration-color:#C4B5FF}
-.adm-box .adm-meta{color:#B9B8CC;font-size:14px;line-height:1.5;margin-top:4px}
+.adm-box .adm-meta{display:flex;flex-wrap:wrap;gap:0 20px;color:#B9B8CC;font-size:14px;line-height:1.5;margin-top:4px}
 .adm-box .adm-say{color:#E4E2F5;font-size:15px;line-height:1.5;margin-top:8px;max-width:68ch}
 .adm-controls{display:flex;gap:8px;align-items:center}
 .adm-controls .adm-btn{min-width:84px;min-height:44px;padding:9px 12px}
@@ -66,6 +66,7 @@ input[type="date"].adm-field{color-scheme:dark}
 @media (max-width:720px){
 .adm-tool{grid-template-columns:minmax(0,1fr)}
 .adm-controls{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.adm-controls .adm-select{padding-left:12px;padding-right:30px;background-position:right 11px center}
 .adm-select{width:100%}
 .adm-form{grid-template-columns:minmax(0,1fr)}
 .adm-more{padding:16px}
