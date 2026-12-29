@@ -147,19 +147,21 @@ export function GoodSheet() {
           <Field label="What’s the job?" value={s.role} onChange={(role) => set({ role })} placeholder="For example, Account Executive" />
           <Field label="Six months in, what will they have done?" value={s.outcome} onChange={(outcome) => set({ outcome })} rows={3} />
           <Field label="What’s nice to have?" hint="Nobody loses points for not having it." value={s.nice} onChange={(nice) => set({ nice })} rows={2} />
+        </div>
+        <div>
+          <fieldset className="ws-set">
+            <legend>What do they have to be able to do?</legend>
+            <p className="ws-hint">{keepLast('Four at most. If you’d still interview someone who can’t do it, it goes under nice to have.')}</p>
+            {s.musts.map((m, i) => (
+              <label className="ws-num" key={i}>
+                <span aria-hidden="true">{i + 1}</span>
+                <span className="sr-only">Must have {i + 1}</span>
+                <input className="input" type="text" maxLength={200} value={m} onChange={(e) => set({ musts: swap(s.musts, i, e.target.value) })} />
+              </label>
+            ))}
+          </fieldset>
           <Field label="Who makes the final call, and by when?" value={s.decider} onChange={(decider) => set({ decider })} />
         </div>
-        <fieldset className="ws-set">
-          <legend>What do they have to be able to do?</legend>
-          <p className="ws-hint">{keepLast('Four at most. If you’d still interview someone who can’t do it, it goes under nice to have.')}</p>
-          {s.musts.map((m, i) => (
-            <label className="ws-num" key={i}>
-              <span aria-hidden="true">{i + 1}</span>
-              <span className="sr-only">Must have {i + 1}</span>
-              <input className="input" type="text" maxLength={200} value={m} onChange={(e) => set({ musts: swap(s.musts, i, e.target.value) })} />
-            </label>
-          ))}
-        </fieldset>
       </div>
     </Sheet>
   )
@@ -247,6 +249,7 @@ export function ScoreSheet() {
               </div>
             ))}
           </dl>
+          <p className="ws-tie">{keepLast('If two people tie, go with whoever did better on the must have you care about most.')}</p>
         </div>
       </div>
     </Sheet>

@@ -1,7 +1,7 @@
 /** Styles for /buried-in-applicants. The sheets are white, outlined in ink like the site's other boards. */
 export const css = `
   .ba .sl-num-big{background:var(--coral);color:var(--coral-deep);}
-  .ba .sl-head .lead{max-width:820px;}
+  .ba .sl-head .lead{max-width:1000px;}
 
   /* Hero: the title on the left, the six steps as links on the right */
   .ba-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center;}
@@ -29,13 +29,13 @@ export const css = `
   /* The sheets */
   .ws{margin-top:32px;padding:clamp(22px,3.2vw,40px);background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);}
   .ws-h{font-weight:900;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-0.02em;}
-  .ws-note{margin-top:8px;max-width:760px;font-size:17px;line-height:1.5;color:var(--ink-2);}
+  .ws-note{margin-top:8px;font-size:17px;line-height:1.5;color:var(--ink-2);}
   .ws-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,56px);}
   .ws-field{margin-top:22px;}
   .ws-field label,.ws-set legend,.ws-sub{display:block;padding:0;font-weight:800;font-size:17px;line-height:1.35;color:var(--ink);letter-spacing:0;}
   .ws-hint{margin-top:3px;font-size:15px;line-height:1.45;color:var(--ink-2);}
   .ws .input{display:block;margin-top:8px;font-size:17px;line-height:1.45;}
-  .ws textarea.input{resize:vertical;field-sizing:content;}
+  .ws textarea.input{min-height:84px;resize:vertical;field-sizing:content;}
   .ws .input::placeholder{color:var(--ink-3);opacity:1;}
   .ws .input:focus-visible{border-color:var(--ink);outline:3px solid var(--indigo);outline-offset:1px;}
   .ws-set{margin-top:22px;border:0;min-width:0;}
@@ -56,6 +56,7 @@ export const css = `
   .ws-scale div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule);}
   .ws-scale dt{font-weight:900;font-size:34px;line-height:1;color:var(--coral-text);font-variant-numeric:tabular-nums;}
   .ws-scale dd{font-size:18px;line-height:1.4;}
+  .ws-tie{margin-top:18px;font-size:17px;line-height:1.5;color:var(--ink-2);}
   .ws-mail{margin-top:20px;padding-top:20px;border-top:1px solid var(--rule);display:grid;gap:14px;font-size:18px;line-height:1.55;overflow-wrap:anywhere;}
   .ws-copy{margin-top:28px;}
   .ws-hand{display:block;margin-top:18px;font-size:15px;font-weight:700;color:var(--coral-text);}
@@ -69,7 +70,7 @@ export const css = `
     .ws{margin-right:6px;}
   }
 
-  .ba-more{margin-top:28px;max-width:860px;font-size:18px;line-height:1.55;color:var(--ink);}
+  .ba-more{margin-top:28px;font-size:18px;line-height:1.55;color:var(--ink);}
   .ba-src{margin-top:12px;font-size:13px;line-height:1.5;color:var(--ink-3);}
   .ba-src a{text-decoration:underline;text-underline-offset:3px;}
   .ba-src a:hover{color:var(--ink);}

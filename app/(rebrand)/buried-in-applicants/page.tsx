@@ -99,9 +99,9 @@ export default function Page() {
                 <a href="/">Home</a> / <a href="/for-hiring-teams">For hiring teams</a> / Buried in applicants
               </p>
               <h1 className="display">
-                <KeepLast text="Buried in applicants? Do these six things." size={44} ls={-0.03} />
+                <KeepLast text="Buried in applicants?" size={44} ls={-0.03} />
               </h1>
-              <p className="dek">{keepLast('Go in order, and copy the sheet at each step. You can start with the stack of applicants you already have.')}</p>
+              <p className="dek">{keepLast('Do these six things in order. Each one has a sheet to copy, and you can start with the stack of applicants you already have.')}</p>
               <p className="dateline">Free, no sign-up. What you type stays in your&nbsp;browser.</p>
             </div>
             <nav className="ba-toc" aria-label="The six steps">
@@ -147,7 +147,7 @@ export default function Page() {
                 See how the screening&nbsp;works
               </a>
             </p>
-            <Sources items={[{ source: 'Harvard Business School and Accenture, Hidden Workers, 2021', url: hidden.url }, { source: 'Greenhouse, What really happens after you apply, January 2025', url: MYTH.rules.url }]} />
+            <Sources items={[{ source: 'Harvard Business School and Accenture, 2021, reported by HR Dive', url: hidden.url }, { source: 'Greenhouse, What really happens after you apply, January 2025', url: MYTH.rules.url }]} />
           </section>
 
           <section className="wrap sec" id="step-3">
