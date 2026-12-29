@@ -1,7 +1,7 @@
 /** Where a tool stands on the dashboard's "Tools to review" list. Changing it changes nothing on the site. */
 export const TOOL_STATUSES = [
   { id: 'new', label: 'New', open: true },
-  { id: 'checked', label: 'Checked, you decide', open: true },
+  { id: 'checked', label: 'Checked, your call', open: true },
   { id: 'watch', label: 'On the watch list', open: false },
   { id: 'live', label: 'On the site', open: false },
   { id: 'no', label: 'Not a fit', open: false },

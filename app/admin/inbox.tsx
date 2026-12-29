@@ -181,7 +181,11 @@ function ToolRow({ tool, change }: { tool: ToolToReview; change: (t: ToolToRevie
               tool.product
             )}
           </div>
-          <p className="adm-meta">{[tool.category, sent && `Sent in ${sent}`, ASKED[tool.ask] ?? tool.ask].filter(Boolean).join(' · ')}</p>
+          <p className="adm-meta">
+            {[tool.category, sent && `Sent in ${sent}`, ASKED[tool.ask] ?? tool.ask].filter(Boolean).map((part) => (
+              <span key={part}>{part}</span>
+            ))}
+          </p>
           {tool.notes && !show && <p className="adm-say">{tool.notes}</p>}
         </div>
         <div className="adm-controls">
@@ -427,7 +431,7 @@ export function NewsletterEmails() {
           <h2 id="newsletter-title" className="adm-h2">
             Newsletter emails{list ? ` (${people.length})` : ''}
           </h2>
-          <p className="adm-sub">Everyone who asked for your monthly email and hasn&rsquo;t&nbsp;unsubscribed.</p>
+          <p className="adm-sub">Everyone who asked for your monthly email and hasn&rsquo;t unsubscribed.</p>
         </div>
         {people.length > 0 && (
           <div>

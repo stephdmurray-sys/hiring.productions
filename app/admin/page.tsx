@@ -85,7 +85,7 @@ export default function AdminPage() {
     >
       <style>{ADMIN_CSS}</style>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <header style={{ marginBottom: 24, display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+        <header style={{ marginBottom: 24, display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <div>
             <div
               style={{
@@ -97,7 +97,7 @@ export default function AdminPage() {
                 marginBottom: 6,
               }}
             >
-              hiring.productions dashboard
+              hiring.productions
             </div>
             <h1
               style={{
@@ -110,15 +110,15 @@ export default function AdminPage() {
               Your dashboard
             </h1>
           </div>
-          <button type="button" className="adm-btn" onClick={signOut}>
+          <button type="button" className="adm-btn" style={{ flexShrink: 0 }} onClick={signOut}>
             Sign out
           </button>
         </header>
 
         <nav className="adm-jump" aria-label="On this page">
           <a href="#tools">Tools to review</a>
-          <a href="#newsletter">Newsletter emails</a>
-          <a href="#numbers">Site numbers</a>
+          <a href="#newsletter">Newsletter</a>
+          <a href="#numbers">Numbers</a>
         </nav>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginBottom: 56 }}>
