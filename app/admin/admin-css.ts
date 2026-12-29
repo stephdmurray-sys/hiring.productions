@@ -73,5 +73,10 @@ input[type="date"].adm-field{color-scheme:dark}
 .adm-person{grid-template-columns:minmax(0,1fr) auto}
 .adm-person b{grid-column:1/-1}
 }
+@media (max-width:360px){
+.adm-jump{gap:4px 16px}
+.adm-jump a{font-size:14px}
+.adm-controls{grid-template-columns:minmax(0,1fr)}
+}
 @media (prefers-reduced-motion:reduce){.adm-fold>summary::before{transition:none}}
 `
