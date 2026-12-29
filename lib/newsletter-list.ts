@@ -15,7 +15,7 @@
 
 /** Forms whose button promises the monthly email. */
 const NEWSLETTER_SOURCES: Record<string, string> = {
-  evidence_report: 'Newsletter box',
+  evidence_report: 'Newsletter sign-up box',
   resume_guide: 'Resume tools guide',
   recommender: 'What should I use page',
   newsletter: 'Old home page box',

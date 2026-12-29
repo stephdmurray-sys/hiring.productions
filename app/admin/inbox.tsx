@@ -202,7 +202,7 @@ function ToolRow({ tool, change }: { tool: ToolToReview; change: (t: ToolToRevie
               </option>
             ))}
           </select>
-          <button type="button" className="adm-btn" style={{ minHeight: 44 }} aria-expanded={show} aria-controls={`${id}-more`} aria-label={`${show ? 'Hide' : 'Show'} details for ${tool.product}`} onClick={() => setShow(!show)}>
+          <button type="button" className="adm-btn" aria-expanded={show} aria-controls={`${id}-more`} aria-label={`${show ? 'Hide' : 'Show'} details for ${tool.product}`} onClick={() => setShow(!show)}>
             {show ? 'Hide' : 'Details'}
           </button>
         </div>
@@ -228,10 +228,12 @@ function ToolRow({ tool, change }: { tool: ToolToReview; change: (t: ToolToRevie
                 )}
               </dd>
             </div>
-            <div>
-              <dt>Website they gave</dt>
-              <dd>{tool.website || 'None'}</dd>
-            </div>
+            {!href && (
+              <div>
+                <dt>Website they gave</dt>
+                <dd>{tool.website || 'None'}</dd>
+              </div>
+            )}
           </dl>
           <form onSubmit={saveNotes}>
             <label className="adm-label" htmlFor={`${id}-notes`}>
