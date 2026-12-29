@@ -1,86 +1,74 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ADMIN_CSS } from './admin-css'
 
 /**
- * /admin — minimal live dashboard for the operational state of
- * hiring.productions. Reads from /api/admin/stats with the same
- * token, renders a CTO-shaped at-a-glance view.
+ * /admin: Stephanie's private dashboard for hiring.productions. Reads from
+ * /api/admin/stats and shows visitors, where they came from, clicks over
+ * to RepVera, top pages and the tool funnel.
  *
- * Design intent:
- *   - One screen, no tabs, no filters beyond the time-window selector
- *   - Reads ?token=... from the URL so it works as a one-tap bookmark
- *   - Token is also stored in localStorage so reloads keep it
- *   - Plain dark theme matching the rest of the site
- *
- * NOT linked from anywhere in the public site — only reachable by
- * typing /admin into the URL. Server-side endpoint refuses requests
- * without the matching ADMIN_TOKEN, so even if someone finds this
- * page they can't read data without the token.
+ * Dec 28, 2026: the ADMIN_TOKEN code is gone. The middleware only lets a
+ * browser signed in by email (lib/admin-auth.ts) reach this page, and the
+ * stats endpoint checks the same session cookie.
  */
+const RANGES = [
+  { days: 1, label: 'Today' },
+  { days: 7, label: '7 days' },
+  { days: 14, label: '14 days' },
+  { days: 30, label: '30 days' },
+]
+
 export default function AdminPage() {
-  const [token, setToken] = useState('')
   const [days, setDays] = useState(7)
   const [data, setData] = useState<Stats | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Boot: read token from URL or localStorage, kick off a fetch if we have one.
   useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    // Belt-and-suspenders on top of robots.txt — inject a robots meta
-    // so even if the disallow rule is ignored, no search engine indexes
-    // the page. The /api/admin/stats endpoint also refuses unauthed
-    // requests, so this is purely defense-in-depth.
     if (!document.querySelector('meta[name="robots"]')) {
       const meta = document.createElement('meta')
       meta.name = 'robots'
       meta.content = 'noindex, nofollow'
       document.head.appendChild(meta)
     }
-
-    const params = new URLSearchParams(window.location.search)
-    const urlTok = params.get('token') ?? ''
-    const stored = window.localStorage.getItem('hp_admin_token') ?? ''
-    // Read from middleware-planted cookie as a third source. Lets a
-    // visitor who hit the page once via ?token=... bookmark just /admin
-    // (no token in URL, no localStorage on a fresh device) and still
-    // pick up the token from the cookie the middleware set.
-    const cookieTok =
-      document.cookie
-        .split('; ')
-        .find((c) => c.startsWith('hp_admin_token='))
-        ?.split('=')[1] ?? ''
-    const initial = urlTok || stored || cookieTok
-    if (initial) {
-      window.localStorage.setItem('hp_admin_token', initial)
-      setToken(initial)
+    // The old code was kept here; clear it from this browser.
+    try {
+      window.localStorage.removeItem('hp_admin_token')
+    } catch {
+      // private mode
     }
   }, [])
 
   useEffect(() => {
-    if (!token) return
-    void fetchStats(token, days)
-  }, [token, days])
+    void fetchStats(days)
+  }, [days])
 
-  const fetchStats = async (tok: string, d: number) => {
+  const fetchStats = async (d: number) => {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`/api/admin/stats?token=${encodeURIComponent(tok)}&days=${d}`)
+      const res = await fetch(`/api/admin/stats?days=${d}`, { cache: 'no-store' })
+      if (res.status === 401) {
+        window.location.href = '/admin/sign-in'
+        return
+      }
       if (!res.ok) {
-        setError(res.status === 401 ? 'Bad token.' : `Stats endpoint returned ${res.status}.`)
+        setError(`The numbers didn't load (error ${res.status}). Try Refresh.`)
         setData(null)
         return
       }
-      const json = (await res.json()) as Stats
-      setData(json)
+      setData((await res.json()) as Stats)
     } catch {
-      setError('Network error — try again.')
+      setError("The numbers didn't load. Check your connection and try Refresh.")
     } finally {
       setLoading(false)
     }
+  }
+
+  const signOut = async () => {
+    await fetch('/api/admin/sign-out', { method: 'POST' }).catch(() => null)
+    window.location.href = '/admin/sign-in'
   }
 
   return (
@@ -89,99 +77,68 @@ export default function AdminPage() {
         background: '#0F0F12',
         color: '#F2F0FF',
         minHeight: '100vh',
-        padding: '40px 28px 80px',
+        padding: 'clamp(28px, 5vw, 40px) clamp(16px, 4vw, 28px) 80px',
         fontFamily: "'Figtree', sans-serif",
       }}
     >
+      <style>{ADMIN_CSS}</style>
       <div style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <header style={{ marginBottom: 36 }}>
-          <div
-            style={{
-              fontWeight: 800,
-              fontSize: 11,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              color: '#A78BFA',
-              marginBottom: 6,
-            }}
-          >
-            hiring.productions · ops dashboard
-          </div>
-          <h1
-            style={{
-              fontWeight: 900,
-              fontSize: 'clamp(28px, 4vw, 38px)',
-              letterSpacing: '-0.02em',
-              margin: 0,
-            }}
-          >
-            Funnel state, last {days} {days === 1 ? 'day' : 'days'}
-          </h1>
-        </header>
-
-        {!token && (
-          <TokenPrompt
-            onSubmit={(t) => {
-              if (typeof window !== 'undefined') {
-                window.localStorage.setItem('hp_admin_token', t)
-              }
-              setToken(t)
-            }}
-          />
-        )}
-
-        {token && (
-          <div style={{ display: 'flex', gap: 8, marginBottom: 28, flexWrap: 'wrap' }}>
-            {[1, 7, 14, 30].map((d) => (
-              <button
-                key={d}
-                onClick={() => setDays(d)}
-                style={{
-                  padding: '8px 14px',
-                  borderRadius: 100,
-                  border:
-                    d === days
-                      ? '1.5px solid rgba(167,139,250,0.55)'
-                      : '1px solid rgba(255,255,255,0.10)',
-                  background: d === days ? 'rgba(108,71,255,0.18)' : 'rgba(255,255,255,0.03)',
-                  color: d === days ? '#F2F0FF' : '#9D9CB3',
-                  fontWeight: 700,
-                  fontSize: 13,
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                }}
-              >
-                {d}d
-              </button>
-            ))}
-            <button
-              onClick={() => fetchStats(token, days)}
-              disabled={loading}
+        <header style={{ marginBottom: 32, display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <div>
+            <div
               style={{
-                padding: '8px 14px',
-                borderRadius: 100,
-                border: '1px solid rgba(255,255,255,0.10)',
-                background: 'rgba(255,255,255,0.03)',
-                color: '#9D9CB3',
-                fontWeight: 700,
-                fontSize: 13,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
+                fontWeight: 800,
+                fontSize: 12,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: '#B9A4FF',
+                marginBottom: 6,
               }}
             >
-              {loading ? 'Refreshing…' : 'Refresh'}
-            </button>
+              hiring.productions dashboard
+            </div>
+            <h1
+              style={{
+                fontWeight: 900,
+                fontSize: 'clamp(28px, 4vw, 38px)',
+                letterSpacing: '-0.02em',
+                margin: 0,
+              }}
+            >
+              {days === 1 ? 'Your site today' : `Your site, last ${days} days`}
+            </h1>
           </div>
-        )}
+          <button type="button" className="adm-btn" onClick={signOut}>
+            Sign out
+          </button>
+        </header>
+
+        <div role="group" aria-label="Time range" style={{ display: 'flex', gap: 8, marginBottom: 28, flexWrap: 'wrap' }}>
+          {RANGES.map((r) => (
+            <button
+              key={r.days}
+              type="button"
+              className="adm-btn"
+              aria-pressed={r.days === days}
+              onClick={() => setDays(r.days)}
+            >
+              {r.label}
+            </button>
+          ))}
+          <button type="button" className="adm-btn" onClick={() => fetchStats(days)} disabled={loading}>
+            {loading ? 'Refreshing...' : 'Refresh'}
+          </button>
+        </div>
 
         {error && (
           <div
+            role="alert"
             style={{
               padding: '12px 14px',
-              background: 'rgba(255,79,106,0.08)',
-              border: '1px solid rgba(255,79,106,0.25)',
+              background: 'rgba(255,79,106,0.10)',
+              border: '1px solid rgba(255,79,106,0.35)',
               borderRadius: 8,
-              color: '#FF8FA3',
+              color: '#FFB3C0',
               fontSize: 14,
               marginBottom: 24,
             }}
@@ -190,138 +147,13 @@ export default function AdminPage() {
           </div>
         )}
 
+        {!data && !error && <div style={{ color: '#B4B3C7', fontSize: 14 }}>Loading your numbers...</div>}
         {data && <StatsView data={data} />}
       </div>
     </main>
   )
 }
 
-function TokenPrompt({ onSubmit }: { onSubmit: (t: string) => void }) {
-  const [value, setValue] = useState('')
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        if (value.trim()) onSubmit(value.trim())
-      }}
-      style={{
-        background: '#14141B',
-        border: '1px solid rgba(108,71,255,0.30)',
-        borderRadius: 14,
-        padding: 24,
-        maxWidth: 440,
-      }}
-    >
-      <label
-        style={{
-          display: 'block',
-          fontWeight: 800,
-          fontSize: 13,
-          marginBottom: 10,
-          color: '#F2F0FF',
-        }}
-      >
-        Admin token
-      </label>
-      <input
-        type="password"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder="Paste the ADMIN_TOKEN from Vercel env"
-        style={{
-          width: '100%',
-          padding: '12px 14px',
-          background: '#0F0F12',
-          border: '1px solid rgba(255,255,255,0.12)',
-          borderRadius: 8,
-          color: '#F2F0FF',
-          fontSize: 14,
-          fontFamily: 'inherit',
-          marginBottom: 14,
-          boxSizing: 'border-box',
-        }}
-      />
-      <button
-        type="submit"
-        style={{
-          padding: '11px 22px',
-          background: 'linear-gradient(135deg, #6C47FF, #FF4F6A)',
-          color: 'white',
-          border: 'none',
-          borderRadius: 8,
-          fontWeight: 800,
-          fontSize: 14,
-          cursor: 'pointer',
-          fontFamily: 'inherit',
-        }}
-      >
-        Unlock dashboard →
-      </button>
-      <div style={{ fontSize: 12, color: '#8B8AA0', marginTop: 12, lineHeight: 1.5 }}>
-        The token also works as a URL param:{' '}
-        <code style={{ color: '#A78BFA' }}>/admin?token=...</code>
-      </div>
-    </form>
-  )
-}
-
-interface Stats {
-  periodDays: number
-  generatedAt: string
-  eventCount: number
-  visitors: {
-    uniqueInWindow: number
-    today: number
-    yesterday: number
-    pageViews: number
-    pagesPerVisitor: number | null
-  }
-  uniquesByDay: Record<string, number>
-  visitorSources?: [string, number][]
-  repvera?: { profileClicks: number; callClicks: number; answerViews: number; byPage?: [string, number][] }
-  topPages: [string, number][]
-  byType: Record<string, number>
-  byDay: Record<string, Record<string, number>>
-  byTool: Record<string, number>
-  byBlockReason: Record<string, number>
-  spend?: {
-    today: { cents: number; dollars: string }
-    yesterday: { cents: number; dollars: string }
-    dailyBudgetCents: number
-    dailyBudgetDollars: string
-    anonCutoffCents: number
-    anonCutoffDollars: string
-    pctOfBudget: number
-    byDay: Record<string, number>
-  }
-  funnel: {
-    toolAttempts: number
-    toolSuccesses: number
-    toolBlocked: number
-    emailCaptures: number
-    checkoutStarts: number
-    paymentSuccesses: number
-    conversionRates: {
-      attemptToSuccess: number | null
-      toolToEmail: number | null
-      toolToCheckout: number | null
-      checkoutToPayment: number | null
-      toolToPayment: number | null
-    }
-  }
-  costCents: number
-  costDollars: string
-  visitorNeeds?: Array<{ ts: string; side: string; text: string }>
-  recentEvents: Array<{
-    type: string
-    ts: string
-    toolId?: string
-    tier?: string
-    reason?: string
-    source?: string
-    costCents?: number
-  }>
-}
 
 function StatsView({ data }: { data: Stats }) {
   return (
@@ -331,10 +163,10 @@ function StatsView({ data }: { data: Stats }) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
           <FunnelCard label="Today" value={data.visitors.today} accent="#5EE6A8" />
           <FunnelCard label="Yesterday" value={data.visitors.yesterday} />
-          <FunnelCard label={`Last ${data.periodDays}d unique`} value={data.visitors.uniqueInWindow} />
+          <FunnelCard label="Visitors in this range" value={data.visitors.uniqueInWindow} />
           <FunnelCard label="Total page views" value={data.visitors.pageViews} />
           <FunnelCard
-            label="Pages / visitor"
+            label="Pages per visitor"
             value={data.visitors.pagesPerVisitor ?? 0}
             accent="#A78BFA"
           />
@@ -367,12 +199,12 @@ function StatsView({ data }: { data: Stats }) {
       <Section title="Most-visited pages">
         <SimpleTable
           rows={data.topPages.map(([path, count]) => [path, count.toString()])}
-          headers={['Path', 'Views']}
+          headers={['Page', 'Views']}
         />
       </Section>
 
       {/* Funnel */}
-      <Section title="Funnel">
+      <Section title="Free tools to paid">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
           <FunnelCard label="Tool attempts" value={data.funnel.toolAttempts} />
           <FunnelCard label="Tool successes" value={data.funnel.toolSuccesses} />
@@ -381,11 +213,11 @@ function StatsView({ data }: { data: Stats }) {
           <FunnelCard label="Payments" value={data.funnel.paymentSuccesses} accent="#5EE6A8" />
         </div>
         <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
-          <RateCard label="Attempt → Success" pct={data.funnel.conversionRates.attemptToSuccess} />
-          <RateCard label="Tool → Email" pct={data.funnel.conversionRates.toolToEmail} />
-          <RateCard label="Tool → Checkout" pct={data.funnel.conversionRates.toolToCheckout} />
-          <RateCard label="Checkout → Payment" pct={data.funnel.conversionRates.checkoutToPayment} />
-          <RateCard label="Tool → Payment" pct={data.funnel.conversionRates.toolToPayment} accent="#5EE6A8" />
+          <RateCard label="Tries that worked" pct={data.funnel.conversionRates.attemptToSuccess} />
+          <RateCard label="Tool use to email" pct={data.funnel.conversionRates.toolToEmail} />
+          <RateCard label="Tool use to checkout" pct={data.funnel.conversionRates.toolToCheckout} />
+          <RateCard label="Checkout to payment" pct={data.funnel.conversionRates.checkoutToPayment} />
+          <RateCard label="Tool use to payment" pct={data.funnel.conversionRates.toolToPayment} accent="#5EE6A8" />
         </div>
       </Section>
 
@@ -395,13 +227,13 @@ function StatsView({ data }: { data: Stats }) {
           below shows period-total from event entries, which may be
           lower if any tool runs predated the event-log shipping. */}
       {data.spend && (
-        <Section title="Anthropic spend — today vs daily cap">
+        <Section title="AI spend today against the daily cap">
           <SpendMeter spend={data.spend} />
         </Section>
       )}
 
       {/* Event-log spend (period total, derived from logged events) */}
-      <Section title={`Event-log spend (${data.periodDays}d window)`}>
+      <Section title={`AI spend in this range`}>
         <div
           style={{
             fontWeight: 900,
@@ -419,7 +251,7 @@ function StatsView({ data }: { data: Stats }) {
           Across {data.funnel.toolSuccesses.toLocaleString()} tool runs · avg{' '}
           {data.funnel.toolSuccesses > 0
             ? `$${(data.costCents / data.funnel.toolSuccesses / 100).toFixed(4)}`
-            : '—'}{' '}
+            : 'None'}{' '}
           per run · derived from event-log entries
         </div>
       </Section>
@@ -458,14 +290,14 @@ function StatsView({ data }: { data: Stats }) {
               (types.checkout_start ?? 0).toString(),
               (types.payment_success ?? 0).toString(),
             ])}
-          headers={['Day', 'Visitors', 'Pageviews', 'Tool ✓', 'Email', 'Checkout', 'Pay']}
+          headers={['Day', 'Visitors', 'Page views', 'Tool runs', 'Email', 'Checkout', 'Pay']}
         />
       </Section>
 
       {/* What visitors told the picker they're dealing with */}
       <Section title="Not on the picker's list: what visitors told us">
         <SimpleTable
-          rows={(data.visitorNeeds ?? []).map((n) => [new Date(n.ts).toLocaleString(), n.side || '—', n.text])}
+          rows={(data.visitorNeeds ?? []).map((n) => [new Date(n.ts).toLocaleString(), n.side || 'None', n.text])}
           headers={['When', 'Side', 'What they said']}
         />
       </Section>
@@ -476,10 +308,10 @@ function StatsView({ data }: { data: Stats }) {
           rows={data.recentEvents.map((e) => [
             new Date(e.ts).toLocaleString(),
             e.type,
-            e.toolId ?? '—',
-            e.tier ?? '—',
-            e.reason ?? e.source ?? '—',
-            e.costCents != null ? `${e.costCents}¢` : '—',
+            e.toolId ?? 'None',
+            e.tier ?? 'None',
+            e.reason ?? e.source ?? 'None',
+            e.costCents != null ? `${e.costCents}¢` : 'None',
           ])}
           headers={['When', 'Type', 'Tool', 'Tier', 'Reason / Source', 'Cost']}
         />
@@ -548,7 +380,7 @@ function RateCard({ label, pct, accent = '#A78BFA' }: { label: string; pct: numb
       }}
     >
       <div style={{ fontSize: 11.5, color: '#8B8AA0', marginBottom: 4 }}>{label}</div>
-      <div style={{ fontWeight: 800, fontSize: 17, color: accent }}>{pct == null ? '—' : `${pct}%`}</div>
+      <div style={{ fontWeight: 800, fontSize: 17, color: accent }}>{pct == null ? 'None' : `${pct}%`}</div>
     </div>
   )
 }

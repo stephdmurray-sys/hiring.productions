@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { readEvents, type LoggedEvent } from '@/lib/event-log'
+import { SESSION_COOKIE, isValidSession } from '@/lib/admin-auth'
 import {
   getRecentDailySpend,
   DAILY_BUDGET_CENTS,
@@ -14,17 +15,10 @@ export const dynamic = 'force-dynamic'
  * /api/admin/stats — the CTO observability endpoint.
  *
  * Returns a JSON snapshot of the funnel and operational state over a
- * configurable time window. Designed to be hit either from a browser
- * (the /admin HTML page) or directly via curl with an ADMIN_TOKEN.
+ * configurable time window, for the /admin page.
  *
- * Auth model:
- *   - Pass `?token=<ADMIN_TOKEN>` in the URL, OR
- *   - Pass `Authorization: Bearer <ADMIN_TOKEN>` header
- *   - 401s with no body if token is wrong or missing — don't leak a
- *     "yes there's an admin endpoint" signal to scrapers
- *
- * Usage:
- *   curl "https://hiring.productions/api/admin/stats?token=XXX&days=7"
+ * Auth: the hp_admin_session cookie from the email sign-in. 401 with no
+ * body otherwise, so scrapers learn nothing.
  *
  * Response shape — all counts are inclusive of the time window:
  *   {
@@ -45,22 +39,13 @@ export const dynamic = 'force-dynamic'
  */
 export async function GET(request: NextRequest) {
   // ----- Auth ---------------------------------------------------------------
-  const expected = process.env.ADMIN_TOKEN
-  if (!expected) {
-    // No token configured = endpoint is fully off. Fail closed so a
-    // forgotten env var doesn't expose stats publicly.
+  // Dec 28, 2026: the signed-in dashboard browser only (see lib/admin-auth.ts).
+  // 401 with no body otherwise.
+  if (!(await isValidSession(request.cookies.get(SESSION_COOKIE)?.value))) {
     return new NextResponse(null, { status: 401 })
   }
 
   const { searchParams } = request.nextUrl
-  const provided =
-    searchParams.get('token') ??
-    request.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ??
-    ''
-
-  if (provided !== expected) {
-    return new NextResponse(null, { status: 401 })
-  }
 
   // ----- Time window --------------------------------------------------------
   const daysParam = parseInt(searchParams.get('days') ?? '7', 10)
@@ -285,7 +270,8 @@ function sourceFromReferrer(referrer: string): string {
   if (!host || host.endsWith('hiring.productions')) return 'Direct or saved link'
   if (/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(host)) return 'AI assistants'
   if (/(^|\.)google\./.test(host)) return 'Google'
-  if (/(^|\.)(bing\.com|duckduckgo\.com|yahoo\.com|search\.brave\.com|ecosia\.org)$/.test(host)) return 'Other search engines'
+  if (/(^|\.)bing\.com$/.test(host)) return 'Bing'
+  if (/(^|\.)(duckduckgo\.com|yahoo\.com|search\.brave\.com|ecosia\.org|baidu\.com|yandex\.(ru|com))$/.test(host)) return 'Other search engines'
   if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return 'LinkedIn'
   if (/(^|\.)(facebook\.com|fb\.com|instagram\.com)$/.test(host)) return 'Facebook or Instagram'
   if (/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(host)) return 'X'
