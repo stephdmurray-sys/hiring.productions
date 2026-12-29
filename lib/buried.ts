@@ -63,6 +63,7 @@ export const SCALE: { points: string; means: string }[] = [
 
 export const MUSTS = 4
 export const SCORE_ROWS = 25
+const ORDER = ['First', 'Second', 'Third', 'Fourth']
 
 export const emptyState = (): SheetState => ({
   role: '',
@@ -139,7 +140,7 @@ export function questionsText(s: SheetState): string {
 
 /** What each column of the scoring sheet is called. Falls back to a plain name until they fill in step 1. */
 export function scoreColumns(s: SheetState): string[] {
-  return [...s.musts.map((m, i) => m.trim() || `Must have ${i + 1}`), 'Answer to question 1', 'Answer to question 2']
+  return [...s.musts.map((m, i) => m.trim() || `${ORDER[i]} must have`), 'Answer to question 1', 'Answer to question 2']
 }
 
 /** One spreadsheet cell: no tabs or line breaks, and nothing at the start a spreadsheet would read as a formula. */

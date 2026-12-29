@@ -251,7 +251,7 @@ export function ScoreSheet() {
               </div>
             ))}
           </dl>
-          <p className="ws-tie">{keepLast('If two people tie, go with whoever did better on the must have you care about most.')}</p>
+          <p className="ws-tie">{keepLast('If two people tie, compare them on the must have that matters most for the job.')}</p>
         </div>
       </div>
     </Sheet>
