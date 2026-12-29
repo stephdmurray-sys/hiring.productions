@@ -20,7 +20,7 @@ export const ADMIN_CSS = `
 .adm-box p{margin:0;text-wrap:pretty}
 .adm-head{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
 .adm-head .adm-h2{margin:0 0 6px}
-.adm-sub{color:#B9B8CC;font-size:15px;line-height:1.5;max-width:62ch}
+.adm-sub{color:#B9B8CC;font-size:15px;line-height:1.5}
 .adm-actions{display:flex;flex-wrap:wrap;gap:8px}
 .adm-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,0.10)}
 .adm-list>li{border-bottom:1px solid rgba(255,255,255,0.10);padding:18px 0}
@@ -28,9 +28,10 @@ export const ADMIN_CSS = `
 .adm-tool-name{font-weight:800;font-size:18px;line-height:1.3;color:#F2F0FF;overflow-wrap:anywhere}
 .adm-link{color:#F2F0FF;text-decoration:underline;text-decoration-color:rgba(196,181,255,0.6);text-decoration-thickness:1px;text-underline-offset:4px;border-radius:4px}
 .adm-link:hover{color:#C4B5FF;text-decoration-color:#C4B5FF}
-.adm-meta{color:#B9B8CC;font-size:14px;line-height:1.5;margin-top:4px}
-.adm-say{color:#E4E2F5;font-size:15px;line-height:1.5;margin-top:8px;max-width:68ch}
+.adm-box .adm-meta{color:#B9B8CC;font-size:14px;line-height:1.5;margin-top:4px}
+.adm-box .adm-say{color:#E4E2F5;font-size:15px;line-height:1.5;margin-top:8px;max-width:68ch}
 .adm-controls{display:flex;gap:8px;align-items:center}
+.adm-controls .adm-btn{min-width:84px;min-height:44px;padding:9px 12px}
 .adm-select{appearance:none;color-scheme:dark;min-height:44px;width:212px;padding:0 38px 0 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.28);background:#0F0F12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C9C8DA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;color:#F2F0FF;font:700 14px 'Figtree',sans-serif;cursor:pointer}
 .adm-select:hover{border-color:rgba(255,255,255,0.5)}
 .adm-select option{background:#14141B;color:#F2F0FF}
@@ -39,7 +40,7 @@ export const ADMIN_CSS = `
 .adm-more dl{margin:0;display:grid;gap:16px}
 .adm-more dt,.adm-label{display:block;color:#B9B8CC;font-weight:700;font-size:14px;margin:0 0 6px}
 .adm-more dd{margin:0;font-size:15px;line-height:1.6;color:#E4E2F5;max-width:72ch;white-space:pre-line;text-wrap:pretty}
-.adm-more .adm-field{background:#14141B}
+.adm-more .adm-field{background-color:#14141B}
 textarea.adm-field{line-height:1.5;resize:vertical;min-height:96px;display:block}
 select.adm-field{appearance:none;color-scheme:dark;padding-right:38px;background:#14141B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23C9C8DA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 input[type="date"].adm-field{color-scheme:dark}
@@ -56,7 +57,7 @@ input[type="date"].adm-field{color-scheme:dark}
 .adm-person b{font-weight:700;color:#F2F0FF;overflow-wrap:anywhere}
 .adm-person span{color:#B9B8CC;font-size:14px}
 .adm-person span:last-child{text-align:right}
-.adm-note{color:#B9B8CC;font-size:14px;line-height:1.55;max-width:72ch}
+.adm-note{color:#B9B8CC;font-size:14px;line-height:1.55}
 .adm-box .adm-note{margin-top:16px}
 .adm-empty{padding:28px 0 8px;border-top:1px solid rgba(255,255,255,0.10);color:#E4E2F5;font-size:16px;line-height:1.5}
 .adm-bad{color:#FFB3C0;font-size:15px;line-height:1.5}
