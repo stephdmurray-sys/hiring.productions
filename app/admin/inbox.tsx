@@ -460,7 +460,7 @@ export function NewsletterEmails() {
         </button>
       )}
 
-      {list && !list.checkedResend && (
+      {list && !list.checkedResend && people.length + list.updates.length > 0 && (
         <p className="adm-note" style={{ color: '#FFD9A0' }}>
           Resend, the service that sends your site&rsquo;s emails, didn&rsquo;t answer just now. Anyone who used the unsubscribe link is already left out, but check again before you send&nbsp;anything.
         </p>
@@ -474,7 +474,7 @@ export function NewsletterEmails() {
       )}
       {list && list.updates.length > 0 && (
         <details className="adm-fold">
-          <summary>Only want to hear when one page changes ({list.updates.length})</summary>
+          <summary>Updates on one page only ({list.updates.length})</summary>
           <div style={{ marginTop: 8 }}>
             <People rows={list.updates} />
           </div>

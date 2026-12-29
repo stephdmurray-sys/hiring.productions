@@ -102,8 +102,9 @@ export default function AdminPage() {
             <h1
               style={{
                 fontWeight: 900,
-                fontSize: 'clamp(28px, 4vw, 38px)',
+                fontSize: 'clamp(24px, 6.5vw, 38px)',
                 letterSpacing: '-0.02em',
+                lineHeight: 1.2,
                 margin: 0,
               }}
             >
