@@ -90,6 +90,7 @@ export function ToolsToReview() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: tool.id, ...next }),
       })
+      if (res.status === 401) window.location.href = '/admin/sign-in'
       if (!res.ok) throw new Error(String(res.status))
       setTools((list) => (list ?? []).map((t) => (t.id === tool.id ? { ...t, ...next } : t)))
       if (next.status && isOpen(next.status) !== isOpen(tool.status)) {
@@ -196,7 +197,8 @@ function ToolRow({ tool, change }: { tool: ToolToReview; change: (t: ToolToRevie
             disabled={saving}
             onChange={async (e) => {
               setSaving(true)
-              await change(tool, { status: e.target.value as ToolStatus })
+              // Notes typed but not saved go along, because the row can move to the other list.
+              await change(tool, { status: e.target.value as ToolStatus, ...(notes.trim() !== tool.notes ? { notes: notes.trim() } : {}) })
               setSaving(false)
             }}
           >
@@ -284,6 +286,7 @@ function AddTool({ added }: { added: () => Promise<void> }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
       })
+      if (res.status === 401) window.location.href = '/admin/sign-in'
       if (!res.ok) throw new Error()
       form.reset()
       await added()
@@ -474,7 +477,7 @@ export function NewsletterEmails() {
       )}
       {list && list.updates.length > 0 && (
         <details className="adm-fold">
-          <summary>Updates on one page only ({list.updates.length})</summary>
+          <summary>Asked about one page only ({list.updates.length})</summary>
           <div style={{ marginTop: 8 }}>
             <People rows={list.updates} />
           </div>
