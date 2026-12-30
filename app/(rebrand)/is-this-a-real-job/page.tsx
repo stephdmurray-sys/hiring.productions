@@ -10,7 +10,8 @@ import { KnowList, knowCss } from '@/app/(rebrand)/_components/know-list'
 import { moneyCss } from '@/lib/money'
 import { JOB_CHECKS } from '@/lib/evidence/tools-to-know'
 import { JOB_SIGNS, JOB_SIGNS_CHECKED } from '@/lib/evidence/job-signs'
-import { JobCheck, jobCheckCss } from '@/app/(rebrand)/_components/job-check'
+import { JobCheck } from '@/app/(rebrand)/_components/job-check'
+import { jobCheckCss } from '@/app/(rebrand)/_components/job-check-css'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 /**
