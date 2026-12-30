@@ -13,6 +13,7 @@ import { homeCss } from './home-css'
 import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
+import { FollowBand, followBandCss } from '@/app/(rebrand)/_components/follow'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
 import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
@@ -50,7 +51,7 @@ export default function Home() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + scoreCardsCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + scoreCardsCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss + followBandCss }} />
       <JsonLd data={graph(resumeRankingLd(), atsRankingLd())} />
       <SiteNav />
 
@@ -117,7 +118,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band" id="lists">
+      {/* Added Dec 29, 2026: Stephanie wants Who to follow to be a key part of the site. */}
+      <FollowBand />
+
+      <section className="band" id="lists" style={{ marginTop: 'clamp(96px,11vw,140px)' }}>
         <div className="wrap band-grid">
           <div>
             <h2>We check the other lists so you don&rsquo;t have to</h2>

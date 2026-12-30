@@ -54,7 +54,7 @@ const HIRING: Item[] = [
 const ALSO: Item[] = [
   { href: '/reviews', kind: 'Reviews', title: 'Every tool, reviewed', detail: 'One page per tool: is it worth it, what it costs, and what to use instead.' },
   { href: '/on-the-rise', kind: 'Watch list', title: 'On the rise', detail: 'New tools we’re watching until they have enough reviews for a score.' },
-  { href: '/who-to-follow', kind: 'People', title: 'Who to follow', detail: 'The people worth following in recruiting, HR and the job search.' },
+  { href: '/who-to-follow', kind: 'People', title: 'Who to follow', detail: 'Recruiters and talent leaders with big followings, sorted by what they help with.' },
 ]
 
 function List({ items, side }: { items: Item[]; side?: 'seekers' | 'hiring' }) {

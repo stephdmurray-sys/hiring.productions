@@ -20,7 +20,7 @@ export const chromeCss = `
   .site-nav .wordmark{color:#fff;}
   .site-nav .wordmark i{color:#FFB3C0;}
   .site-nav .links{display:flex;gap:26px;align-items:center;margin-left:auto;}
-  @media(max-width:1180px){.site-nav .links{gap:18px;}.site-nav .links a{font-size:14.5px;}}
+  @media(max-width:1240px){.site-nav .links{gap:18px;}.site-nav .links a{font-size:14.5px;}}
   .site-nav .links a{font-size:15px;font-weight:700;color:#fff;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;}
   .site-nav .links a:hover{color:#fff;border-bottom-color:rgba(255,255,255,0.5);}
   .site-nav .links a.on{color:#fff;border-bottom-color:#fff;}
@@ -33,7 +33,8 @@ export const chromeCss = `
   .site-nav .nav-menu{display:none;}
   /* Older page templates set nav{height:62px}; the bar must grow to hold the wrapped links row. */
   .site-nav nav{height:auto;}
-  @media(max-width:900px){
+  /* The menu button takes over at 1080: seven links need about that much room (Dec 29, 2026, when Who to follow joined the bar). */
+  @media(max-width:1080px){
     .site-nav nav{flex-wrap:wrap;gap:4px 0;padding:14px 0 4px;}
     /* Phones: a Menu button opens every link as a list, so nothing is cut off at the edge. */
     .site-nav nav{flex-wrap:wrap;gap:0;padding:12px 0;min-height:0;}
@@ -105,7 +106,7 @@ export const chromeCss = `
   @media(max-width:760px){.site-footer .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));}.site-footer .fgrid > div:first-child,.site-footer .fgrid > div:last-child{grid-column:1 / -1;}.site-footer .flinks a{overflow-wrap:break-word;}}
 `
 
-type NavKey = 'hiring' | 'seekers' | 'resume' | 'ats' | 'guides' | 'review' | 'vendors' | 'consulting' | 'recommend' | 'tools' | null
+type NavKey = 'hiring' | 'seekers' | 'resume' | 'ats' | 'guides' | 'review' | 'vendors' | 'consulting' | 'recommend' | 'tools' | 'follow' | null
 
 export function Wordmark() {
   return (
@@ -144,8 +145,9 @@ export function SiteNav({ active = null, side: sideProp }: { active?: NavKey; si
           <span className="links">
             {link('recommend', '/what-should-i-use', 'What should I use?')}
             {link('resume', '/guides/best-resume-tools', 'Resume tools')}
-            {link('ats', '/guides/best-ats-for-small-teams', 'Applicant tracking systems')}
+            {link('ats', '/guides/best-ats-for-small-teams', 'Applicant tracking')}
             {link('guides', '/guides', 'Guides')}
+            {link('follow', '/who-to-follow', 'Who to follow')}
             {link('review', '/how-we-review', 'How we review')}
             <a href="/tools" className={`nav-free${on === 'tools' ? ' on' : ''}`} aria-current={on === 'tools' ? 'page' : undefined}>
               Free tools

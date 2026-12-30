@@ -1,4 +1,4 @@
-import followData from '@/lib/evidence/follow.json'
+import { people } from '@/lib/evidence/follow'
 import ats from '@/lib/scorecards/ats-small-teams.json'
 import { WEIGHTS, cheapestCover, forgetCost, latestCheck, formatDate, atsScores, plansFor, type ToolEvidence } from '@/lib/evidence'
 import { seekerBoard, hiringBoard } from './data'
@@ -188,10 +188,9 @@ export function atsToolsLd() {
 
 /** Who to follow, as people with their own profile links. */
 export function peopleLd() {
-  const people = followData.people as { id: string; name: string; known: string; side: string; why: string; photo: string | null; links: { url: string }[] }[]
   return {
     '@type': 'ItemList',
-    name: 'Who to follow: the best in talent acquisition, and the most helpful voices for job seekers',
+    name: 'Who to follow in recruiting: top recruiters and talent leaders, and the most helpful voices for job seekers',
     url: `${SITE}/who-to-follow`,
     numberOfItems: people.length,
     itemListElement: people.map((p, i) => ({

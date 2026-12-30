@@ -11,6 +11,7 @@ import { calcCss } from '@/app/(rebrand)/_components/widgets-css'
 import { homeCss } from '@/app/(rebrand)/home-css'
 import { JsonLd, graph, rankingLd, SITE } from '@/app/(rebrand)/_components/structured'
 import { problemsFor } from '@/lib/evidence/recommend'
+import { FollowBand, followBandCss } from './follow'
 import { KeepLast } from './keep-last'
 import { RepveraNote } from './repvera-note'
 
@@ -20,7 +21,8 @@ import { RepveraNote } from './repvera-note'
  * logos of every tool that side's guides cover.
  *
  * Six sections, no more (review of Nov 14, 2026): headline, "Where are you
- * stuck?", the scoreboard, Stephanie's picks, the guides and the email.
+ * stuck?", the scoreboard, Stephanie's picks, the guides and the email. The
+ * hiring side has one more, Who to follow (Dec 29, 2026, Stephanie's ask).
  * Everything else lives on its own page and is reached from the guides.
  */
 
@@ -87,7 +89,7 @@ export function Hub(props: HubProps) {
   const sideName = props.side === 'seekers' ? 'For job seekers' : 'For hiring teams'
   return (
     <div className={`hub-${props.side}`}>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + risingCss + calcCss + homeCss + hubCss + retroCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + risingCss + calcCss + homeCss + hubCss + retroCss + (props.side === 'hiring' ? followBandCss : '') }} />
       <JsonLd
         data={graph(
           rankingLd(
@@ -138,6 +140,8 @@ export function Hub(props: HubProps) {
           <Scoreboard side={props.side} title={props.board.title} checked={props.board.checked} rows={props.board.rows} foot={props.board.foot} />
         </div>
       </section>
+
+      {props.side === 'hiring' && <FollowBand />}
 
       <section className="wrap sec" id="rising">
         <h2>{props.side === 'seekers' ? 'Stephanie\u2019s up-and-coming\u00a0fav' : 'Stephanie\u2019s pick'}</h2>

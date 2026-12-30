@@ -1,4 +1,4 @@
-import followData from '@/lib/evidence/follow.json'
+import { people } from '@/lib/evidence/follow'
 import { trapHref, trapTools } from '@/lib/pricing-traps'
 import { MIN_REVIEWS, WEIGHTS, benchmarks, formatCount, framework, hiringPick, latestCheck, resumeTools, rising, risingPick } from '@/lib/evidence'
 import { hiringBoard, atsAsOf } from '@/app/(rebrand)/_components/data'
@@ -23,7 +23,6 @@ export function GET() {
   const line = (t: (typeof checkers)[number]) =>
     `- [${t.name}](${BASE}/reviews/${t.id}): ${t.overall !== null ? `${t.overall.toFixed(2)}/5, #${t.rank}` : `not scored (${formatCount(t.citableReviews)} of ${MIN_REVIEWS} public reviews)`}. ${t.bestFor}. ${t.yearCost ? `A paid year: ${t.yearCost.approx ? 'about ' : ''}${money(t.yearCost.amount)}${t.yearCost.renewsEvery4Weeks ? ' (renews every 4 weeks)' : ''}.` : ''}`
   const counting = benchmarks.filter((l) => l.status === 'counts')
-  const people = followData.people as { name: string; known: string; side: string; links: { url: string }[] }[]
   const person = (p: (typeof people)[number]) => `- [${p.name}](${p.links[0]?.url}): ${p.known}`
 
   const body = `# hiring.productions

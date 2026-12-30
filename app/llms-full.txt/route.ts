@@ -1,4 +1,4 @@
-import followData from '@/lib/evidence/follow.json'
+import { people } from '@/lib/evidence/follow'
 import ats from '@/lib/scorecards/ats-small-teams.json'
 import {
   FREE_LEVEL_LABEL,
@@ -124,7 +124,6 @@ function dataBlock() {
 export function GET() {
   const { checkers, builders, all } = resumeTools()
   const counting = benchmarks.filter((l) => l.status === 'counts')
-  const people = followData.people as { name: string; known: string; side: string; why: string; links: { label: string; url: string }[] }[]
   const atsRanked = [...ats.tools].sort((a, b) => atsScores(b).overall - atsScores(a).overall)
 
   const body = `# hiring.productions: the full evidence file
@@ -309,7 +308,7 @@ ${rising.graduated.map((g) => `- ${g.name}, ${g.date}: ${g.to}. ${g.note}`).join
 
 ## Who to follow
 
-Chosen by Stephanie for being seriously helpful or funny. Page: ${BASE}/who-to-follow
+Chosen by Stephanie for being seriously helpful or funny. The recruiters and talent leaders at the top of the page each have at least 20,000 followers on one platform. Page: ${BASE}/who-to-follow
 
 ${['hiring', 'seekers']
   .map(

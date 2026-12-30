@@ -1,20 +1,443 @@
 {
-  "_about": "Who to follow: Stephanie's list of the best voices in talent acquisition and the most helpful (or funniest) people for job seekers. Editorial, like her picks: never scored, never paid for, and no follower counts. Every link was taken from research, not guessed. Photos: each person's own public profile picture from their official YouTube channel or website, saved to /public/people so they can't break; the channel or page is confirmed as theirs by its own description or videos. Remove any photo on request. Without a confirmed photo, the card shows initials. approved=false: draft until Stephanie signs off. Mike Peditto added Nov 14, 2026 at Stephanie's request: he left Teal (Teal's own blog calls him its former director of talent; SHRM, Nov 9, 2026, calls him a fractional recruiting leader, HR tech advisor and content creator), and his card says he used to work there. Links verified Nov 14, 2026 from each person's own YouTube About links, website or podcast page. Added Nov 14, 2026 (hiring side): Laurie Ruettimann, Kat Kibben, Ashley Herd, Josh Bersin and HR Besties, each confirmed through their own YouTube channel (links and photo). Josh Bersin's card discloses Galileo, which is in our recruiter training guide. Added Nov 14, 2026 at Stephanie's request: Jennifer McClure and Ben Eubanks (links from their own YouTube channels), Adam Karpiak (links from karpiakconsulting.com), Bonnie Dilber (links from her Linktree), Steve Browne (his own blog, sbrownehr.com, which links no LinkedIn; SHRM, May 2026, confirms his role at LaRosa's) and Johnny Campbell (socialtalent.com About page; SocialTalent is in our training guide, disclosed). Steve's and Johnny's LinkedIn addresses aren't linked from their own pages, so they're left off until confirmed. Added Nov 14, 2026 at Stephanie's request: a Fraud and trust group at the top of the hiring side, with Stacy Zapar. Her line is Stephanie's copy. Her LinkedIn (linkedin.com/in/stacyzapar) is the one her own site, thisistenfold.com, points to in its page data; her site warns about an impostor profile (linkedin.com/in/stacy-zapar-4316313a6), which is never linked. Her photo was provided by Stephanie (Nov 15, 2026), from Stacy's own #FraudSquad profile picture, cropped inside the ring so her face fills the round frame.",
+  "_about": "Who to follow: Stephanie's list of the best voices in talent acquisition and the most helpful (or funniest) people for job seekers. Editorial, like her picks: never scored and never paid for. Since Dec 29, 2026, the talent leaders at the top (rows with kind \"leaders\") need a big following too: at least 20,000 followers on one platform. Every link was taken from research, not guessed. Photos: each person's own public profile picture from their official YouTube channel or website, saved to /public/people so they can't break; the channel or page is confirmed as theirs by its own description or videos. Remove any photo on request. Without a confirmed photo, the card shows initials. approved=false: draft until Stephanie signs off. Mike Peditto added Nov 14, 2026 at Stephanie's request: he left Teal (Teal's own blog calls him its former director of talent; SHRM, Nov 9, 2026, calls him a fractional recruiting leader, HR tech advisor and content creator), and his card says he used to work there. Links verified Nov 14, 2026 from each person's own YouTube About links, website or podcast page. Added Nov 14, 2026 (hiring side): Laurie Ruettimann, Kat Kibben, Ashley Herd, Josh Bersin and HR Besties, each confirmed through their own YouTube channel (links and photo). Josh Bersin's card discloses Galileo, which is in our recruiter training guide. Added Nov 14, 2026 at Stephanie's request: Jennifer McClure and Ben Eubanks (links from their own YouTube channels), Adam Karpiak (links from karpiakconsulting.com), Bonnie Dilber (links from her Linktree), Steve Browne (his own blog, sbrownehr.com, which links no LinkedIn; SHRM, May 2026, confirms his role at LaRosa's) and Johnny Campbell (socialtalent.com About page; SocialTalent is in our training guide, disclosed). Steve's and Johnny's LinkedIn addresses were confirmed Dec 29, 2026. Added Nov 14, 2026 at Stephanie's request: a Fraud and trust group at the top of the hiring side, with Stacy Zapar. Her line is Stephanie's copy. Her LinkedIn (linkedin.com/in/stacyzapar) is the one her own site, thisistenfold.com, points to in its page data; her site warns about an impostor profile (linkedin.com/in/stacy-zapar-4316313a6), which is never linked. Her photo was provided by Stephanie (Nov 15, 2026), from Stacy's own #FraudSquad profile picture, cropped inside the ring so her face fills the round frame. Dec 29, 2026, at Stephanie's request: everyone on the list was rechecked, 14 people were proposed and the talent leaders were grouped by what they help with. followers is the person's own count on the platform named, read on the date given from their public profile; YouTube and TikTok counts are rounded by those sites. proposed:true means Stephanie has not approved the person yet: they show on previews with a Proposed label and never on the live site (lib/evidence/follow.ts). Remove the flag when she says yes, or the person when she says no.",
   "approved": false,
-  "checked": "2026-11-14",
+  "checked": "2026-12-29",
   "rows": [
     {
       "side": "hiring",
-      "title": "The best in talent acquisition",
-      "lead": "The people recruiting leaders read, watch and listen to."
+      "group": "team",
+      "kind": "leaders",
+      "title": "Running a recruiting team",
+      "lead": "People who do the job you do, and talk about how."
+    },
+    {
+      "side": "hiring",
+      "group": "find",
+      "kind": "leaders",
+      "title": "Finding people and getting a yes",
+      "lead": "Sourcing, outreach and treating candidates well."
+    },
+    {
+      "side": "hiring",
+      "group": "fraud",
+      "kind": "leaders",
+      "title": "Fake candidates and new tech",
+      "lead": "Who to listen to on hiring fraud and AI."
+    },
+    {
+      "side": "hiring",
+      "group": "candidates",
+      "kind": "leaders",
+      "title": "What candidates are going through",
+      "lead": "Recruiters who hear from job seekers all day."
+    },
+    {
+      "side": "hiring",
+      "group": "hr",
+      "kind": "leaders",
+      "title": "HR and leading people",
+      "lead": "For the parts of the job that start after the offer."
+    },
+    {
+      "side": "hiring",
+      "group": "laugh",
+      "kind": "leaders",
+      "title": "A good laugh",
+      "lead": "Because everyone who works in hiring needs one."
+    },
+    {
+      "side": "hiring",
+      "group": "media",
+      "kind": "cards",
+      "title": "Podcasts, newsletters and research",
+      "lead": "The shows, writers and analysts recruiting leaders keep up with."
     },
     {
       "side": "seekers",
+      "kind": "cards",
       "title": "Help for your job search",
       "lead": "Recruiters, career coaches and one comedian worth following while you look."
     }
   ],
   "people": [
+    {
+      "id": "leigh-henderson",
+      "name": "Leigh Elena Henderson",
+      "known": "HRManifesto",
+      "side": "hiring",
+      "group": "hr",
+      "proposed": true,
+      "vibe": "both",
+      "why": "Nearly 20 years as an HR executive, now making videos about bad workplaces and how to get through them.",
+      "note": "Some posts are paid partnerships, including with Workday.",
+      "photo": "/people/leigh-henderson.jpg",
+      "photoSource": "TikTok @hrmanifesto (her own profile picture), cropped",
+      "followers": {
+        "n": 751200,
+        "on": "TikTok",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@hrmanifesto"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/hrmanifesto/"
+        },
+        {
+          "label": "Website",
+          "url": "https://www.hrmanifesto.com/"
+        }
+      ]
+    },
+    {
+      "id": "amy-miller",
+      "name": "Amy Miller",
+      "known": "Head of talent, Portal Space Systems",
+      "side": "hiring",
+      "group": "team",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "Recruiting since the late 1990s, and still explaining in plain English how hiring works from the inside.",
+      "photo": "/people/amy-miller.jpg",
+      "photoSource": "YouTube @AmyMiller (own channel avatar), cropped",
+      "followers": {
+        "n": 388038,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/amymil/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@AmyMiller"
+        }
+      ]
+    },
+    {
+      "id": "jan-tegze",
+      "name": "Jan Tegze",
+      "known": "Director of talent acquisition",
+      "side": "hiring",
+      "group": "team",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "Practical how-tos on sourcing and hiring from someone who runs a talent team and wrote Full Stack Recruiter.",
+      "note": "Advises hiring tech companies.",
+      "photo": "/people/jan-tegze.jpg",
+      "photoSource": "jantegze.com About page, cropped",
+      "followers": {
+        "n": 331564,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/jantegze/"
+        },
+        {
+          "label": "Newsletter",
+          "url": "https://newsletter.fullstackrecruiter.net/"
+        },
+        {
+          "label": "Website",
+          "url": "https://jantegze.com"
+        }
+      ]
+    },
+    {
+      "id": "joel-lalgee",
+      "name": "Joel Lalgee",
+      "known": "The Realest Recruiter",
+      "side": "hiring",
+      "group": "laugh",
+      "proposed": true,
+      "vibe": "funny",
+      "why": "Short, funny videos about recruiting and job searching, plus a podcast called Recruiting Is No Joke.",
+      "note": "Works at SuperRecruiter and takes brand deals.",
+      "photo": "/people/joel-lalgee.jpg",
+      "photoSource": "YouTube @Therealestrecruiter (own channel avatar), cropped",
+      "followers": {
+        "n": 281145,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/therealestrecruiter/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@Therealestrecruiter"
+        },
+        {
+          "label": "Podcast",
+          "url": "https://podcasts.apple.com/us/podcast/recruiting-is-no-joke/id1655515464"
+        }
+      ]
+    },
+    {
+      "id": "emily-mucken",
+      "name": "Emily Mucken",
+      "known": "Recruiter",
+      "side": "hiring",
+      "group": "candidates",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "A recruiter who reminds you there are nervous people on both sides of the interview.",
+      "photo": "/people/emily-mucken.jpg",
+      "photoSource": "ERE speaker page (pro.eremedia.com, which links her LinkedIn), cropped",
+      "followers": {
+        "n": 232460,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/emucken/"
+        }
+      ]
+    },
+    {
+      "id": "jordan-mazer",
+      "name": "Jordan Mazer",
+      "known": "Head of talent, a16z speedrun",
+      "side": "hiring",
+      "group": "team",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "Helps startups make their first hires, and posts about what makes a great early one.",
+      "photo": "/people/jordan-mazer.jpg",
+      "photoSource": "a16z.com author page, cropped",
+      "followers": {
+        "n": 190468,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/jordanmazer/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/justmazer"
+        }
+      ]
+    },
+    {
+      "id": "haley-oneill",
+      "name": "Haley ONeill",
+      "known": "Candidate experience",
+      "side": "hiring",
+      "group": "find",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "Works on candidate experience at a big hospitality company, and shares open remote recruiting jobs most weeks.",
+      "photo": null,
+      "followers": {
+        "n": 176340,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/haleyoneill/"
+        }
+      ]
+    },
+    {
+      "id": "chenae-erkerd",
+      "name": "Chenae Erkerd",
+      "known": "Recruiter Cousin",
+      "side": "hiring",
+      "group": "laugh",
+      "proposed": true,
+      "vibe": "funny",
+      "why": "A tech recruiter who finds the funny side of hiring.",
+      "photo": null,
+      "followers": {
+        "n": 154997,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/chenae-erkerd-j-d-racr-798b2389/"
+        }
+      ]
+    },
+    {
+      "id": "tejal-rives",
+      "name": "Tejal Rives",
+      "known": "Recruiting leader, formerly Amazon",
+      "side": "hiring",
+      "group": "candidates",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "15 years in recruiting, and direct about what job seekers run into when they apply.",
+      "note": "Owns Get Selected, a resume builder. We rate resume tools.",
+      "photo": null,
+      "followers": {
+        "n": 93142,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/caffeinatedtejal/"
+        }
+      ]
+    },
+    {
+      "id": "lars-schmidt",
+      "name": "Lars Schmidt",
+      "known": "Recruiting at Anthropic",
+      "side": "hiring",
+      "group": "team",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "Ran the recruiting firm Amplify Talent for over a decade, and writes about where HR and hiring are headed.",
+      "note": "Anthropic makes the AI tool Claude.",
+      "photo": "/people/lars-schmidt.jpg",
+      "photoSource": "about.me/thisislars (his own page, links his LinkedIn), cropped",
+      "followers": {
+        "n": 79388,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/larsschmidt/"
+        }
+      ]
+    },
+    {
+      "id": "hebba-youssef",
+      "name": "Hebba Youssef",
+      "known": "Chief people officer, Workweek",
+      "side": "hiring",
+      "group": "hr",
+      "proposed": true,
+      "vibe": "both",
+      "why": "Writes and hosts I Hate It Here, for HR people who are worn out and still want to do the job well.",
+      "photo": "/people/hebba-youssef.jpg",
+      "photoSource": "YouTube @ihateit-here (own show avatar), cropped",
+      "followers": {
+        "n": 77431,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/hebba-youssef/"
+        },
+        {
+          "label": "Newsletter",
+          "url": "https://workweek.com/discover-newsletters/i-hate-it-here-newsletter/"
+        },
+        {
+          "label": "Podcast",
+          "url": "https://podcasts.apple.com/us/podcast/i-hate-it-here/id1666309191"
+        }
+      ]
+    },
+    {
+      "id": "brian-fink",
+      "name": "Brian Fink",
+      "known": "Recruiter and author",
+      "side": "hiring",
+      "group": "find",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "A hands-on recruiter who posts almost every day about recruiting, LinkedIn and AI.",
+      "photo": "/people/brian-fink.jpg",
+      "photoSource": "ERE author page (ere.net, which links his LinkedIn), cropped",
+      "followers": {
+        "n": 56154,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/brianfink/"
+        }
+      ]
+    },
+    {
+      "id": "jim-miller",
+      "name": "Jim Miller",
+      "known": "VP of people and talent, Ashby",
+      "side": "hiring",
+      "group": "team",
+      "proposed": true,
+      "vibe": "helpful",
+      "why": "Shares how the Ashby team hires, down to how they screen applicants and compare candidates.",
+      "note": "Ashby is one of the applicant tracking systems we rank.",
+      "photo": "/people/jim-miller.jpg",
+      "photoSource": "ashbyhq.com team page, cropped",
+      "followers": {
+        "n": 41004,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/jmmmmmmmmmmmmmmmmmmmm/"
+        }
+      ]
+    },
+    {
+      "id": "brandon-jeffs",
+      "name": "Brandon Jeffs",
+      "known": "Building the Talent Machine",
+      "side": "hiring",
+      "group": "find",
+      "proposed": true,
+      "vibe": "both",
+      "why": "More than 10 years in recruiting, now making recruiting videos and interviewing the people who run hiring teams.",
+      "note": "Makes sponsored videos for hiring software companies.",
+      "photo": "/people/brandon-jeffs.jpg",
+      "photoSource": "Substack @brandohires (his own profile picture), cropped",
+      "followers": {
+        "n": 22893,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      },
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/brandohires/"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/@buildingthetalentmachine"
+        },
+        {
+          "label": "Newsletter",
+          "url": "https://www.buildingthetalentmachine.com/"
+        },
+        {
+          "label": "Podcast",
+          "url": "https://wrkdefined.com/podcast/the-revolta-podcast"
+        }
+      ]
+    },
     {
       "id": "hung-lee",
       "name": "Hung Lee",
@@ -45,7 +468,13 @@
           "label": "Website",
           "url": "https://www.recruitingbrainfood.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 97436,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "matt-alder",
@@ -73,7 +502,13 @@
           "label": "Website",
           "url": "https://recruitingfuture.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 24448,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "madeline-laurano",
@@ -93,18 +528,28 @@
           "label": "Research",
           "url": "https://www.aptituderesearch.com/about-aptitude-research/"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 9527,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "adam-posner",
       "name": "Adam Posner",
-      "known": "The POZCAST",
+      "known": "The POZcast",
       "side": "hiring",
       "vibe": "helpful",
-      "why": "Founder of NHP Talent Group, recording live with the TA leaders running hiring at companies like NBCUniversal and Toshiba.",
+      "why": "Runs a staffing agency and hosts The POZcast, where HR and talent leaders talk through how they hire.",
       "photo": "/people/adam-posner.jpg",
       "photoSource": "YouTube @ThePOZcast (cropped from the show art)",
       "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/adamjposner/"
+        },
         {
           "label": "Podcast",
           "url": "https://podcasts.apple.com/us/podcast/id1452900760"
@@ -114,14 +559,16 @@
           "url": "https://www.youtube.com/@ThePOZcast"
         },
         {
-          "label": "LinkedIn",
-          "url": "https://www.linkedin.com/in/adamjposner/"
-        },
-        {
           "label": "Website",
           "url": "https://www.thepozcast.com"
         }
-      ]
+      ],
+      "group": "find",
+      "followers": {
+        "n": 51970,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "maureen-clough",
@@ -129,7 +576,7 @@
       "known": "It Gets Late Early",
       "side": "hiring",
       "vibe": "helpful",
-      "why": "Conversations about what's happening to mid-career workers, from fake job postings to age bias, with the recruiting leaders who can fix it.",
+      "why": "Interviews and practical advice on what's happening to mid-career workers, from fake job postings to age bias.",
       "photo": "/people/maureen-clough.jpg",
       "photoSource": "YouTube @itgetslateearly",
       "links": [
@@ -157,7 +604,13 @@
           "label": "Website",
           "url": "https://itgetslateearly.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 44041,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "glen-cathey",
@@ -165,7 +618,7 @@
       "known": "Boolean Black Belt",
       "side": "hiring",
       "vibe": "helpful",
-      "why": "The deepest free writing on sourcing there is, from Boolean search to AI in recruiting.",
+      "why": "The deepest free writing on sourcing there is. The blog is an archive now, and the newer posts are about AI in recruiting.",
       "photo": "/people/glen-cathey.jpg",
       "photoSource": "YouTube @GlenCathey (sourcing demos, Talent42)",
       "links": [
@@ -174,10 +627,17 @@
           "url": "https://www.linkedin.com/in/glencathey/"
         },
         {
-          "label": "Blog",
+          "label": "Blog archive",
           "url": "https://booleanblackbelt.com"
         }
-      ]
+      ],
+      "group": "find",
+      "note": "Teaches for SocialTalent, which is in our recruiter training guide.",
+      "followers": {
+        "n": 78082,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "katrina-collier",
@@ -205,7 +665,13 @@
           "label": "Website",
           "url": "https://katrinacollier.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 36914,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "kat-kibben",
@@ -233,7 +699,13 @@
           "label": "Website",
           "url": "https://threeearsmedia.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 33412,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "ashley-herd",
@@ -246,6 +718,10 @@
       "photoSource": "YouTube Manager Method channel avatar, cropped",
       "links": [
         {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/ashleyherd/"
+        },
+        {
           "label": "YouTube",
           "url": "https://www.youtube.com/channel/UC61BD2RSgpaO1t-V16wEYdA"
         },
@@ -257,7 +733,13 @@
           "label": "Website",
           "url": "https://www.managermethod.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 75758,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "josh-bersin",
@@ -266,7 +748,7 @@
       "side": "hiring",
       "vibe": "helpful",
       "why": "An HR industry analyst who tracks where HR and HR technology are heading.",
-      "note": "The Josh Bersin Company sells Galileo, which appears in our recruiter training guide.",
+      "note": "The Josh Bersin Company sells Galileo, which appears in our recruiter training guide, and has a partnership with Workday.",
       "photo": "/people/josh-bersin.jpg",
       "photoSource": "YouTube @JoshBersinCompany channel avatar, cropped",
       "links": [
@@ -286,7 +768,13 @@
           "label": "Website",
           "url": "https://joshbersin.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 999411,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "ben-eubanks",
@@ -311,14 +799,20 @@
           "url": "https://www.youtube.com/@ben.eubanks"
         },
         {
-          "label": "Community",
-          "url": "https://upstarthr.com"
+          "label": "Blog",
+          "url": "https://lhra.io/hcm-trends-blog/"
         },
         {
           "label": "Website",
           "url": "https://thebeneubanks.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 48688,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "jennifer-mcclure",
@@ -350,7 +844,13 @@
           "label": "Website",
           "url": "https://jennifermcclure.net"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 188450,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "steve-browne",
@@ -363,10 +863,20 @@
       "photoSource": "His LinkedIn profile photo, provided by Stephanie (Nov 14, 2026)",
       "links": [
         {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/steveb5/"
+        },
+        {
           "label": "Blog",
           "url": "https://www.sbrownehr.com"
         }
-      ]
+      ],
+      "group": "hr",
+      "followers": {
+        "n": 49343,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "johnny-campbell",
@@ -380,6 +890,14 @@
       "photoSource": "socialtalent.com About page (labeled Johnny Campbell, CEO and co-founder), cropped",
       "links": [
         {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/johnnycampbell/"
+        },
+        {
+          "label": "Podcast",
+          "url": "https://podcasts.apple.com/us/podcast/id1522711595"
+        },
+        {
           "label": "Website",
           "url": "https://www.socialtalent.com/about-us"
         },
@@ -387,7 +905,13 @@
           "label": "YouTube",
           "url": "https://www.youtube.com/@SocialTalent"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 201651,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "laurie-ruettimann",
@@ -395,7 +919,7 @@
       "known": "Punk Rock HR",
       "side": "hiring",
       "vibe": "both",
-      "why": "Two decades in HR, now telling the truth about what HR and hiring teams get wrong.",
+      "why": "Writing about work since 2004, and telling the truth about what HR and hiring teams get wrong.",
       "photo": "/people/laurie-ruettimann.jpg",
       "photoSource": "YouTube @laurieruettimann (her own channel avatar), cropped",
       "links": [
@@ -419,43 +943,52 @@
           "label": "Website",
           "url": "https://laurieruettimann.com"
         }
-      ]
+      ],
+      "group": "media",
+      "followers": {
+        "n": 85994,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "tim-sackett",
       "name": "Tim Sackett",
-      "known": "The Tim Sackett Project",
+      "known": "HRU, The Tim Sackett Project",
       "side": "hiring",
       "vibe": "both",
-      "why": "A staffing firm president who writes about recruiting with jokes and sports analogies, and real advice under them.",
+      "why": "CEO of a technical staffing firm who writes about recruiting and new hiring tech with jokes, and real advice under them.",
       "photo": "/people/tim-sackett.jpg",
       "photoSource": "timsackett.com headshot",
       "links": [
-        {
-          "label": "Blog",
-          "url": "https://timsackett.com"
-        },
         {
           "label": "LinkedIn",
           "url": "https://www.linkedin.com/in/timsackett/"
         },
         {
-          "label": "Podcast",
-          "url": "https://podcasts.apple.com/us/podcast/hr-famous/id1497749456"
+          "label": "Blog",
+          "url": "https://timsackett.com"
         },
         {
           "label": "Instagram",
           "url": "https://www.instagram.com/timsackett/"
         }
-      ]
+      ],
+      "group": "fraud",
+      "note": "Invests in hiring software, including an AI interviewer called Alex.",
+      "followers": {
+        "n": 36719,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "adam-karpiak",
       "name": "Adam Karpiak",
       "known": "Karpiak Consulting",
-      "side": "hiring",
+      "side": "seekers",
       "vibe": "both",
-      "why": "A recruiter whose short, sarcastic posts call out the hiring habits candidates hate.",
+      "why": "A longtime recruiter, now a career coach, whose short, sarcastic posts call out the hiring habits job seekers hate.",
       "photo": "/people/adam-karpiak.jpg",
       "photoSource": "His LinkedIn profile photo, provided by Stephanie (Nov 14, 2026)",
       "links": [
@@ -471,7 +1004,12 @@
           "label": "Website",
           "url": "https://karpiakconsulting.com"
         }
-      ]
+      ],
+      "followers": {
+        "n": 584963,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "hr-besties",
@@ -487,7 +1025,8 @@
           "label": "YouTube",
           "url": "https://www.youtube.com/@hrbestiespod"
         }
-      ]
+      ],
+      "group": "media"
     },
     {
       "id": "chad-cheese",
@@ -519,7 +1058,9 @@
           "label": "Website",
           "url": "https://www.chadcheese.com"
         }
-      ]
+      ],
+      "group": "media",
+      "note": "The show is sponsored by hiring tech companies."
     },
     {
       "id": "madeline-mann",
@@ -527,7 +1068,7 @@
       "known": "Self Made Millennial",
       "side": "seekers",
       "vibe": "helpful",
-      "why": "A former head of HR who walks you through interview questions and job offers.",
+      "why": "A former HR and recruiting leader who walks you through interview questions and job offers.",
       "photo": "/people/madeline-mann.jpg",
       "photoSource": "YouTube @SelfMadeMillennial",
       "links": [
@@ -551,7 +1092,12 @@
           "label": "Website",
           "url": "https://www.madelinemann.com"
         }
-      ]
+      ],
+      "followers": {
+        "n": 430000,
+        "on": "TikTok",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "erin-mcgoff",
@@ -568,6 +1114,10 @@
           "url": "https://www.youtube.com/@AdviceWithErin"
         },
         {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/erinmcgoff/"
+        },
+        {
           "label": "TikTok",
           "url": "https://www.tiktok.com/@erinmcgoff"
         },
@@ -579,7 +1129,12 @@
           "label": "Website",
           "url": "https://advicewitherin.com"
         }
-      ]
+      ],
+      "followers": {
+        "n": 2800000,
+        "on": "TikTok",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "andrew-lacivita",
@@ -615,7 +1170,12 @@
           "label": "Website",
           "url": "https://www.milewalkacademy.com"
         }
-      ]
+      ],
+      "followers": {
+        "n": 321000,
+        "on": "YouTube",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "austin-belcak",
@@ -639,7 +1199,13 @@
           "label": "Website",
           "url": "https://cultivatedculture.com"
         }
-      ]
+      ],
+      "note": "Cultivated Culture owns ResyMatch and ResyBuild. We rate resume tools.",
+      "followers": {
+        "n": 1491630,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "jt-odonnell",
@@ -677,13 +1243,17 @@
       "id": "mike-peditto",
       "name": "Mike Peditto",
       "known": "Realistic Recruiting",
-      "side": "seekers",
+      "side": "hiring",
       "vibe": "helpful",
-      "why": "A recruiter who tells job seekers what's really happening on the hiring side, with realistic advice instead of scare tactics.",
+      "why": "A longtime recruiter who tells job seekers what's really happening on the hiring side. Follow along to hear how your process looks to them.",
       "note": "Former director of talent at Teal, one of the tools we rate.",
       "photo": "/people/mike-peditto.jpg",
       "photoSource": "YouTube @RealisticRecruiting (his own channel avatar), cropped to his face",
       "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/mpeditto/"
+        },
         {
           "label": "TikTok",
           "url": "https://www.tiktok.com/@realisticrecruiting"
@@ -691,10 +1261,6 @@
         {
           "label": "Instagram",
           "url": "https://www.instagram.com/realisticrecruiting/"
-        },
-        {
-          "label": "LinkedIn",
-          "url": "https://www.linkedin.com/in/mpeditto/"
         },
         {
           "label": "Podcast",
@@ -708,15 +1274,21 @@
           "label": "Website",
           "url": "https://mikepeditto.com"
         }
-      ]
+      ],
+      "group": "candidates",
+      "followers": {
+        "n": 99216,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "bonnie-dilber",
       "name": "Bonnie Dilber",
       "known": "Recruiting at Zapier",
-      "side": "seekers",
+      "side": "hiring",
       "vibe": "helpful",
-      "why": "A working recruiter showing exactly how applications get screened, so yours gets through.",
+      "why": "Shows how applications get screened, from someone who does it every day. One of the TIME100 Creators for 2026.",
       "photo": "/people/bonnie-dilber.jpg",
       "photoSource": "Her Linktree profile picture (linktr.ee/bonniedilber), cropped",
       "links": [
@@ -736,7 +1308,13 @@
           "label": "Newsletter",
           "url": "https://bonniedilber.substack.com"
         }
-      ]
+      ],
+      "group": "team",
+      "followers": {
+        "n": 514529,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "corporate-natalie",
@@ -764,7 +1342,12 @@
           "label": "YouTube",
           "url": "https://www.youtube.com/@corporatenatalie"
         }
-      ]
+      ],
+      "followers": {
+        "n": 872100,
+        "on": "TikTok",
+        "read": "2026-12-29"
+      }
     },
     {
       "id": "stacy-zapar",
@@ -784,7 +1367,13 @@
           "label": "Website",
           "url": "https://thisistenfold.com"
         }
-      ]
+      ],
+      "group": "fraud",
+      "followers": {
+        "n": 324171,
+        "on": "LinkedIn",
+        "read": "2026-12-29"
+      }
     }
   ]
 }
