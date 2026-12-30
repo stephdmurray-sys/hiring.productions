@@ -8,7 +8,7 @@
       "group": "team",
       "kind": "leaders",
       "title": "Running a recruiting team",
-      "lead": "People who do the job you do, and talk about how."
+      "lead": "People who recruit for a living and share how they do it."
     },
     {
       "side": "hiring",
@@ -43,7 +43,7 @@
       "group": "laugh",
       "kind": "leaders",
       "title": "A good laugh",
-      "lead": "Because everyone who works in hiring needs one."
+      "lead": "Recruiters who make the job funny."
     },
     {
       "side": "hiring",
@@ -162,7 +162,7 @@
       "why": "Short, funny videos about recruiting and job searching, plus a podcast called Recruiting Is No Joke.",
       "note": "Works at SuperRecruiter and takes brand deals.",
       "photo": "/people/joel-lalgee.jpg",
-      "photoSource": "YouTube @Therealestrecruiter (own channel avatar), cropped",
+      "photoSource": "His own podcast cover (Recruiting is No Joke, Apple Podcasts), cropped to his face",
       "followers": {
         "n": 281145,
         "on": "LinkedIn",
@@ -238,7 +238,7 @@
       "name": "Haley ONeill",
       "known": "Candidate experience",
       "side": "hiring",
-      "group": "find",
+      "group": "candidates",
       "proposed": true,
       "vibe": "helpful",
       "why": "Works on candidate experience at a big hospitality company, and shares open remote recruiting jobs most weeks.",
@@ -413,7 +413,7 @@
       "why": "More than 10 years in recruiting, now making recruiting videos and interviewing the people who run hiring teams.",
       "note": "Makes sponsored videos for hiring software companies.",
       "photo": "/people/brandon-jeffs.jpg",
-      "photoSource": "Substack @brandohires (his own profile picture), cropped",
+      "photoSource": "wrkdefined.com host page for his podcast (links his LinkedIn), cropped",
       "followers": {
         "n": 22893,
         "on": "LinkedIn",
@@ -618,7 +618,7 @@
       "known": "Boolean Black Belt",
       "side": "hiring",
       "vibe": "helpful",
-      "why": "The deepest free writing on sourcing there is. The blog is an archive now, and the newer posts are about AI in recruiting.",
+      "why": "Years of free, detailed writing on sourcing. The blog is an archive now, and the newer posts are about AI in recruiting.",
       "photo": "/people/glen-cathey.jpg",
       "photoSource": "YouTube @GlenCathey (sourcing demos, Talent42)",
       "links": [

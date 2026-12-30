@@ -37,18 +37,18 @@ export const followCss = `
   @media(min-width:1181px){.cast-grid:has(> :nth-child(7):last-child),.cast-grid:has(> :nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr));}}
   @media(max-width:1180px){.cast-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
   @media(max-width:940px){.cast-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-  @media(max-width:700px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.cast-card{padding:14px 14px 12px;}}
+  @media(max-width:700px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.cast-card{padding:14px 14px 10px;}.cast-links{gap:0 14px;font-size:14px;}.cast-links a{padding:7px 0;}}
   @media(max-width:440px){.cast-grid{grid-template-columns:1fr;}}
   .follow-on .cast-grid{grid-template-columns:repeat(2,minmax(0,300px));margin-top:14px;}
   @media(max-width:440px){.follow-on .cast-grid{grid-template-columns:1fr;}}
-  .cast-tag{display:inline-block;margin:0 0 0 4px;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:0;color:var(--ink);vertical-align:middle;white-space:nowrap;}
+  .cast-tag{display:inline-block;margin:0 0 0 4px;padding:4px 9px;border-radius:6px;background:var(--rule);font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:0;color:var(--ink);vertical-align:middle;white-space:nowrap;}
 
   /* The page header: the hiring side's color, the way /for-hiring-teams opens. */
   .fw-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.9fr);gap:56px;align-items:center;}
   .ph .fw-grid h1{font-size:clamp(40px,5.4vw,68px);line-height:1.04;}
   .fw-faces{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;padding:0;list-style:none;}
-  .fw-faces a{position:relative;display:block;width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid var(--ink);background:#fff;transition:transform .12s ease;}
-  .fw-faces a:hover{transform:translateY(-3px);}
+  .fw-faces a{position:relative;display:block;width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid var(--ink);background:#fff;transition:border-color .12s ease;}
+  .fw-faces a:hover{border-color:#fff;}
   .fw-faces img{object-fit:cover;}
   .fw-index{background:#fff;color:var(--ink);border-radius:14px;padding:26px 26px 12px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);}
   .fw-index h2{font-size:clamp(24px,2.4vw,30px);font-weight:900;letter-spacing:-0.02em;line-height:1.15;margin:0 0 12px;color:var(--ink);}
@@ -60,6 +60,7 @@ export const followCss = `
     .fw-grid > div:first-child{display:contents;}
     .fw-grid h1{order:1;}.fw-grid .dek{order:2;}.fw-grid .fw-faces{order:3;margin-top:28px;}.fw-grid .fw-index{order:4;margin:32px 8px 0 0;}
   }
+  @media(min-width:961px) and (max-width:1080px){.fw-faces li:nth-child(n+7){display:none;}}
   /* Phones: one full row of five, never a second row with two. */
   @media(max-width:360px){.ph .fw-grid h1{font-size:36px;}}
   @media(max-width:600px){.fw-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:340px;}.fw-faces a{width:100%;height:auto;aspect-ratio:1;}.fw-faces li:nth-child(n+6){display:none;}}
@@ -87,7 +88,7 @@ export const followCss = `
   .ld-act{text-align:right;}
   .ld-n{display:block;font-size:30px;font-weight:900;letter-spacing:-0.02em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;}
   .ld-on{display:block;margin-top:2px;font-size:14px;font-weight:700;color:var(--ink-3);}
-  .ld-go{display:inline-block;margin-top:12px;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-size:15px;font-weight:800;line-height:1.1;white-space:nowrap;}
+  .ld-go{display:inline-block;margin-top:12px;padding:10px 16px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-size:15px;font-weight:800;line-height:1.1;white-space:nowrap;}
   .ld-go:hover{background:var(--coral);color:var(--coral-deep);}
   @media(max-width:1020px){.ld{grid-template-columns:1fr;gap:20px;}.ld-head{position:static;}.ld-row:first-child{padding-top:12px;}}
   @media(max-width:680px){
@@ -101,10 +102,10 @@ export const followCss = `
     .ld-n{font-size:25px;}
     .ld-go{margin-top:0;}
   }
-  @media (prefers-reduced-motion: reduce){.fw-faces a,.fw-faces a:hover{transition:none;transform:none;}}
 `
 
-/** The faces band on the homepage and /for-hiring-teams: eight people and one button. */
+/** The faces band on the homepage and /for-hiring-teams: eight people and one button. On phones every
+    name and count breaks the same way, so the faces and counts line up across a row. */
 export const followBandCss = `
   .fb-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:24px 16px;margin:44px 0 0;padding:0;list-style:none;}
   .fb-list a{display:block;text-align:center;color:var(--ink);}
@@ -115,7 +116,8 @@ export const followBandCss = `
   .fb-list small{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink-3);}
   .fb-go{margin-top:44px;}
   @media(max-width:900px){.fb-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 16px;}}
-  @media(max-width:560px){.fb-list{gap:26px 10px;}.fb-list b{font-size:14px;}.fb-list small{font-size:13px;}}
+  @media(max-width:560px){.fb-list{gap:26px 10px;}.fb-list b{font-size:14px;}.fb-list small{font-size:13px;}.fb-list b span,.fb-list small span{display:block;}}
+  @media(max-width:360px){.fb-list{gap:24px 6px;}.fb-list b{font-size:13px;}.fb-list small{font-size:12px;}}
 `
 
 function initials(name: string) {
@@ -124,6 +126,8 @@ function initials(name: string) {
 }
 
 function Card({ p }: { p: Person }) {
+  // A show with more than one host goes by the show's name, with the hosts under it.
+  const show = / and /.test(p.name)
   return (
     <article className="cast-card">
       <div className="cast-top">
@@ -136,13 +140,13 @@ function Card({ p }: { p: Person }) {
             </span>
           )}
         </span>
-        <span className={`cast-vibe ${p.vibe}`}>{VIBE[p.vibe]}</span>
+        <span className="cast-vibe">{p.followers ? keepLast(`${shortCount(p.followers.n)} on ${p.followers.on}`) : VIBE[p.vibe]}</span>
       </div>
       <h3>
-        {p.name}
+        {show ? p.known : p.name}
         {p.proposed && <> <span className="cast-tag">Proposed</span></>}
       </h3>
-      <span className="cast-known">{p.known}</span>
+      <span className="cast-known">{keepLast(show ? p.name : p.known)}</span>
       <p className="cast-why">{keepLast(p.why)}</p>
       {p.note && <p className="cast-note">{keepLast(p.note)}</p>}
       <span className="cast-links">
@@ -195,7 +199,7 @@ function Leader({ p }: { p: Person }) {
           {p.name}
           {p.proposed && <> <span className="cast-tag">Proposed</span></>}
         </h4>
-        <p className="ld-known">{p.known}</p>
+        <p className="ld-known">{keepLast(p.known)}</p>
         <p className="ld-why">{keepLast(p.why)}</p>
         {p.note && <p className="ld-note">{keepLast(p.note)}</p>}
         {more.length > 0 && (
@@ -236,7 +240,7 @@ export function FollowHeader() {
             <h1 className="display">
               <KeepLast text="Recruiters and talent leaders worth following" size={40} ls={-0.03} />
             </h1>
-            <p className="dek">{keepLast('The biggest names in recruiting who post things you can use at work, sorted by what they help with.')}</p>
+            <p className="dek">{keepLast('People with big followings who post things you can use at work, sorted by what they help with.')}</p>
             <ul className="fw-faces">
               {leaderFaces(7).map((p) => (
                 <li key={p.id}>
@@ -269,7 +273,7 @@ export function WhoToFollow() {
           <KeepLast text={`${leaders.length} people to learn from`} />
         </h2>
         <p className="lead">
-          Everyone here works in recruiting or HR, posts often, and has at least 20,000 followers on one&nbsp;platform.
+          Everyone here works in recruiting or HR and has at least 20,000 followers on one&nbsp;platform.
         </p>
         {leaderRows.map((r) => (
           <div className="ld" key={r.group} id={`follow-${r.group}`}>
@@ -322,8 +326,14 @@ export function FollowBand() {
               <span className="fb-face">
                 <Image src={p.photo!} alt="" fill sizes="128px" />
               </span>
-              <b>{p.name}</b>
-              {p.followers && <small>{`${shortCount(p.followers.n)} on ${p.followers.on}`}</small>}
+              <b>
+                <span>{p.name.split(' ')[0]}</span> <span>{p.name.split(' ').at(-1)}</span>
+              </b>
+              {p.followers && (
+                <small>
+                  <span>{shortCount(p.followers.n)}</span> <span>on {p.followers.on}</span>
+                </small>
+              )}
             </a>
           </li>
         ))}
