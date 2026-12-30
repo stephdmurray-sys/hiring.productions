@@ -120,5 +120,6 @@ export const repveraPeekCss = `
     .rp{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "win" "act";grid-template-rows:none;}
     .rp-win{box-shadow:6px 6px 0 var(--ink);}
   }
+  @media(min-width:421px) and (max-width:560px){.rp-words li:nth-child(5){display:none;}}
   @media(max-width:420px){.rp-head{grid-template-columns:auto minmax(0,1fr);}.rp-badge{grid-column:1 / -1;justify-self:start;}}
 `
