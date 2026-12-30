@@ -826,10 +826,10 @@ export default function Page() {
       <section className="wrap sec" id="signup">
         <div className="g-signup">
           <div>
-            <h2>Get an email when these rankings change</h2>
-            <p className="sublead">One email a month with the tools that moved and the prices that crept up, and nothing&nbsp;else.</p>
+            <h2>Good on Paper, in your inbox</h2>
+            <p className="sublead">Stephanie&rsquo;s newsletter on careers, hiring, and what it&rsquo;s really like to work with people. Every other week, by&nbsp;email.</p>
           </div>
-          <EvidenceSignup source="resume_guide" />
+          <EvidenceSignup />
         </div>
       </section>
 

@@ -417,8 +417,8 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
       <section className="wrap sec" id="signup">
         <div className="rv-signup">
           <div>
-            <h2>Know when {t.name}&rsquo;s price or rank moves</h2>
-            <p className="sublead">One email a month with what changed across every tool we track.</p>
+            <h2>Good on Paper, in your inbox</h2>
+            <p className="sublead">Stephanie&rsquo;s newsletter on careers, hiring, and what it&rsquo;s really like to work with people. Every other week, by&nbsp;email.</p>
           </div>
           <EvidenceSignup />
         </div>

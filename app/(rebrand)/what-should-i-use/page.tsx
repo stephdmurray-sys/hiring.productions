@@ -169,8 +169,8 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
       <section className="wrap sec" id="signup">
         <div className="rec-signup">
           <div>
-            <h2>Get an email when an answer changes</h2>
-            <p className="sublead">We re-check every price and score each month. One email when a ranking moves or a price goes up.</p>
+            <h2>Good on Paper, in your inbox</h2>
+            <p className="sublead">Stephanie&rsquo;s newsletter on careers, hiring, and what it&rsquo;s really like to work with people. Every other week, by&nbsp;email.</p>
           </div>
           <EvidenceSignup />
         </div>

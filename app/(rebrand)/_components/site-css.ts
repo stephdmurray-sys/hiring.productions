@@ -201,6 +201,11 @@ export const siteCss = `
   .signup-done{font-size:17px;font-weight:700;color:var(--ok);}
   .signup-fine{flex-basis:100%;font-size:13.5px;color:var(--ink-3);line-height:1.5;}
   .signup-fine a{text-decoration:underline;text-underline-offset:3px;}
+  .signup-after{display:grid;gap:12px;justify-items:start;max-width:560px;}
+  .signup-li-line{font-size:16px;font-weight:600;color:var(--ink-2);line-height:1.5;max-width:440px;}
+  .btn-li{background:var(--surface);color:var(--ink);margin-top:4px;}
+  .btn-li:hover{background:var(--surface);}
+  .btn-li:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;}
 
   /* Details (FAQ, evidence files, list of lists) */
   details > summary{list-style:none;cursor:pointer;}

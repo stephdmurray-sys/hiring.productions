@@ -180,10 +180,8 @@ export function Hub(props: HubProps) {
       <section className="wrap sec" id="signup">
         <div className="signup-card">
           <div>
-            <h2>Get an email when these rankings change</h2>
-            <p className="sublead">
-              One email a month: the tools that moved and the prices that went&nbsp;up.
-            </p>
+            <h2>Good on Paper, in your inbox</h2>
+            <p className="sublead">Stephanie&rsquo;s newsletter on careers, hiring, and what it&rsquo;s really like to work with people. Every other week, by&nbsp;email.</p>
           </div>
           <EvidenceSignup />
         </div>
