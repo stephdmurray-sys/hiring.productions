@@ -3,6 +3,7 @@ import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { AutoForm, PrintButton } from '@/app/(rebrand)/_components/tool-forms'
+import { SavedAnswer, SavedAnswersNote, savedAnswersCss } from '@/app/(rebrand)/_components/saved-answers'
 import { Capture } from '@/app/(rebrand)/_components/capture'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { RepveraNote } from '@/app/(rebrand)/_components/repvera-note'
@@ -109,7 +110,7 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + captureCss + moneyCss + knowCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + captureCss + moneyCss + knowCss + savedAnswersCss + css }} />
       <SiteNav active="seekers" />
 
       <header className="ph">
@@ -119,49 +120,18 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
           </p>
           <h1 className="display">What will they ask me in the interview?</h1>
           <p className="dek">
-            Pick the skills the job asks for. You get the questions structured interviews use, the follow-ups you&rsquo;ll hear, and
-            what a strong answer shows. Then plan yours.
+            Pick the skills the job post asks for. You&rsquo;ll see the question they ask for each one, what a strong answer sounds like,
+            and a place to plan&nbsp;yours.
           </p>
           <p className="dateline">Free, no sign-up. Built on the US Office of Personnel Management&rsquo;s interview method, the one hiring teams use.</p>
         </div>
       </header>
 
-      <section className="wrap sec-tight" id="how">
-        <h2>How a structured interview works</h2>
-        <ul className="ip-rules">
-          <li>
-            <b>Everyone gets the same questions.</b>
-            <span>In the same order, so you can prepare for them.</span>
-          </li>
-          <li>
-            <b>Each answer is rated on a scale.</b>
-            <span>Against set examples of a weak, average and strong answer. They&rsquo;re below for every question.</span>
-          </li>
-          <li>
-            <b>Say &ldquo;I,&rdquo; not &ldquo;we.&rdquo;</b>
-            <span>When you say &ldquo;we did,&rdquo; interviewers are told to ask what you did.</span>
-          </li>
-          <li>
-            <b>Pick your hardest example.</b>
-            <span>In the method&rsquo;s own example, how demanding the situation was sets the rating.</span>
-          </li>
-          {avoidFirst && (
-            <li>
-              <b>A nervous start isn&rsquo;t the end.</b>
-              <span>Interviewers are told not to rate on the first few minutes.</span>
-            </li>
-          )}
-          <li>
-            <b>Expect follow-ups.</b>
-            <span>Who was involved, what you did, and how it turned out. Have all three ready.</span>
-          </li>
-        </ul>
-      </section>
-
       <section className="wrap sec" id="build" aria-label="Choose what to practice">
         <AutoForm action={PATH} multi={['c']} limits={{ c: MAX }} className="ip-build">
           <fieldset className="ip-q">
             <legend>What&rsquo;s the job?</legend>
+            <p className="ip-hint">This goes at the top of your practice sheet. The skills you pick choose the questions.</p>
             <label className="sr-only" htmlFor="ip-role">
               Job title
             </label>
@@ -200,6 +170,7 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
               <h2>{role ? `${role}: practice questions` : 'Your practice questions'}</h2>
               <PrintButton label="Print my practice sheet" />
             </div>
+            <SavedAnswersNote />
             {chosen.map((c, i) => (
               <article className="qcard" key={c.id}>
                 <h3>
@@ -227,18 +198,9 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
                   </div>
                 </div>
                 <div className="q-plan">
-                  <label>
-                    The situation
-                    <textarea name={`${c.id}-situation`} placeholder="Where, when, who was involved, and what was at stake" />
-                  </label>
-                  <label>
-                    What you did
-                    <textarea name={`${c.id}-action`} placeholder="Your steps. Say “I”" />
-                  </label>
-                  <label>
-                    How it turned out
-                    <textarea name={`${c.id}-result`} placeholder="The result, with a number if you have one" />
-                  </label>
+                  <SavedAnswer id={`${c.id}-situation`} label="The situation" placeholder="Where, when, who was involved, and what was at stake" />
+                  <SavedAnswer id={`${c.id}-action`} label="What you did" placeholder="Your steps. Say “I”" />
+                  <SavedAnswer id={`${c.id}-result`} label="How it turned out" placeholder="The result, with a number if you have one" />
                 </div>
               </article>
             ))}
@@ -255,7 +217,7 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
               <a href={data.sources.example.url} rel="nofollow noopener" target="_blank">
                 OPM&rsquo;s worked example
               </a>
-              ; each hiring team sets its own. Nothing you type here leaves this page.
+              ; each hiring team sets its own.
             </p>
           </>
         )}
@@ -273,6 +235,38 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
           />
         </section>
       )}
+
+      <section className="wrap sec no-print" id="how">
+        <h2>How a structured interview works</h2>
+        <ul className="ip-rules">
+          <li>
+            <b>Everyone gets the same questions.</b>
+            <span>In the same order, so you can prepare for them.</span>
+          </li>
+          <li>
+            <b>Each answer is rated on a scale.</b>
+            <span>Against set examples of a weak, average and strong answer. They&rsquo;re below for every question.</span>
+          </li>
+          <li>
+            <b>Say &ldquo;I,&rdquo; not &ldquo;we.&rdquo;</b>
+            <span>When you say &ldquo;we did,&rdquo; interviewers are told to ask what you did.</span>
+          </li>
+          <li>
+            <b>Pick your hardest example.</b>
+            <span>In the method&rsquo;s own example, how demanding the situation was sets the rating.</span>
+          </li>
+          {avoidFirst && (
+            <li>
+              <b>A nervous start isn&rsquo;t the end.</b>
+              <span>Interviewers are told not to rate on the first few minutes.</span>
+            </li>
+          )}
+          <li>
+            <b>Expect follow-ups.</b>
+            <span>Who was involved, what you did, and how it turned out. Have all three ready.</span>
+          </li>
+        </ul>
+      </section>
 
       {/* Nov 15, 2026: questions to ask the interviewer, the most searched interview topic (Ciphr, Semrush data). Built from the method above. */}
       <section className="wrap sec no-print" id="out-loud">
