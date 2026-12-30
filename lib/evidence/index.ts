@@ -432,8 +432,22 @@ export function hasUnverified(): boolean {
 }
 
 export function latestCheck(): string {
+  const log = (guide.refreshLog as RefreshEntry[]).filter((e) => !e.pricesOnly)
+  return log[log.length - 1].date
+}
+
+/** The day prices were last read on each tool's own site: a full check, or a prices-only one between checks. */
+export function pricesCheck(): string {
   const log = guide.refreshLog
   return log[log.length - 1].date
+}
+
+/** pricesOnly marks a check that read prices again and nothing else, so ratings keep their own date. */
+interface RefreshEntry {
+  date: string
+  what: string
+  how: string
+  pricesOnly?: boolean
 }
 
 const SEGMENT_COVER: Record<ToolEvidence['segment'], string> = { checker: 'checkers', builder: 'builders' }
@@ -572,14 +586,22 @@ export function cheapestCover(id: string, days: number): { total: number; steps:
 export const SEARCH_YEAR_DAYS = 360
 
 /**
- * What the first year costs if you pay the cheapest way for `days` and
- * then forget to cancel: the last plan you bought keeps renewing until the
- * year is covered. A plan paid once never renews.
+ * What the first year costs if you forget to cancel. A tool that starts with
+ * a paid trial rolls you into the plan the trial renews into, so forgetting
+ * costs the trial plus that plan all year, however long you meant to search.
+ * Otherwise: pay the cheapest way for `days`, and the last plan you bought
+ * keeps renewing until the year is covered. A plan paid once never renews.
  */
 export function forgetCost(id: string, days: number): number | null {
   const cover = cheapestCover(id, days)
   if (!cover) return null
   const plans = plansFor(id)
+  const trial = plans.find((p) => p.trial)
+  const rollsInto = trial && plans.find((p) => !p.trial && !p.once && p.days === 28)
+  if (trial && rollsInto) {
+    const charges = Math.ceil((SEARCH_YEAR_DAYS - trial.days) / rollsInto.days)
+    return round(trial.price + charges * rollsInto.price)
+  }
   const bought = cover.steps.map((label) => plans.find((p) => p.label === label)!)
   const last = bought[bought.length - 1]
   if (!last || last.once) return cover.total

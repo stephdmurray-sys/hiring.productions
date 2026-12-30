@@ -123,7 +123,7 @@ export default async function TrapPage({ params }: { params: Promise<Params> }) 
       </section>
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="cost">
-        <StepHead title="What it costs, by how long you search" sub="The cheapest published way to pay, next to what the first year costs if you then forget to cancel." />
+        <StepHead title="What it costs, by how long you search" sub="The cheapest published way to pay, next to what the first year costs if you take the trial and forget to cancel." />
         <div className="tscroll">
           <table className="pt-table">
             <thead>

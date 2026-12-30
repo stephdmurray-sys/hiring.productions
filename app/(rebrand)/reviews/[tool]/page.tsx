@@ -21,6 +21,7 @@ import {
   VIDEO_KIND_LABEL,
   cheapestCover,
   forgetCost,
+  pricesCheck,
   formatCount,
   formatMonth,
   guide,
@@ -315,7 +316,7 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
           </div>
         )}
         <p className="footnote">
-          From {t.name}&rsquo;s published pricing as of {shortDate(checked)}. A month is 30 days.{' '}
+          From {t.name}&rsquo;s published pricing as of {shortDate(pricesCheck())}. A month is 30 days.{' '}
           {cheaperAlt && cheaperAlt.id !== t.id && cheapestCover(cheaperAlt.id, 90)!.total < cheapestCover(t.id, 90)!.total && (
             <>
               For a 3-month search, {cheaperAlt.name} costs {money(cheapestCover(cheaperAlt.id, 90)!.total)}.{' '}

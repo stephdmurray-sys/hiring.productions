@@ -29,7 +29,7 @@
         "total_citable_reviews": 3200,
         "tranco_rank": 53045,
         "free_tier": "Yes, real free tier",
-        "pricing": "$29/mo; $79/quarter; $9/wk"
+        "pricing": "$29/mo; $79/quarter; $13/wk"
       },
       "computed": {
         "traffic_score": 2.93,
@@ -38,7 +38,7 @@
         "market_traction_score": 3.24,
         "user_score": 4.9
       },
-      "data_notes": "User basis: Chrome Web Store (200K users). Dec 1, 2026: the store showed 4.7 on the listing and 4.9 on the reviews tab, with 3.2K ratings, and our browser could not read the page to settle it, so the August figure stays, dated August. No G2/Capterra listing exists. Weekly plan dropped from $13 to $9 (Dec 1, 2026)."
+      "data_notes": "User basis: Chrome Web Store (200K users). Dec 1, 2026: the store showed 4.7 on the listing and 4.9 on the reviews tab, with 3.2K ratings, and our browser could not read the page to settle it, so the August figure stays, dated August. No G2/Capterra listing exists. Weekly plan dropped from $13 to $9 (Dec 1, 2026). Weekly plan back to $13 on the pricing page (Dec 30, 2026). A $179 annual plan is named in the help center, not on the pricing page, so it is not counted."
     },
     {
       "name": "Jobscan",
@@ -71,7 +71,7 @@
         "market_traction_score": 2.52,
         "user_score": 4.25
       },
-      "data_notes": "THIN EVIDENCE: 59 citable reviews across G2 and Chrome (Dec 1, 2026). The Capterra listing under this name is a different company. Pricing page loads its prices by script and could not be read on Dec 1, 2026; August prices kept."
+      "data_notes": "THIN EVIDENCE: 59 citable reviews across G2 and Chrome (Dec 1, 2026). The Capterra listing under this name is a different company. Pricing page loads its prices by script and could not be read on Dec 1, 2026; August prices kept. Pricing page read Dec 30, 2026; prices unchanged. The paid plan starts with a free 7-day trial."
     },
     {
       "name": "Huntr",
@@ -122,7 +122,7 @@
         "total_citable_reviews": 1,
         "tranco_rank": 83329,
         "free_tier": "Score only",
-        "pricing": "$49/mo; $229/yr"
+        "pricing": "$49/mo; $99/quarter; $229/yr"
       },
       "computed": {
         "traffic_score": 2.7,
@@ -131,7 +131,7 @@
         "market_traction_score": 2.18,
         "user_score": null
       },
-      "data_notes": "Not enough evidence: 1 citable review. Product Hunt (3.6 from 12) is shown, not counted: it does not verify reviewers. Pricing page blocked automated reading on Dec 1, 2026; its FAQ still lists monthly, quarterly and yearly plans."
+      "data_notes": "Not enough evidence: 1 citable review. Product Hunt (3.6 from 12) is shown, not counted: it does not verify reviewers. Pricing page blocked automated reading on Dec 1, 2026; its FAQ still lists monthly, quarterly and yearly plans. Pricing page read Dec 30, 2026; $99 quarterly plan added."
     },
     {
       "name": "Kickresume",
@@ -206,7 +206,7 @@
         "total_citable_reviews": 1,
         "tranco_rank": 129029,
         "free_tier": "Yes, watermark-free PDF",
-        "pricing": "Free; Pro $60/yr"
+        "pricing": "Free; Pro $60/yr, $36/quarter, $19/mo"
       },
       "computed": {
         "traffic_score": 2.47,
@@ -215,7 +215,7 @@
         "market_traction_score": 2.12,
         "user_score": null
       },
-      "data_notes": "Not enough evidence since Dec 1, 2026: Product Hunt (now 5.0 from 19, was 4.9 from 83) no longer counts because it does not verify reviewers, which leaves 1 citable review. Free plan on Dec 1, 2026: 1 resume, 1 cover letter, 3 imports."
+      "data_notes": "Not enough evidence since Dec 1, 2026: Product Hunt (now 5.0 from 19, was 4.9 from 83) no longer counts because it does not verify reviewers, which leaves 1 citable review. Free plan on Dec 1, 2026: 1 resume, 1 cover letter, 3 imports. Monthly and quarterly plans added (Dec 30, 2026)."
     },
     {
       "name": "Rezi",
@@ -298,8 +298,8 @@
         ],
         "total_citable_reviews": 1,
         "tranco_rank": 41730,
-        "free_tier": "7-day trial, watermarked",
-        "pricing": "from ~$13.33/mo (6-mo billing)"
+        "free_tier": "7-day free plan, Enhancv branding",
+        "pricing": "$39/mo; $69/quarter; $99/6 months"
       },
       "computed": {
         "traffic_score": 3.06,
@@ -308,7 +308,7 @@
         "market_traction_score": 2.27,
         "user_score": null
       },
-      "data_notes": "Not enough evidence: 1 citable review. Enhancv's Chrome extension (Job Applications Tracker & Autofill, 4.5 from 38, 10K users) is a different product from the resume builder, so it is not counted for it. Prices could not be read on Dec 1, 2026."
+      "data_notes": "Not enough evidence: 1 citable review. Enhancv's Chrome extension (Job Applications Tracker & Autofill, 4.5 from 38, 10K users) is a different product from the resume builder, so it is not counted for it. Prices could not be read on Dec 1, 2026. Prices read on Enhancv’s own site Dec 30, 2026 (its page dates them Dec 23, 2026)."
     },
     {
       "name": "Novoresume",
@@ -319,7 +319,7 @@
         "total_citable_reviews": 0,
         "tranco_rank": 44857,
         "free_tier": "1-page PDF",
-        "pricing": "$19.99/mo"
+        "pricing": "$23.99/mo; $47.99/quarter; $179.99/yr"
       },
       "computed": {
         "traffic_score": 3.02,
@@ -328,7 +328,7 @@
         "market_traction_score": 2.26,
         "user_score": null
       },
-      "data_notes": "No citable reviews found. Plans were restructured (Pro Subscription, Pro Pass) and prices could not be read on Dec 1, 2026; August prices kept."
+      "data_notes": "No citable reviews found. Plans were restructured (Pro Subscription, Pro Pass) and prices could not be read on Dec 1, 2026; August prices kept. Prices read on the pricing page Dec 30, 2026. A 1-month pass, $25.99, does not renew."
     },
     {
       "name": "Zety",

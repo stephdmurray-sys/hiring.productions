@@ -1,4 +1,4 @@
-import { cheapestCover, forgetCost, latestCheck, plansFor, resumeTools, type ToolEvidence } from '@/lib/evidence'
+import { cheapestCover, forgetCost, plansFor, pricesCheck, resumeTools, type ToolEvidence } from '@/lib/evidence'
 
 /**
  * Pricing traps (Nov 15, 2026): how each resume tool bills, built only from
@@ -56,7 +56,7 @@ export function trapFacts(t: ToolEvidence): TrapFacts {
     })(),
     rows: [1, 3, 6, 12].map((m) => ({ months: m, pay: cheapestCover(t.id, m * 30)?.total ?? null, forget: forgetCost(t.id, m * 30) })),
     cancelVideo: v ? { youtubeId: v.youtubeId, title: v.title, channel: v.channel ?? '' } : null,
-    checked: latestCheck(),
+    checked: pricesCheck(),
   }
 }
 

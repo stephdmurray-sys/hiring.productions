@@ -41,6 +41,7 @@ import {
   guide,
   hasUnverified,
   latestCheck,
+  pricesCheck,
   plansFor,
   WEIGHTS,
   resumeLists,
@@ -654,7 +655,7 @@ export default function Page() {
           happens to all of&nbsp;us.
         </p>
         <div style={{ marginTop: 36 }}>
-          <CostCalculator tools={calcTools()} checked={shortDate(ratingsRead)} />
+          <CostCalculator tools={calcTools()} checked={shortDate(pricesCheck())} />
         </div>
         <p className="boxnote">
           <b>If you take one thing from this page:</b> never leave a <Swash>4-week</Swash> resume trial running. Resume.io and Zety let you build your whole
@@ -921,7 +922,7 @@ export default function Page() {
           </Faq>
           <Faq q="What should a resume tool cost?">
             For most people, $0. FlowCV plus Teal&rsquo;s free tier covers everything you need. If you&rsquo;re applying to a lot of jobs,
-            $79 to $96 a year gets you the best paid tools. Anything that bills you every 4 weeks is counting on you to forget about&nbsp;it.
+            $54 to $79 covers three months of the best paid tools. Anything that bills you every 4 weeks is counting on you to forget about&nbsp;it.
           </Faq>
           <Faq q="Why don't you count every “best resume builder” list?">
             Because some of the biggest ones are put out by companies that sell resume builders. If the company that owns the list also owns

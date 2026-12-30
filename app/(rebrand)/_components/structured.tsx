@@ -1,6 +1,6 @@
 import { people } from '@/lib/evidence/follow'
 import ats from '@/lib/scorecards/ats-small-teams.json'
-import { WEIGHTS, cheapestCover, forgetCost, latestCheck, formatDate, atsScores, plansFor, type ToolEvidence } from '@/lib/evidence'
+import { WEIGHTS, cheapestCover, forgetCost, latestCheck, formatDate, atsScores, plansFor, pricesCheck, type ToolEvidence } from '@/lib/evidence'
 import { seekerBoard, hiringBoard } from './data'
 
 /**
@@ -50,14 +50,16 @@ export function pricingFaqs(t: ToolEvidence): { q: string; a: string }[] {
   if (three)
     out.push({
       q: `What does ${t.name} cost for a 3-month job search?`,
-      a: `${usd(three.total)}, the cheapest published way to pay for 3 months: ${three.steps.join(', then ').toLowerCase()}. Checked ${formatDate(latestCheck())}.`,
+      a: `${usd(three.total)}, the cheapest published way to pay for 3 months: ${three.steps.join(', then ').toLowerCase()}. Checked ${formatDate(pricesCheck())}.`,
     })
   if (three && forget !== null)
     out.push({
       q: `What does ${t.name} cost if I forget to cancel?`,
       a:
         forget > three.total + 0.005
-          ? `${usd(forget)} for the first year, if you pay for a 3-month search and the plan keeps renewing. Set a reminder the day you sign up.`
+          ? t.yearCost?.renewsEvery4Weeks
+            ? `${usd(forget)} for the first year, if you take the trial and let it renew every 4 weeks. Set a reminder the day you sign up.`
+            : `${usd(forget)} for the first year, if you pay for a 3-month search and the plan keeps renewing. Set a reminder the day you sign up.`
           : `${usd(forget)} for the first year. The plan doesn’t renew inside a year, so forgetting to cancel costs nothing extra.`,
     })
   out.push({

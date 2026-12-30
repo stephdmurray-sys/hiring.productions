@@ -16,6 +16,12 @@
       "date": "2026-12-01",
       "what": "Ratings, prices, best-of lists and videos, against the new source bar",
       "how": "Read on the live pages. Product Hunt stopped counting; lists that fail the bar stay on the page and don’t count. Traffic ranks carried forward from August."
+    },
+    {
+      "date": "2026-12-30",
+      "what": "Prices",
+      "how": "Read again on each tool’s own site, all 11 tools. Ratings and lists carry the December 1 check.",
+      "pricesOnly": true
     }
   ],
   "nextCheck": "2027-01-01",
@@ -50,7 +56,7 @@
         "bestIf": "You want one tool for the whole search: resume builder, per-job keyword matching, and application tracking. The free version is useful, and it rates 4.9 from 3,200 Chrome Web Store ratings.",
         "skipIf": "You only need one deep scan against one job description. Jobscan's per-job reports go further.",
         "like": "The free version lets you download your resume. If you pay, $79 a quarter is the best deal.",
-        "watch": "The $9 weekly plan looks cheap but adds up fast. Pay monthly or quarterly instead."
+        "watch": "The $13 weekly plan looks cheap but adds up fast. Pay monthly or quarterly instead."
       },
       "pricingLine": "Free tier · Teal+ $29/mo or $79/quarter",
       "walkthrough": null,
@@ -86,14 +92,14 @@
         "line": "Zapier names it, but there just aren’t enough verified public reviews yet for us to give it a fair score."
       },
       "verdict": null,
-      "pricingLine": "Free score only · $49/mo or $229/yr",
+      "pricingLine": "Free score only · $49/mo, $99/quarter or $229/yr",
       "walkthrough": null,
       "yearCost": {
         "amount": 229.0,
         "how": "Annual plan",
         "renewsEvery4Weeks": false
       },
-      "freeAnswer": "Partly. The score is free; the fixes cost $49 a month or $229 a year.",
+      "freeAnswer": "Partly. The score is free; the fixes cost $49 a month, $99 a quarter or $229 a year.",
       "freeLevel": "limited"
     },
     "kickresume": {
@@ -125,14 +131,14 @@
         "line": "There aren’t enough verified public reviews to score it yet. That said, the free plan gives you a PDF with no watermark, which is more than most of them do."
       },
       "verdict": null,
-      "pricingLine": "Free · Pro $60/yr",
+      "pricingLine": "Free · Pro $60/yr, $36/quarter or $19/mo",
       "walkthrough": null,
       "yearCost": {
         "amount": 60.0,
         "how": "Pro annual plan",
         "renewsEvery4Weeks": false
       },
-      "freeAnswer": "Yes. The free plan gives you a watermark-free PDF. Pro is $60 a year.",
+      "freeAnswer": "Yes. The free plan gives you a watermark-free PDF. Pro is $60 a year, $36 a quarter or $19 a month.",
       "freeLevel": "full"
     },
     "rezi": {
@@ -178,18 +184,17 @@
       "bestFor": "Design-forward, trial-only",
       "call": {
         "stance": "thin",
-        "line": "It has exactly 1 public review, so we can’t rate it. There’s no free plan either, and the trial puts a watermark on your download."
+        "line": "It has exactly 1 public review, so we can’t rate it. The free plan ends after 7 days too, and it puts Enhancv’s branding on your resume."
       },
       "verdict": null,
-      "pricingLine": "7-day watermarked trial · from about $13.33/mo on 6-month billing",
+      "pricingLine": "7-day free plan with branding · Pro $39/mo, $69/quarter or $99 per 6 months",
       "walkthrough": null,
       "yearCost": {
-        "amount": 160,
-        "how": "Two 6-month terms at about $80 each",
-        "renewsEvery4Weeks": false,
-        "approx": true
+        "amount": 198,
+        "how": "Two 6-month terms at $99",
+        "renewsEvery4Weeks": false
       },
-      "freeAnswer": "No. There's a 7-day trial, and its downloads are watermarked. Plans start around $13.33 a month, billed every 6 months.",
+      "freeAnswer": "No. The free plan lasts 7 days and puts Enhancv branding on your resume. Pro is $39 a month, $69 a quarter or $99 every 6 months.",
       "freeLevel": "none"
     },
     "novoresume": {
@@ -199,14 +204,14 @@
         "line": "We couldn’t find any public reviews we can use yet, so it doesn’t get a score this month."
       },
       "verdict": null,
-      "pricingLine": "Free 1-page PDF · $19.99/mo",
+      "pricingLine": "Free 1-page PDF · Pro $23.99/mo, $47.99/quarter or $179.99/yr",
       "walkthrough": null,
       "yearCost": {
-        "amount": 239.88,
-        "how": "12 months at $19.99",
+        "amount": 179.99,
+        "how": "Pro annual plan",
         "renewsEvery4Weeks": false
       },
-      "freeAnswer": "Partly: a one-page PDF is free. Premium is $19.99 a month.",
+      "freeAnswer": "Partly: a one-page PDF is free. Pro is $23.99 a month, $47.99 a quarter or $179.99 a year.",
       "freeLevel": "limited"
     },
     "zety": {
@@ -259,7 +264,7 @@
       },
       {
         "label": "Teal+ weekly",
-        "price": 9,
+        "price": 13,
         "days": 7
       }
     ],
@@ -280,6 +285,11 @@
         "label": "Monthly",
         "price": 49,
         "days": 30
+      },
+      {
+        "label": "Quarterly",
+        "price": 99,
+        "days": 91
       },
       {
         "label": "Annual",
@@ -305,6 +315,16 @@
       }
     ],
     "flowcv": [
+      {
+        "label": "Pro monthly",
+        "price": 19,
+        "days": 30
+      },
+      {
+        "label": "Pro quarterly",
+        "price": 36,
+        "days": 91
+      },
       {
         "label": "Pro annual",
         "price": 60,
@@ -349,16 +369,36 @@
     ],
     "enhancv": [
       {
-        "label": "6-month term (about)",
-        "price": 80,
+        "label": "Pro monthly",
+        "price": 39,
+        "days": 30
+      },
+      {
+        "label": "Pro quarterly",
+        "price": 69,
+        "days": 91
+      },
+      {
+        "label": "Pro 6-month",
+        "price": 99,
         "days": 182
       }
     ],
     "novoresume": [
       {
-        "label": "Monthly",
-        "price": 19.99,
+        "label": "Pro monthly",
+        "price": 23.99,
         "days": 30
+      },
+      {
+        "label": "Pro quarterly",
+        "price": 47.99,
+        "days": 91
+      },
+      {
+        "label": "Pro annual",
+        "price": 179.99,
+        "days": 365
       }
     ],
     "zety": [

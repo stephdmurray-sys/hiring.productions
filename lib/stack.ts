@@ -98,6 +98,9 @@ function seekerTool(t: ToolEvidence, traps: Set<string>): StackTool {
           steps: covered.map((c) => c!.steps),
           renewsAfter: covered.map((c) => {
             const plans = plansFor(t.id)
+            // A paid trial rolls into the 4-week plan the day it ends, so that's the day to act.
+            const trial = plans.find((p) => p.trial)
+            if (trial) return trial.days
             const bought = c!.steps.map((label) => plans.find((p) => p.label === label)!)
             return bought.some((p) => p.once) ? null : bought.reduce((a, p) => a + p.days, 0)
           }),

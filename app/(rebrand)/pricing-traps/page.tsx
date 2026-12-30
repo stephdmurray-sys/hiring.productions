@@ -6,7 +6,7 @@ import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/too
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { Logo } from '@/app/(rebrand)/_components/logo'
 import { JsonLd, graph, PERSON, SITE } from '@/app/(rebrand)/_components/structured'
-import { formatDate, latestCheck } from '@/lib/evidence'
+import { formatDate, pricesCheck } from '@/lib/evidence'
 import { forgetTable, money, trapHref, trapTools } from '@/lib/pricing-traps'
 
 /**
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function Page() {
   const rows = forgetTable()
   const traps = new Set(trapTools().map((t) => t.id))
-  const checked = latestCheck()
+  const checked = pricesCheck()
   const ld = graph(
     { '@type': 'Article', '@id': `${SITE}/pricing-traps#article`, headline: 'Which resume tools keep charging you?', url: `${SITE}/pricing-traps`, author: PERSON, publisher: { '@id': `${SITE}/#organization` }, dateModified: checked },
     {
@@ -60,7 +60,7 @@ export default function Page() {
       />
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="list">
-        <StepHead title="The first year, if you forget to cancel" sub="Most expensive first." />
+        <StepHead title="The first year, if you forget to cancel" sub="Most expensive first. Tools with a paid trial roll you into their 4-week plan." />
         <div className="tscroll">
           <table className="ptx-table">
             <thead>
@@ -85,7 +85,8 @@ export default function Page() {
                     {r.renews4w ? (
                       <>
                         <b className="ptx-flag">Trial renews every 4 weeks</b>
-                        {r.trapYear !== null ? `: ${money(r.trapYear)} a year if you never cancel` : ''}
+                        {r.renewal && `: ${money(r.renewal.price)} a charge, 13 charges a year.`}
+                        {r.cheapestPlan && ` The 3-month price means switching to the ${r.cheapestPlan} plan when the trial ends.`}
                       </>
                     ) : (
                       r.t.pricingLine

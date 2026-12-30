@@ -60,6 +60,18 @@ for (const t of ats.tools) {
   }
 }
 
+// A tool with a paid trial: the yearly figure on file must match its plans (trial, then every 4 weeks all year),
+// because the homepage quotes one and the tables work out the other.
+for (const [id, t] of Object.entries(guide.tools)) {
+  if (!t.yearCost?.renewsEvery4Weeks) continue
+  const plans = guide.plans[id] ?? []
+  const trial = plans.find((p) => p.trial)
+  const rolls = plans.find((p) => !p.trial && p.days === 28)
+  if (!trial || !rolls) { fail(`resume-guide.json: ${id} renews every 4 weeks but its trial or 4-week plan is missing`); continue }
+  const year = Math.round((trial.price + Math.ceil((360 - trial.days) / 28) * rolls.price) * 100) / 100
+  if (year !== t.yearCost.amount) fail(`resume-guide.json: ${id} yearCost is ${t.yearCost.amount}, but its plans add to ${year}`)
+}
+
 // 3. Lists: a list that counts must pass every rule, on the live page, this year.
 const LIST_STATUSES = new Set(['counts', 'unconfirmed', 'stale', 'below-bar', 'owner-conflict', 'ranks-itself', 'lead-page'])
 const checkLists = (file, lists) => {
