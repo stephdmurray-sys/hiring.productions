@@ -41,7 +41,7 @@ export const followCss = `
   @media(max-width:440px){.cast-grid{grid-template-columns:1fr;}}
   .follow-on .cast-grid{grid-template-columns:repeat(2,minmax(0,300px));margin-top:14px;}
   @media(max-width:440px){.follow-on .cast-grid{grid-template-columns:1fr;}}
-  .cast-tag{display:inline-block;margin-left:10px;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:0;color:var(--ink);vertical-align:middle;white-space:nowrap;}
+  .cast-tag{display:inline-block;margin:0 0 0 4px;padding:3px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:0;color:var(--ink);vertical-align:middle;white-space:nowrap;}
 
   /* The page header: the hiring side's color, the way /for-hiring-teams opens. */
   .fw-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.9fr);gap:56px;align-items:center;}
@@ -60,7 +60,8 @@ export const followCss = `
     .fw-grid > div:first-child{display:contents;}
     .fw-grid h1{order:1;}.fw-grid .dek{order:2;}.fw-grid .fw-faces{order:3;margin-top:28px;}.fw-grid .fw-index{order:4;margin:32px 8px 0 0;}
   }
-  @media(max-width:600px){.fw-faces{gap:8px;}.fw-faces a{width:56px;height:56px;}}
+  /* Phones: one full row of five, never a second row with two. */
+  @media(max-width:600px){.fw-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:340px;}.fw-faces a{width:100%;height:auto;aspect-ratio:1;}.fw-faces li:nth-child(n+6){display:none;}}
 
   /* The talent leaders: one board per thing they help with. The title sits beside its people and stays put while they scroll. */
   .ld{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px 56px;margin-top:56px;padding-top:28px;border-top:3px solid var(--coral);scroll-margin-top:24px;}
@@ -106,7 +107,7 @@ export const followCss = `
 export const followBandCss = `
   .fb-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:24px 16px;margin:44px 0 0;padding:0;list-style:none;}
   .fb-list a{display:block;text-align:center;color:var(--ink);}
-  .fb-face{position:relative;display:block;width:100%;max-width:112px;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:var(--coral);border:3px solid var(--ink);}
+  .fb-face{position:relative;display:block;width:100%;max-width:128px;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:var(--coral);border:3px solid var(--ink);}
   .fb-face img{object-fit:cover;object-position:50% 25%;}
   .fb-list b{display:block;font-size:16px;font-weight:900;line-height:1.2;letter-spacing:-0.01em;}
   .fb-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
@@ -138,7 +139,7 @@ function Card({ p }: { p: Person }) {
       </div>
       <h3>
         {p.name}
-        {p.proposed && <span className="cast-tag">Proposed</span>}
+        {p.proposed && <> <span className="cast-tag">Proposed</span></>}
       </h3>
       <span className="cast-known">{p.known}</span>
       <p className="cast-why">{keepLast(p.why)}</p>
@@ -191,7 +192,7 @@ function Leader({ p }: { p: Person }) {
       <div>
         <h4>
           {p.name}
-          {p.proposed && <span className="cast-tag">Proposed</span>}
+          {p.proposed && <> <span className="cast-tag">Proposed</span></>}
         </h4>
         <p className="ld-known">{p.known}</p>
         <p className="ld-why">{keepLast(p.why)}</p>
@@ -318,7 +319,7 @@ export function FollowBand() {
           <li key={p.id}>
             <a href={`/who-to-follow#p-${p.id}`}>
               <span className="fb-face">
-                <Image src={p.photo!} alt="" fill sizes="112px" />
+                <Image src={p.photo!} alt="" fill sizes="128px" />
               </span>
               <b>{p.name}</b>
               {p.followers && <small>{`${shortCount(p.followers.n)} on ${p.followers.on}`}</small>}

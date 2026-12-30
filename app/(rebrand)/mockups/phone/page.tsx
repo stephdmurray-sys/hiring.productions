@@ -5,7 +5,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
   return (
     <div style={{ display: 'flex', gap: 24, padding: 16, background: '#bbb', alignItems: 'flex-start' }}>
       {w.split(',').map((x) => (
-        <iframe key={x} title={x} src={path} width={Number(x) || 390} height={Number(h) || 900} style={{ border: 0, background: '#fff', flex: '0 0 auto' }} />
+        <iframe key={x} title={x} src={path} width={(Number(x) || 390) + 15} height={Number(h) || 900} style={{ border: 0, background: '#fff', flex: '0 0 auto' }} />
       ))}
     </div>
   )
