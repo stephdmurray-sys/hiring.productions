@@ -1,19 +1,16 @@
 import Image from 'next/image'
-import { Logo } from './logo'
 import { quotes, type RepveraQuote } from '@/lib/repvera-quotes'
 import { keepLast } from '@/lib/site-line'
-import { PickerFeedback, PickerSuggest, TrackOnce, TrackedLink } from './picker-track'
+import { PickerFeedback, PickerSuggest, TrackOnce } from './picker-track'
 import { CopyLink } from './rec-form'
 import { Capture } from './capture'
 import { ASK_FOR_IT, GUIDED, HIRING_READ, PROOF, REPVERA_ANSWER, REPVERA_PROBLEM, guidedStep, isStep, wholeList, type GuidedTarget, type Side } from '@/lib/evidence/guided'
 import { PORTFOLIO_PICKS } from '@/lib/evidence/shortlists'
 import { Kit } from './recommender'
-import { Dots, Zigzag } from './retro'
 import { ShortToolRow } from './short-list'
 import { KnowList } from './know-list'
 import { SEE_HOW } from '@/lib/evidence/tools-to-know'
-import { RepveraFill } from './repvera-fill'
-import { RepveraWork } from './repvera-work'
+import { RepveraPeek } from './repvera-peek'
 import { REPVERA_EXAMPLE } from '@/lib/repvera-example'
 import { KeepLast } from './keep-last'
 
@@ -172,95 +169,42 @@ function RvQuote({ q, big = false }: { q: RepveraQuote; big?: boolean }) {
 
 type RvAnswer = (typeof REPVERA_ANSWER)[Side]
 
-/**
- * RepVera's card with Stephanie's real profile at full width, filling in step by step
- * (Stephanie, Nov 16, 2026: the large profile on every profile view). Both picker answers use it.
- */
-function RvProfileCard({ a, side, k }: { a: RvAnswer; side: Side; k: string }) {
+/** What people said about RepVera, after the profile. Renders nothing when no quote is approved yet. */
+function RvQuotes({ a, lead, said, after }: { a: RvAnswer; lead: RepveraQuote[]; said: RepveraQuote[]; after: RepveraQuote[] }) {
+  if (lead.length + said.length + after.length === 0) return null
   return (
-    <div className="rv-lane rv-lane-wide">
-      <Dots className="rv-dots" />
-      <Zigzag className="rv-zig" />
-      <div className="rec-pick">
-        <div className="rec-id">
-          <Logo domain="repvera.com" name={a.name} size={64} />
-          <div>
-            <b>{a.name}</b>
-            <span className="rv-built">{a.label}</span>
-          </div>
-        </div>
-        <div className="rv-text rv-text-wide">
-          {a.lines.map((l, n) => (
-            <p className={n === 0 ? 'rv-line rv-line-big' : 'rv-line'} key={l.slice(0, 24)}>
-              {l}
-            </p>
-          ))}
-        </div>
-        <h3 className="rv-prof-k">{k}</h3>
-        <RepveraFill side={side} />
-        <p className="rv-prof-src">
-          {keepLast(`Stephanie’s own RepVera profile, as of ${REPVERA_EXAMPLE.asOf}.`)}{' '}
-          <TrackedLink href={a.second.url} className="tl" event="repvera_profile_click" side={side} newTab>
-            See the whole profile <span className="arr">&#8599;</span>
-          </TrackedLink>
-        </p>
-      </div>
-    </div>
-  )
-}
-
-/** The quotes, the disclosure and the one button, in their own card after the profile. */
-function RvEndCard({ a, side, btn, lead, said, after }: { a: RvAnswer; side: Side; btn: string; lead: RepveraQuote[]; said: RepveraQuote[]; after: RepveraQuote[] }) {
-  return (
-    <div className="rv-lane rv-lane-end">
-      <div className="rec-pick">
-        {lead.map((q) => (
-          <RvQuote q={q} key={q.id} big />
-        ))}
-        {said.length > 0 && (
-          <>
-            <h3 className="rv-qk">{a.quotesK}</h3>
-            <div className={`rv-quotes rv-quotes-${said.length}`}>
-              {said.map((q) => (
-                <RvQuote q={q} key={q.id} />
-              ))}
-            </div>
-          </>
-        )}
-        {after.length > 0 && a.afterK && (
-          <>
-            <h3 className="rv-qk">{a.afterK}</h3>
-            {after.map((q) => (
-              <RvQuote q={q} key={q.id} big />
+    <div className="rv-said">
+      {lead.map((q) => (
+        <RvQuote q={q} key={q.id} big />
+      ))}
+      {said.length > 0 && (
+        <>
+          <h3 className="rv-qk">{a.quotesK}</h3>
+          <div className={`rv-quotes rv-quotes-${said.length}`}>
+            {said.map((q) => (
+              <RvQuote q={q} key={q.id} />
             ))}
-          </>
-        )}
-        <p className="rv-note">{a.note}</p>
-        {a.cta.k && <h3 className="rv-cta-k">{a.cta.k}</h3>}
-        {a.cta.text && <p className="rv-cta-text">{keepLast(a.cta.text)}</p>}
-        <p className="rv-cta">
-          <TrackedLink href={a.cta.url} className={btn} event={a.cta.event} side={side} newTab>
-            {a.cta.button} <span className="arr">&#8599;</span>
-          </TrackedLink>
-        </p>
-        {a.cta.under && <p className="rv-under">{a.cta.under}</p>}
-        <p className="rv-second">
-          <TrackedLink href={a.second.url} className="tl" event="repvera_profile_click" side={side} newTab>
-            {a.second.text} <span className="arr">&#8599;</span>
-          </TrackedLink>
-        </p>
-      </div>
+          </div>
+        </>
+      )}
+      {after.length > 0 && a.afterK && (
+        <>
+          <h3 className="rv-qk">{a.afterK}</h3>
+          {after.map((q) => (
+            <RvQuote q={q} key={q.id} big />
+          ))}
+        </>
+      )}
     </div>
   )
 }
 
 /**
- * The hiring answer around a large profile (Stephanie, Nov 16, 2026: "the profile being larger",
- * and clear enough that hiring teams grab it). Her card copy stays word for word. Order: the card
- * with the full-width profile filling in, what to ask about in the interview (read off the profile),
- * when to ask candidates for it, then the quotes and the one button.
+ * The hiring answer (shortened Dec 30, 2026): Stephanie's words, a small piece of her profile and the
+ * one button first, then what to ask about in the interview (read off the profile) and when to ask
+ * candidates for it. Other ways to check sit behind a fold.
  */
-function HiringRepvera({ a, side, btn, lead, said }: { a: RvAnswer; side: Side; btn: string; lead: RepveraQuote[]; said: RepveraQuote[] }) {
+function HiringRepvera({ a, side, lead, said }: { a: RvAnswer; side: Side; lead: RepveraQuote[]; said: RepveraQuote[] }) {
   const trait = (name: string) => REPVERA_EXAMPLE.traits.find((t) => t.name === name)!
   const asks = [
     { ...HIRING_READ.confirmed, t: trait(HIRING_READ.confirmed.trait), cls: 'rv-ask-yes' },
@@ -268,7 +212,7 @@ function HiringRepvera({ a, side, btn, lead, said }: { a: RvAnswer; side: Side; 
   ]
   return (
     <>
-      <RvProfileCard a={a} side={side} k={HIRING_READ.profileK} />
+      <RepveraPeek side={side} page="picker-hiring" campaign="picker_hiring" line={a.lines[0]} body={a.lines[1]} cta={{ ...a.cta, under: a.cta.text }} />
       <Kit k={HIRING_READ.askK}>
         <p className="kit-know-note">{keepLast(HIRING_READ.askLead)}</p>
         <div className="rv-asks">
@@ -277,13 +221,13 @@ function HiringRepvera({ a, side, btn, lead, said }: { a: RvAnswer; side: Side; 
               <span className="rv-ask-tag">{x.tag}</span>
               <p className="rv-ask-trait">
                 <b>{x.t.name}</b>
-                <span className="rfw-marks" aria-label={`${x.t.marks} of 3 marks`}>
+                <span className="rv-marks" aria-label={`${x.t.marks} of 3 marks`}>
                   {[1, 2, 3].map((m) => (
-                    <i key={m} className={m <= x.t.marks ? 'rfw-mark-on' : ''} />
+                    <i key={m} className={m <= x.t.marks ? 'on' : ''} />
                   ))}
                 </span>
               </p>
-              <p className="rv-ask-detail">{x.t.marks ? x.t.detail : x.t.detail.split('. ')[0] + '.'}</p>
+              <p className="rv-ask-detail">{x.t.detail}</p>
               <p className="rv-ask-do">{keepLast(x.ask)}</p>
             </div>
           ))}
@@ -302,7 +246,7 @@ function HiringRepvera({ a, side, btn, lead, said }: { a: RvAnswer; side: Side; 
           ))}
         </ol>
       </Kit>
-      <RvEndCard a={a} side={side} btn={btn} lead={lead} said={said} after={[]} />
+      <RvQuotes a={a} lead={lead} said={said} after={[]} />
     </>
   )
 }
@@ -311,7 +255,6 @@ export function RepveraAnswer({ side, from }: { side: Side; from?: string }) {
   const a = REPVERA_ANSWER[side]
   const seekers = side === 'seekers'
   const back = from === 'all' ? stepHref(side, 'all') : stepHref(side, isStep(side, from) ? from : a.back)
-  const btn = side === 'seekers' ? 'btn btn-indigo' : 'btn btn-coral'
   const lead = a.leadQuote ? quotes([a.leadQuote]) : []
   const said = quotes(a.quoteIds)
   const after = quotes(a.afterIds ?? [])
@@ -325,18 +268,16 @@ export function RepveraAnswer({ side, from }: { side: Side; from?: string }) {
       <p className="rec-lead">{keepLast(a.opening)}</p>
       {seekers ? (
         <>
-          <h3 className="kit-k rv-k">{PROOF.people}</h3>
-          <RvProfileCard a={a} side={side} k={PROOF.profileK} />
-          <RvEndCard a={a} side={side} btn={btn} lead={lead} said={said} after={after} />
+          <RepveraPeek side={side} page="picker-seekers" campaign="picker_seekers" line={a.lines[0]} />
+          <RvQuotes a={a} lead={lead} said={said} after={after} />
         </>
       ) : (
-        <HiringRepvera a={a} side={side} btn={btn} lead={lead} said={said} />
+        <HiringRepvera a={a} side={side} lead={lead} said={said} />
       )}
       {seekers && (
         <Kit k={PROOF.work} id="work">
           <p className="rv-work-lead">{keepLast(PROOF.workLead)}</p>
           <p className="rv-work-rv">{keepLast(PROOF.repveraWork)}</p>
-          <RepveraWork k={PROOF.workTabK} note={PROOF.workTabNote} />
           <p className="rv-nowork">{keepLast(PROOF.noWork)}</p>
           <div className="sl-tools rv-work">
             {PORTFOLIO_PICKS.map((t) => (
@@ -351,13 +292,17 @@ export function RepveraAnswer({ side, from }: { side: Side; from?: string }) {
         </Kit>
       )}
       {/* Other ways to see how someone works, beside RepVera (Stephanie, Nov 16, 2026: "ok add the tools"). */}
-      {!seekers &&
-        SEE_HOW.map((set) => (
-          <Kit k={set.k} key={set.k}>
-            {set.note && <p className="kit-know-note">{keepLast(set.note)}</p>}
-            <KnowList tools={set.tools} side={side} />
-          </Kit>
-        ))}
+      {!seekers && (
+        <details className="rv-fold">
+          <summary>See other ways to check: skills tests and reference check tools</summary>
+          {SEE_HOW.map((set) => (
+            <Kit k={set.k} key={set.k}>
+              {set.note && <p className="kit-know-note">{keepLast(set.note)}</p>}
+              <KnowList tools={set.tools} side={side} />
+            </Kit>
+          ))}
+        </details>
+      )}
       {seekers ? (
         <Kit k={PROOF.where.k}>
           <p className="kit-wont">{keepLast(PROOF.where.text)}</p>
@@ -456,11 +401,6 @@ export const guidedCss = `
   .g-extra a:hover,.g-links a:hover{color:var(--ink);}
   .g-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:28px;font-size:15px;font-weight:700;}
   .g-links.g-links-top{margin:0 0 12px;}
-  .rv-built{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;background:var(--ink);color:#fff;}
-  .rv-line{font-size:18px;line-height:1.6;color:var(--ink-2);margin-top:14px;text-wrap:pretty;}
-  .rv-line:first-of-type{color:var(--ink);font-weight:700;}
-  .rv-note{margin:18px 0 22px;padding:14px 16px;border-left:4px solid var(--ink);background:var(--surface);font-size:16px;line-height:1.55;color:var(--ink);text-wrap:pretty;}
-  .rv-line-big{font-size:clamp(20px,2vw,24px) !important;font-weight:900;line-height:1.3;letter-spacing:-0.01em;color:var(--ink) !important;}
   .rv-q{margin:26px 0 0;padding:20px 22px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;}
   .rv-q blockquote{margin:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink);text-wrap:pretty;}
   .rv-q-big blockquote{font-size:clamp(19px,1.9vw,22px);font-weight:800;line-height:1.4;}
@@ -478,40 +418,28 @@ export const guidedCss = `
   .rv-quotes-3{grid-template-columns:repeat(3,minmax(0,1fr));}
   .rv-quotes .rv-q{margin-top:0;}
   .rv-quotes{margin-top:14px;}
-  .rv-cta-k{margin:8px 0 0;font-size:clamp(22px,2.4vw,28px);font-weight:900;letter-spacing:-0.015em;line-height:1.2;}
-  .rv-cta-text{margin:10px 0 0;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:620px;}
-  .rv-cta{margin:20px 0 0;}
-  .rv-cta .btn{font-size:17px;padding:17px 24px;}
-  .rv-under{margin:12px 0 0;font-size:14.5px;font-weight:600;color:var(--ink-3);}
-  .rv-second{margin:16px 0 0;font-size:16px;font-weight:700;}
   @media(max-width:860px){.rv-quotes-3{grid-template-columns:1fr;}}
   @media(max-width:600px){.rv-quotes-2,.rv-quotes-4{grid-template-columns:1fr;}}
   .rv-back{margin-top:36px;font-size:15px;}
-  .rv-k{margin-top:36px;}
-  .rv-k + .rec-pick{margin-top:0;}
   .rec-seekers.rv-ans .rec-pick{border:3px solid var(--indigo);box-shadow:6px 6px 0 var(--indigo);}
   .rec-hiring.rv-ans .rec-pick{border:3px solid var(--coral);box-shadow:6px 6px 0 var(--coral);}
   .rv-work-lead{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:720px;text-wrap:pretty;}
   .rv-work{margin-top:22px;}
   .rv-work-rv{margin-top:14px;max-width:720px;padding-left:14px;border-left:4px solid var(--indigo);font-size:18px;line-height:1.5;font-weight:800;color:var(--ink);text-wrap:pretty;}
   .rv-nowork{display:inline-block;margin-top:12px;padding:8px 14px;background:var(--lavender);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font-size:16px;font-weight:800;line-height:1.35;}
-  .rv-lane{position:relative;max-width:820px;margin-bottom:24px;}
-  .rv-lane > .rec-pick{position:relative;z-index:2;}
-  .rv-lane .rv-dots{display:none;}
-  .rv-lane .rv-zig{bottom:-36px;right:44px;}
-  .rec-seekers .rv-lane .m-dots{color:var(--lavender);}
-  .rec-seekers .rv-lane .m-zig{color:var(--coral);}
-  .rec-hiring .rv-lane .m-dots{color:var(--coral);}
-  .rec-hiring .rv-lane .m-zig{color:var(--indigo);}
-  @media(max-width:560px){.rv-lane .rv-dots{right:-12px;}}
   /* Hiring answer: the profile at full width, what to ask, when to ask for it (Nov 16, 2026) */
-  .rv-lane-wide,.rv-lane-wide > .rec-pick{max-width:none;}
-  .rv-lane-wide > .rec-pick{grid-template-columns:minmax(0,1fr);}
-  .rv-text-wide{max-width:760px;}
-  .rv-prof-k{margin:10px 0 0;font-size:clamp(22px,2.4vw,26px);font-weight:900;letter-spacing:-0.01em;line-height:1.2;color:var(--ink);}
-  .rv-lane-wide .rf{margin-top:4px;}
-  .rv-prof-src{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
-  .rv-prof-src .tl{font-size:13.5px;}
+  .rv-ans .rp{margin-top:36px;}
+  .rv-said{margin-top:48px;}
+  .rv-marks{display:inline-flex;gap:4px;}
+  .rv-marks i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff;}
+  .rv-marks .on{background:var(--ok-bright);}
+  .rv-fold{margin-top:48px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);}
+  .rv-fold > summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4px;font-size:19px;line-height:1.35;font-weight:800;color:var(--ink);}
+  .rv-fold > summary::after{content:"+";flex:none;font-size:28px;line-height:1;}
+  .rv-fold[open] > summary::after{content:"\\2212";}
+  .rv-fold > summary:hover{color:var(--coral-text);}
+  .rv-fold > summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .rv-fold[open]{padding-bottom:36px;}
   .rv-asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;}
   .rv-ask{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);}
   .rv-ask-tag{align-self:flex-start;padding:4px 11px;border:2px solid var(--ink);border-radius:999px;font-size:12.5px;font-weight:900;color:var(--ink);}
@@ -524,7 +452,6 @@ export const guidedCss = `
   .rv-steps{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 0;padding:0;}
   .rv-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:20px 22px;background:var(--coral-tint);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);font-size:17.5px;line-height:1.5;font-weight:700;color:var(--ink);text-wrap:pretty;}
   .rv-step-n{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:var(--ink);border:3px solid var(--ink);font-weight:900;font-size:17px;line-height:1;transform:rotate(-6deg);}
-  .rv-lane-end{margin-top:44px;}
   @media(max-width:700px){.rv-asks,.rv-steps{grid-template-columns:1fr;}}
   .rv-more{margin-top:18px;font-size:17px;font-weight:700;}
   .rec-fine{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink-2);}

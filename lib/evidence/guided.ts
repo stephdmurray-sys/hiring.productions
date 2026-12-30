@@ -295,17 +295,11 @@ export const REPVERA_ANSWER: Record<
  * portfolio sites (lib/evidence/shortlists.ts), and everyone gets where to put the link.
  */
 export const PROOF = {
-  people: 'From the people who have worked with you',
-  /** Above the large profile on the job seeker answer, as on the value proposition page. */
-  profileK: 'Watch a real profile fill in',
   work: 'From the work itself',
   workLead: 'If people can see what you make, like designs, writing or code, a portfolio puts it one click from your resume.',
   noWork: 'No work samples? Your RepVera is proof on its own.',
   /** Stephanie, Nov 16, 2026: RepVera can show the work too, verified by the people who saw it. */
   repveraWork: 'Your RepVera can hold your work too, verified by the people who saw it.',
-  /** Above the example Work tab, and the line under it (Stephanie, Nov 16, 2026). */
-  workTabK: 'What witnessed work looks like',
-  workTabNote: 'An example Work tab, with names and details changed.',
   email: { text: 'Get these steps as a checklist by email', href: '/show-how-you-work#email' },
   more: { text: 'Portfolio sites to know, sorted by the kind of work', href: '/guides/portfolio-sites' },
   where: {
@@ -328,18 +322,16 @@ export const ASK_FOR_IT = {
 }
 
 /**
- * The hiring answer around a large profile (Stephanie, Nov 16, 2026: "the profile being larger"
- * and make it clear enough that hiring teams grab it). The two cards read straight off the
- * example profile (lib/repvera-example.ts): one trait people confirmed, one nobody has described yet,
+ * The hiring answer after a small piece of the profile (Dec 30, 2026). The two cards read straight off
+ * Stephanie's real profile (lib/repvera-example.ts): one trait people confirmed, one that's still thin,
  * and what to ask about each, so "you walk into the interview already knowing what to ask about"
  * (her card) is shown, not told.
  */
 export const HIRING_READ = {
-  profileK: 'What lands with the resume',
   askK: 'Walk in knowing what to ask',
-  askLead: 'The profile shows what people have confirmed and what nobody has described yet, so you know where to dig.',
+  askLead: 'The profile shows what plenty of people have confirmed and what’s still thin, so you know where to dig.',
   confirmed: { tag: 'Confirmed', trait: 'Conscientiousness', ask: 'Ask for one example, and listen for what the people behind the profile described.' },
-  open: { tag: 'Nobody has described it yet', trait: 'Coachability', ask: 'Ask: “Tell me about a time you took feedback on board.”' },
+  open: { tag: 'Only peers have said it so far', trait: 'Integrity', ask: 'Ask: “Tell me about a time you had to own a mistake at work.”' },
 }
 
 /** Free tools to go straight to, one row per side, under the first question on the homepage. */

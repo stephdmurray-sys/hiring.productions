@@ -14,7 +14,7 @@ import { askFromState, recFramework, recommend, situationFor, stateFromParams, w
 import { latestCheck } from '@/lib/evidence'
 import { atsAsOf, shortDate } from '@/app/(rebrand)/_components/data'
 import { keepLast } from '@/lib/site-line'
-import { repveraFillCss } from '@/app/(rebrand)/_components/repvera-fill-css'
+import { repveraPeekCss } from '@/app/(rebrand)/_components/repvera-peek'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
@@ -60,7 +60,7 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss + guidedCss + slToolCss + retroCss + repveraFillCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + recCss + guidedCss + slToolCss + retroCss + repveraPeekCss }} />
       <SiteNav active="recommend" side={state.side ?? undefined} />
 
       <header className={problemHead ? 'ph ph-answer' : 'ph'}>
