@@ -44,5 +44,7 @@ export const repveraReceipts = () => REPVERA_EXAMPLE.who.reduce((n, [, c]) => n 
  */
 export const REPVERA_FREE = {
   line: 'Unlimited uploads, up to 25 receipts on your profile, no card and no expiry.',
+  /** Her sample shows more receipts than the free plan does, so the free page says so. */
+  sample: `The profile here shows ${repveraReceipts()}, which is more than the free plan does.`,
   src: { label: 'RepVera’s pricing page', url: 'https://www.repvera.com/pricing', date: 'read November 29, 2026' },
 }

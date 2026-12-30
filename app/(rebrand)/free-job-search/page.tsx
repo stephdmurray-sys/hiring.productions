@@ -55,7 +55,7 @@ export default function Page() {
   const checked = latestCheck()
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + freeSearchCss + repveraPeekCss + fjRvCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + freeSearchCss + repveraPeekCss }} />
       <SiteNav active="seekers" />
       <ToolHero
         side="seekers"
@@ -115,17 +115,27 @@ export default function Page() {
       </section>
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="free-here">
-        <StepHead title="Free on this site" sub="No account, no trial, and nothing you type is kept unless you ask us to email it." />
+        <StepHead title="Free on this site" sub="No account, no trial, and we never keep what you type unless you ask us to email it." />
         <FreeCards items={[FREE_TOOLS.screening, FREE_TOOLS.interviewPractice, FREE_TOOLS.proofKit, FREE_TOOLS.portfolio, FREE_TOOLS.realJob, FREE_TOOLS.listCheck]} />
       </section>
 
       {/* Stephanie, Nov 29, 2026: offer RepVera here too, as a way to bring trust onto your resume. After the free tools since Dec 30, 2026. */}
       <section className="wrap sec sl-sec sl-sec-seekers" id="receipts">
         <StepHead title="Bring receipts with your resume" />
-        <RepveraPeek side="seekers" page="free-job-search" campaign="free_job_search" free={REPVERA_FREE.line} />
-        <p className="fj-rv-src">
-          Free plan: <a href={REPVERA_FREE.src.url} rel="noopener" target="_blank">{REPVERA_FREE.src.label}</a>, {REPVERA_FREE.src.date.replace('read ', '')}.
-        </p>
+        <RepveraPeek
+          side="seekers"
+          page="free-job-search"
+          campaign="free_job_search"
+          free={
+            <>
+              {keepLast(REPVERA_FREE.line)} {keepLast(REPVERA_FREE.sample)}{' '}
+              <a href={REPVERA_FREE.src.url} rel="noopener" target="_blank">
+                {REPVERA_FREE.src.label}
+              </a>
+              , {REPVERA_FREE.src.date}.
+            </>
+          }
+        />
       </section>
 
       <section className="wrap sec" id="signup" style={{ paddingBottom: 'clamp(96px,11vw,150px)' }}>
@@ -141,8 +151,3 @@ export default function Page() {
     </>
   )
 }
-
-const fjRvCss = `
-  .fj-rv-src{margin:22px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-3);}
-  .fj-rv-src a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
-`

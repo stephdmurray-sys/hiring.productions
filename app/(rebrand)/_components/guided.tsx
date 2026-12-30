@@ -429,6 +429,7 @@ export const guidedCss = `
   .rv-nowork{display:inline-block;margin-top:12px;padding:8px 14px;background:var(--lavender);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);font-size:16px;font-weight:800;line-height:1.35;}
   /* Hiring answer: the profile at full width, what to ask, when to ask for it (Nov 16, 2026) */
   .rv-ans .rp{margin-top:36px;}
+  .rec-hiring.rv-ans .kit{max-width:none;}
   .rv-said{margin-top:48px;}
   .rv-marks{display:inline-flex;gap:4px;}
   .rv-marks i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff;}

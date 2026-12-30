@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Image from 'next/image'
 import { REPVERA_EXAMPLE as R, repveraReceipts } from '@/lib/repvera-example'
 import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
@@ -28,7 +29,7 @@ export function RepveraPeek({
   line?: string
   body?: string
   /** What the free plan gives you, where the page is about free tools. */
-  free?: string
+  free?: ReactNode
   /** A different button, e.g. the hiring answer's call with Stephanie. */
   cta?: { button: string; url: string; event: 'repvera_call_click' | 'repvera_profile_click'; under?: string }
 }) {
@@ -42,7 +43,7 @@ export function RepveraPeek({
         {free && (
           <p className="rp-body">
             <b>Free: </b>
-            {keepLast(free)}
+            {free}
           </p>
         )}
       </div>
@@ -63,7 +64,7 @@ export function RepveraPeek({
         </p>
         <p className="rp-k">How people describe her</p>
         <ul className="rp-words">
-          {R.words.slice(0, 6).map((w) => (
+          {R.words.slice(0, 5).map((w) => (
             <li key={w}>{w}</li>
           ))}
         </ul>
@@ -93,6 +94,8 @@ export const repveraPeekCss = `
   .rp .rp-line{margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.2;font-weight:900;letter-spacing:-0.015em;color:var(--ink);text-wrap:balance;}
   .rp .rp-body{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
   .rp-body b{color:var(--ink);}
+  .rp-body a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+  .rp-body a:hover{text-decoration-thickness:2px;}
   .rp-act .btn{font-size:17px;padding:17px 24px;}
   .rp-act .tl{font-size:16px;font-weight:700;}
   .rp .rp-fine{flex-basis:100%;margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-3);text-wrap:pretty;}

@@ -87,7 +87,7 @@ export default function Page() {
 
       <section className="wrap sec sl-sec sl-sec-seekers" id="repvera">
         <StepHead title="Find it in how others experience working with you" />
-        <RepveraPeek side="seekers" page="value-prop" campaign="value_prop" body="RepVera helps you uncover your value prop through how others experience working with you. It’s one link with the receipts, in their words. Send it with your application." />
+        <RepveraPeek side="seekers" page="value-prop" campaign="value_prop" body="RepVera helps you uncover your value prop. It’s one link with the receipts, in their words. Send it with your application." />
         {tai && (
           <figure className="vp-quote">
             <blockquote>&ldquo;{tai.text}&rdquo;</blockquote>
