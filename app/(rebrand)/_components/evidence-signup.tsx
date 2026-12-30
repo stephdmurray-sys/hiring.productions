@@ -2,14 +2,18 @@
 
 import { useState, type FormEvent } from 'react'
 import { OWNERSHIP_DISCLOSURE } from '@/lib/repvera'
+import { GOP_LINKEDIN_URL, GOP_SOURCE } from '@/lib/good-on-paper'
 
 /**
- * Monthly evidence email signup. Posts to the site's existing lead
- * endpoint with its own source, so the welcome email matches what the
- * visitor signed up for.
+ * The site's email sign-up. By default it signs people up for Good on Paper,
+ * Stephanie's newsletter (Dec 30, 2026): email only, then a "Subscribe on
+ * LinkedIn too" button, because LinkedIn never shares subscriber emails and
+ * LinkedIn subscribers follow her.
+ *
+ * `page`: a note when one page changes instead (the button and the fine print say so).
  */
-/** `page`: a signup for changes to one page, not the monthly email (the button and the fine print say so). */
-export function EvidenceSignup({ source = 'evidence_report', page = false }: { source?: string; page?: boolean }) {
+export function EvidenceSignup({ source, page = false }: { source?: string; page?: boolean }) {
+  const src = source ?? (page ? 'page_update' : GOP_SOURCE)
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
 
@@ -21,7 +25,11 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({
+          email,
+          source: src,
+          extras: { page: typeof window !== 'undefined' ? window.location.pathname : '' },
+        }),
       })
       setState(res.ok ? 'done' : 'error')
     } catch {
@@ -30,20 +38,32 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
   }
 
   if (state === 'done') {
+    if (page) {
+      return (
+        <p className="signup-done" role="status">
+          You&rsquo;re on the list. You&rsquo;ll hear from us when this page changes.
+        </p>
+      )
+    }
     return (
-      <p className="signup-done" role="status">
-        {page ? 'You’re on the list. You’ll hear from us when this page changes.' : 'You’re on the list. The next one lands in your inbox the first week of the month.'}
-      </p>
+      <div className="signup-after" role="status">
+        <p className="signup-done">You&rsquo;re in. Your welcome email is on its&nbsp;way.</p>
+        <p className="signup-li-line">Want it on LinkedIn too? You&rsquo;ll follow Stephanie there as&nbsp;well.</p>
+        <a className="btn btn-li" href={GOP_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+          Subscribe on LinkedIn too
+          <span className="sr-only"> (opens LinkedIn in a new tab)</span>
+        </a>
+      </div>
     )
   }
 
   return (
     <form className="signup" onSubmit={submit}>
-      <label htmlFor={`signup-${source}`} className="sr-only">
+      <label htmlFor={`signup-${src}`} className="sr-only">
         Email address
       </label>
       <input
-        id={`signup-${source}`}
+        id={`signup-${src}`}
         type="email"
         required
         autoComplete="email"
@@ -52,7 +72,7 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
         onChange={(e) => setEmail(e.target.value)}
       />
       <button type="submit" className="btn" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Adding you…' : page ? 'Email me when it changes' : 'Send me the monthly email'}
+        {state === 'sending' ? 'Adding you…' : page ? 'Email me when it changes' : 'Send me Good on Paper'}
       </button>
       {state === 'error' && (
         <p className="signup-error" role="alert">
@@ -60,7 +80,8 @@ export function EvidenceSignup({ source = 'evidence_report', page = false }: { s
         </p>
       )}
       <p className="signup-fine">
-        {OWNERSHIP_DISCLOSURE} {page ? 'Only when this page changes.' : 'One email a month.'} Unsubscribe in one{'\u00a0'}click.{'\u00a0'}<a href="/privacy">Privacy</a>
+        {page ? 'Only when this page changes. ' : ''}{OWNERSHIP_DISCLOSURE} Unsubscribe in one{'\u00a0'}click.{'\u00a0'}
+        <a href="/privacy">Privacy</a>
       </p>
     </form>
   )

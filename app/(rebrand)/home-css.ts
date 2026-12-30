@@ -145,6 +145,8 @@ export const homeCss = `
   .sg .signup{max-width:none;}
   .sg .signup input{border:2.5px solid var(--ink);}
   .sg .signup button{flex:1 1 100%;}
+  .sg .signup-after{max-width:none;justify-items:stretch;}
+  .sg .btn-li{text-align:center;}
   @media(max-width:860px){
     .sg{grid-template-columns:minmax(0,1fr);border-radius:24px;box-shadow:6px 6px 0 var(--ink);}
     .sg-main{padding:36px 26px 34px;}

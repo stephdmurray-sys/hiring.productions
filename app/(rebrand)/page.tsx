@@ -178,13 +178,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The monthly email is the page's first goal, so it gets the closing moment (Dec 5, 2026): one card,
+      {/* Good on Paper, Stephanie's newsletter (Dec 30, 2026), is the page's first goal, so it gets the closing moment (Dec 5, 2026): one card,
           the heading on the indigo to coral gradient and the form on white beside it. */}
       <section className="wrap sec" id="signup">
         <div className="sg">
           <div className="sg-main">
-            <h2><KeepLast text="Get an email when these rankings change" inset={94} /></h2>
-            <p>One email a month: the tools that moved and the prices that went&nbsp;up.</p>
+            <h2><KeepLast text="Good on Paper, in your inbox" inset={94} /></h2>
+            <p>Stephanie&rsquo;s newsletter on careers, hiring, and what it&rsquo;s really like to work with people. Every other week, by&nbsp;email.</p>
           </div>
           <div className="sg-form">
             <EvidenceSignup />

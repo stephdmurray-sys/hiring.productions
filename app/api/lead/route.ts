@@ -22,6 +22,7 @@ import { COOKIE_NAMES } from '@/lib/identity'
 import { logEvent } from '@/lib/event-log'
 import { reviewSiteAttachments, reviewSiteWelcome } from '@/lib/review-welcome'
 import { unsubscribeHeaders, unsubscribeUrl, withUnsubscribeText } from '@/lib/unsubscribe'
+import { goodOnPaperWelcome } from '@/lib/good-on-paper'
 
 // The scorecard PDF and Excel files are built with Node libraries.
 export const runtime = 'nodejs'
@@ -116,70 +117,18 @@ function welcomeForSource(
     }
   }
 
+  // Older forms below. None of them sell the retired Pro plan any more (Dec 30, 2026).
   if (source.startsWith('coming_soon:')) {
     const toolId = source.slice('coming_soon:'.length) || 'this tool'
     return {
       subject: "You're on the waitlist.",
       text: [
-        "You're on the waitlist for " + toolId + ".",
-        '',
-        "I'll email you the moment it goes live — no spam in between.",
+        "You're on the waitlist for " + toolId + ". I'll email you once, when it goes live.",
         '',
         "While you wait, here's where I'd start:",
         '',
-        '1. Does My Resume Read as AI? — https://hiring.productions/resume',
-        "2. What's Breaking Your Job Search — https://hiring.productions/tools/whats-breaking-search",
-        '3. Every Recruiter Insight for $14.99/mo or $99/yr — https://hiring.productions/pricing',
-        '',
-        '— Stephanie',
-        'hiring.productions',
-      ].join('\n'),
-    }
-  }
-
-  if (source === 'linkedin_guide') {
-    return {
-      subject: 'Your LinkedIn guide is in your hands.',
-      text: [
-        "Thanks for grabbing the LinkedIn guide. You should already have the PDF — the download started from the page.",
-        '',
-        "If you want to go deeper, the matching tool runs your profile through what a recruiter would actually paste into LinkedIn Recruiter:",
-        '',
-        'Would a Recruiter Even Find You? — https://hiring.productions/tools/recruiter-find-you',
-        '',
-        "And if your resume needs the same treatment:",
-        '',
-        'Does My Resume Read as AI? — https://hiring.productions/resume',
-        '',
-        '— Stephanie',
-        'hiring.productions',
-      ].join('\n'),
-    }
-  }
-
-  if (source === 'consulting') {
-    return {
-      subject: 'Got it — I will reply personally.',
-      text: [
-        "Got your message — I'll reply personally within one business day.",
-        '',
-        "In the meantime, if it's useful, the public side of how I work shows up across the site — tools, answers, and the Recruiter Insights membership.",
-        '',
-        '— Stephanie',
-        'hiring.productions',
-      ].join('\n'),
-    }
-  }
-
-  // Monthly evidence check signup from the review site (rebrand pages and the recommender).
-  if (source === 'evidence_report' || source === 'recommender' || source === 'resume_guide') {
-    return {
-      subject: "You're on the list for the monthly email",
-      text: [
-        'Thanks for signing up. Once a month, after we check every rating, list and price again, you get one short email: rankings that moved, prices that changed, and new tools worth watching.',
-        '',
-        'While you wait, start with the resume tools guide, including what a year of each tool really costs:',
-        'https://hiring.productions/guides/best-resume-tools',
+        '1. Which tool should I use? Answer a few questions and get one pick: https://hiring.productions/what-should-i-use',
+        '2. The free plans worth using in a job search: https://hiring.productions/free-job-search',
         '',
         'Stephanie',
         'hiring.productions',
@@ -187,40 +136,49 @@ function welcomeForSource(
     }
   }
 
-  if (source === 'newsletter') {
+  if (source === 'linkedin_guide') {
     return {
-      subject: "You're in. First read coming soon.",
+      subject: 'Your LinkedIn guide',
       text: [
-        "Thanks for subscribing. The first read drops soon — direct, specific, recruiter-side.",
+        'Thanks for grabbing the LinkedIn guide. The download started from the page.',
         '',
-        "While you wait, here are the three tools I'd run first if I were back in the search:",
+        'If you want more like it, Good on Paper is my newsletter on careers, hiring and what it’s really like to work with people:',
+        'https://hiring.productions/#signup',
         '',
-        '1. Does My Resume Read as AI? — https://hiring.productions/resume',
-        "2. What's Breaking Your Job Search — https://hiring.productions/tools/whats-breaking-search",
-        '3. What This Job Actually Is — https://hiring.productions/tools/what-this-job-is',
-        '',
-        '— Stephanie',
+        'Stephanie',
         'hiring.productions',
       ].join('\n'),
     }
   }
 
-  // Default — modal/email-unlock context. Same copy as before.
+  if (source === 'consulting') {
+    return {
+      subject: 'Got it. I will reply personally.',
+      text: [
+        "Got your message. I'll reply personally within one business day.",
+        '',
+        'Stephanie',
+        'hiring.productions',
+      ].join('\n'),
+    }
+  }
+
+  // Good on Paper, the site's one newsletter (Dec 30, 2026). The older newsletter boxes get the same welcome.
+  if (['good_on_paper', 'evidence_report', 'resume_guide', 'recommender', 'newsletter'].includes(source)) {
+    return goodOnPaperWelcome()
+  }
+
+  // Anything else (older forms): a plain thank you, with no plan to sell.
   return {
-    subject: "You're in — 8 more free insights unlocked.",
+    subject: "Thanks, you're on the list.",
     text: [
-      "Thanks for dropping your email — you've just unlocked 8 more free insights across hiring.productions.",
+      "Thanks for dropping your email. Here's where I'd start:",
       '',
-      "Here's where I'd start:",
+      '1. Which tool should I use? Answer a few questions and get one pick: https://hiring.productions/what-should-i-use',
+      '2. The free plans worth using in a job search: https://hiring.productions/free-job-search',
+      '3. An interview scorecard for hiring teams: https://hiring.productions/interview-scorecard',
       '',
-      '1. Does My Resume Read as AI? — https://hiring.productions/resume',
-      '2. What This Job Actually Is — https://hiring.productions/tools/what-this-job-is',
-      "3. What's Breaking Your Job Search — https://hiring.productions/tools/whats-breaking-search",
-      '',
-      'When your free insights run out, the whole production — every Recruiter Insight, unlimited — is $14.99/month or $99/year:',
-      'https://hiring.productions/pricing',
-      '',
-      '— Stephanie',
+      'Stephanie',
       'hiring.productions',
     ].join('\n'),
   }

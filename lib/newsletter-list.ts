@@ -5,7 +5,7 @@
  * send something once (a scorecard, a checklist, an answer), and using one is
  * not signing up for the newsletter. This file keeps those people apart:
  *
- *   newsletter    pressed "Send me the monthly email", or ticked the monthly box
+ *   newsletter    pressed "Send me Good on Paper" (or the old "Send me the monthly email"), or ticked the monthly box
  *   page updates  asked to hear when one page or list changes, nothing else
  *   everyone else counted, never listed
  *
@@ -15,6 +15,7 @@
 
 /** Forms whose button promises the monthly email. */
 const NEWSLETTER_SOURCES: Record<string, string> = {
+  good_on_paper: 'Good on Paper sign-up box',
   evidence_report: 'Newsletter sign-up box',
   resume_guide: 'Resume tools guide',
   recommender: 'What should I use page',
