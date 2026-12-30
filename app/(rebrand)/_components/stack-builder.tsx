@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Logo } from './logo'
 import { keepLast } from '@/lib/site-line'
 import { Capture } from './capture'
 import type { StackLane } from '@/lib/stack'
-import { cancelReminders, dayAfter, fmt, plural, round2, stackLines, stackQuery, stackTotals, type StackState } from '@/lib/stack-math'
+import { atsCost, bestPricedAts, cancelReminders, dayAfter, fmt, plural, round2, stackLines, stackQuery, stackTotals, starterPicks, type StackState } from '@/lib/stack-math'
 import { SHRM_2025 } from './cost-per-hire'
 
 /**
@@ -17,10 +17,15 @@ import { SHRM_2025 } from './cost-per-hire'
  * a link opens the same stack.
  */
 
-export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial: StackState; path: string }) {
+/** "#3, $540 a year" under an applicant tracking system, so nobody has to click one to learn it's a quote. */
+const atsTag = (tag: string, cost: number | null, currency?: string) => `${tag.split(' ')[0]}, ${cost === null ? 'by quote' : `${fmt(cost, currency)} a year`}`
+
+export function StackBuilder({ lane, initial, started = false, path }: { lane: StackLane; initial: StackState; started?: boolean; path: string }) {
   const [s, setS] = useState<StackState>(initial)
   const [note, setNote] = useState<string | null>(null)
   const [origin, setOrigin] = useState('')
+  // Hiring: true while the system on screen is the one we picked, so it follows the team size until they pick their own.
+  const [auto, setAuto] = useState(started)
   const side = lane.lane
   const L = useMemo(() => stackLines(lane, s), [lane, s])
   const query = stackQuery(lane, s)
@@ -50,7 +55,11 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
     io.observe(bill)
     return () => io.disconnect()
   }, [])
+  const opened = useRef(query)
   useEffect(() => {
+    // Leave the address alone until something changes, so a link to a part of the page still lands there.
+    if (opened.current === query) return
+    opened.current = ''
     // Keep the stack in the address so a copied link opens the same stack.
     window.history.replaceState(null, '', `${path}?${query}#stack`)
   }, [path, query])
@@ -62,15 +71,33 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
     setNote(null)
     setS((x) => ({ ...x, ...patch }))
   }
+  // A new team size can change what a system costs, so the one we picked is worked out again.
+  const setSize = (patch: Partial<Pick<StackState, 'seats' | 'employees'>>) => {
+    setNote(null)
+    setS((x) => {
+      const next = { ...x, ...patch }
+      const best = auto ? bestPricedAts(lane, next) : undefined
+      if (!best) return next
+      const old = x.picks.ats ?? []
+      return { ...next, picks: { ...x.picks, ats: [best] }, paid: [...x.paid.filter((id) => !old.includes(id)), best] }
+    })
+  }
   // One-tool parts: a click picks that tool (and replaces the last one). Add-any parts: a click adds or removes it.
   const pick = (slotId: string, id: string) => {
     const slot = lane.slots.find((x) => x.id === slotId)!
     const now = s.picks[slotId] ?? []
+    if (slotId === 'ats') setAuto(false)
     const next = slot.multi ? (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]) : [id]
     set({ picks: { ...s.picks, [slotId]: next } })
   }
-  const remove = (slotId: string, id: string) => set({ picks: { ...s.picks, [slotId]: (s.picks[slotId] ?? []).filter((x) => x !== id) } })
-  const setPaid = (id: string, on: boolean) => set({ paid: on ? [...new Set([...s.paid, id])] : s.paid.filter((x) => x !== id) })
+  const remove = (slotId: string, id: string) => {
+    if (slotId === 'ats') setAuto(false)
+    set({ picks: { ...s.picks, [slotId]: (s.picks[slotId] ?? []).filter((x) => x !== id) } })
+  }
+  const setPaid = (id: string, on: boolean) => {
+    if (!on) setAuto(false)
+    set({ paid: on ? [...new Set([...s.paid, id])] : s.paid.filter((x) => x !== id) })
+  }
 
   // Make it free: every tool onto its free version, and a free tool in place of any that has none or no price.
   const freeVersion = () => {
@@ -116,6 +143,7 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
     const { next, swaps } = freeVersion()
     const after = stackTotals(stackLines(lane, next))
     const saved = round2(usd - after.usd)
+    setAuto(false)
     setS(next)
     setNote(
       `${swaps.length ? `Swapped in ${swaps.join(', ')}. ` : ''}${after.unpriced.length ? 'Everything with a published price' : 'Every tool'} is on a free version now${saved > 0 ? `: ${fmt(saved)} less ${side === 'seekers' ? `over ${plural(s.months, 'month')}` : 'a year'}` : ''}. The limits of each free version are under its name.`,
@@ -140,14 +168,18 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
               className={`sb-starter sb-starter-${st.id}`}
               onClick={() => {
                 setNote(null)
-                setS((x) => ({ ...x, picks: Object.fromEntries(Object.entries(st.picks).map(([k, v]) => [k, [...v]])), paid: [...st.paid] }))
+                setAuto(!!st.pricedAts)
+                setS((x) => ({ ...x, ...starterPicks(lane, st.id, x) }))
               }}
             >
               {st.label}
             </button>
           ))}
           {filled > 0 && (
-            <button type="button" className="sb-clear" onClick={() => set({ picks: {}, paid: [] })}>
+            <button type="button" className="sb-clear" onClick={() => {
+                setAuto(false)
+                set({ picks: {}, paid: [] })
+              }}>
               Clear
             </button>
           )}
@@ -175,7 +207,7 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
               </span>
               <div className="sb-chips" role="radiogroup" aria-labelledby="sb-seats">
                 {lane.seats!.map((o) => (
-                  <button type="button" role="radio" aria-checked={s.seats === o.value} key={o.value} className="sb-chip" onClick={() => set({ seats: o.value })}>
+                  <button type="button" role="radio" aria-checked={s.seats === o.value} key={o.value} className="sb-chip" onClick={() => setSize({ seats: o.value })}>
                     {o.label}
                   </button>
                 ))}
@@ -199,7 +231,7 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
               </span>
               <div className="sb-chips" role="radiogroup" aria-labelledby="sb-emp">
                 {lane.employees!.map((o) => (
-                  <button type="button" role="radio" aria-checked={s.employees === o.value} key={o.value} className="sb-chip" onClick={() => set({ employees: o.value })}>
+                  <button type="button" role="radio" aria-checked={s.employees === o.value} key={o.value} className="sb-chip" onClick={() => setSize({ employees: o.value })}>
                     {o.label}
                   </button>
                 ))}
@@ -221,7 +253,10 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
                 <h3 id={`sb-${slot.id}`}>{slot.title}</h3>
                 <span className="sb-slot-state">{slot.multi ? (chosen.length ? `${chosen.length} added` : 'Add any') : chosen.length ? chosen[0].name : 'Pick one'}</span>
               </div>
-              <p className="sb-why">{slot.why}</p>
+              <p className="sb-why">{keepLast(slot.why)}</p>
+              {auto && slot.id === 'ats' && chosen[0] && (
+                <p className="sb-auto">{keepLast(`${chosen[0].name} is the best rated system that lists a price for a team your size.`)}</p>
+              )}
               {already.length > 0 && (
                 <p className="sb-dupe">
                   {already.map((t) => (
@@ -240,7 +275,7 @@ export function StackBuilder({ lane, initial, path }: { lane: StackLane; initial
                       <Logo domain={t.domain} name={t.name} size={34} />
                       <span className="sb-opt-t">
                         <b>{t.name}</b>
-                        <small>{keepLast(t.tag)}</small>
+                        <small>{keepLast(slot.id === 'ats' ? atsTag(t.tag, atsCost(t, s, true).cost, t.plan?.currency) : t.tag)}</small>
                       </span>
                       {t.score !== null && <span className="sb-score">{t.score.toFixed(2)}</span>}
                       <span className="sb-mark" aria-hidden="true">

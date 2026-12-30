@@ -65,7 +65,7 @@ export interface StackLane {
   slots: StackSlot[]
   tools: Record<string, StackTool>
   /** One-click starting points. */
-  starters: { id: string; label: string; picks: Record<string, string[]>; paid: string[] }[]
+  starters: { id: string; label: string; picks: Record<string, string[]>; paid: string[]; pricedAts?: boolean }[]
   /** Applicant tracking: seat and company size choices, from the picker's own options. */
   seats?: { label: string; value: number }[]
   employees?: { label: string; value: number }[]
@@ -289,8 +289,9 @@ export function hiringLane(): StackLane {
     slots,
     tools,
     starters: [
+      // The system is worked out for the team size in starterPicks (lib/stack-math.ts).
+      { id: 'top', label: 'Best rated with a price', picks: { interview: ['scorecard'], fraud: ['red-flags'], cost: ['cost-per-hire'] }, paid: [], pricedAts: true },
       { id: 'free', label: 'Start with the $0 stack', picks: { ats: [freeAts], interview: ['scorecard'], fraud: ['red-flags'], cost: ['cost-per-hire'] }, paid: [] },
-      { id: 'top', label: 'Start with the top-rated system', picks: { ats: [atsIds[0]], interview: ['scorecard'], fraud: ['red-flags'], cost: ['cost-per-hire'] }, paid: [atsIds[0]] },
     ],
     seats: opts('seats'),
     employees: opts('employees'),

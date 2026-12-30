@@ -153,9 +153,9 @@ export const FREE_TOOL_CARDS: Record<'seekers' | 'hiring', FreeToolCard[]> = {
     {
       id: 'stack-hiring',
       side: 'hiring',
-      title: 'What will our tools cost?',
-      what: 'Click tools into your hiring stack and see the year’s cost for your team size, and per hire.',
-      get: 'A yearly bill',
+      title: 'What should we use, and what will it cost?',
+      what: 'Start from a setup with a real price, swap tools in and out, and see the year’s cost for your team size.',
+      get: 'A yearly bill, or Stephanie’s picks by email',
       href: '/build-your-stack/hiring',
       icon: 'bill',
     },
@@ -194,15 +194,6 @@ export const FREE_TOOL_CARDS: Record<'seekers' | 'hiring', FreeToolCard[]> = {
       get: 'When to ask for it',
       href: '/what-should-i-use?side=hiring&problem=see-how-they-work',
       icon: 'proof',
-    },
-    {
-      id: 'whole-stack',
-      side: 'hiring',
-      title: 'What should our whole stack be?',
-      what: 'Tell Stephanie how you hire and get back the tools she would run for your team.',
-      get: 'A free recommendation',
-      href: '/hiring-stack',
-      icon: 'layers',
     },
   ],
 }

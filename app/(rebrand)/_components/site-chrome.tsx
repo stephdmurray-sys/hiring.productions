@@ -223,7 +223,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
             <a href="/hiring-costs">What a hire costs</a>
             <a href="/is-this-a-real-candidate">Spotting fake candidates</a>
             <a href="/guides/hiring-fraud-tools">Fraud tools to know</a>
-            <a href="/hiring-stack">Free stack recommendation</a>
+            <a href="/build-your-stack/hiring">What your hiring tools cost</a>
             <a href="/tools#for-hiring-teams">Every free tool</a>
             <a href="/for-hiring-teams">Everything for hiring teams</a>
           </div>

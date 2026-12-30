@@ -58,6 +58,28 @@ export function atsCost(t: StackTool, s: StackState, paid: boolean): { cost: num
   return { cost: year, how: p.note ? `${how}, ${p.note}` : how, onFree: false }
 }
 
+/** The best rated applicant tracking system that lists a price, in dollars, for a team this size. Options are in rating order. */
+export function bestPricedAts(lane: StackLane, s: StackState): string | undefined {
+  return lane.slots
+    .find((x) => x.id === 'ats')
+    ?.options.find((id) => {
+      const c = atsCost(lane.tools[id], s, true)
+      return c.cost !== null && lane.tools[id].plan?.currency === 'USD'
+    })
+}
+
+/**
+ * A starting point, for this team size. The hiring one opens on the best rated system with a price
+ * (Dec 30, 2026): the top rated one only gives quotes, so the page used to open on a bill with no number.
+ */
+export function starterPicks(lane: StackLane, id: string, s: StackState): Pick<StackState, 'picks' | 'paid'> {
+  const st = lane.starters.find((x) => x.id === id)!
+  const picks = Object.fromEntries(Object.entries(st.picks).map(([k, v]) => [k, [...v]]))
+  const ats = st.pricedAts ? bestPricedAts(lane, s) : undefined
+  if (!ats) return { picks, paid: [...st.paid] }
+  return { picks: { ...picks, ats: [ats] }, paid: [ats] }
+}
+
 /** One line per tool in the stack: a tool that fills several parts is listed, and paid for, once. */
 export function stackLines(lane: StackLane, s: StackState): Line[] {
   const bySlot = new Map<string, string[]>()

@@ -93,7 +93,9 @@ const WWW = [
 ]
 // Renamed pages keep their old address working for good (308).
 const RENAMED = [
-  { source: '/consulting', destination: '/hiring-stack', permanent: true },
+  // The two hiring stack pages became one (Dec 30, 2026): the cost builder, with "ask Stephanie" at the end.
+  { source: '/hiring-stack', destination: '/build-your-stack/hiring#ask', permanent: true },
+  { source: '/consulting', destination: '/build-your-stack/hiring#ask', permanent: true },
   // The fake candidates answer became a short list (Nov 14, 2026): its section on applicant tracking systems answers the old question.
   { source: '/what-should-i-use/stop-fake-candidates', destination: '/guides/hiring-fraud-tools#ats', permanent: true },
   // The LinkedIn alumni guide still had search traffic but fell into the /q catch-all (Nov 29, 2026). It has its own page again.

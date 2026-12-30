@@ -23,6 +23,7 @@ export const stackCss = `
   .sb-slot-on .sb-slot-state{color:var(--indigo-text);}
   .sb-hiring .sb-slot-on .sb-slot-state{color:var(--coral-text);}
   .sb-why{margin:6px 0 0;color:var(--ink-2);font-size:16.5px;}
+  .sb-auto{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--coral-tint);color:var(--ink);font-size:16px;line-height:1.45;font-weight:700;text-wrap:pretty;}
   .sb-dupe{margin:16px 0 0;}
   .sb-dupe button{font:inherit;font-size:15.5px;font-weight:800;text-align:left;background:var(--indigo-tint);color:var(--ink);border:2px dashed var(--indigo);border-radius:12px;padding:12px 14px;cursor:pointer;width:100%;}
   .sb-hiring .sb-dupe button{background:var(--coral-tint);border-color:var(--coral);}

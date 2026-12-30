@@ -1,5 +1,5 @@
 /**
- * Free stack-recommendation intake for /hiring-stack.
+ * Free stack-recommendation intake for the ask at the end of /build-your-stack/hiring.
  *
  * On submit:
  *   1. Stores the full submission in Redis (recommendation:{emailHash})

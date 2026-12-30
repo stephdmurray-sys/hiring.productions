@@ -28,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // retired (see next.config.mjs redirects) and left out of the sitemap.
   const staticPages: Entry[] = [
     { path: '', priority: 1, changeFrequency: 'weekly' },
-    { path: '/hiring-stack', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/guides', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/about/stephanie', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/advertiser-disclosure', priority: 0.5, changeFrequency: 'monthly' },

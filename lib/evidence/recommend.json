@@ -446,7 +446,7 @@
     ],
     "fallback": {
       "text": "Tell us how you hire and get a stack recommendation, free",
-      "href": "/hiring-stack"
+      "href": "/build-your-stack/hiring#ask"
     },
     "prices": {
       "_about": "Each system’s cheapest published plan, from its pricing page as quoted in the ATS scorecard (as of 2026-12-01). per: user-month, month or year. maxEmployees: the company size the published price covers; above it, treat the price as a quote. Quote-only systems have no amount. Prices in another currency are never converted.",

@@ -65,7 +65,7 @@ export default function Page() {
         {
           href: '/build-your-stack/hiring',
           title: 'What will your hiring tools cost?',
-          detail: 'Click an applicant tracking system, a scorecard and a fraud check into your stack and see the year’s cost for your team size.',
+          detail: 'A starter setup with a real price for your team size. Swap tools in and out, or ask Stephanie to pick.',
           meta: 'Free stack builder',
           logos: [],
         },

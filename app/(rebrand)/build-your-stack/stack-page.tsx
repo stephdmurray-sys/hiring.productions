@@ -9,13 +9,16 @@ import { JsonLd, graph, PERSON, SITE } from '@/app/(rebrand)/_components/structu
 import { atsAsOf } from '@/app/(rebrand)/_components/data'
 import { formatDate, latestCheck } from '@/lib/evidence'
 import { hiringLane, seekerLane, type Lane } from '@/lib/stack'
-import { stackFromQuery } from '@/lib/stack-math'
+import { stackFromQuery, starterPicks } from '@/lib/stack-math'
+import { AskStephanie, askCss } from './hiring/ask-stephanie'
 
 /**
  * Build your stack: one page per lane. Job seekers click a tool into each
  * part of a search and see the cost for their timeline, the forget-to-cancel
  * cost and the $0 version. Hiring teams do the same for a year, at their
- * team size. The builder itself is stack-builder.tsx; the numbers are
+ * team size, starting from a setup that already has a price. The hiring page ends
+ * with "ask Stephanie", which was its own page at /hiring-stack until Dec 30,
+ * 2026. The builder itself is stack-builder.tsx; the numbers are
  * lib/stack.ts.
  */
 
@@ -36,7 +39,7 @@ export const STACK_COPY = {
     metaTitle: 'What Will Your Hiring Tools Cost? Build Your Hiring Stack and See the Year’s Total',
     description:
       'Click an applicant tracking system, interview scorecard and fraud check into your hiring stack. See the year’s cost for your team size, the cost per hire next to SHRM’s median, and what you can run for $0.',
-    dek: 'Click a tool into each part of your hiring. See the year’s cost for your team size, what it comes to per hire, and what you can run for $0.',
+    dek: 'Here’s a starter setup with a real price on it. Set your team size, swap in what you like, and watch the year’s cost change.',
   },
 } as const
 
@@ -47,7 +50,10 @@ export async function StackPage({ lane: which, searchParams }: { lane: Lane; sea
     const v = sp[k]
     return Array.isArray(v) ? v[0] : v
   }
-  const initial = stackFromQuery(lane, one)
+  const asked = stackFromQuery(lane, one)
+  // Hiring opens with a stack already on screen, priced for the team size, unless the link brought its own.
+  const started = which === 'hiring' && Object.keys(asked.picks).length === 0
+  const initial = started ? { ...asked, ...starterPicks(lane, 'top', asked) } : asked
   const copy = STACK_COPY[which]
   const path = STACK_PATH[which]
   const other = which === 'seekers' ? 'hiring' : 'seekers'
@@ -64,7 +70,7 @@ export async function StackPage({ lane: which, searchParams }: { lane: Lane; sea
   })
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + stackCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + stackCss + (which === 'hiring' ? askCss : '') + css }} />
       <JsonLd data={ld} />
       <SiteNav active={which} />
       <ToolHero
@@ -91,15 +97,14 @@ export async function StackPage({ lane: which, searchParams }: { lane: Lane; sea
             {which === 'seekers' ? 'Build a hiring stack' : 'Build a job search stack'} <span className="arr">&rarr;</span>
           </a>
         </p>
-        <StackBuilder lane={lane} initial={initial} path={path} />
+        <StackBuilder lane={lane} initial={initial} started={started} path={path} />
       </section>
 
-      <NextStep
-        side={which}
-        line={which === 'seekers' ? 'Want a single best match for your search? Answer a few questions.' : 'Want a single best match for your team? Answer a few questions.'}
-        button="Help me choose"
-        href={`/what-should-i-use?side=${which}#questions`}
-      />
+      {which === 'seekers' ? (
+        <NextStep side="seekers" line="Want a single best match for your search? Answer a few questions." button="Help me choose" href="/what-should-i-use?side=seekers#questions" />
+      ) : (
+        <AskStephanie />
+      )}
       <SiteFooter />
     </>
   )

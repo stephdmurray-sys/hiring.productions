@@ -96,7 +96,7 @@ export const FREE_TOOLS = {
   },
   stackHiring: {
     title: 'What will your hiring tools cost?',
-    detail: 'Click tools into your hiring stack and see the year’s cost for your team size.',
+    detail: 'A starter setup with a real price for your team size. Swap tools in and out and watch the year’s cost.',
     href: '/build-your-stack/hiring',
   },
   screeningHiring: {

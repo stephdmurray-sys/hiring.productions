@@ -158,7 +158,8 @@ export function FreeToolsMirror({ rows, headings = true, skip = [] }: { rows?: n
   // Rows are mirrored pairs, so a row is skipped whole when either side is already on the page.
   const keep = FREE_TOOL_CARDS.seekers.map((_, i) => i).filter((i) => !skip.includes(FREE_TOOL_CARDS.seekers[i].id) && !skip.includes(FREE_TOOL_CARDS.hiring[i]?.id))
   const seekers = keep.map((i) => FREE_TOOL_CARDS.seekers[i]).slice(0, rows)
-  const hiring = keep.map((i) => FREE_TOOL_CARDS.hiring[i]).slice(0, rows)
+  // The hiring side can be a card shorter.
+  const hiring = keep.map((i) => FREE_TOOL_CARDS.hiring[i]).filter(Boolean).slice(0, rows)
   const span = (n: number) => ({ gridRow: `span ${n + (headings ? 1 : 0)}` }) as CSSProperties
   return (
     <div className="ft-mirror">

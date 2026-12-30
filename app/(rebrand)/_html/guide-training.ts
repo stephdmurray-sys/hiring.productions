@@ -123,7 +123,7 @@ export const html = `<style>
           <a href="/for-job-seekers">For Job Seekers <span class="chev">&#9660;</span></a>
           <a href="/how-we-review">How We Review</a>
           <a href="/for-vendors">For Vendors <span class="chev">&#9660;</span></a>
-          <a href="/hiring-stack">Get a Recommendation<span class="free-chip">FREE</span></a>
+          <a href="/build-your-stack/hiring#ask">Get a Recommendation<span class="free-chip">FREE</span></a>
         </span>
               </nav>
     </div>
