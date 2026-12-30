@@ -12,6 +12,7 @@ import { JOB_CHECKS } from '@/lib/evidence/tools-to-know'
 import { JOB_SIGNS, JOB_SIGNS_CHECKED } from '@/lib/evidence/job-signs'
 import { JobCheck } from '@/app/(rebrand)/_components/job-check'
 import { jobCheckCss } from '@/app/(rebrand)/_components/job-check-css'
+import { people } from '@/lib/evidence/follow'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 
 /**
@@ -20,7 +21,8 @@ import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
  * signs they see and get an answer: looks fine so far, check before you reply,
  * or walk away. The signs, sources and answers are in lib/evidence/job-signs.ts.
  * The free official ways to check (BBB, LinkedIn, ICANN, state registries) came
- * Nov 16, 2026 from the value audit. RepVera stays off this page.
+ * Nov 16, 2026 from the value audit. RepVera stays off this page. "Follow Stacy" was
+ * added Dec 30, 2026 at Stephanie's request; name, photo and link come from follow.json.
  */
 
 const PATH = '/is-this-a-real-job'
@@ -30,6 +32,9 @@ const LD_INTRO = 'Fake job postings and fake recruiters are everywhere right now
 
 const REAL_CHECKS =
   'Some employers now verify your identity during hiring. A real check comes from the company or a named verification service, never costs you money, and never asks for bank details before an offer.'
+
+const stacy = people.find((p) => p.id === 'stacy-zapar')
+const stacyLinkedIn = stacy?.links.find((l) => l.label === 'LinkedIn')?.url
 
 export const metadata: Metadata = {
   title: 'Is This Job Even Real? How to Spot a Fake Job Posting or a Fake Recruiter',
@@ -49,6 +54,12 @@ const css = `
   .job-hero .m-squig{top:48%;right:8%;color:#fff;}
   @media(max-width:760px){.job-hero .m-squig{display:none;}.job-hero .m-zig{right:8%;}.job-hero .m-dots{top:-30px;right:-62px;}}
   .job-sticker{position:relative;z-index:2;display:inline-block;margin:6px 0 18px;padding:9px 14px 8px;font-weight:900;font-size:14px;line-height:1;letter-spacing:.08em;text-transform:uppercase;background:var(--coral);color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg);}
+  .job-follow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,32px);align-items:center;margin-top:clamp(40px,5vw,64px);padding:clamp(22px,2.8vw,32px);background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);}
+  .job-follow img{display:block;width:104px;height:104px;border-radius:50%;border:3px solid var(--ink);object-fit:cover;}
+  .job-follow h2{margin:0;font-size:clamp(26px,2.8vw,34px);line-height:1.1;letter-spacing:-0.02em;}
+  .job-follow p{margin:8px 0 0;font-size:18px;line-height:1.5;color:var(--ink);text-wrap:pretty;}
+  .job-follow .btn{white-space:nowrap;}
+  @media(max-width:900px){.job-follow{grid-template-columns:auto minmax(0,1fr);gap:18px;box-shadow:6px 6px 0 var(--ink);}.job-follow img{width:84px;height:84px;}.job-follow .btn{grid-column:1/-1;text-align:center;}}
   .job-real{max-width:820px;margin-top:36px;font-size:18px;line-height:1.55;font-weight:600;color:var(--ink-2);text-wrap:pretty;}
   .job-signup{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(28px,4vw,44px);background:var(--indigo-tint);border:3px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);}
   .job-signup .m-dots{top:-34px;right:-26px;color:var(--lavender);}
@@ -113,6 +124,20 @@ export default function Page() {
           <KeepLast text="What do you see?" />
         </h2>
         <JobCheck />
+        {stacy?.photo && stacyLinkedIn && (
+          <aside className="job-follow" aria-labelledby="follow-h">
+            <img src={stacy.photo} alt={stacy.name} width={104} height={104} loading="lazy" />
+            <div>
+              <h2 id="follow-h">
+                Follow {keepLast(stacy.name)}
+              </h2>
+              <p>{keepLast('She runs the Fraud Squad and is tackling fraud in hiring.')}</p>
+            </div>
+            <a className="btn btn-indigo" href={stacyLinkedIn} rel="noopener" target="_blank">
+              Follow Stacy on LinkedIn <span className="arr">&#8599;</span>
+            </a>
+          </aside>
+        )}
       </section>
 
       <section className="wrap sec" id="check">

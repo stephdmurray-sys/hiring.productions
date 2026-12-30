@@ -188,15 +188,15 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
                 <div className="q-levels" aria-label="How answers are rated">
                   <div className="top">
                     <b>Strong answer: <span>5 out of 5</span></b>
-                    {c.outstanding}
+                    {keepLast(c.outstanding)}
                   </div>
                   <div>
                     <b>Average answer: <span>3 out of 5</span></b>
-                    {c.average}
+                    {keepLast(c.average)}
                   </div>
                   <div>
                     <b>Weak answer: <span>1 out of 5</span></b>
-                    {c.low}
+                    {keepLast(c.low)}
                   </div>
                 </div>
                 <div className="q-plan">
