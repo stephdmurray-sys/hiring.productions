@@ -44,13 +44,19 @@ export function JobCheck() {
           />
           <span>I don&rsquo;t see any&nbsp;of&nbsp;these</span>
         </label>
+        {/* Phones: the answer sits under the list, so it follows along at the bottom while the list is on screen. */}
+        {answered && (
+          <a className={`jc-mini jc-${kind}`} href="#jc-answer">
+            <b>{v.title}</b> <span>See&nbsp;why</span>
+          </a>
+        )}
       </fieldset>
 
-      <div className={`jc-answer${answered ? ` jc-${kind}` : ''}`} role="status">
+      <div className={`jc-answer${answered ? ` jc-${kind}` : ''}`} id="jc-answer" role="status">
         {!answered ? (
           <>
             <h3>Your answer shows up&nbsp;here</h3>
-            <p>{keepLast('Tap what you see and you’ll know whether to apply, check first or walk away.')}</p>
+            <p>{keepLast('Tap what you see and you’ll know whether to keep going, check first or walk away.')}</p>
             <noscript>
               <p>If you see even one sign, stop. Look for the job on the company&rsquo;s own website, and never send money or bank details to get a&nbsp;job.</p>
             </noscript>

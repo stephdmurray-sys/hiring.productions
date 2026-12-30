@@ -41,7 +41,7 @@ export const JOB_SIGNS: JobSign[] = [
     id: 'app',
     sign: 'They push the conversation to WhatsApp, Telegram or another private app.',
     stop: false,
-    why: 'Unexpected job messages on WhatsApp and Telegram are a common scam, and the advice is to ignore them.',
+    why: 'If you never applied and they found you on WhatsApp or Telegram, ignore it. Employers don’t reach out that way.',
     src: { label: 'Federal Trade Commission, April 2026', url: 'https://consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam' },
   },
   {
