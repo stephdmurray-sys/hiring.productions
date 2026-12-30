@@ -106,7 +106,7 @@ export default async function TrapPage({ params }: { params: Promise<Params> }) 
         }
         sticker="Trial renews every 4 weeks"
         title={`What does ${t.name} really cost?`}
-        dek={`${t.name}’s ${f.trial ? `${money(f.trial.price)} trial` : 'plan'} renews at ${f.renewal ? money(f.renewal.price) : ''} every 4 weeks. Forget to cancel and the first year comes to ${f.trapYear !== null ? money(f.trapYear) : ''}.${f.cheapestPlan && f.threeMonths !== null ? ` Pick the ${f.cheapestPlan} plan when the trial ends and a 3-month search costs ${money(f.threeMonths)}.` : ''}`}
+        dek={`${t.name}’s ${f.trial ? `${money(f.trial.price)} trial` : 'plan'} renews at ${f.renewal ? money(f.renewal.price) : ''} every 4 weeks. Forget to cancel and the first year comes to ${f.trapYear !== null ? money(f.trapYear) : ''}.${f.cheapestPlan && f.threeMonths !== null ? ` Pick the ${f.cheapestPlan} plan when the trial ends and a 3‑month search costs ${money(f.threeMonths)}.` : ''}`}
         dateline={`Prices checked ${formatDate(f.checked)} from ${t.name}’s own pricing · nobody pays to be featured`}
       />
 

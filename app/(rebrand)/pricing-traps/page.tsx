@@ -55,7 +55,7 @@ export default function Page() {
         }
         sticker={`${traps.size} tools bill every 4 weeks`}
         title="Which resume tools keep charging you?"
-        dek="Every resume tool we rate, by what the first year costs if you pay for a 3-month search and forget to cancel. The ones that start with a cheap trial and bill every 4 weeks are marked."
+        dek="Every resume tool we rate, by what the first year costs if you pay for a 3‑month search and forget to cancel. The ones that start with a cheap trial and bill every 4 weeks are marked."
         dateline={`From each tool’s own pricing, checked ${formatDate(checked)} · nobody pays to be featured`}
       />
 
@@ -83,13 +83,13 @@ export default function Page() {
                   <td className="ptx-forget">{r.firstYearIfForgotten !== null ? money(r.firstYearIfForgotten) : 'n/a'}</td>
                   <td className="ptx-billing">
                     {r.renews4w ? (
-                      <>
+                      <span>
                         <b className="ptx-flag">Trial renews every 4 weeks</b>
                         {r.renewal && `: ${money(r.renewal.price)} a charge, 13 charges a year.`}
-                        {r.cheapestPlan && ` The 3-month price means switching to the ${r.cheapestPlan} plan when the trial ends.`}
-                      </>
+                        {r.cheapestPlan && ` The 3‑month price means switching to the ${r.cheapestPlan} plan when the trial ends.`}
+                      </span>
                     ) : (
-                      r.t.pricingLine
+                      <span>{r.t.pricingLine}</span>
                     )}
                   </td>
                 </tr>
@@ -127,7 +127,7 @@ export default function Page() {
 }
 
 const css = `
-  .ptx-table{width:100%;margin-top:28px;border-collapse:collapse;border-top:3px solid var(--ink);font-size:16.5px;}
+  .ptx-table{width:100%;margin-top:0;border-collapse:collapse;border-top:3px solid var(--ink);font-size:16.5px;}
   .ptx-table th{text-align:left;font-size:14px;font-weight:800;color:var(--ink-2);padding:12px 10px;border-bottom:1px solid var(--ink);}
   .ptx-table td{padding:12px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;font-weight:700;vertical-align:middle;}
   .ptx-table td a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--rule-2);text-underline-offset:3px;}

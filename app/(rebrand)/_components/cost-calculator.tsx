@@ -103,7 +103,7 @@ export function CostCalculator({ tools, checked, initial = 3 }: { tools: CalcToo
             </span>
             <span>
               <i className="k-forget" />
-              The first year, if you then forget to cancel
+              The first year, if you pay that way and then forget to cancel
             </span>
           </div>
         </div>
