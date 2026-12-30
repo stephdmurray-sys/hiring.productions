@@ -10,7 +10,8 @@ import { atsAsOf } from '@/app/(rebrand)/_components/data'
 import { formatDate, latestCheck } from '@/lib/evidence'
 import { hiringLane, seekerLane, type Lane } from '@/lib/stack'
 import { stackFromQuery, starterPicks } from '@/lib/stack-math'
-import { AskStephanie, askCss } from './hiring/ask-stephanie'
+import { AskStephanie } from './hiring/ask-stephanie'
+import { askCss } from './hiring/ask-css'
 
 /**
  * Build your stack: one page per lane. Job seekers click a tool into each
