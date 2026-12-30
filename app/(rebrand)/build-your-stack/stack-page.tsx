@@ -4,6 +4,7 @@ import { shortListCss } from '@/app/(rebrand)/_components/short-list'
 import { ToolHero, toolPageCss } from '@/app/(rebrand)/_components/tool-hero'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { StackBuilder } from '@/app/(rebrand)/_components/stack-builder'
+import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { stackCss } from '@/app/(rebrand)/_components/stack-css'
 import { JsonLd, graph, PERSON, SITE } from '@/app/(rebrand)/_components/structured'
 import { atsAsOf } from '@/app/(rebrand)/_components/data'
@@ -71,7 +72,7 @@ export async function StackPage({ lane: which, searchParams }: { lane: Lane; sea
   })
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + stackCss + (which === 'hiring' ? askCss : '') + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + captureCss + stackCss + (which === 'hiring' ? askCss : '') + css }} />
       <JsonLd data={ld} />
       <SiteNav active={which} />
       <ToolHero
