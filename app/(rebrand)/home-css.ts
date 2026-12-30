@@ -77,14 +77,17 @@ export const homeCss = `
   .band .tl{color:var(--indigo-text);display:inline-block;margin-top:22px;}
   /* Big logos (Stephanie, Dec 4, 2026), two across so the six lists sit in three even rows. */
   .pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
-  .pub{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:16px;line-height:1.35;}
+  .pub{display:flex;align-items:center;gap:14px;padding:20px 18px;border-radius:18px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:16px;line-height:1.35;}
   .pub b{display:block;font-size:20px;font-weight:800;letter-spacing:-0.01em;color:var(--ink);margin-bottom:2px;}
   @media(max-width:640px){.pubs{gap:12px;}.pub{gap:12px;padding:14px;border-radius:14px;font-size:14px;box-shadow:4px 4px 0 var(--ink);}.pub b{font-size:16px;}.pub .lg{width:44px!important;height:44px!important;}}
   /* The name and label may shrink and wrap beside the logo, so they never run past the card's edge. */
   .pub > span{min-width:0;}
-  /* Under 390 wide there's no room beside the logo for a name like "Geekflare", so the logo sits above it. */
-  @media(max-width:389px){.pub{flex-direction:column;align-items:flex-start;gap:10px;}}
+  /* Under 520 wide there's no room beside the logo for a name and a label like "Its owner sells these tools", so the logo sits above them. */
+  @media(max-width:519px){.pub{flex-direction:column;align-items:flex-start;gap:10px;}}
   .pub span{color:var(--ink-3);}
+  /* Sized so the longest label stays on one line beside the logo on a computer. */
+  .pub-say{display:block;font-size:15px;text-wrap:balance;}
+  @media(max-width:640px){.pub-say{font-size:14px;}}
   /* The one list that counts gets the success green, the only place green shows on this page. */
   .pub.counts{box-shadow:5px 5px 0 var(--ok-bright);}
   .pub.counts span{color:var(--ok);font-weight:800;}

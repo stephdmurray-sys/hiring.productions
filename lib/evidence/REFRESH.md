@@ -44,8 +44,9 @@ For each list in `benchmarks.json`:
 
 1. Open the live page. Confirm the title, the edition or last-updated date, the picks and their order, and the affiliate disclosure.
 2. Update `picks` (use `tool` for tools we review, `name` for the rest), `edition`, `checked`, and set `verified: true`.
-3. Re-apply the status rules at the top of the file, and fill in `updated` (the date shown on the page), `tested` and `disclosure`. Check ownership when a publisher changes hands.
-4. Save the page to the Internet Archive.
+3. Rewrite `label`, the short line shown beside the publisher everywhere on the site. It's always about their list, never about ours ("Their list is from 2025", not "Out of date": Stephanie, Dec 30, 2026), in words a person would say, and literally true on the live page that day.
+4. Re-apply the status rules at the top of the file, and fill in `updated` (the date shown on the page), `tested` and `disclosure`. Check ownership when a publisher changes hands.
+5. Save the page to the Internet Archive.
 
 Then run one search per category (resume builders, ATS resume checkers) for lists ranking on page one that we do not track yet, and add any that a job seeker is likely to read, whatever their status.
 

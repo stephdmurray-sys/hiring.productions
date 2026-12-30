@@ -1,5 +1,5 @@
 {
-  "_about": "Other reviewers' lists we compare our rankings against. Re-checked monthly (see lib/evidence/REFRESH.md) and validated by `pnpm check:evidence`. status decides whether a list counts: counts | unconfirmed | stale | below-bar | owner-conflict | ranks-itself | lead-page. A list counts only when every rule under 'counts' holds on the live page. verified=false means we could not read the live page, and an unverified list never counts.",
+  "_about": "Other reviewers' lists we compare our rankings against. Re-checked monthly (see lib/evidence/REFRESH.md) and validated by `pnpm check:evidence`. label is the short line a visitor reads next to the publisher: it is always about their list, never about us, and has to be literally true on the live page. status decides whether a list counts: counts | unconfirmed | stale | below-bar | owner-conflict | ranks-itself | lead-page. A list counts only when every rule under 'counts' holds on the live page. verified=false means we could not read the live page, and an unverified list never counts.",
   "rules": {
     "counts": "All of these, read on the live page that month: (1) a visible last-updated date within the last 12 months, metadata alone doesn't count; (2) the page describes hands-on testing of the tools it ranks; (3) the page itself carries an affiliate or advertiser disclosure, and it doesn't say payment affects order or placement; (4) neither the publisher nor its parent owns or sells anything in the category, and it isn't a lead-generation network; (5) it isn't built from G2 or Capterra scores, which would count the same reviews twice.",
     "unconfirmed": "We could not read the live page. Shown, not counted.",
@@ -43,8 +43,9 @@
       "picksComplete": true,
       "edition": "2026",
       "status": "counts",
+      "label": "We trust this one",
       "reason": "Updated September 24, 2026, with three weeks of hands-on testing described on the page and an on-page affiliate disclosure that says no placement is paid for. Same six picks as November; none is ranked. No ownership conflict found.",
-      "checked": "2026-12-01",
+      "checked": "2026-12-30",
       "verified": true,
       "updated": "2026-09-24",
       "tested": true,
@@ -53,7 +54,7 @@
     {
       "id": "geekflare-resume-builders",
       "publication": "Geekflare",
-      "title": "12 Best Resume Builders of 2026 [Free Included]",
+      "title": "12 Best Resume Builders of 2027 [Free Included]",
       "url": "https://geekflare.com/guides/best-resume-builders/",
       "covers": [
         "builders",
@@ -99,13 +100,14 @@
         }
       ],
       "picksComplete": true,
-      "edition": "2026",
+      "edition": "2027",
       "status": "below-bar",
-      "reason": "Updated November 17, 2026, but the page carries no affiliate disclosure of its own (only a footer page), uses partner tracking links and promotes a sponsor partner. Shown, not counted.",
-      "checked": "2026-12-01",
+      "label": "Doesn’t label its paid links",
+      "reason": "Updated December 25, 2026, and it says it tested the tools. But some of its links are affiliate links, and the list doesn’t say so. You have to find its disclosure page from the footer. Shown, not counted.",
+      "checked": "2026-12-30",
       "verified": true,
-      "updated": "2026-11-17",
-      "tested": false,
+      "updated": "2026-12-25",
+      "tested": true,
       "disclosure": false
     },
     {
@@ -142,16 +144,18 @@
       "picksComplete": true,
       "edition": "2026",
       "status": "below-bar",
+      "label": "Doesn’t say it tested the tools",
       "reason": "A roundup with no testing described and no disclosure on the page. Shown, not counted.",
-      "checked": "2026-12-01",
+      "checked": "2026-12-30",
       "verified": true,
       "tested": false,
-      "disclosure": false
+      "disclosure": false,
+      "updated": "2026-04-27"
     },
     {
       "id": "skillscouter-ai-job-tools",
       "publication": "SkillScouter",
-      "title": "Best AI Tools for Job Seekers in 2026 (Tested & Ranked)",
+      "title": "Best AI Tools for Job Seekers in 2026: 10 Picks, Prices Checked",
       "url": "https://skillscouter.com/best-ai-tools-for-job-seekers/",
       "covers": [
         "builders",
@@ -192,7 +196,7 @@
           "position": 8
         },
         {
-          "name": "Interview Warmup by Google",
+          "name": "Gemini Live",
           "position": 9
         },
         {
@@ -203,11 +207,13 @@
       "picksComplete": true,
       "edition": "2026",
       "status": "below-bar",
-      "reason": "Current, but no testing method is described for any tool, its top two picks are general chatbots (ChatGPT, Claude), and its disclosure sits on a separate page. Shown, not counted.",
-      "checked": "2026-12-01",
+      "label": "Doesn’t say it tested the tools",
+      "reason": "Updated December 15, 2026, with prices checked, but it doesn’t say it tested any of the tools. Its top two picks are general chatbots (ChatGPT, Claude). Shown, not counted.",
+      "checked": "2026-12-30",
       "verified": true,
       "tested": false,
-      "disclosure": false
+      "disclosure": true,
+      "updated": "2026-12-15"
     },
     {
       "id": "forbes-vetted-resume-builders",
@@ -247,8 +253,9 @@
       "picksComplete": true,
       "edition": "2025",
       "status": "stale",
-      "reason": "The page shows January 23, 2025 as its date; its metadata says July 19, 2026, but metadata alone doesn't count. The writer built a resume on each tool and the disclosure is on the page, so it counts again once the page shows a date within 12 months. Shown, not counted.",
-      "checked": "2026-12-01",
+      "label": "Their list is from 2025",
+      "reason": "The page shows January 23, 2025 as its date. The writer built a resume on each tool and the page says how it earns, so it counts again once it shows a date within the last 12 months. Shown, not counted.",
+      "checked": "2026-12-30",
       "verified": true
     },
     {
@@ -297,9 +304,10 @@
       ],
       "picksComplete": true,
       "edition": "2025",
-      "status": "below-bar",
-      "reason": "Updated December 17, 2025, so still current, with an affiliate disclosure on the page. Its testing is described only in general terms (\"we spend hours testing\"), with nothing per tool. Shown, not counted.",
-      "checked": "2026-12-01",
+      "status": "stale",
+      "label": "Their list is from 2025",
+      "reason": "Last updated December 17, 2025, so it’s now more than a year old. Its testing is described only in general terms (\"we spend hours testing\"), with nothing per tool. Shown, not counted.",
+      "checked": "2026-12-30",
       "verified": true,
       "updated": "2025-12-17",
       "tested": false,
@@ -334,8 +342,9 @@
       "picksComplete": true,
       "edition": "2024",
       "status": "stale",
+      "label": "Their list is from 2024",
       "reason": "Last updated August 14, 2024.",
-      "checked": "2026-12-01",
+      "checked": "2026-12-30",
       "verified": true
     },
     {
@@ -382,8 +391,9 @@
       "picksComplete": true,
       "edition": "2023",
       "status": "stale",
-      "reason": "Cites 2023 data.",
-      "checked": "2026-12-01",
+      "label": "Their list is from 2023",
+      "reason": "Published June 15, 2023, with no newer date on the page.",
+      "checked": "2026-12-30",
       "verified": true
     },
     {
@@ -420,8 +430,9 @@
       "picksComplete": true,
       "edition": "2023",
       "status": "stale",
-      "reason": "About three years old.",
-      "checked": "2026-12-01",
+      "label": "Their list is from 2023",
+      "reason": "Published September 13, 2023, with no newer date on the page.",
+      "checked": "2026-12-30",
       "verified": true
     },
     {
@@ -454,10 +465,11 @@
       "picksComplete": false,
       "edition": "2026",
       "status": "lead-page",
-      "reason": "Updated November 16, 2026, but its picks load by script and did not appear on the page we could read. Built to send readers to partners. Shown, not counted.",
-      "checked": "2026-12-01",
+      "label": "Sends you to its partners",
+      "reason": "Updated December 3, 2026. The page says it earns a commission from the tools it shows, and that the commission affects how they’re shown. Each one has a button that sends you to that company’s site. Shown, not counted.",
+      "checked": "2026-12-30",
       "verified": false,
-      "updated": "2026-11-16"
+      "updated": "2026-12-03"
     },
     {
       "id": "flexjobs-resume-builders",
@@ -489,9 +501,11 @@
       "picksComplete": true,
       "edition": "2026",
       "status": "owner-conflict",
+      "label": "Its owner sells these tools",
       "reason": "FlexJobs is owned by BOLD (bought January 2024), which also owns MyPerfectResume, LiveCareer and Zety, its top picks. Shown, not counted.",
-      "checked": "2026-12-01",
-      "verified": true
+      "checked": "2026-12-30",
+      "verified": true,
+      "updated": "2026-01-30"
     },
     {
       "id": "monster-resume-builders",
@@ -526,9 +540,11 @@
       "picksComplete": false,
       "edition": "2026",
       "status": "ranks-itself",
+      "label": "Put itself first",
       "reason": "Monster ranks itself first, and Monster is owned by BOLD (since August 2025), which also owns MyPerfectResume, Zety and LiveCareer. Shown, not counted.",
-      "checked": "2026-12-01",
-      "verified": true
+      "checked": "2026-12-30",
+      "verified": true,
+      "updated": "2026-04-23"
     },
     {
       "id": "indeed-resume-programs",
@@ -553,9 +569,11 @@
       "picksComplete": false,
       "edition": "2026",
       "status": "ranks-itself",
-      "reason": "Indeed lists its own resume tool first. The page blocked our reader on December 1, 2026.",
-      "checked": "2026-12-01",
-      "verified": false
+      "label": "Put itself first",
+      "reason": "Indeed lists its own resume tool first.",
+      "checked": "2026-12-30",
+      "verified": true,
+      "updated": "2026-10-06"
     }
   ]
 }

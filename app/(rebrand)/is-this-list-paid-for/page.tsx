@@ -23,15 +23,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/is-this-list-paid-for' },
 }
 
-const STATUS: Record<string, { label: string; tone: 'ok' | 'flag' | 'old' }> = {
-  counts: { label: 'We count it', tone: 'ok' },
-  unconfirmed: { label: 'Not confirmed yet', tone: 'old' },
-  stale: { label: 'Out of date', tone: 'old' },
-  'below-bar': { label: 'Below our bar', tone: 'flag' },
-  'lead-page': { label: 'Lead page', tone: 'flag' },
-  'owner-conflict': { label: 'Owner conflict', tone: 'flag' },
-  'ranks-itself': { label: 'Ranks itself', tone: 'flag' },
-}
+/** The label's color: green for a list we count, coral for a conflict or missing testing, gray for an old list. */
+const tone = (status: string) => (status === 'counts' ? 'ok' : status === 'stale' || status === 'unconfirmed' ? 'old' : 'flag')
 
 export default function Page() {
   const lists = resumeLists()
@@ -106,23 +99,20 @@ export default function Page() {
       <section className="wrap sec sl-sec sl-sec-seekers" id="lists">
         <StepHead title="Every list we track" sub="We show every one. Only the lists that pass all five checks count toward our rankings." />
         <div className="lc-lists">
-          {lists.map((l) => {
-            const s = STATUS[l.status] ?? { label: l.status, tone: 'old' as const }
-            return (
-              <div className="lc-row" key={l.url}>
-                <Logo domain={PUBLISHER_DOMAINS[l.publication] ?? new URL(l.url).hostname.replace(/^www\./, '')} name={l.publication} size={40} />
-                <div>
-                  <p className="lc-pub">
-                    {l.publication} <span className={`lc-pill lc-${s.tone}`}>{s.label}</span>
-                  </p>
-                  <a className="lc-title" href={l.url} rel="nofollow noopener" target="_blank">
-                    {l.title} <span className="arr">&#8599;</span>
-                  </a>
-                  <p className="lc-why">{keepLast(listReason(l.reason))}</p>
-                </div>
+          {lists.map((l) => (
+            <div className="lc-row" key={l.url}>
+              <Logo domain={PUBLISHER_DOMAINS[l.publication] ?? new URL(l.url).hostname.replace(/^www\./, '')} name={l.publication} size={40} />
+              <div>
+                <p className="lc-pub">
+                  {l.publication} <span className={`lc-pill lc-${tone(l.status)}`}>{l.label}</span>
+                </p>
+                <a className="lc-title" href={l.url} rel="nofollow noopener" target="_blank">
+                  {l.title} <span className="arr">&#8599;</span>
+                </a>
+                <p className="lc-why">{keepLast(listReason(l.reason))}</p>
               </div>
-            )
-          })}
+            </div>
+          ))}
         </div>
         <p className="tp-cta">
           <a className="btn btn-indigo" href="/guides/best-resume-tools#rankings">

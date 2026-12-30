@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Logo, MockBanner, bannerCss, logoCss, mockData, money, PUBLISHER_DOMAINS } from '../mock-kit'
-import { STATUS_LABEL, formatCount } from '@/lib/evidence'
+import { formatCount } from '@/lib/evidence'
 
 export const metadata: Metadata = { title: 'Mockup B: Both sides', robots: { index: false, follow: false } }
 
@@ -186,7 +186,7 @@ export default function MockB() {
                 <Logo domain={PUBLISHER_DOMAINS[l.publication]} name={l.publication} size={40} />
                 <div>
                   <b>{l.publication}</b>
-                  <span>{l.status === 'counts' ? 'Counts' : STATUS_LABEL[l.status]}</span>
+                  <span>{l.label}</span>
                 </div>
               </div>
             ))}

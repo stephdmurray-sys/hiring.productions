@@ -79,11 +79,20 @@ const checkLists = (file, lists) => {
   }
 }
 checkLists('benchmarks.json', benchmarks.lists)
+
+// 3b. The short label beside each publisher is about their list, never about our site, and matches the data.
+for (const l of benchmarks.lists) {
+  const id = `benchmarks.json: ${l.id}`
+  if (!l.label) fail(`${id} has no label`)
+  else if (/out of date|below our bar/i.test(l.label)) fail(`${id} label "${l.label}" reads as if it's about our site; say what's true of their list`)
+  if (l.status === 'stale' && !l.label?.includes(l.edition)) fail(`${id} is stale, so its label should give the year on the list (${l.edition})`)
+  if (l.updated && l.status !== 'stale' && daysBetween(l.updated, today) > 365) warn(`${id} was last updated ${l.updated}, more than 12 months ago: mark it stale and relabel it`)
+}
 checkLists('ats-lists.json', atsLists.lists)
 
 // 4. House rules on anything a visitor reads.
 const visitorText = [
-  ...benchmarks.lists.map((l) => [`benchmarks.json ${l.id}`, l.reason]),
+  ...benchmarks.lists.flatMap((l) => [[`benchmarks.json ${l.id}`, l.reason], [`benchmarks.json ${l.id} label`, l.label]]),
   ...atsLists.lists.map((l) => [`ats-lists.json ${l.id}`, l.reason]),
   ...resume.tools.map((t) => [`resume-tools.json ${t.name}`, t.data_notes]),
   ...ats.tools.map((t) => [`ats-small-teams.json ${t.name}`, t.data_notes]),

@@ -161,7 +161,7 @@ export default function MockC() {
           <div>
             <h2>We check the other lists so you don&rsquo;t have to</h2>
             <p>
-              {d.benchmarks.length} &ldquo;best resume tool&rdquo; lists, re-checked monthly. Green ones count. The rest are out of date or
+              {d.benchmarks.length} &ldquo;best resume tool&rdquo; lists, re-checked monthly. Green ones count. The rest are more than a year old or
               published by companies that sell what they rank.
             </p>
           </div>

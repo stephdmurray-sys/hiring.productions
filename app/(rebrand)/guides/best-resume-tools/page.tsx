@@ -31,7 +31,7 @@ import {
   listReason,
   MIN_REVIEWS,
   STANCE_LABEL,
-  STATUS_LABEL,
+  labelInline,
   VIDEO_KIND_LABEL,
   absenceUnconfirmed,
   formatCount,
@@ -228,7 +228,7 @@ function EvidenceFile({ t }: { t: ToolEvidence }) {
                   ))}
                   {t.notCounted.map((a) => (
                     <li key={a.list.id} className="faint">
-                      {a.list.publication} {placement(a)} (not counted: {STATUS_LABEL[a.list.status].toLowerCase()})
+                      {a.list.publication} {placement(a)} (not counted: {labelInline(a.list.label)})
                     </li>
                   ))}
                 </ul>
@@ -403,7 +403,7 @@ export default function Page() {
       id: 'lists',
       statement: `Most of the ${lists.length} “best resume tool” lists we read pass our source bar.`,
       answer: counting.length > lists.length / 2,
-      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The rest are out of date, never say how they tested, or come from a company selling the very tools it ranks.`,
+      explain: `Only ${counting.length} ${counting.length === 1 ? 'does' : 'do'}. The others are more than a year old, don’t say how they tested or how they earn, send you to their partners, or come from a company selling the very tools it ranks.`,
     },
   ]
   const wall = lists.map((l) => ({
@@ -411,7 +411,7 @@ export default function Page() {
     publication: l.publication,
     domain: PUBLISHER_DOMAINS[l.publication] ?? '',
     counts: l.status === 'counts',
-    status: STATUS_LABEL[l.status],
+    status: keepLast(l.label),
     reason: listReason(l.reason),
   }))
   const unscored = (seg: 'checker' | 'builder') => all.filter((t) => t.segment === seg && !t.enoughEvidence)
@@ -791,7 +791,7 @@ export default function Page() {
                 <tr>
                   <th>List</th>
                   <th>Edition</th>
-                  <th>Status</th>
+                  <th>What we found</th>
                   <th>Why</th>
                 </tr>
               </thead>
@@ -807,7 +807,7 @@ export default function Page() {
                     </td>
                     <td className="mono">{l.edition}</td>
                     <td className="nowrap">
-                      {l.status === 'counts' ? <b>{STATUS_LABEL[l.status]}</b> : <span className="faint">{STATUS_LABEL[l.status]}</span>}
+                      {l.status === 'counts' ? <b>{l.label}</b> : <span className="faint">{l.label}</span>}
                     </td>
                     <td>{listReason(l.reason)}</td>
                   </tr>
