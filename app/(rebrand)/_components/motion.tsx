@@ -182,7 +182,9 @@ export function Motion() {
           reveal.unobserve(e.target)
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      // Measured from the screen, never as a share of the section: 12% of a section taller than eight
+      // phone screens can't fit on one screen, so a long list would stay hidden for good.
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
     )
     const items = Array.from(
       document.querySelectorAll<HTMLElement>(
