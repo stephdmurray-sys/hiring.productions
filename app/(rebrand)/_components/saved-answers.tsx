@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Answers a visitor types on /interview-practice, kept in their own browser
@@ -62,6 +62,8 @@ export function SavedAnswer({ id, label, placeholder }: { id: string; label: str
       {label}
       <textarea
         id={`a-${id}`}
+        // Microsoft Clarity already hides what people type. This says so for this box by name.
+        data-clarity-mask="true"
         placeholder={placeholder}
         value={text}
         onChange={(e) => {
@@ -82,6 +84,7 @@ export function SavedAnswer({ id, label, placeholder }: { id: string; label: str
 export function SavedAnswersNote() {
   const [state, setState] = useState<'empty' | 'saved' | 'blocked' | 'cleared'>('empty')
   const [asking, setAsking] = useState(false)
+  const said = useRef<HTMLParagraphElement>(null)
   useEffect(() => {
     const has = () => Object.keys(readAll()).length > 0
     if (has()) setState('saved')
@@ -96,10 +99,12 @@ export function SavedAnswersNote() {
   const clear = () => {
     writeAll({})
     window.dispatchEvent(new CustomEvent(CHANGED, { detail: 'cleared' }))
+    // The button just went away, so keyboard focus goes to the line that says it worked.
+    said.current?.focus()
   }
   return (
     <div className="ans-note no-print">
-      <p role="status">
+      <p role="status" ref={said} tabIndex={-1}>
         {state === 'blocked'
           ? 'Your browser won’t let this page save your answers. Print them before you close it.'
           : state === 'cleared'
@@ -109,11 +114,12 @@ export function SavedAnswersNote() {
       {state === 'saved' &&
         (asking ? (
           <span className="ans-ask">
-            <button type="button" className="ans-btn ans-yes" onClick={clear} autoFocus>
-              Yes, clear them all
-            </button>
-            <button type="button" className="ans-btn" onClick={() => setAsking(false)}>
+            {/* "Keep them" sits where the first button was, so a double tap never wipes anything. */}
+            <button type="button" className="ans-btn" onClick={() => setAsking(false)} autoFocus>
               Keep them
+            </button>
+            <button type="button" className="ans-btn ans-yes" onClick={clear}>
+              Yes, clear them all
             </button>
           </span>
         ) : (

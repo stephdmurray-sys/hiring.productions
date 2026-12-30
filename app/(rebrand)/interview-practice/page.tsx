@@ -246,7 +246,7 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
           </li>
           <li>
             <b>Each answer is rated on a scale.</b>
-            <span>Against set examples of a weak, average and strong answer. They&rsquo;re below for every question.</span>
+            <span>Against set examples of a weak, average and strong answer. You&rsquo;ll see them under every question you pick.</span>
           </li>
           <li>
             <b>Say &ldquo;I,&rdquo; not &ldquo;we.&rdquo;</b>

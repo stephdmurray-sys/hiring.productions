@@ -88,7 +88,7 @@ export default function GuidesIndex() {
             <a href="/">Home</a> / Guides
           </p>
           <h1 className="display">Guides and free tools</h1>
-          <p className="dek">Everything on the site, sorted by who it&rsquo;s for. Every tool here is free, and nothing you type is kept unless you ask us to email it.</p>
+          <p className="dek">Everything on the site, sorted by who it&rsquo;s for. Every tool here is free, and we never keep what you type unless you ask us to email it.</p>
         </div>
       </header>
 

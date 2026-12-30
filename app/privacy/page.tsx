@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-const UPDATED = '14 Nov 2026'
+const UPDATED = '30 Dec 2026'
 
 const css = `
   .pv{max-width:820px;}
@@ -76,8 +76,9 @@ export default function PrivacyPage() {
 
         <h2>The free tools</h2>
         <p>
-          The interview scorecard, interview practice and cost per hire calculator run in your browser. Nothing you type in them is kept unless
-          you ask us to email it. Nothing on this site is for sale, so we never ask for payment details.
+          The interview scorecard, interview practice and cost per hire calculator run in your browser. We never keep what you type in them
+          unless you ask us to email it. Interview practice saves your answers in your own browser, on your own device, so they&rsquo;re there
+          when you come back. Tap &ldquo;Clear my answers&rdquo; and they&rsquo;re gone. Nothing on this site is for sale, so we never ask for payment details.
         </p>
 
         <h2>Analytics and cookies</h2>
