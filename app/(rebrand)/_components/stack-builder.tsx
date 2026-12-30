@@ -55,14 +55,16 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
     io.observe(bill)
     return () => io.disconnect()
   }, [])
-  const opened = useRef(query)
+  // auto=1 only goes in their own address, never in a link they share or email.
+  const address = side === 'hiring' && auto ? `${query}&auto=1` : query
+  const opened = useRef(address)
   useEffect(() => {
     // Leave the address alone until something changes, so a link to a part of the page still lands there.
-    if (opened.current === query) return
+    if (opened.current === address) return
     opened.current = ''
     // Keep the stack in the address so a copied link opens the same stack.
-    window.history.replaceState(null, '', `${path}?${query}#stack`)
-  }, [path, query])
+    window.history.replaceState(null, '', `${path}?${address}#stack`)
+  }, [path, address])
 
   const { usd, eur, forget, unpriced } = stackTotals(L)
   const filled = lane.slots.filter((x) => s.picks[x.id]?.length).length
@@ -152,8 +154,10 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
 
   // Nothing in the stack lists a price for this team (Dec 3, 2026: Workable at 21 to 50 employees showed a big "$0").
   // Show that plainly instead of a total of zero.
-  const noPrices = L.length > 0 && L.every((l) => l.cost === null)
-  const total = noPrices ? (L.every((l) => l.how === 'No price on file') ? 'No price on file' : 'Quote only') : fmt(usd)
+  // The same when the system is a quote and everything else is free: $0 would read as the price.
+  const quoteOnly = side === 'hiring' && usd === 0 && eur === 0 && L.some((l) => l.cost === null && l.slots.includes('ats'))
+  const noPrices = L.length > 0 && (quoteOnly || L.every((l) => l.cost === null))
+  const total = noPrices ? (!quoteOnly && L.every((l) => l.how === 'No price on file') ? 'No price on file' : 'Quote only') : fmt(usd)
   const window_ = side === 'seekers' ? `for ${plural(s.months, 'month')}` : 'a year'
   const url = `${origin}${path}?${query}`
 
@@ -166,6 +170,7 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
               type="button"
               key={st.id}
               className={`sb-starter sb-starter-${st.id}`}
+              aria-pressed={stackQuery(lane, { ...s, ...starterPicks(lane, st.id, s) }) === query}
               onClick={() => {
                 setNote(null)
                 setAuto(!!st.pricedAts)
@@ -335,7 +340,7 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
         {filled > 0 && mini && (
           <a className="sb-mini" href="#sb-bill">
             <span>{side === 'seekers' ? plural(s.months, 'month') : 'A year'}</span>
-            <b>{total}</b>
+            <b className={noPrices ? 'sb-mini-words' : undefined}>{unpriced.length > 0 && !noPrices ? `${total}+` : total}</b>
             <span className="sb-mini-go">See the bill</span>
           </a>
         )}

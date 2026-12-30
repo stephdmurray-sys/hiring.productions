@@ -54,8 +54,10 @@ export async function StackPage({ lane: which, searchParams }: { lane: Lane; sea
   }
   const asked = stackFromQuery(lane, one)
   // Hiring opens with a stack already on screen, priced for the team size, unless the link brought its own.
-  const started = which === 'hiring' && Object.keys(asked.picks).length === 0
-  const initial = started ? { ...asked, ...starterPicks(lane, 'top', asked) } : asked
+  // auto=1 marks a system we picked, so it still follows the team size after a reload.
+  const empty = Object.keys(asked.picks).length === 0
+  const started = which === 'hiring' && (empty || one('auto') === '1')
+  const initial = started && empty ? { ...asked, ...starterPicks(lane, 'top', asked) } : asked
   const copy = STACK_COPY[which]
   const path = STACK_PATH[which]
   const other = which === 'seekers' ? 'hiring' : 'seekers'

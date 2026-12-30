@@ -83,7 +83,7 @@ export function AskStephanie() {
             </select>
 
             <label htmlFor="rec-roles">What are you hiring?</label>
-            <input id="rec-roles" name="roles" required maxLength={240} placeholder="2 engineers, a nurse practitioner, seasonal warehouse staff" />
+            <input id="rec-roles" name="roles" required maxLength={240} placeholder="2 engineers and a nurse" />
 
             <label htmlFor="rec-stack">What do you use now?</label>
             <input id="rec-stack" name="stack" maxLength={240} placeholder="An ATS, job boards, spreadsheets, nothing yet" />
