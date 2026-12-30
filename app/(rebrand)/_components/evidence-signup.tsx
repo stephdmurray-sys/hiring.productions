@@ -48,7 +48,7 @@ export function EvidenceSignup({ source, page = false }: { source?: string; page
     return (
       <div className="signup-after" role="status">
         <p className="signup-done">You&rsquo;re in. Your welcome email is on its&nbsp;way.</p>
-        <p className="signup-li-line">Want it on LinkedIn too? Subscribers there also follow&nbsp;Stephanie.</p>
+        <p className="signup-li-line">Want it on LinkedIn too? You&rsquo;ll follow Stephanie there as&nbsp;well.</p>
         <a className="btn btn-li" href={GOP_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
           Subscribe on LinkedIn too
           <span className="sr-only"> (opens LinkedIn in a new tab)</span>
