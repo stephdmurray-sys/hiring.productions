@@ -111,8 +111,8 @@ export default function Page() {
         {
           href: '/is-this-a-real-job',
           title: 'Is this job even real?',
-          detail: 'The signs to check before you send a resume or anything else.',
-          meta: 'Free checklist',
+          detail: 'Tap the signs you see and get a straight answer before you send anything.',
+          meta: 'Free check',
           logos: [],
         },
         {

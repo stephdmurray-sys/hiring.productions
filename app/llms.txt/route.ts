@@ -85,7 +85,7 @@ Every free tool, both sides of the table, on one page: ${BASE}/tools
 - [What's our employer value proposition?](${BASE}/employer-value-proposition): the hiring-team mirror. What the team says about working there becomes "Our team is known for...", shown for when a candidate asks what it's like to work there, "Why should I take this job?", a first message to a candidate and the first line of the job post.
 - [Is this best-of list paid for?](${BASE}/is-this-list-paid-for): the five checks we run on every best-of list (its owner sells the tools it ranks, it puts its own product first, it’s there to send you to partners, it doesn’t say how it tested or how it earns, it hasn’t been updated in 12 months), with what we found on each list we track.
 - [How do I prove what I’m like to work with?](${BASE}/show-how-you-work): three steps. Receipts from people who have worked with you (RepVera, built by Stephanie Murray and never scored), your work if people can see it, and where to put the link.
-- [Is this job even real?](${BASE}/is-this-a-real-job): the signs of a fake job posting or a fake recruiter, what to do, and where to report it (reportfraud.ftc.gov).
+- [Is this job even real?](${BASE}/is-this-a-real-job): tap the signs you see in a posting or from a recruiter and get one of three answers (looks fine so far, check before you reply, walk away), with the FTC, FBI or Better Business Bureau source for each sign, what to do, and where to report it (reportfraud.ftc.gov).
 
 ## Tool reviews: ATS resume checkers
 

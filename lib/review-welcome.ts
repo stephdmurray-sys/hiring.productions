@@ -253,7 +253,7 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
     return {
       subject: 'You’re on the list for “Is this job even real?”',
       text: [
-        'Thanks for signing up. When the page changes, or we find a scam checker worth recommending, you’ll get one short email.',
+        'Thanks for signing up. When the page changes, you’ll get one short email.',
         '',
         'Before you send a resume or anything else, check the signs:',
         `${SITE}/is-this-a-real-job`,

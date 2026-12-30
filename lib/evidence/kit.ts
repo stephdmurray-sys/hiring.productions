@@ -85,7 +85,7 @@ export const FREE_TOOLS = {
   },
   realJob: {
     title: 'Is this job even real?',
-    detail: 'The signs to check before you send a resume or anything else.',
+    detail: 'Tap the signs you see and get a straight answer before you send anything.',
     href: '/is-this-a-real-job',
   },
   // The stack builder (Nov 15, 2026): every part of a search or a hiring setup, priced from what is on file.
