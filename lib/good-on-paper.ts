@@ -27,8 +27,6 @@ export function goodOnPaperWelcome(): { subject: string; text: string } {
       'If you’re on LinkedIn, you can subscribe there too and catch up on the past ones:',
       GOP_LINKEDIN_URL,
       '',
-      'And if there’s something you want me to write about, just hit reply.',
-      '',
       'Stephanie',
       'hiring.productions',
     ].join('\n'),
