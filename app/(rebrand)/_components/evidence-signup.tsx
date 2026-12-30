@@ -48,7 +48,7 @@ export function EvidenceSignup({ source, page = false }: { source?: string; page
     return (
       <div className="signup-after" role="status">
         <p className="signup-done">You&rsquo;re in. Your welcome email is on its&nbsp;way.</p>
-        <p className="signup-li-line">Read it on LinkedIn too? Subscribing there means you&rsquo;ll also follow&nbsp;me.</p>
+        <p className="signup-li-line">Want it on LinkedIn too? Subscribers there also follow&nbsp;Stephanie.</p>
         <a className="btn btn-li" href={GOP_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
           Subscribe on LinkedIn too
           <span className="sr-only"> (opens LinkedIn in a new tab)</span>
@@ -80,7 +80,7 @@ export function EvidenceSignup({ source, page = false }: { source?: string; page
         </p>
       )}
       <p className="signup-fine">
-        {page ? 'Only when this page changes.' : 'Every other week, from Stephanie.'} {OWNERSHIP_DISCLOSURE} Unsubscribe in one{'\u00a0'}click.{'\u00a0'}
+        {page ? 'Only when this page changes. ' : ''}{OWNERSHIP_DISCLOSURE} Unsubscribe in one{'\u00a0'}click.{'\u00a0'}
         <a href="/privacy">Privacy</a>
       </p>
     </form>
