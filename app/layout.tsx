@@ -43,8 +43,13 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: '/favicon.jpg',
-    apple: '/apple-icon.png',
+    // The h.p sticker. The .ico holds a drawing made for browser tabs (16 and 32 pixels: straight, no shadow)
+    // and the full sticker from 48 up, so there is no SVG here: browsers would pick it for tabs and blur it.
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
   },
   openGraph: {
     type: 'website',
@@ -92,7 +97,7 @@ const jsonLd = {
       url: 'https://hiring.productions',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://hiring.productions/favicon.jpg',
+        url: 'https://hiring.productions/icon-512.png',
       },
       sameAs: [
         'https://www.linkedin.com/in/stephaniemurray11/',

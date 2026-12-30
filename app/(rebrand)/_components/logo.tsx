@@ -1,3 +1,7 @@
+/** This site's own tools use the h.p file itself: Google's icon service can hold an old copy for weeks. */
+const logoSrc = (domain: string) =>
+  domain === 'hiring.productions' ? '/icon-192.png' : `https://www.google.com/s2/favicons?domain=${domain}&sz=128`
+
 /**
  * Brand logo tile. The real logo loads in the visitor's browser; a
  * lettermark sits underneath so the tile still reads if the image is
@@ -14,7 +18,7 @@ export function Logo({ domain, name, size = 44, round = false, className = '' }:
       <span className="lg-letter" aria-hidden="true">
         {name.charAt(0)}
       </span>
-      <img src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`} alt="" loading="lazy" />
+      <img src={logoSrc(domain)} alt="" loading="lazy" />
     </span>
   )
 }
