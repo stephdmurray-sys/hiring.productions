@@ -80,6 +80,7 @@ const css = `
   .q-levels div{padding:12px 14px;border-radius:10px;border:1px solid var(--rule);font-size:14.5px;line-height:1.5;color:var(--ink-2);}
   .q-levels div.top{background:var(--indigo-tint);border-color:transparent;color:var(--ink);}
   .q-levels b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px;}
+  .q-levels b span{font-weight:500;white-space:nowrap;}
   .q-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;}
   .q-plan label{display:grid;gap:6px;font-size:14px;font-weight:800;color:var(--ink-2);}
   .q-plan textarea{min-height:96px;resize:vertical;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--surface);}
@@ -186,15 +187,15 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
                 </p>
                 <div className="q-levels" aria-label="How answers are rated">
                   <div className="top">
-                    <b>A 5 sounds like</b>
+                    <b>Strong answer: <span>5 out of 5</span></b>
                     {c.outstanding}
                   </div>
                   <div>
-                    <b>A 3 sounds like</b>
+                    <b>Average answer: <span>3 out of 5</span></b>
                     {c.average}
                   </div>
                   <div>
-                    <b>A 1 sounds like</b>
+                    <b>Weak answer: <span>1 out of 5</span></b>
                     {c.low}
                   </div>
                 </div>
@@ -214,7 +215,7 @@ export default async function InterviewPracticePage({ searchParams }: { searchPa
               <a href={data.sources.competencies.url} rel="nofollow noopener" target="_blank">
                 {data.sources.competencies.name}
               </a>
-              . The 1, 3 and 5 examples follow{' '}
+              . The strong, average and weak answers follow{' '}
               <a href={data.sources.example.url} rel="nofollow noopener" target="_blank">
                 OPM&rsquo;s worked example
               </a>
