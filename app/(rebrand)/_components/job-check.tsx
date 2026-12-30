@@ -30,7 +30,7 @@ export function JobCheck() {
         {JOB_SIGNS.map((s) => (
           <label className="jc-row" key={s.id}>
             <input type="checkbox" checked={seen.includes(s.id)} onChange={() => toggle(s.id)} />
-            <span>{keepLast(s.sign)}</span>
+            <span>{keepLast(s.sign.replace('amazon-jobs', 'amazon\u2011jobs'))}</span>
           </label>
         ))}
         <label className="jc-row jc-none">

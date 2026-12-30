@@ -25,7 +25,7 @@ export const jobCheckCss = `
   .jc-why a{font-size:15px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
   .jc-why a:hover{text-decoration-thickness:2px;}
   .jc-answer .jc-k{margin-top:22px;font-size:17px;font-weight:900;}
-  .jc-do{margin:8px 0 0;padding-left:22px;font-size:17.5px;line-height:1.5;font-weight:600;color:var(--ink);}
+  .jc-do{list-style:decimal;margin:8px 0 0;padding-left:24px;font-size:17.5px;line-height:1.5;font-weight:600;color:var(--ink);}
   .jc-do li{padding:4px 0;text-wrap:pretty;}
   .jc-answer .jc-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px;}
   .jc-go .tl{color:var(--ink);font-size:16px;font-weight:700;}
