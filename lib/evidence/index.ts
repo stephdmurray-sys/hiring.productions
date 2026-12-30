@@ -43,6 +43,8 @@ export interface BenchmarkList {
   picksComplete: boolean
   edition: string
   status: ListStatus
+  /** The short line shown beside the publisher. Always about their list, never about our site. */
+  label: string
   reason: string
   checked: string
   verified: boolean
@@ -160,16 +162,6 @@ export const FREE_LEVEL_LABEL: Record<FreeLevel, string> = {
   none: 'Nothing usable without paying',
 }
 export const MIN_REVIEWS = 25
-
-export const STATUS_LABEL: Record<ListStatus, string> = {
-  counts: 'Counts',
-  unconfirmed: 'Not yet confirmed',
-  stale: 'Out of date',
-  'below-bar': 'Below our bar',
-  'owner-conflict': 'Owner sells tools',
-  'ranks-itself': 'Ranks itself',
-  'lead-page': 'Sign-up page',
-}
 
 export const STANCE_LABEL: Record<Stance, string> = {
   agrees: 'Other lists agree',
@@ -301,7 +293,10 @@ export function formatCount(n: number): string {
   return n.toLocaleString('en-US')
 }
 
-/** A list's reason as shown beside its status label: the label already says it doesn't count, so the data's closing "Shown, not counted." is dropped. */
+/** A list's label inside a sentence, after a colon: "not counted: their list is from 2025". */
+export const labelInline = (label: string) => label.charAt(0).toLowerCase() + label.slice(1)
+
+/** A list's reason as shown beside its label: the label already says it doesn't count, so the data's closing "Shown, not counted." is dropped. */
 export const listReason = (reason: string) => reason.replace(/\s*Shown, not counted\.\s*$/, '')
 
 export function formatDate(iso: string): string {

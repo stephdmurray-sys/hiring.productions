@@ -45,7 +45,7 @@ export function ListWall({ lists }: { lists: WallList[] }) {
       </ul>
       <p id="wall-why" className={`wall-why${cur.counts ? ' lit' : ''}`} aria-live="polite">
         <b>
-          {cur.publication}: {cur.status.toLowerCase()}.
+          {cur.publication}: {cur.status.charAt(0).toLowerCase() + cur.status.slice(1)}.
         </b>{' '}
         {cur.reason}
       </p>

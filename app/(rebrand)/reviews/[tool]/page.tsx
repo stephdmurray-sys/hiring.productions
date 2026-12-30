@@ -17,7 +17,7 @@ import {
   FREE_LEVEL_LABEL,
   MIN_REVIEWS,
   STANCE_LABEL,
-  STATUS_LABEL,
+  labelInline,
   VIDEO_KIND_LABEL,
   cheapestCover,
   forgetCost,
@@ -344,7 +344,7 @@ export default async function ReviewPage({ params }: { params: Promise<Params> }
                 </b>
                 <span className="rv-list-t">{a.list.title}</span>
                 <span className={`rv-list-s${a.list.status === 'counts' ? ' ok' : ''}`}>
-                  {a.list.status === 'counts' ? 'Counts' : `Not counted: ${STATUS_LABEL[a.list.status].toLowerCase()}`}
+                  {a.list.status === 'counts' ? a.list.label : `Not counted: ${labelInline(a.list.label)}`}
                 </span>
               </span>
             </a>

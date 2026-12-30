@@ -8,7 +8,7 @@ import { boardCss } from '@/app/(rebrand)/_components/scoreboard'
 import { ScoreBoard, ScoreBoards, ScoreTicker, scoreCardsCss } from '@/app/(rebrand)/_components/score-cards'
 import { retroCss } from '@/app/(rebrand)/_components/retro'
 import { atsAsOf, atsTools, hiringBoard, money, seekerBoard, shortDate } from '@/app/(rebrand)/_components/data'
-import { listReason, STATUS_LABEL, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
+import { listReason, benchmarks, formatMonth, guide, latestCheck, resumeTools, risingPick, atsLeaders } from '@/lib/evidence'
 import { homeCss } from './home-css'
 import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
@@ -140,7 +140,7 @@ export default function Home() {
                 <Logo domain={PUBLISHER_DOMAINS[l.publication]} name={l.publication} size={64} round />
                 <span>
                   <b>{l.publication}</b>
-                  <span>{l.status === 'counts' ? 'Counts' : STATUS_LABEL[l.status]}</span>
+                  <span className="pub-say">{keepLast(l.label)}</span>
                 </span>
               </div>
             ))}

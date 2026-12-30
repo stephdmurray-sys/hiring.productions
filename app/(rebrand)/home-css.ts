@@ -82,9 +82,10 @@ export const homeCss = `
   @media(max-width:640px){.pubs{gap:12px;}.pub{gap:12px;padding:14px;border-radius:14px;font-size:14px;box-shadow:4px 4px 0 var(--ink);}.pub b{font-size:16px;}.pub .lg{width:44px!important;height:44px!important;}}
   /* The name and label may shrink and wrap beside the logo, so they never run past the card's edge. */
   .pub > span{min-width:0;}
-  /* Under 390 wide there's no room beside the logo for a name like "Geekflare", so the logo sits above it. */
-  @media(max-width:389px){.pub{flex-direction:column;align-items:flex-start;gap:10px;}}
+  /* Under 520 wide there's no room beside the logo for a name and a label like "Its owner sells these tools", so the logo sits above them. */
+  @media(max-width:519px){.pub{flex-direction:column;align-items:flex-start;gap:10px;}}
   .pub span{color:var(--ink-3);}
+  .pub-say{display:block;text-wrap:balance;}
   /* The one list that counts gets the success green, the only place green shows on this page. */
   .pub.counts{box-shadow:5px 5px 0 var(--ok-bright);}
   .pub.counts span{color:var(--ok);font-weight:800;}
