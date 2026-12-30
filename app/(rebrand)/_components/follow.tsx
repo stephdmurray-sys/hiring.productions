@@ -61,6 +61,7 @@ export const followCss = `
     .fw-grid h1{order:1;}.fw-grid .dek{order:2;}.fw-grid .fw-faces{order:3;margin-top:28px;}.fw-grid .fw-index{order:4;margin:32px 8px 0 0;}
   }
   /* Phones: one full row of five, never a second row with two. */
+  @media(max-width:360px){.ph .fw-grid h1{font-size:36px;}}
   @media(max-width:600px){.fw-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:340px;}.fw-faces a{width:100%;height:auto;aspect-ratio:1;}.fw-faces li:nth-child(n+6){display:none;}}
 
   /* The talent leaders: one board per thing they help with. The title sits beside its people and stays put while they scroll. */
