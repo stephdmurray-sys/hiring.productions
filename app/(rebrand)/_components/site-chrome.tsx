@@ -17,8 +17,9 @@ export const chromeCss = `
   .site-nav nav{display:flex;align-items:center;gap:28px;min-height:66px;}
   .wordmark{font-weight:800;font-size:21px;letter-spacing:-0.01em;color:var(--ink,#1A1A22);white-space:nowrap;}
   .wordmark i{font-style:normal;color:var(--coral,#FF4F6A);}
-  .site-nav .wordmark{color:#fff;}
-  .site-nav .wordmark i{color:#FFB3C0;}
+  /* The horizontal logo: h.p tile and name on one line, and on two lines wherever the bar is tight (phones, and just above the menu button's width). */
+  .site-nav .nav-logo{display:block;flex:none;border-radius:8px;}
+  .site-nav .nav-logo img{display:block;height:34px;width:auto;}
   .site-nav .links{display:flex;gap:26px;align-items:center;margin-left:auto;}
   @media(max-width:1240px){.site-nav .links{gap:18px;}.site-nav .links a{font-size:14.5px;}}
   .site-nav .links a{font-size:15px;font-weight:700;color:#fff;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;}
@@ -50,10 +51,10 @@ export const chromeCss = `
     .site-nav .nav-free-m{display:inline-flex;align-items:center;margin-left:auto;padding:9px 14px;font-weight:900;font-size:15px;color:var(--ink,#1A1A22);background:var(--coral,#FF4F6A);border:2px solid var(--ink,#1A1A22);border-radius:999px;box-shadow:3px 3px 0 var(--ink,#1A1A22);white-space:nowrap;}
     .site-nav .nav-free-m + .nav-toggle + .nav-menu{margin-left:8px;}
     /* 375 wide (iPhone mini and SE) is the tightest fit at this size: keep a few pixels spare so Menu never drops a line. */
-    @media(max-width:420px){.site-nav .wordmark{font-size:18px;}.site-nav .nav-free-m{padding:8px 10px;font-size:14px;}.site-nav .nav-menu{padding:8px 10px;font-size:14px;}}
-    @media(max-width:374px){.site-nav .wordmark{font-size:16px;}.site-nav .nav-free-m{padding:7px 9px;font-size:13px;}.site-nav .nav-free-m + .nav-toggle + .nav-menu{margin-left:6px;}.site-nav .nav-menu{padding:7px 9px;font-size:13px;gap:6px;}}
+    @media(max-width:420px){.site-nav .nav-logo img{height:36px;}.site-nav .nav-free-m{padding:8px 10px;font-size:14px;}.site-nav .nav-menu{padding:8px 10px;font-size:14px;}}
+    @media(max-width:374px){.site-nav .nav-logo img{height:33px;}.site-nav .nav-free-m{padding:7px 9px;font-size:13px;}.site-nav .nav-free-m + .nav-toggle + .nav-menu{margin-left:6px;}.site-nav .nav-menu{padding:7px 9px;font-size:13px;gap:6px;}}
     /* The smallest phones, under 360 wide (Dec 23, 2026): a little smaller again, so Menu stays on the same line as Free tools. */
-    @media(max-width:359px){.site-nav .wordmark{font-size:15px;}.site-nav .nav-free-m{padding:7px 7px;font-size:12.5px;}.site-nav .nav-menu{padding:7px 7px;font-size:12.5px;gap:4px;}.site-nav .nav-menu i{width:14px;}}
+    @media(max-width:359px){.site-nav .nav-logo img{height:31px;}.site-nav .nav-free-m{padding:7px 7px;font-size:12.5px;}.site-nav .nav-menu{padding:7px 7px;font-size:12.5px;gap:4px;}.site-nav .nav-menu i{width:14px;}}
   }
 
   /* Phones: data tables stack into one card per row, each value with its column name (labels set by motion.tsx). */
@@ -132,8 +133,11 @@ export function SiteNav({ active = null, side: sideProp }: { active?: NavKey; si
     <div className="site-nav" data-side={side}>
       <div className="wrap">
         <nav aria-label="Main">
-          <a href="/" aria-label="hiring.productions home">
-            <Wordmark />
+          <a href="/" className="nav-logo" aria-label="hiring.productions home">
+            <picture>
+              <source media="(max-width:560px), (min-width:1081px) and (max-width:1200px)" srcSet="/brand/logo-two-line-indigo.svg" />
+              <img src="/brand/logo-indigo.svg" alt="" />
+            </picture>
           </a>
           <a href="/tools" className="nav-free-m">
             Free tools
