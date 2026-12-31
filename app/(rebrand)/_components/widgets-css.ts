@@ -90,6 +90,7 @@ export const cancelByCss = `
   .cb-field select,.cb-field input{min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:600;}
   .cb-field select:focus,.cb-field input:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .cb-answer{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty;}
-  .cb-answer b{font-weight:900;color:var(--indigo-text);}
+  .cb-answer b{font-weight:900;color:var(--indigo-text);white-space:nowrap;}
+  .cb-nw{white-space:nowrap;}
   .cb .cap{padding-top:24px;}
 `

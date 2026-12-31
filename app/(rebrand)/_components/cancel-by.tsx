@@ -49,7 +49,7 @@ export function CancelBy({ tools, fixed }: { tools: CancelTool[]; fixed?: string
       </div>
       {t && dates && (
         <p className="cb-answer" aria-live="polite">
-          Cancel {t.name} by <b>{longDay(dates.cancelBy)}</b>. The {t.trialDays}-day trial ends {longDay(dates.ends)}, and the 4-week billing starts&nbsp;then.
+          Cancel {t.name} by <b>{longDay(dates.cancelBy)}</b>. The <span className="cb-nw">{t.trialDays}-day</span> trial ends {longDay(dates.ends)}, and the <span className="cb-nw">4-week</span> billing starts&nbsp;then.
         </p>
       )}
       {t && dates && (
