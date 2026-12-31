@@ -5,6 +5,8 @@
  * so nobody can unsubscribe someone else by guessing an address.
  */
 
+import { MAILING_ADDRESS } from '@/lib/email-layout'
+
 const SITE = 'https://hiring.productions'
 
 function secret(): string {
@@ -67,7 +69,7 @@ export function unsubscribeHeaders(url: string | null): Record<string, string> {
 }
 
 /** The business mailing address every marketing email carries (Stephanie's choice for email footers, never her home). */
-export const MAILING_ADDRESS = 'hiring.productions, PO Box 3211, Silverdale, WA 98383'
+export { MAILING_ADDRESS }
 
 /** Puts the real link where the email says "Unsubscribe in one click", or adds it at the end, then the mailing address. */
 export function withUnsubscribeText(text: string, url: string | null): string {

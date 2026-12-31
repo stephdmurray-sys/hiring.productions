@@ -23,6 +23,7 @@ import { logEvent } from '@/lib/event-log'
 import { reviewSiteAttachments, reviewSiteWelcome } from '@/lib/review-welcome'
 import { unsubscribeHeaders, unsubscribeUrl, withUnsubscribeText } from '@/lib/unsubscribe'
 import { goodOnPaperWelcome } from '@/lib/good-on-paper'
+import { emailHtml } from '@/lib/email-layout'
 
 // The scorecard PDF and Excel files are built with Node libraries.
 export const runtime = 'nodejs'
@@ -66,7 +67,7 @@ interface LeadInput {
 function welcomeForSource(
   source: string,
   extras?: Record<string, string>,
-): { subject: string; text: string } | null {
+): { subject: string; text: string; feature?: string } | null {
   // Review-site asks (recommender answers, calculators, scorecards, checklists, alerts).
   const review = reviewSiteWelcome(source, extras)
   if (review) return review
@@ -233,6 +234,8 @@ async function addToResendAudience(input: LeadInput): Promise<void> {
         to: input.email,
         subject: welcome.subject,
         text: withUnsubscribeText(welcome.text, unsub),
+        // The branded version of the same words. The mis-hire calculator email is RepVera's, so it stays plain.
+        ...(input.source === 'mis_hire_calculator' ? {} : { html: emailHtml(welcome, unsub) }),
         headers: unsubscribeHeaders(unsub),
         ...(attachments.length ? { attachments } : {}),
       }),
