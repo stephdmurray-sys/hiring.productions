@@ -344,8 +344,8 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
         '',
         ...v.moments.flatMap((m) => [m.where, m.text, '']),
         seekers
-          ? 'Right now, this is your word. Receipts from people who’ve worked with you back it up.'
-          : 'Right now, this is your word. What your team says about working there backs it up.',
+          ? 'Right now, this is your word. Receipts from people who’ve worked with you would back it up.'
+          : 'Right now, this is your word. What your team says about working there would back it up.',
         `Build it again or change it: ${SITE}${page}`,
         ...gopLine(x),
         ...SIGN_OFF,
@@ -357,7 +357,7 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
     return {
       subject: 'Your checklist for the next application',
       text: [
-        'Here’s the checklist to run before you click apply.',
+        'Here’s the checklist for your next application.',
         '',
         'The six steps after you apply, and what to do at each one',
         ...APPLY_STEPS.map((st, i) => `${i + 1}. ${st.title}. ${st.todo}`),

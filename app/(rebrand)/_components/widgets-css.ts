@@ -71,6 +71,7 @@ export const captureCss = `
   .cap-fields input,.cap-fields select{flex:1 1 220px;min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;}
   .cap-fields input:focus,.cap-fields select:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .cap-fields .btn{min-height:52px;}
+  @media(max-width:560px){.cap-fields .btn{flex:1 1 100%;}}
   .cap-error{font-size:15px;color:var(--coral-text);font-weight:700;}
   .cap-fine{font-size:13.5px;color:var(--ink-3);line-height:1.5;}
   .cap-fine a{text-decoration:underline;text-underline-offset:3px;}
