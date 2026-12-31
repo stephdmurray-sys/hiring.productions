@@ -59,15 +59,18 @@ function linkName(url: string): string {
   }
 }
 
+/** Escaped text where "14-day" or "sign-in" never breaks at its hyphen. */
+const safe = (s: string) => esc(s).replace(/(\S+-\S+)/g, '<span style="white-space:nowrap;">$1</span>')
+
 function inline(s: string): string {
   let out = ''
   let last = 0
   for (const m of s.matchAll(URL_RE)) {
-    out += esc(s.slice(last, m.index))
+    out += safe(s.slice(last, m.index))
     out += `<a href="${esc(m[0])}" style="color:${C.indigo};font-weight:700;text-decoration:underline;">${esc(linkName(m[0]))}</a>`
     last = (m.index ?? 0) + m[0].length
   }
-  return out + esc(s.slice(last))
+  return out + safe(s.slice(last))
 }
 
 const P = `margin:0 0 18px;font-family:${FONT};font-size:17px;line-height:1.55;color:${C.ink};`
@@ -118,7 +121,7 @@ function bodyHtml(text: string, feature?: string): string {
     let i = 0
     // A small heading: a first line ending in ":" or with no end mark, with more lines under it.
     const sentenceThenLink = kept.length === 2 && /^https?:\/\/\S+$/.test(kept[1])
-    if (kept.length > 1 && !sentenceThenLink && !labelled(kept[0]) && !/^(- |\d+\. )/.test(kept[0]) && (/:$/.test(kept[0]) || !/[.!?]$/.test(kept[0]))) {
+    if (kept.length > 1 && !sentenceThenLink && !labelled(kept[0]) && !/^(- |\d+\. )/.test(kept[0]) && (/:$/.test(kept[0]) || (!/[.!?]$/.test(kept[0]) && !/:\s/.test(kept[0])))) {
       out.push(`<p style="${H}">${inline(keepLast(kept[0].replace(/:$/, '')))}</p>`)
       i = 1
     }
@@ -161,6 +164,9 @@ function bodyHtml(text: string, feature?: string): string {
         buttonUsed = true
       } else if (lab) {
         out.push(`<p style="${P}"><a href="${esc(lab.url)}" style="color:${C.indigo};font-weight:700;text-decoration:underline;">${esc(lab.label)}</a></p>`)
+      } else if (/^Total\b.*: .*\$/.test(line)) {
+        // A total ("Total for 6 months: $73.35") is the number they came for.
+        out.push(`<p style="${P}font-size:20px;font-weight:900;">${inline(keepLast(line))}</p>`)
       } else {
         out.push(`<p style="${P}">${inline(keepLast(line))}</p>`)
       }
@@ -206,7 +212,7 @@ export function emailHtml({ subject, text, feature }: EmailParts, unsubscribeUrl
 </td></tr>
 <tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
 <tr><td class="hp-card" style="background:${C.paper};border:3px solid ${C.ink};border-radius:18px;padding:34px 32px 30px;">
-<h1 class="hp-h1" style="margin:0 0 20px;font-family:${FONT};font-size:32px;line-height:1.15;font-weight:900;letter-spacing:-0.02em;color:${C.ink};">${esc(keepLast(subject))}</h1>
+<h1 class="hp-h1" style="margin:0 0 20px;font-family:${FONT};font-size:32px;line-height:1.15;font-weight:900;letter-spacing:-0.02em;color:${C.ink};">${safe(keepLast(subject))}</h1>
 ${feature ? `<div style="margin:0 0 24px;padding:20px 22px;background:${C.tint};border:2px solid ${C.ink};border-radius:14px;font-family:${FONT};font-size:21px;line-height:1.4;font-weight:800;color:${C.ink};">${esc(keepLast(feature))}</div>` : ''}
 ${bodyHtml(text, feature)}
 ${signOff ? `<p style="margin:26px 0 0;padding-top:20px;border-top:1px solid ${C.rule};font-family:${FONT};font-size:17px;line-height:1.4;font-weight:800;color:${C.ink};">Stephanie<br><span style="font-size:14px;font-weight:600;color:${C.ink2};">Founder, hiring.productions</span></p>` : ''}
