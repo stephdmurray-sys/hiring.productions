@@ -289,8 +289,8 @@ export function WhoToFollow() {
           </div>
         ))}
         <p className="follow-note">
-          Stephanie picks everyone on this page, and nobody paid to be here. Follower counts are the ones LinkedIn, TikTok and YouTube showed on
-          December&nbsp;29,&nbsp;2026. Being listed doesn&rsquo;t mean they endorse this site, and following someone doesn&rsquo;t change any tool&rsquo;s score.
+          Stephanie picks everyone on this page, and nobody paid to be here. Follower counts are the ones LinkedIn, TikTok and YouTube showed
+          in late December&nbsp;2026. Being listed doesn&rsquo;t mean they endorse this site, and following someone doesn&rsquo;t change any tool&rsquo;s score.
           Know someone who belongs here? <a href="mailto:hello@hiring.productions?subject=Who%20to%20follow">Tell&nbsp;us</a>.
         </p>
       </section>
