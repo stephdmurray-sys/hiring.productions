@@ -5,7 +5,7 @@ import { Logo } from './logo'
 import { keepLast } from '@/lib/site-line'
 import { Capture } from './capture'
 import type { StackLane } from '@/lib/stack'
-import { atsCost, bestPricedAts, cancelReminders, dayAfter, fmt, plural, round2, stackLines, stackQuery, stackTotals, starterPicks, type StackState } from '@/lib/stack-math'
+import { atsCost, bestPricedAts, cancelReminders, dayAfter, fmt, plural, round2, stackLines, stackQuery, stackTotals, starterPicks, type Line, type StackState } from '@/lib/stack-math'
 import { SHRM_2025 } from './cost-per-hire'
 
 /**
@@ -19,6 +19,13 @@ import { SHRM_2025 } from './cost-per-hire'
 
 /** "#3, $540 a year" under an applicant tracking system, so nobody has to click one to learn it's a quote. */
 const atsTag = (tag: string, cost: number | null, currency?: string) => `${tag.split(' ')[0]}, ${cost === null ? 'by quote' : `${fmt(cost, currency)} a year`}`
+
+/** A price the way a receipt prints it: always with the cents, so the column lines up. */
+const cents = (n: number, currency = 'USD') => `${currency === 'EUR' ? '\u20ac' : '$'}${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
+/** The small print under an item: how it is paid for, or why it has no number. */
+const lineNote = (l: Line) =>
+  keepLast(l.how === 'Quote only' ? 'No published price. You ask for a quote' : l.how)
 
 export function StackBuilder({ lane, initial, started = false, path }: { lane: StackLane; initial: StackState; started?: boolean; path: string }) {
   const [s, setS] = useState<StackState>(initial)
@@ -35,6 +42,20 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
   useEffect(() => {
     setOrigin(window.location.origin)
     setToday(new Date())
+  }, [])
+  // A tall bill on a short window sticks by its bottom edge, so the total and the buttons are never out of reach.
+  const billRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const bill = billRef.current
+    if (!bill || !('ResizeObserver' in window)) return
+    const place = () => bill.style.setProperty('--sb-top', `${Math.min(20, window.innerHeight - bill.offsetHeight - 24)}px`)
+    const ro = new ResizeObserver(place)
+    ro.observe(bill)
+    window.addEventListener('resize', place)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', place)
+    }
   }, [])
   // Phones: a total bar along the bottom while the parts are on screen and the bill isn't.
   const [mini, setMini] = useState(false)
@@ -157,7 +178,9 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
   // The same when the system is a quote and everything else is free: $0 would read as the price.
   const quoteOnly = side === 'hiring' && usd === 0 && eur === 0 && L.some((l) => l.cost === null && l.slots.includes('ats'))
   const noPrices = L.length > 0 && (quoteOnly || L.every((l) => l.cost === null))
-  const total = noPrices ? (!quoteOnly && L.every((l) => l.how === 'No price on file') ? 'No price on file' : 'Quote only') : fmt(usd)
+  // Everything with a price is billed in euros: that is the total, not $0.
+  const euros = usd === 0 && eur > 0
+  const total = noPrices ? (!quoteOnly && L.every((l) => l.how === 'No price on file') ? 'No price on file' : 'Quote only') : euros ? cents(eur, 'EUR') : cents(usd)
   const window_ = side === 'seekers' ? `for ${plural(s.months, 'month')}` : 'a year'
   const url = `${origin}${path}?${query}`
 
@@ -346,83 +369,95 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
         )}
       </div>
 
-      <aside className="sb-bill" id="sb-bill" aria-label="Your bill" aria-live="polite">
-        <p className="sb-bill-k">{side === 'seekers' ? 'Your job search bill' : 'Your hiring stack bill'}</p>
-        {filled === 0 ? (
-          <p className="sb-empty">Click a tool into any part, or start from one of the stacks above.</p>
-        ) : (
-          <ul className="sb-lines">
-            {L.map((l) => (
-              <li key={l.tool.id}>
-                <span>
-                  {l.tool.name}
-                  {l.slots.length > 1 && <small>{`covers ${l.slots.length} parts, paid once`}</small>}
-                </span>
-                <i aria-hidden="true" />
-                <b>{l.cost === null ? (l.how === 'No price on file' ? 'no price' : 'quote') : l.cost === 0 ? '$0' : fmt(l.cost, l.currency)}</b>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="sb-total">
-          <span>
-            {side === 'seekers' ? `${plural(s.months, 'month')} of searching` : 'A year'}
-            {unpriced.length > 0 && !noPrices ? `, without ${unpriced.length === 1 ? unpriced[0].tool.name : plural(unpriced.length, 'tool')}` : ''}
-          </span>
-          <span className="sb-sum">
-            <b key={total} className={`sb-pop${noPrices ? ' sb-words' : ''}`}>
-              {total}
-            </b>
-            {unpriced.length > 0 && !noPrices && (
-              <span className="sb-plusq">
-                {unpriced.every((l) => l.how !== 'No price on file')
-                  ? `+ ${unpriced.length === 1 ? 'a quote' : `${unpriced.length} quotes`}`
-                  : `+ ${plural(unpriced.length, 'tool')} with no price`}
-              </span>
-            )}
-          </span>
-          {eur > 0 && <span className="sb-eur">plus {fmt(eur, 'EUR')} billed in euros</span>}
-          {side === 'hiring' && usd > 0 && <span className="sb-sub">{`About ${fmt(Math.round(usd / 12))} a month`}</span>}
-        </div>
-        {unpriced.length > 0 && (
-          <div className="sb-out">
-            <p className="sb-out-k">{noPrices ? 'Why there’s no number' : 'Not in this total'}</p>
-            <ul>
-              {unpriced.map((l) => (
+      <aside className="sb-bill" id="sb-bill" ref={billRef} aria-label="Your bill">
+        {/* The bill is printed on the paper; anything you press sits under it. */}
+        <div className="sb-paper" aria-live="polite">
+          <span className="sb-sheet" aria-hidden="true" />
+          <div className="sb-store">
+            <b>hiring.productions</b>
+            <span>{side === 'seekers' ? 'Your job search bill' : 'Your hiring stack bill'}</span>
+            <span className="sb-date">{today ? today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '\u00a0'}</span>
+          </div>
+          {filled === 0 ? (
+            <p className="sb-empty">{keepLast('Nothing on here yet. Click a tool into any part, or start from one of the stacks above.')}</p>
+          ) : (
+            <ul className="sb-lines">
+              {L.map((l) => (
                 <li key={l.tool.id}>
-                  <b>{l.tool.name}</b>
-                  {keepLast(
-                    l.how === 'No price on file'
-                      ? 'No published price on file.'
-                      : l.how === 'Quote only'
-                        ? 'It doesn’t publish a price. You ask for a quote.'
-                        : `${l.how}.`,
-                  )}
+                  <span>
+                    {l.tool.name}
+                    {l.how !== 'No price on file' && <small>{lineNote(l)}</small>}
+                    {l.slots.length > 1 && <small>{`Covers ${l.slots.length} parts, paid once`}</small>}
+                  </span>
+                  <b>{l.cost === null ? (l.how === 'No price on file' ? 'No price' : 'Quote') : cents(l.cost, l.cost === 0 && euros ? 'EUR' : l.currency)}</b>
                 </li>
               ))}
             </ul>
+          )}
+          <div className="sb-total">
+            <p className="sb-row sb-count">
+              <span>Items</span>
+              <b>{L.length}</b>
+            </p>
+            <p className="sb-row sb-sum">
+              <span>Total</span>
+              <b key={total} className={`sb-pop${noPrices ? ' sb-words' : ''}`}>
+                {total}
+              </b>
+            </p>
+            {unpriced.length > 0 && !noPrices && (
+              <p className="sb-plusq">
+                {unpriced.every((l) => l.how !== 'No price on file')
+                  ? `+ ${unpriced.length === 1 ? 'a quote' : `${unpriced.length} quotes`}`
+                  : `+ ${plural(unpriced.length, 'tool')} with no price`}
+              </p>
+            )}
+            {eur > 0 && !euros && <p className="sb-plusq">{`+ ${cents(eur, 'EUR')} billed in euros`}</p>}
+            {!noPrices && (
+              <p className="sb-for">
+                {side === 'seekers' ? `For ${plural(s.months, 'month')} of searching` : `For a year${euros ? ', billed in euros' : usd > 0 ? `, about ${fmt(Math.round(usd / 12))} a month` : ''}`}
+              </p>
+            )}
           </div>
-        )}
-        {side === 'seekers' && forget > usd && (
-          <p className="sb-forget">
-            <b>{fmt(forget)}</b> in the first year if you forget to cancel
-          </p>
-        )}
-        {side === 'hiring' && usd > 0 && (
-          <p className="sb-perhire">
-            <b>{fmt(Math.round(usd / s.hires))}</b>
-            {` in tools per hire, at ${plural(s.hires, 'hire')} a year. SHRM’s 2025 median cost per hire, everything in: ${fmt(SHRM_2025.nonexecutive)}.`}{' '}
-            <a href="/hiring-costs">Work out yours</a>
-          </p>
-        )}
+          {side === 'seekers' && forget > usd && (
+            <p className="sb-row sb-forget">
+              <span>{'First year if you forget to\u00a0cancel'}</span>
+              <b>{cents(forget)}</b>
+            </p>
+          )}
+          {side === 'hiring' && usd > 0 && (
+            <div className="sb-perhire">
+              <p className="sb-row">
+                <span>Tools per hire</span>
+                <b>{cents(round2(usd / s.hires))}</b>
+              </p>
+              <p className="sb-for">
+                {`At ${plural(s.hires, 'hire')} a year. SHRM’s 2025 median cost per hire, everything in: ${fmt(SHRM_2025.nonexecutive)}.`}{' '}
+                <a href="/hiring-costs">Work out yours</a>
+              </p>
+            </div>
+          )}
+          {canFree && usd > freeTotal && (
+            <div className="sb-save">
+              <p className="sb-row">
+                <span>{'Same parts, free\u00a0versions'}</span>
+                <b>{cents(freeTotal)}</b>
+              </p>
+              {freeAfter.unpriced.length > 0 && <p className="sb-for sb-plus">{`+ ${plural(freeAfter.unpriced.length, 'tool')} with no price`}</p>}
+              <p className="sb-row">
+                <span>You’d keep</span>
+                <b>{cents(round2(usd - freeTotal))}</b>
+              </p>
+            </div>
+          )}
+          <div className="sb-foot">
+            <p className="sb-policy">{side === 'seekers' ? 'No refunds on cover\u00a0letters' : 'No refunds on bad\u00a0hires'}</p>
+            <p className="sb-fine">{keepLast('Prices from each tool’s own pricing page, on file with every review. Nobody pays to be in a stack.')}</p>
+          </div>
+        </div>
         {canFree && unpriced.length > 0 && freeNow.swapIns.length > 0 && freeAfter.unpriced.length === 0 && freeTotal <= usd && (
-          <p className="sb-save">
+          <p className="sb-swap">
             {`${noPrices ? 'Want a number now?' : 'Want the full number?'} Swap in ${freeNow.swapIns.map((n) => { const lim = Object.values(lane.tools).find((t) => t.name === n)?.plan?.freeTier; return lim ? `${n}’s free plan (${lim})` : `${n}’s free plan` }).join(' and ')}, and this stack comes to ${fmt(freeTotal)} ${side === 'seekers' ? `for ${plural(s.months, 'month')}` : 'a year'}.`}
-          </p>
-        )}
-        {canFree && usd > freeTotal && (
-          <p className="sb-save">
-            {`Same parts on free versions: ${fmt(freeTotal)}. That’s ${fmt(round2(usd - freeTotal))} you keep.`}
           </p>
         )}
         {canFree && (
@@ -457,7 +492,6 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
             </button>
           </p>
         )}
-        <p className="sb-fine">Prices from each tool’s own pricing page, on file with every review. Nobody pays to be in a stack.</p>
       </aside>
 
       {filled > 0 && (
