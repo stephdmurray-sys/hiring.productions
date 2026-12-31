@@ -94,6 +94,12 @@ const isFooterLine = (l: string) =>
 const isSignOff = (lines: string[]) =>
   (lines.length === 2 && /^Stephanie( Murray)?$/.test(lines[0]) && /hiring\.productions$/i.test(lines[1])) || (lines.length === 1 && /^Stephanie( Murray)?$/.test(lines[0]))
 
+/** The line an inbox shows next to the subject: the email's first sentence, never the subject again. */
+function preheader(text: string, subject: string): string {
+  const first = text.split(/\n+/).map((l) => l.trim()).find((l) => l && l !== subject && !/^https?:/.test(l) && !l.startsWith(OWNERSHIP_DISCLOSURE.slice(0, 30)))
+  return (first ?? '').replace(URL_RE, '').slice(0, 140)
+}
+
 export interface EmailParts {
   subject: string
   text: string
@@ -203,7 +209,7 @@ export function emailHtml({ subject, text, feature }: EmailParts, unsubscribeUrl
 </style>
 </head>
 <body style="margin:0;padding:0;background:${C.page};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(subject)}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">${esc(preheader(text, subject))}${'&#8199;&#65279;&#847; '.repeat(60)}</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${C.page};">
 <tr><td align="center" class="hp-wrap" style="padding:36px 16px;">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;">
