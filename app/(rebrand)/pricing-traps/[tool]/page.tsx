@@ -7,13 +7,14 @@ import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/too
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { Logo } from '@/app/(rebrand)/_components/logo'
 import { VideoEmbed } from '@/app/(rebrand)/_components/video-embed'
-import { videoCardCss } from '@/app/(rebrand)/_components/widgets-css'
+import { cancelByCss, captureCss, videoCardCss } from '@/app/(rebrand)/_components/widgets-css'
+import { CancelBy } from '@/app/(rebrand)/_components/cancel-by'
 import { JsonLd, graph, PERSON, SITE, pricingFaqs, toolOffers } from '@/app/(rebrand)/_components/structured'
 import { keepLast } from '@/lib/site-line'
 import { moneyLine } from '@/lib/money'
 import { formatDate } from '@/lib/evidence'
 import { comparisonsFor } from '@/lib/compare'
-import { freeAlternatives, freeOnly, money, trapFacts, trapHref, trapTools } from '@/lib/pricing-traps'
+import { cancelTools, freeAlternatives, freeOnly, money, trapFacts, trapHref, trapTools } from '@/lib/pricing-traps'
 
 /**
  * One tool's billing, laid out: a cheap trial that rolls into billing every
@@ -94,7 +95,7 @@ export default async function TrapPage({ params }: { params: Promise<Params> }) 
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + videoCardCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + videoCardCss + captureCss + cancelByCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="seekers" />
       <ToolHero
@@ -157,6 +158,7 @@ export default async function TrapPage({ params }: { params: Promise<Params> }) 
         <div className="sl-callout">
           <p className="sl-text">{keepLast('Put a reminder in your calendar for the day before the trial ends, and cancel before then if you don’t want the 4-week plan.')}</p>
         </div>
+        {f.trial && <CancelBy tools={cancelTools()} fixed={t.id} />}
         {f.cancelVideo && (
           <div className="pt-video">
             <p className="pt-video-k">

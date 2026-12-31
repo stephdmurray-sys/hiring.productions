@@ -71,9 +71,27 @@ export const captureCss = `
   .cap-fields input,.cap-fields select{flex:1 1 220px;min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;}
   .cap-fields input:focus,.cap-fields select:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
   .cap-fields .btn{min-height:52px;}
+  @media(max-width:560px){.cap-fields .btn{flex:1 1 100%;}}
   .cap-error{font-size:15px;color:var(--coral-text);font-weight:700;}
   .cap-fine{font-size:13.5px;color:var(--ink-3);line-height:1.5;}
   .cap-fine a{text-decoration:underline;text-underline-offset:3px;}
   .cap-done{border-top:1px solid var(--rule);padding-top:24px;}
   .cap-done p{font-weight:800;font-size:18px;color:var(--ok);}
+  .cap-done p.cap-done-gop{margin-top:6px;font-weight:600;font-size:16px;color:var(--ink-2);}
+  .cap-gop{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;font-weight:600;color:var(--ink-2);cursor:pointer;}
+  .cap-gop input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--indigo);cursor:pointer;}
+  .cap-gop input:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;}
+`
+
+/** "When do I cancel?" (cancel-by.tsx). */
+export const cancelByCss = `
+  .cb{display:grid;gap:24px;max-width:760px;margin-top:32px;}
+  .cb-in{display:flex;flex-wrap:wrap;gap:16px;}
+  .cb-field{display:grid;gap:8px;flex:1 1 240px;font-size:16px;font-weight:800;color:var(--ink);}
+  .cb-field select,.cb-field input{min-height:52px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:600;}
+  .cb-field select:focus,.cb-field input:focus{border-color:var(--indigo);outline:none;box-shadow:0 0 0 3px var(--indigo-tint);}
+  .cb-answer{margin:0;font-size:clamp(20px,2.2vw,24px);line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty;}
+  .cb-answer b{font-weight:900;color:var(--indigo-text);white-space:nowrap;}
+  .cb-nw{white-space:nowrap;}
+  .cb .cap{padding-top:24px;}
 `

@@ -10,6 +10,11 @@ import { REPVERA_CALL_URL } from '@/lib/repvera-quotes'
 import { fmt, plural, stackFromQuery, stackLines, stackQuery, stackTotals } from '@/lib/stack-math'
 import { OWNERSHIP_DISCLOSURE, REPVERA_NOTE_LABEL, REPVERA_TEAMS_LINE, REPVERA_WHAT, repveraLink } from '@/lib/repvera'
 import { cleanRole, pickCompetencies, scorecardData, scorecardFileName, scorecardUrl } from '@/lib/scorecard'
+import { valuePropLines } from '@/lib/value-prop-lines'
+import { APPLY_STEPS, KNOCKOUTS, PARSING } from '@/lib/evidence/ats-explainer'
+import { cancelCalendar, cancelDates, longDate, longDay, parseDay } from '@/lib/cancel-by'
+import { cancelTools, freeAlternatives, money, trapFacts, trapHref, trapTools } from '@/lib/pricing-traps'
+import { GOP_NAME } from '@/lib/good-on-paper'
 
 const SITE = 'https://hiring.productions'
 
@@ -18,6 +23,19 @@ const SIGN_OFF = ['', OWNERSHIP_DISCLOSURE, "You're getting this because you ask
 /** A labeled RepVera note for hiring-team emails about screening, interviewing or what a hire costs (GROWTH.md). */
 function repveraNote(campaign: string, lead?: string): string[] {
   return ['', `${REPVERA_NOTE_LABEL}:`, ...(lead ? [lead] : []), REPVERA_WHAT, `See how it works: ${repveraLink(campaign)}`]
+}
+
+/** One line when they ticked the Good on Paper box under a tool, so the email says what else is coming. */
+function gopLine(x: Record<string, string>): string[] {
+  return x.monthly === 'yes' ? ['', `You also asked for ${GOP_NAME}, my newsletter on careers and hiring. The next issue comes to this address, and it goes out every other week.`] : []
+}
+
+/** "When do I cancel?": the tool and the day its trial started, checked against the tools on file. */
+function cancelFromExtras(x: Record<string, string>) {
+  const t = cancelTools().find((c) => c.id === x.mail_tool)
+  const start = parseDay(x.mail_start ?? '')
+  if (!t || !start) return null
+  return { t, start, ...cancelDates(start, t.trialDays) }
 }
 
 /**
@@ -43,6 +61,12 @@ function scorecardFromExtras(x: Record<string, string>) {
 
 /** Files to attach to a welcome email: the interview scorecard as a PDF and an Excel workbook. */
 export async function reviewSiteAttachments(source: string, extras?: Record<string, string>): Promise<{ filename: string; content: string }[]> {
+  if (source === 'cancel_by') {
+    const c = cancelFromExtras(extras ?? {})
+    if (!c) return []
+    const ics = cancelCalendar(c.t, c.cancelBy, `${SITE}${trapHref(c.t.id)}`)
+    return [{ filename: `cancel-${c.t.id}.ics`, content: Buffer.from(ics).toString('base64') }]
+  }
   if (source !== 'scorecard') return []
   const sc = scorecardFromExtras(extras ?? {})
   if (!sc) return []
@@ -300,6 +324,72 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
         "You're on the list. When a tool we're watching earns enough public reviews to score, or a new one shows up on the lists we check, you'll get one short note.",
         '',
         `Who we're watching now: ${SITE}/on-the-rise`,
+        ...SIGN_OFF,
+      ].join('\n'),
+    }
+  }
+
+  if ((source === 'vp_seekers' || source === 'vp_hiring') && x.mail_known && x.mail_so && x.mail_role) {
+    const seekers = source === 'vp_seekers'
+    const v = valuePropLines(seekers ? 'seekers' : 'hiring', x.mail_known, x.mail_so, x.mail_role ?? '')
+    const page = seekers ? '/professional-value-proposition' : '/employer-value-proposition'
+    return {
+      subject: seekers ? 'Your line, and four ways to say it' : 'Your team’s line, and four ways to say it',
+      text: [
+        seekers ? 'Here’s your line, in writing:' : 'Here’s your team’s line, in writing:',
+        '',
+        v.mainLine,
+        '',
+        seekers ? 'Say it out loud a few times, until it sounds like you. Here’s how it sounds when someone asks:' : 'Say it the same way at every step, from the job post to the offer. Here’s how it sounds at each one:',
+        '',
+        ...v.moments.flatMap((m) => [m.where, m.text, '']),
+        seekers
+          ? 'Right now, this is your word. Receipts from people who’ve worked with you would back it up.'
+          : 'Right now, this is your word. What your team says about working there would back it up.',
+        `Build it again or change it: ${SITE}${page}`,
+        ...gopLine(x),
+        ...SIGN_OFF,
+      ].join('\n'),
+    }
+  }
+
+  if (source === 'ats_checklist') {
+    return {
+      subject: 'Your checklist for the next application',
+      text: [
+        'Here’s the checklist for your next application.',
+        '',
+        'The six steps after you apply, and what to do at each one',
+        ...APPLY_STEPS.map((st, i) => `${i + 1}. ${st.title}. ${st.todo}`),
+        '',
+        'The questions that can reject you on their own',
+        ...KNOCKOUTS.map((k) => `- ${k.kind}: ${k.answer}`),
+        '',
+        'What still breaks the read',
+        ...PARSING.map((p) => `- ${p.breaks}. ${p.fix}`),
+        '',
+        `The full page, with every source: ${SITE}/how-ats-actually-works`,
+        ...gopLine(x),
+        ...SIGN_OFF,
+      ].join('\n'),
+    }
+  }
+
+  if (source === 'cancel_by') {
+    const c = cancelFromExtras(x)
+    if (!c) return null
+    const tool = trapTools().find((t) => t.id === c.t.id)
+    const alts = tool ? freeAlternatives(tool).slice(0, 3) : []
+    return {
+      subject: `Cancel ${c.t.name} by ${longDay(c.cancelBy)}`,
+      text: [
+        `Your ${c.t.name} trial started ${longDate(c.start)}. The ${c.t.trialDays}-day trial ends ${longDate(c.ends)}${c.t.renewalPrice !== null ? `, and then it bills ${money(c.t.renewalPrice)} every 4 weeks until you cancel` : ', and then it bills every 4 weeks until you cancel'}.`,
+        '',
+        `If you don’t want the 4-week plan, cancel by ${longDate(c.cancelBy)}. Open the calendar file attached to this email and it puts a reminder on that day.`,
+        ...(alts.length ? ['', 'Free versions you can keep using instead:', ...alts.map((a) => `- ${a.name}: ${SITE}/reviews/${a.id}`)] : []),
+        '',
+        `How ${c.t.name} bills${tool && trapFacts(tool).cancelVideo ? ', and a video on how to cancel' : ''}: ${SITE}${trapHref(c.t.id)}`,
+        ...gopLine(x),
         ...SIGN_OFF,
       ].join('\n'),
     }

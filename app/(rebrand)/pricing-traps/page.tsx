@@ -7,7 +7,10 @@ import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { Logo } from '@/app/(rebrand)/_components/logo'
 import { JsonLd, graph, PERSON, SITE } from '@/app/(rebrand)/_components/structured'
 import { formatDate, pricesCheck } from '@/lib/evidence'
-import { forgetTable, money, trapHref, trapTools } from '@/lib/pricing-traps'
+import { keepLast } from '@/lib/site-line'
+import { cancelTools, forgetTable, money, trapHref, trapTools } from '@/lib/pricing-traps'
+import { cancelByCss, captureCss } from '@/app/(rebrand)/_components/widgets-css'
+import { CancelBy } from '@/app/(rebrand)/_components/cancel-by'
 
 /**
  * Pricing traps: every resume tool by what the first year costs if you pay
@@ -43,7 +46,7 @@ export default function Page() {
   )
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + captureCss + cancelByCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="seekers" />
       <ToolHero
@@ -118,6 +121,8 @@ export default function Page() {
               </a>
             ))}
         </div>
+        <h3 className="ptx-cb-h">{keepLast('Already started a trial? See the day to cancel by.')}</h3>
+        <CancelBy tools={cancelTools()} />
       </section>
 
       <NextStep side="seekers" line="Skip the bill. These tools have a free version you can keep using." button="The $0 job search" href="/free-job-search" />
@@ -127,6 +132,7 @@ export default function Page() {
 }
 
 const css = `
+  .ptx-cb-h{margin:clamp(48px,6vw,72px) 0 0;font-size:clamp(22px,2.4vw,26px);font-weight:900;letter-spacing:-0.01em;color:var(--ink);text-wrap:balance;}
   .ptx-table{width:100%;margin-top:0;border-collapse:collapse;border-top:3px solid var(--ink);font-size:16.5px;}
   .ptx-table th{text-align:left;font-size:14px;font-weight:800;color:var(--ink-2);padding:12px 10px;border-bottom:1px solid var(--ink);}
   .ptx-table td{padding:12px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;font-weight:700;vertical-align:middle;}

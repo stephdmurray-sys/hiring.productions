@@ -8,6 +8,7 @@ import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { RepveraPeek, repveraPeekCss } from '@/app/(rebrand)/_components/repvera-peek'
 import { ValuePropBuilder } from '@/app/(rebrand)/_components/value-prop-builder'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
+import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { quotes } from '@/lib/repvera-quotes'
 
 /**
@@ -58,7 +59,7 @@ export default function Page() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + repveraPeekCss + valuePropCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + repveraPeekCss + valuePropCss + captureCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="seekers" />
       <ToolHero

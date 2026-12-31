@@ -91,3 +91,11 @@ export function freeOnly(answer: string): string {
     .join(' ')
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
+
+/** The trap tools with what "When do I cancel?" needs: the trial's length and the prices on file. */
+export function cancelTools(): { id: string; name: string; trialDays: number; trialPrice: number | null; renewalPrice: number | null }[] {
+  return trapTools()
+    .map((t) => ({ t, f: trapFacts(t) }))
+    .filter(({ f }) => f.trial !== null)
+    .map(({ t, f }) => ({ id: t.id, name: t.name, trialDays: f.trial!.days, trialPrice: f.trial!.price, renewalPrice: f.renewal?.price ?? null }))
+}

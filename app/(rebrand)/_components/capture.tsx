@@ -27,12 +27,15 @@ export interface CaptureProps {
   /** Optional questions; only ask what the email or follow-up uses. */
   askCompanySize?: boolean
   askRole?: boolean
+  /** An unticked box for Good on Paper, every other week. Ticking it is the only way onto the newsletter from here. */
+  newsletter?: boolean
 }
 
-export function Capture({ source, promise, cta, done, audience, extras, askCompanySize, askRole }: CaptureProps) {
+export function Capture({ source, promise, cta, done, audience, extras, askCompanySize, askRole, newsletter }: CaptureProps) {
   const [email, setEmail] = useState('')
   const [size, setSize] = useState('')
   const [role, setRole] = useState('')
+  const [gop, setGop] = useState(false)
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const id = `cap-${source.replace(/[^a-z0-9]+/gi, '-')}`
 
@@ -48,6 +51,7 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
       legacyExtras: {
         ...(extras ?? {}),
         ...(size ? { company_size: size } : {}),
+        ...(newsletter && gop ? { monthly: 'yes' } : {}),
         page: typeof window !== 'undefined' ? window.location.pathname : '',
       },
     })
@@ -58,6 +62,7 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
     return (
       <div className="cap cap-done" role="status">
         <p>{done}</p>
+        {newsletter && gop && <p className="cap-done-gop">Good on Paper starts with the next issue.</p>}
       </div>
     )
   }
@@ -107,6 +112,12 @@ export function Capture({ source, promise, cta, done, audience, extras, askCompa
           {state === 'sending' ? 'Sending…' : cta}
         </button>
       </div>
+      {newsletter && (
+        <label className="cap-gop" htmlFor={`${id}-gop`}>
+          <input id={`${id}-gop`} type="checkbox" checked={gop} onChange={(e) => setGop(e.target.checked)} />
+          <span>Also send me Good on Paper, Stephanie’s newsletter on careers and hiring. Every other week, by&nbsp;email.</span>
+        </label>
+      )}
       {state === 'error' && (
         <p className="cap-error" role="alert">
           That didn&rsquo;t go through. Check the address and try again.

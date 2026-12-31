@@ -1,6 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { article, valuePropLines, type VpSide } from '@/lib/value-prop-lines'
+import { Capture } from './capture'
 
 /**
  * The value proposition builder (Stephanie, Nov 15, 2026). The point is being
@@ -15,7 +17,7 @@ import { useMemo, useState } from 'react'
  * Styles: value-prop-css.ts.
  */
 
-type Side = 'seekers' | 'hiring'
+type Side = VpSide
 
 const STOP = new Set(
   `a an the and or but nor so yet for of in on at by to from with without within into onto over under up down out off about above below across after before during since until while because though although if then than as is am are was were be been being do does did doing done have has had having will would could should can may might must shall it its it's this that these those there here where when what which who whom whose why how all any both each few more most other some such no not only own same too very just also even ever never always often really quite rather still already again once every much many lot lots one two three first last next new old i me my mine myself we us our ours you your yours he him his she her hers they them their theirs i'm i've i'd you're we're they're he's she's it’s let lets get gets got getting make makes made making go goes went going come came see saw seen know knew known think thought say said says tell told give gave take took put use used using want wanted need needed like liked work worked working works job jobs role roles team teams company companies people person someone something anyone everyone everything anything nothing time times year years day days way ways thing things part well good great best better able sure felt feel feels really truly definitely absolutely always`
@@ -67,12 +69,6 @@ function findWords(text: string): Found[] {
     .map(({ word, lines }) => ({ word, lines }))
 }
 
-const SHRM_LINKEDIN = 'https://www.shrm.org/mena/topics-tools/news/organizational-employee-development/how-to-write-seo-enhanced-linkedin-profile'
-
-const clean = (s: string) => s.trim().replace(/[.\s]+$/, '')
-const article = (s: string) => (/^[aeiou]/i.test(s) ? 'an' : 'a')
-const lowerFirst = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const and = (w: string[]) => (w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}` : (w[0] ?? ''))
 
 /** Picked words as the end of "known for…": "being calm and organized", "being a great listener". */
@@ -129,38 +125,7 @@ export function ValuePropBuilder({
   const words = (picked ?? found.slice(0, 2).map((f) => f.word)).filter((w) => found.some((f) => f.word === w))
   const knownValue = knownEdited ? known : knownFrom(words)
 
-  const k = lowerFirst(clean(knownValue).replace(/^(i[’']m |our team is )?known for /i, '')) || '[what people say]'
-  const s = lowerFirst(clean(so).replace(/^so,? /i, '')) || '[what changes because of it]'
-  const r = lowerFirst(clean(role)) || (side === 'seekers' ? '[your job]' : '[the role]')
-  const a = article(r)
-  // "attracting great candidates" reads as "…, and for attracting great candidates"; "launches land on time" as "…, so launches land on time".
-  const NOT_ING = new Set(['thing', 'things', 'nothing', 'something', 'anything', 'everything', 'morning', 'evening', 'during', 'bring', 'spring', 'string', 'king', 'ring', 'wing', 'sing'])
-  const first = s.split(/\s+/)[0].toLowerCase()
-  const ger = /^[a-z]{3,}ing$/.test(first) && !NOT_ING.has(first)
-  const then = ger ? `, and for ${s}` : `, so ${s}`
-
-  const mainLine = side === 'seekers' ? `I’m known for ${k}${then}.` : `Our team is known for ${k}${then}.`
-
-  // The moments people freeze. Each says the same thing in the way that moment needs.
-  const moments: { where: string; note: string; text: string; src?: { label: string; url: string } }[] =
-    side === 'seekers'
-      ? [
-          { where: '“Tell me about yourself”', note: 'Then tell one time it happened.', text: `I’m ${a} ${r}. The people I’ve worked with know me for ${k}${then}.` },
-          { where: '“What would your last manager say about you?”', note: 'You’re repeating what they said, so it doesn’t feel like bragging.', text: ger ? `They’d say I’m known for ${k}, and for ${s}.` : `They’d say I’m known for ${k}. It’s why ${s}.` },
-          { where: '“So, what do you do?”', note: 'For networking and coffee chats. Short on purpose.', text: `I’m ${a} ${r}, and I’m known for ${k}.` },
-          {
-            where: 'First line of your LinkedIn About or a cover letter',
-            note: 'The About section is the place to be more personal.',
-            text: `I’m ${a} ${r} known for ${k}${then}.`,
-            src: { label: 'SHRM', url: SHRM_LINKEDIN },
-          },
-        ]
-      : [
-          { where: '“What’s it like to work there?”', note: 'For the first call, or whenever a candidate asks.', text: `People here would tell you we’re known for ${k}${then}.` },
-          { where: '“Why should I take this job?”', note: 'Have it ready for the end of the interview.', text: `You’d join a team known for ${k}${then}.` },
-          { where: 'Your first message to a candidate', note: 'Lead with it.', text: `I’m hiring ${a} ${r}. Our team is known for ${k}${then}. Open to a quick call?` },
-          { where: 'First line of the job post', note: 'The first thing a candidate reads.', text: `As our ${r}, you’ll join a team known for ${k}${then}.` },
-        ]
+  const { mainLine, moments, filled } = valuePropLines(side, knownValue, so, role)
 
   const toggle = (word: string) => {
     const cur = picked ?? found.slice(0, 2).map((f) => f.word)
@@ -264,7 +229,7 @@ export function ValuePropBuilder({
           <span className="vp-q">{c.role[0]}</span>
           <input type="text" value={role} onChange={(e) => setRole(e.target.value)} placeholder={c.role[1]} maxLength={60} />
         </label>
-        <p className="vp-private">It runs in your browser. Nothing you type is saved or sent.</p>
+        <p className="vp-private">It runs in your browser. Nothing you type is saved, and it’s only sent if you ask us to email it to&nbsp;you.</p>
       </div>
 
       <div className="vp-out">
@@ -307,6 +272,23 @@ export function ValuePropBuilder({
             </div>
           ))}
         </div>
+        {filled && (
+          <div className="vp-capture">
+            <Capture
+              source={side === 'seekers' ? 'vp_seekers' : 'vp_hiring'}
+              audience={side === 'seekers' ? 'candidate' : 'hiring'}
+              promise={
+                side === 'seekers'
+                  ? 'Get your line and all four ways to say it by email, so they’re ready before your next interview.'
+                  : 'Get your team’s line and all four ways to say it by email, ready for your next job post.'
+              }
+              cta={side === 'seekers' ? 'Email me my lines' : 'Email me our lines'}
+              done={side === 'seekers' ? 'Sent. Your lines are in your inbox.' : 'Sent. Your team’s lines are in your inbox.'}
+              extras={{ mail_known: knownValue.slice(0, 120), mail_so: so.slice(0, 110), mail_role: role.slice(0, 60) }}
+              newsletter
+            />
+          </div>
+        )}
       </div>
     </div>
   )
