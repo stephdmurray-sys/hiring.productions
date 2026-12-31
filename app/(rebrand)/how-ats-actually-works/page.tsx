@@ -13,6 +13,7 @@ import { moneyLine } from '@/lib/money'
 import { formatDate, latestCheck, resumeTools } from '@/lib/evidence'
 import { recFramework } from '@/lib/evidence/recommend'
 import {
+  APPLY_STEPS,
   CHECKED,
   KNOCKOUTS,
   KNOCKOUT_DOCS,
@@ -28,6 +29,8 @@ import {
   type Source,
 } from '@/lib/evidence/ats-explainer'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
+import { Capture } from '@/app/(rebrand)/_components/capture'
+import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 
 /**
  * "What does the screening software do to my resume?" Rebuilt Nov 15, 2026
@@ -109,37 +112,31 @@ export default function Page() {
   // The flow chart: the step, what to do, and the detail behind "Why?".
   const steps: FlowStep[] = [
     {
-      title: 'It reads your resume into a profile',
-      todo: 'Send one plain column.',
+      ...APPLY_STEPS[0],
       why: 'The system pulls your name, contact details, jobs and education into fields a recruiter can search. Columns, tables and text boxes can leave fields empty.',
       more: { href: '#parsing', label: 'What breaks the read' },
     },
     {
-      title: 'Knockout questions run',
-      todo: 'Answer exactly what’s asked.',
+      ...APPLY_STEPS[1],
       why: 'If the employer set up a rule, a wrong answer to a yes-or-no question rejects you on the spot. In most setups it’s the only step that runs without a person.',
       more: { href: '#knockout', label: 'The questions that can reject you' },
       auto: true,
     },
     {
-      title: 'Everything else waits in a list',
-      todo: 'Give it time. No reply usually means nobody has opened it yet.',
+      ...APPLY_STEPS[2],
       why: 'Applications that get past the knockout questions sit in the system until a recruiter gets to them.',
     },
     {
-      title: 'Recruiters search and sort the list',
-      todo: 'Use the posting’s words for skills you have.',
+      ...APPLY_STEPS[3],
       why: 'They search resumes by keyword, and some systems sort applicants by how well they match criteria the recruiter set.',
       more: { href: '#pile', label: 'What recruiters do with the stack of applicants' },
     },
     {
-      title: 'A person reads from the top',
-      todo: 'Put your best match for this job at the top of page one.',
+      ...APPLY_STEPS[4],
       why: 'The first read is fast, and it starts with whoever the search or sort put first.',
     },
     {
-      title: 'The bottom of the list may never get opened',
-      todo: 'Apply in the first few days.',
+      ...APPLY_STEPS[5],
       why: 'Recruiters often start interviewing from the first strong applicants before they reach the rest.',
       more: { href: '#pile', label: 'What recruiters do with the stack of applicants' },
     },
@@ -216,7 +213,7 @@ export default function Page() {
     <>
       <style
         dangerouslySetInnerHTML={{
-          __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + css,
+          __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + captureCss + css,
         }}
       />
       <JsonLd data={ld} />
@@ -264,6 +261,16 @@ export default function Page() {
       <section className="wrap sec sl-sec sl-sec-seekers" id="steps">
         <StepHead title="What happens after you click apply" sub="Six steps. In most setups only one of them can say no without a person." />
         <AtsFlow steps={steps} />
+        <div className="ax-capture">
+          <Capture
+            source="ats_checklist"
+            audience="candidate"
+            promise="Get these six steps as a checklist by email, with the knockout answers and the layout fixes, to run before your next application."
+            cta="Email me the checklist"
+            done="Sent. The checklist is in your inbox."
+            newsletter
+          />
+        </div>
       </section>
 
       {/* Knockout questions. */}
@@ -451,6 +458,7 @@ export default function Page() {
 }
 
 const css = `
+  .ax-capture{margin-top:clamp(40px,5vw,56px);}
   .ax-myth{margin-top:36px;max-width:820px;}
   .ax-myth > p:first-child{margin:0;font-size:clamp(20px,2vw,23px);line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty;}
   .ax-jump{margin:22px 0 0;font-size:16px;font-weight:700;color:var(--ink-2);}

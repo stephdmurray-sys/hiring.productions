@@ -293,7 +293,8 @@ export async function POST(request: NextRequest) {
           lastName: lastName || prev.lastName || '',
           role: role || prev.role || '',
           audience: audience || prev.audience || '',
-          extras: { ...((prev.extras as Record<string, string>) ?? {}), ...(extras ?? {}) },
+          // Keys starting mail_ are only for the email (the lines someone wrote, the day a trial started), so they are never kept.
+          extras: { ...((prev.extras as Record<string, string>) ?? {}), ...Object.fromEntries(Object.entries(extras ?? {}).filter(([k]) => !k.startsWith('mail_'))) },
           firstSeen: prev.firstSeen ?? prev.ts ?? Date.now(),
           ts: Date.now(),
         }),

@@ -217,3 +217,13 @@ export function allSources(): Source[] {
   ;[MYTH.origin, MYTH.traced, MYTH.survey, MYTH.rules, ...KNOCKOUT_DOCS, ...KNOCKOUTS.map((k) => k.from), ...PARSING.flatMap((p) => p.from), QUEUE.perPostFrom, QUEUE.interviewFrom, QUEUE.search, QUEUE.sort, SKILLSYNCER.from, ...NO_ACCOUNT_CHECKERS.map((c) => c.from)].forEach(add)
   return [...seen.values()]
 }
+
+/** The six steps after someone clicks apply, and what to do at each one. The page adds the why; the emailed checklist uses these words as they are. */
+export const APPLY_STEPS: { title: string; todo: string }[] = [
+  { title: 'It reads your resume into a profile', todo: 'Send one plain column.' },
+  { title: 'Knockout questions run', todo: 'Answer exactly what’s asked.' },
+  { title: 'Everything else waits in a list', todo: 'Give it time. No reply usually means nobody has opened it yet.' },
+  { title: 'Recruiters search and sort the list', todo: 'Use the posting’s words for skills you have.' },
+  { title: 'A person reads from the top', todo: 'Put your best match for this job at the top of page one.' },
+  { title: 'The bottom of the list may never get opened', todo: 'Apply in the first few days.' },
+]

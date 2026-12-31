@@ -8,6 +8,7 @@ import { AtsFlow, type FlowStep } from '@/app/(rebrand)/_components/ats-flow'
 import { atsFlowCss } from '@/app/(rebrand)/_components/ats-flow-css'
 import { ValuePropBuilder } from '@/app/(rebrand)/_components/value-prop-builder'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
+import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { keepLast } from '@/lib/site-line'
 
 /**
@@ -73,7 +74,7 @@ export default function Page() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + valuePropCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + valuePropCss + captureCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="hiring" />
       <ToolHero

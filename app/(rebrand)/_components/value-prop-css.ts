@@ -30,6 +30,7 @@ export const valuePropCss = `
   .vp-times{font-size:12.5px;font-weight:900;opacity:.75;}
   .vp-none{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2);}
   .vp-private{margin:0;font-size:13.5px;color:var(--ink-3);}
+  .vp-capture{margin-top:32px;}
   .vp-out{position:sticky;top:72px;}
   .vp-out-k{margin:0 0 14px;font-size:clamp(22px,2.2vw,26px);font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
   .vp-cards{display:grid;grid-template-columns:1fr;gap:14px;}
