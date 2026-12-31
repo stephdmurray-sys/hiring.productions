@@ -38,6 +38,8 @@ export const followCss = `
   @media(max-width:1180px){.cast-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
   @media(max-width:940px){.cast-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
   @media(max-width:700px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.cast-card{padding:14px 14px 10px;}.cast-links{gap:0 14px;font-size:14px;}.cast-links a{padding:7px 0;}}
+  /* Two to a row: a last card on its own takes the full width, so there's no empty half beside it. */
+  @media(max-width:700px){.cast-row:not(.follow-on) .cast-card:last-child:nth-child(odd){grid-column:1/-1;}}
   @media(max-width:440px){.cast-grid{grid-template-columns:1fr;}}
   .follow-on .cast-grid{grid-template-columns:repeat(2,minmax(0,300px));margin-top:14px;}
   @media(max-width:440px){.follow-on .cast-grid{grid-template-columns:1fr;}}
