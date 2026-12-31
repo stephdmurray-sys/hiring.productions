@@ -66,17 +66,22 @@ export function unsubscribeHeaders(url: string | null): Record<string, string> {
   return { 'List-Unsubscribe': `<${url}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
 }
 
-/** Puts the real link where the email says "Unsubscribe in one click", or adds it at the end. */
+/** The business mailing address every marketing email carries (Stephanie's choice for email footers, never her home). */
+export const MAILING_ADDRESS = 'hiring.productions, PO Box 3211, Silverdale, WA 98383'
+
+/** Puts the real link where the email says "Unsubscribe in one click", or adds it at the end, then the mailing address. */
 export function withUnsubscribeText(text: string, url: string | null): string {
-  if (!url) return text
-  const line = `Unsubscribe in one click: ${url}`
-  if (text.includes('Unsubscribe in one click.')) return text.replace('Unsubscribe in one click.', line)
-  return `${text}\n\n${line}`
+  let out = text
+  if (url) {
+    const line = `Unsubscribe in one click: ${url}`
+    out = out.includes('Unsubscribe in one click.') ? out.replace('Unsubscribe in one click.', line) : `${out}\n\n${line}`
+  }
+  return `${out}\n\n${MAILING_ADDRESS}`
 }
 
 /** The same link for HTML emails. */
 export function withUnsubscribeHtml(html: string, url: string | null): string {
-  if (!url) return html
-  const p = `<p style="font-size:12px;color:#6B7280;"><a href="${url}" style="color:#6B7280;">Unsubscribe in one click</a></p>`
+  const addr = `<p style="font-size:12px;color:#6B7280;">${MAILING_ADDRESS}</p>`
+  const p = (url ? `<p style="font-size:12px;color:#6B7280;"><a href="${url}" style="color:#6B7280;">Unsubscribe in one click</a></p>` : '') + addr
   return html.endsWith('</div>') ? `${html.slice(0, -6)}${p}</div>` : `${html}${p}`
 }
