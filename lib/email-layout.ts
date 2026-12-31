@@ -2,8 +2,8 @@
  * The branded email (Stephanie, Dec 31, 2026: "the branding isn't on the
  * emails and that's not ok"). One layout for every email the site sends to a
  * visitor, matching the live site: white page, ink type, bold cards with a
- * thick ink border, black buttons, the hiring.productions name in big type as
- * real text (so it shows with images blocked; she turned down the icon and
+ * thick ink border, black buttons, and the site's indigo bar with the
+ * hiring.productions name in big type as real text (so it shows with images blocked; she turned down the icon and
  * horizontal logo as "smooshed" and approved the plain name).
  *
  * Emails are written as plain text first (lib/review-welcome.ts and friends),
@@ -34,8 +34,10 @@ const C = {
   indigo: '#5432E0',
   tint: '#EEEAFF',
   rule: '#E4E4EC',
+  brand: '#6C47FF',
+  dot: '#FFC2CD',
 }
-const FONT = "'Figtree','Helvetica Neue',Helvetica,Arial,sans-serif"
+const FONT = "'Figtree','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif"
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -112,7 +114,8 @@ function bodyHtml(text: string, feature?: string): string {
 
     let i = 0
     // A small heading: a first line ending in ":" or with no end mark, with more lines under it.
-    if (kept.length > 1 && !labelled(kept[0]) && !/^(- |\d+\. )/.test(kept[0]) && (/:$/.test(kept[0]) || !/[.!?]$/.test(kept[0]))) {
+    const sentenceThenLink = kept.length === 2 && /^https?:\/\/\S+$/.test(kept[1])
+    if (kept.length > 1 && !sentenceThenLink && !labelled(kept[0]) && !/^(- |\d+\. )/.test(kept[0]) && (/:$/.test(kept[0]) || !/[.!?]$/.test(kept[0]))) {
       out.push(`<p style="${H}">${inline(keepLast(kept[0].replace(/:$/, '')))}</p>`)
       i = 1
     }
@@ -189,9 +192,10 @@ export function emailHtml({ subject, text, feature }: EmailParts, unsubscribeUrl
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${C.page};">
 <tr><td align="center" class="hp-wrap" style="padding:36px 16px;">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;">
-<tr><td style="padding:0 4px 18px;">
-<a href="${SITE}" class="hp-brand" style="font-family:${FONT};font-size:28px;line-height:1.1;font-weight:900;letter-spacing:-0.02em;color:${C.ink};text-decoration:none;">hiring.productions</a>
+<tr><td style="background:${C.brand};border:3px solid ${C.ink};border-radius:18px;padding:22px 28px;">
+<a href="${SITE}" class="hp-brand" style="font-family:${FONT};font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-0.02em;color:#FFFFFF;text-decoration:none;">hiring<span style="color:${C.dot};">.</span>productions</a>
 </td></tr>
+<tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr>
 <tr><td class="hp-card" style="background:${C.paper};border:3px solid ${C.ink};border-radius:18px;padding:34px 32px 30px;">
 <h1 class="hp-h1" style="margin:0 0 20px;font-family:${FONT};font-size:32px;line-height:1.15;font-weight:900;letter-spacing:-0.02em;color:${C.ink};">${esc(keepLast(subject))}</h1>
 ${feature ? `<div style="margin:0 0 24px;padding:20px 22px;background:${C.tint};border:2px solid ${C.ink};border-radius:14px;font-family:${FONT};font-size:21px;line-height:1.4;font-weight:800;color:${C.ink};">${esc(keepLast(feature))}</div>` : ''}
