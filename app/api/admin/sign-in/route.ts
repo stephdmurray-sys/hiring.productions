@@ -7,6 +7,7 @@
  * 20 links an hour in all.
  */
 import { NextRequest, NextResponse, after } from 'next/server'
+import { emailHtml } from '@/lib/email-layout'
 import { LINK_MINUTES, clientIp, createLink, isAllowedEmail, sha256, underLimit } from '@/lib/admin-auth'
 
 export const runtime = 'nodejs'
@@ -80,15 +81,20 @@ async function sendLink(to: string, link: string) {
     '',
     "If you didn't ask for this, ignore it. Nobody gets in without the link.",
   ].join('\n')
-  const html = `<!DOCTYPE html><html><body style="margin:0;padding:32px 16px;background:#FAF8F3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1A1A22;">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td align="center">
-<table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="max-width:480px;background:#FFFFFF;border:1px solid #ECECF2;border-radius:16px;"><tr><td style="padding:32px 28px;">
-<p style="margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#5A4FE0;">hiring.productions</p>
-<h1 style="margin:0 0 12px;font-size:22px;line-height:1.25;color:#1A1A22;">Your dashboard sign-in link</h1>
-<p style="margin:0 0 24px;font-size:15px;line-height:1.55;color:#4A4A5E;">Tap the button to open your dashboard. It works once and stops working in ${LINK_MINUTES} minutes.</p>
-<a href="${link}" style="display:inline-block;padding:14px 26px;border-radius:10px;background:#6C47FF;color:#FFFFFF;font-size:15px;font-weight:800;text-decoration:none;">Open my dashboard</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6B6A80;">If you didn't ask for this, ignore it. Nobody gets in without the link.</p>
-</td></tr></table></td></tr></table></body></html>`
+  const html = emailHtml(
+    {
+      subject: 'Your dashboard sign-in link',
+      text: [
+        `Tap the button to open your dashboard. It works once and stops working in ${LINK_MINUTES} minutes.`,
+        '',
+        `Open my dashboard: ${link}`,
+        '',
+        "If you didn't ask for this, ignore it. Nobody gets in without the link.",
+      ].join('\n'),
+    },
+    null,
+    { signOff: false },
+  )
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },

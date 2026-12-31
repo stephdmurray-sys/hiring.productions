@@ -16,6 +16,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Redis } from '@upstash/redis'
 import { logEvent } from '@/lib/event-log'
+import { emailHtml } from '@/lib/email-layout'
+import { withUnsubscribeText } from '@/lib/unsubscribe'
 import { saveSubmission } from '@/lib/vendor-submissions'
 import { VENDOR_ASKS, VENDOR_CATEGORIES } from '@/lib/vendor-options'
 
@@ -107,6 +109,16 @@ export async function POST(request: NextRequest) {
       // Neither saved nor emailed: say so, so the vendor can send it again.
       if (!kept) return NextResponse.json({ error: 'That did not go through. Try again in a minute.' }, { status: 503 })
 
+      const vendorText = [
+        `Hi ${name},`,
+        '',
+        `Thanks for sending ${product}. We read every submission against the same public evidence we use for every tool, and you'll hear back from Stephanie within five business days.`,
+        '',
+        'Written answers make the review more specific about who your product suits. A live demo makes it the most complete kind of review. Neither one changes a score, a ranking or a recommendation.',
+        '',
+        'Stephanie Murray',
+        'Founder, hiring.productions',
+      ].join('\n')
       await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${resendApiKey}` },
@@ -114,7 +126,8 @@ export async function POST(request: NextRequest) {
           from: fromAddress,
           to: [email],
           subject: `We have ${product} on file`,
-          html: `<div style="font-family:sans-serif;font-size:14px;color:#1A1A22;line-height:1.7;"><p>Hi ${esc(name)},</p><p>Thanks for sending ${esc(product)}. We read every submission against the same public evidence we use for every tool, and you'll hear back from Stephanie within five business days.</p><p>Written answers make the review more specific about who your product suits. A live demo makes it the most complete kind of review. Neither one changes a score, a ranking or a recommendation.</p><p>Stephanie Murray<br>Founder, hiring.productions</p></div>`,
+          text: withUnsubscribeText(vendorText, null),
+          html: emailHtml({ subject: `We have ${product} on file`, text: vendorText }, null),
         }),
       }).catch(() => undefined)
     }

@@ -79,7 +79,7 @@ export async function reviewSiteAttachments(source: string, extras?: Record<stri
   ]
 }
 
-export function reviewSiteWelcome(source: string, extras?: Record<string, string>): { subject: string; text: string } | null {
+export function reviewSiteWelcome(source: string, extras?: Record<string, string>): { subject: string; text: string; feature?: string } | null {
   const x = extras ?? {}
 
   if (source === 'recommender' && x.ask) {
@@ -335,6 +335,7 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
     const page = seekers ? '/professional-value-proposition' : '/employer-value-proposition'
     return {
       subject: seekers ? 'Your line, and four ways to say it' : 'Your team’s line, and four ways to say it',
+      feature: v.mainLine,
       text: [
         seekers ? 'Here’s your line, in writing:' : 'Here’s your team’s line, in writing:',
         '',
