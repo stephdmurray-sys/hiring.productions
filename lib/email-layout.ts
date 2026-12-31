@@ -106,11 +106,14 @@ function bodyHtml(text: string, feature?: string): string {
     .filter((p) => p.length)
   let buttonUsed = false
   const out: string[] = []
-  for (const lines of paras) {
+  const isFeature = (p?: string[]) => !!feature && !!p && p.length === 1 && p[0].trim() === feature.trim()
+  for (const [n, lines] of paras.entries()) {
     if (lines.every(isFooterLine) || isSignOff(lines)) continue
     const kept = lines.filter((l) => !isFooterLine(l))
     if (!kept.length) continue
-    if (feature && kept.length === 1 && kept[0].trim() === feature.trim()) continue
+    if (isFeature(kept)) continue
+    // "Here's your line, in writing:" leads into the feature, which is already drawn above.
+    if (kept.length === 1 && /:$/.test(kept[0]) && isFeature(paras[n + 1])) continue
 
     let i = 0
     // A small heading: a first line ending in ":" or with no end mark, with more lines under it.
@@ -135,7 +138,13 @@ function bodyHtml(text: string, feature?: string): string {
           .map((l) => {
             const t = l.slice(2)
             const lab = labelled(t)
-            return `<li style="${LI}">${lab ? `<a href="${esc(lab.url)}" style="color:${C.indigo};font-weight:700;text-decoration:underline;">${esc(lab.label)}</a>` : inline(keepLast(t))}</li>`
+            const lead = /^([^:]{2,45}): (.+)$/.exec(t)
+            const body = lab
+              ? `<a href="${esc(lab.url)}" style="color:${C.indigo};font-weight:700;text-decoration:underline;">${esc(lab.label)}</a>`
+              : lead
+                ? `<strong style="font-weight:800;">${esc(lead[1])}:</strong> ${inline(keepLast(lead[2]))}`
+                : inline(keepLast(t))
+            return `<li style="${LI}">${body}</li>`
           })
           .join('')}</ul>`,
       )
