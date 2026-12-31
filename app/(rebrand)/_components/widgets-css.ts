@@ -77,7 +77,7 @@ export const captureCss = `
   .cap-done{border-top:1px solid var(--rule);padding-top:24px;}
   .cap-done p{font-weight:800;font-size:18px;color:var(--ok);}
   .cap-done p.cap-done-gop{margin-top:6px;font-weight:600;font-size:16px;color:var(--ink-2);}
-  .cap-gop{display:flex;align-items:flex-start;gap:10px;max-width:640px;font-size:15px;line-height:1.5;font-weight:600;color:var(--ink-2);cursor:pointer;}
+  .cap-gop{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;font-weight:600;color:var(--ink-2);cursor:pointer;}
   .cap-gop input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--indigo);cursor:pointer;}
   .cap-gop input:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;}
 `
