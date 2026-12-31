@@ -389,7 +389,7 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
                     {l.how !== 'No price on file' && <small>{lineNote(l)}</small>}
                     {l.slots.length > 1 && <small>{`Covers ${l.slots.length} parts, paid once`}</small>}
                   </span>
-                  <b>{l.cost === null ? (l.how === 'No price on file' ? 'No price' : 'Quote') : cents(l.cost, l.currency)}</b>
+                  <b>{l.cost === null ? (l.how === 'No price on file' ? 'No price' : 'Quote') : cents(l.cost, l.cost === 0 && euros ? 'EUR' : l.currency)}</b>
                 </li>
               ))}
             </ul>
@@ -413,9 +413,11 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
               </p>
             )}
             {eur > 0 && !euros && <p className="sb-plusq">{`+ ${cents(eur, 'EUR')} billed in euros`}</p>}
-            <p className="sb-for">
-              {side === 'seekers' ? `For ${plural(s.months, 'month')} of searching` : `For a year${euros ? ', billed in euros' : usd > 0 ? `, about ${fmt(Math.round(usd / 12))} a month` : ''}`}
-            </p>
+            {!noPrices && (
+              <p className="sb-for">
+                {side === 'seekers' ? `For ${plural(s.months, 'month')} of searching` : `For a year${euros ? ', billed in euros' : usd > 0 ? `, about ${fmt(Math.round(usd / 12))} a month` : ''}`}
+              </p>
+            )}
           </div>
           {side === 'seekers' && forget > usd && (
             <p className="sb-row sb-forget">
@@ -427,7 +429,7 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
             <div className="sb-perhire">
               <p className="sb-row">
                 <span>Tools per hire</span>
-                <b>{fmt(Math.round(usd / s.hires))}</b>
+                <b>{cents(round2(usd / s.hires))}</b>
               </p>
               <p className="sb-for">
                 {`At ${plural(s.hires, 'hire')} a year. SHRM’s 2025 median cost per hire, everything in: ${fmt(SHRM_2025.nonexecutive)}.`}{' '}
@@ -441,6 +443,7 @@ export function StackBuilder({ lane, initial, started = false, path }: { lane: S
                 <span>{'Same parts, free\u00a0versions'}</span>
                 <b>{cents(freeTotal)}</b>
               </p>
+              {freeAfter.unpriced.length > 0 && <p className="sb-for sb-plus">{`+ ${plural(freeAfter.unpriced.length, 'tool')} with no price`}</p>}
               <p className="sb-row">
                 <span>You’d keep</span>
                 <b>{cents(round2(usd - freeTotal))}</b>

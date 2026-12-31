@@ -5,8 +5,10 @@ const paper = (side: number, edge: number) => {
   const x = (i: number) => (i === 0 ? `${side}px` : i === TEETH * 2 ? `calc(100% - ${side}px)` : `${(i * 50) / TEETH}%`)
   // Both edges start and end between two teeth, where the straight sides meet them.
   const steps = Array.from({ length: TEETH * 2 + 1 }, (_, i) => i)
-  const top = steps.map((i) => `${x(i)} ${(i % 2 ? 0 : DEPTH) + edge}px`)
-  const bottom = steps.map((i) => `${x(i)} calc(100% - ${(i % 2 ? 0 : DEPTH) + edge}px)`).reverse()
+  // At the corners the inner shape starts a little way along the first tooth, so its edge sits that much further out.
+  const y = (i: number) => ((i % 2 ? 0 : DEPTH) + edge - (i === 0 || i === TEETH * 2 ? side * 0.85 : 0)).toFixed(1)
+  const top = steps.map((i) => `${x(i)} ${y(i)}px`)
+  const bottom = steps.map((i) => `${x(i)} calc(100% - ${y(i)}px)`).reverse()
   return `polygon(${[...top, ...bottom].join(',')})`
 }
 
@@ -107,15 +109,17 @@ export const stackCss = `
   .sb-perhire .sb-row b{font-size:18px;}
   .sb-perhire a{color:var(--coral-text);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
   .sb-save{display:grid;gap:4px;}
+  .sb-plus{margin-top:-2px;text-align:right;}
   .sb-foot{padding-bottom:0;text-align:center;}
   .sb-policy{text-transform:uppercase;font-weight:700;letter-spacing:.02em;}
   .sb-fine{margin-top:8px;font-size:12px;line-height:18px;color:var(--ink-3);text-wrap:balance;}
-  .sb-swap{margin:20px 0 0;font-size:15px;font-weight:700;line-height:1.5;color:var(--ink);}
+  .sb-bill > .sb-paper + *{margin-top:24px;}
+  .sb-swap{font-size:15px;font-weight:700;line-height:1.5;color:var(--ink);}
   .sb-remind{display:block;width:100%;margin-top:12px;font:inherit;font-weight:800;font-size:16px;padding:14px 16px;border-radius:var(--r);border:2px solid var(--ink);background:var(--surface);color:var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;}
   .sb-remind:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
   .sb-free-btn{width:100%;margin-top:22px;font-size:17px;}
-  .sb-note{margin:14px 0 0;font-size:15px;font-weight:700;color:var(--ink);background:var(--indigo-tint);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;}
-  .sb-share{margin:14px 0 0;}
+  .sb-note{margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);background:var(--indigo-tint);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere;}
+  .sb-share{margin-top:14px;}
   .sb-share button{font:inherit;font-size:15px;font-weight:800;background:none;border:0;padding:6px 0;color:var(--indigo-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
   .sb-hiring .sb-share button{color:var(--coral-text);}
   .sb-capture{grid-column:1 / 2;}
