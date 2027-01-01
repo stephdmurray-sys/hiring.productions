@@ -4,6 +4,7 @@ import { EARN_COMMISSION, EARN_NOTHING, PAYS_US } from '@/lib/money'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { REPVERA_CATEGORY, repveraLink } from '@/lib/repvera'
+import { voicearooLink } from '@/lib/voicearoo'
 
 /**
  * Advertiser disclosure: who owns the site, how affiliate links work, and
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/advertiser-disclosure' },
   title: 'Advertiser Disclosure: Who Pays for hiring.productions, and What It Never Buys',
   description:
-    'hiring.productions is made by Stephanie Murray, who also built RepVera. RepVera is listed in its own category with no score and no rank. No vendor link earns us anything today, and no one can pay for a placement, a ranking, a score or a recommendation.',
+    'hiring.productions is made by Stephanie Murray, who also built RepVera and VoiceaRoo. Neither one gets a score or a rank here. No vendor link earns us anything today, and no one can pay for a placement, a ranking, a score or a recommendation.',
 }
 
 const css = `
@@ -53,15 +54,18 @@ export default function Page() {
       </header>
 
       <section className="wrap sec-tight" id="owner">
-        <h2>Stephanie Murray, who also built RepVera</h2>
+        <h2>Stephanie Murray, who also built RepVera and&nbsp;VoiceaRoo</h2>
         <div className="dc">
           <p>
             hiring.productions is made by Stephanie Murray. She also built{' '}
             <a className="tl" href={repveraLink('disclosure')} rel="noopener">
               RepVera
             </a>
-            , a record of what someone is like to work with, in the words of people who have worked with them. That&rsquo;s the business
-            this site supports.
+            , a record of what someone is like to work with, in the words of people who have worked with them, and{' '}
+            <a className="tl" href={voicearooLink('disclosure')} rel="noopener">
+              VoiceaRoo
+            </a>
+            , which lets a company put its own team&rsquo;s voices on its careers page. Those are the businesses this site&nbsp;supports.
           </p>
           <p>
             <b>
@@ -71,8 +75,14 @@ export default function Page() {
             This site does not score that category, and doesn&rsquo;t rank anything in it.
           </p>
           <p>
+            <b>
+              VoiceaRoo is shown to hiring teams with no score and no rank, always with a note that Stephanie built&nbsp;it.
+            </b>{' '}
+            This site doesn&rsquo;t score or rank tools that do what VoiceaRoo does&nbsp;either.
+          </p>
+          <p>
             The FTC&rsquo;s rule on reviews bars a company from presenting a site it controls as an independent reviewer of a category that
-            includes its own product. That&rsquo;s why the {REPVERA_CATEGORY.toLowerCase()} category has no scores or rankings at all.
+            includes its own product. That&rsquo;s why there are no scores or rankings at all for what RepVera and VoiceaRoo&nbsp;do.
           </p>
           <a className="dc-src" href={FTC_RULE.url} rel="nofollow noopener" target="_blank">
             Source: {FTC_RULE.name}, 16 CFR 465.6
@@ -111,7 +121,7 @@ export default function Page() {
           </p>
           <p>
             <b>A company that pays for this can&rsquo;t be scored, ranked or recommended on this site during the work or for 12 months&nbsp;after.</b>{' '}
-            Stephanie doesn&rsquo;t take on companies that compete with&nbsp;RepVera.
+            Stephanie doesn&rsquo;t take on companies that compete with RepVera or&nbsp;VoiceaRoo.
           </p>
         </div>
       </section>

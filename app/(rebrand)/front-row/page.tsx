@@ -73,7 +73,7 @@ const QUESTIONS = [
     q: 'Can a company pay to get a better score on hiring.productions?',
     a: <>No. A company that pays can&rsquo;t be scored, ranked or recommended here during the work or for 12 months&nbsp;after.</>,
   },
-  { q: 'Stephanie built RepVera. Does that get in the way?', a: <>She&rsquo;s the one exception to the rule about working for a company that sells hiring tools. She doesn&rsquo;t take on companies that compete with RepVera, so nobody here is asked to review a&nbsp;rival.</> },
+  { q: 'Stephanie built RepVera and VoiceaRoo. Does that get in the way?', a: <>She&rsquo;s the one exception to the rule about working for a company that sells hiring tools. She doesn&rsquo;t take on companies that compete with either one, so nobody here is asked to review a&nbsp;rival.</> },
 ]
 
 function Rows({ rows }: { rows: { title: React.ReactNode; body: React.ReactNode }[] }) {

@@ -144,6 +144,15 @@ export async function GET(request: NextRequest) {
     answerViews: byType.repvera_answer_view ?? 0,
   }
 
+  // Clicks over to VoiceaRoo, and which page each came from ("-sample" is its sample careers page).
+  const voicearooPages: Record<string, number> = {}
+  for (const e of events) {
+    if (e.type !== 'voicearoo_click') continue
+    const page = String(e.meta?.page ?? 'other')
+    voicearooPages[page] = (voicearooPages[page] ?? 0) + 1
+  }
+  const voicearoo = { clicks: byType.voicearoo_click ?? 0, byPage: Object.entries(voicearooPages).sort((a, b) => b[1] - a[1]) }
+
   // ----- Funnel -------------------------------------------------------------
   const toolAttempts = (byType.tool_run_success ?? 0) + (byType.tool_run_blocked ?? 0)
   const toolSuccesses = byType.tool_run_success ?? 0
@@ -195,6 +204,7 @@ export async function GET(request: NextRequest) {
     uniquesByDay: uniquesByDayCounts,
     visitorSources,
     repvera,
+    voicearoo,
     topPages,
     byType,
     byDay,

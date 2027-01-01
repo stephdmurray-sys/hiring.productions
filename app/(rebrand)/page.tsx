@@ -14,6 +14,7 @@ import { FrontRowBand, ToolBand, frontRowBandCss } from '@/app/(rebrand)/_compon
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
 import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
+import { voicearooLink } from '@/lib/voicearoo'
 import { keepLast } from '@/lib/site-line'
 
 export const metadata: Metadata = {
@@ -51,7 +52,11 @@ export default function Home() {
             <h2>Who makes this</h2>
             <p>
               I&rsquo;m <a href="/about/stephanie">Stephanie Murray</a>. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side.
-              I also built <b>RepVera</b>, so I don&rsquo;t score&nbsp;it.
+              I also built <b>RepVera</b> and{' '}
+              <TrackedLink href={voicearooLink('home')} event="voicearoo_click" side="hiring" page="home" newTab>
+                VoiceaRoo
+              </TrackedLink>
+              , so I don&rsquo;t score either&nbsp;one.
             </p>
             <ul className="who-rv">
               {(['seekers', 'hiring'] as const).map((side) => (

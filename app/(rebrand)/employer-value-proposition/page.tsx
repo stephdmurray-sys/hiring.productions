@@ -9,6 +9,7 @@ import { atsFlowCss } from '@/app/(rebrand)/_components/ats-flow-css'
 import { ValuePropBuilder } from '@/app/(rebrand)/_components/value-prop-builder'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
+import { VoicearooPeek, voicearooPeekCss } from '@/app/(rebrand)/_components/voicearoo-spots'
 import { keepLast } from '@/lib/site-line'
 
 /**
@@ -74,7 +75,7 @@ export default function Page() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + valuePropCss + captureCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + valuePropCss + captureCss + voicearooPeekCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="hiring" />
       <ToolHero
@@ -103,6 +104,12 @@ export default function Page() {
           <AtsFlow steps={steps} />
         </div>
         <p className="tp-fine">Nobody pays to be featured.</p>
+      </section>
+
+      {/* Jan 1, 2027: VoiceaRoo, for companies trying to attract the right people or show their culture (lib/voicearoo.ts).
+          It's last, after the free tool has done its job, and it carries her note that she built it. */}
+      <section className="wrap sec sl-sec sl-sec-hiring" id="hear">
+        <VoicearooPeek page="employer-value-proposition" />
       </section>
 
       <SiteFooter />
