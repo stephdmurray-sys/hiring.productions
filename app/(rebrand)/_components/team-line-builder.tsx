@@ -44,7 +44,7 @@ export function TeamLineBuilder() {
   return (
     <>
       <section className="wrap sec sl-sec sl-sec-hiring tl-sec tl-first" id="ask">
-        <StepHead n={1} title="Ask your team" sub="Send this to about 10 people: new hires, your best people, and a mix of jobs and levels." />
+        <StepHead n={1} title="Ask your team" sub="Send this to new hires, your best people, and a mix of jobs and levels." />
         <div className="tl-msg">
           <div>
             <p>{keepLast(ASK.intro)}</p>
