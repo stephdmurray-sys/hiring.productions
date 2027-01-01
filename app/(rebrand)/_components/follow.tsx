@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { cardRows, inRow, leaderFaces, leaderRows, leaders, people, shortCount, type Person, type Vibe } from '@/lib/evidence/follow'
 import { keepLast } from '@/lib/site-line'
+import { FaceReel } from './face-reel'
 import { KeepLast } from './keep-last'
 
 /**
@@ -106,20 +107,44 @@ export const followCss = `
   }
 `
 
-/** The faces band on the homepage and /for-hiring-teams: eight people and one button. On phones every
-    name and count breaks the same way, so the faces and counts line up across a row. */
+/** The faces band on the homepage and /for-hiring-teams: everyone at the top of /who-to-follow, rolling across
+    the full width of the screen (face-reel.tsx), and one button. */
 export const followBandCss = `
-  .fb-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:24px 16px;margin:44px 0 0;padding:0;list-style:none;}
-  .fb-list a{display:block;text-align:center;color:var(--ink);}
-  .fb-face{position:relative;display:block;width:100%;max-width:128px;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:var(--coral);border:3px solid var(--ink);}
+  .fb-reel{--fade:clamp(20px,6vw,90px);margin-top:36px;padding:6px 0 10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);}
+  .fb-track{display:flex;width:max-content;animation:fb-roll 105s linear infinite;}
+  .fb-reel:hover .fb-track,.fb-reel:focus-within .fb-track,.fb-reel.is-paused .fb-track{animation-play-state:paused;}
+  .fb-reel:has(a:focus-visible){-webkit-mask-image:none;mask-image:none;}
+  .fb-reel:has(a:focus-visible) .fb-track{animation:none;}
+  @keyframes fb-roll{to{transform:translateX(-50%);}}
+  .fb-list{display:flex;flex:none;margin:0;padding:0;list-style:none;}
+  .fb-list li{flex:none;width:176px;}
+  .fb-list a{display:block;margin:0 8px;padding:4px 0 6px;text-align:center;color:var(--ink);border-radius:14px;}
+  .fb-face{position:relative;display:block;width:128px;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:var(--coral);border:3px solid var(--ink);transition:transform .18s cubic-bezier(.3,1.5,.6,1);}
   .fb-face img{object-fit:cover;object-position:50% 25%;}
+  .fb-list a:hover .fb-face,.fb-list a:focus-visible .fb-face{transform:rotate(-4deg) scale(1.05);}
   .fb-list b{display:block;font-size:16px;font-weight:900;line-height:1.2;letter-spacing:-0.01em;}
   .fb-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
   .fb-list small{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink-3);}
-  .fb-go{margin-top:44px;}
-  @media(max-width:1100px){.fb-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 16px;}}
-  @media(max-width:560px){.fb-list{gap:26px 10px;}.fb-list b{font-size:14px;}.fb-list small{font-size:13px;}.fb-list b span,.fb-list small span{display:block;}}
-  @media(max-width:360px){.fb-list{gap:24px 6px;}.fb-list b{font-size:13px;}.fb-list small{font-size:12px;}}
+  .fb-pause{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink-2);font:inherit;font-size:16px;font-weight:800;cursor:pointer;}
+  .fb-pause:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+  .fb-pause i{width:11px;height:13px;border-inline:4px solid currentColor;}
+  .fb-pause i.is-play{width:0;height:0;border-inline:0;border-left:12px solid currentColor;border-block:7px solid transparent;}
+  .fb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:30px;}
+  @media(max-width:640px){
+    .fb-reel{margin-top:28px;}
+    .fb-track{animation-duration:88s;}
+    .fb-list li{width:136px;}
+    .fb-face{width:104px;}
+    .fb-list b{font-size:15px;}
+    .fb-list small{font-size:13px;}
+  }
+  /* Held still: one set, scrolled by hand. */
+  @media(prefers-reduced-motion:reduce){
+    .fb-reel{overflow-x:auto;}
+    .fb-track{animation:none;}
+    .fb-list + .fb-list,.fb-pause{display:none;}
+    .fb-face,.fb-list a:hover .fb-face,.fb-list a:focus-visible .fb-face{transition:none;transform:none;}
+  }
 `
 
 function initials(name: string) {
@@ -313,36 +338,49 @@ export function WhoToFollow() {
   )
 }
 
+/** One set of faces for the reel. The copy that fills the loop is hidden from screen readers and the keyboard. */
+function FaceSet({ copy = false }: { copy?: boolean }) {
+  return (
+    <ul className="fb-list" aria-hidden={copy || undefined}>
+      {leaderFaces(leaders.length).map((p) => (
+        <li key={p.id}>
+          <a href={`/who-to-follow#p-${p.id}`} tabIndex={copy ? -1 : undefined}>
+            <span className="fb-face">
+              <Image src={p.photo!} alt="" fill sizes="128px" />
+            </span>
+            <b>{p.name}</b>
+            {p.followers && (
+              <small>
+                {shortCount(p.followers.n)} on {p.followers.on}
+              </small>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /** On the homepage and /for-hiring-teams. Needs followBandCss on the page. */
 export function FollowBand() {
   return (
-    <section className="wrap sec" id="who-to-follow">
-      <h2>
-        <KeepLast text="Who to follow in recruiting" />
-      </h2>
-      <p className="lead">{keepLast('Recruiters and talent leaders with big followings who post things you can use at work.')}</p>
-      <ul className="fb-list">
-        {leaderFaces(8).map((p) => (
-          <li key={p.id}>
-            <a href={`/who-to-follow#p-${p.id}`}>
-              <span className="fb-face">
-                <Image src={p.photo!} alt="" fill sizes="128px" />
-              </span>
-              <b>
-                <span>{p.name.split(' ')[0]}</span> <span>{p.name.split(' ').at(-1)}</span>
-              </b>
-              {p.followers && (
-                <small>
-                  <span>{shortCount(p.followers.n)}</span> <span>on {p.followers.on}</span>
-                </small>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a className="btn btn-coral fb-go" href="/who-to-follow">
-        See all {leaders.length} people
-      </a>
+    <section className="sec" id="who-to-follow">
+      <div className="wrap">
+        <h2>
+          <KeepLast text="Who to follow in recruiting" />
+        </h2>
+        <p className="lead">{keepLast('Recruiters and talent leaders with big followings who post things you can use at work.')}</p>
+      </div>
+      <FaceReel
+        again={<FaceSet copy />}
+        end={
+          <a className="btn btn-coral" href="/who-to-follow">
+            See all {leaders.length} people
+          </a>
+        }
+      >
+        <FaceSet />
+      </FaceReel>
     </section>
   )
 }

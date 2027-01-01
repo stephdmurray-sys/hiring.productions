@@ -66,6 +66,12 @@ export function VendorForm() {
         </label>
       </div>
       <label>
+        <span>
+          Phone <span className="vf-opt">(optional)</span>
+        </span>
+        <input name="phone" type="tel" autoComplete="tel" maxLength={40} />
+      </label>
+      <label>
         Category
         <select name="category" required defaultValue="">
           <option value="" disabled>
@@ -99,7 +105,10 @@ export function VendorForm() {
           {error}
         </p>
       )}
-      <p className="vf-fine">Listing is free and always will be. Nothing on this form buys a score or a ranking.</p>
+      <p className="vf-fine">
+        Listing is free and always will be. Nothing on this form buys a score or a ranking. Stephanie may email or call you about your tool and about The Front
+        Row, where companies pay talent leaders for a private review. You can say no to that, and it won&rsquo;t change your&nbsp;listing.
+      </p>
     </form>
   )
 }

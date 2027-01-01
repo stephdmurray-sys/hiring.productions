@@ -94,27 +94,23 @@ export const homeCss = `
   @media(max-width:760px){.guide .lg-stack{justify-self:start;}}
   @media(max-width:760px){.guide{grid-template-columns:1fr;gap:10px;}}
 
-  /* Who makes this */
-  .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;max-width:880px;}
-  .who-loop{display:block;padding:18px 26px 26px 18px;}
-  .who-photo{width:clamp(88px,10vw,120px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);}
-  .who p{font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--ink-2);margin-top:14px;max-width:680px;text-wrap:pretty;}
-  .who p.who-later{margin-top:28px;}
-  .who-later b{font-weight:800;color:var(--ink);}
-  /* The two doors to RepVera under her line about it: one ruled row a side. */
-  .who-rv{list-style:none;margin:22px 0 0;padding:0;max-width:680px;border-bottom:1px solid var(--rule);}
-  .who-rv-a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;}
+  /* Who makes this: one short row, her words and the RepVera doors beside small phones. */
+  .who{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,7vw,104px);align-items:start;}
+  .who h2{font-size:clamp(30px,3vw,38px);line-height:1.1;margin:0;}
+  .who p{font-size:clamp(17px,1.5vw,18.5px);line-height:1.6;color:var(--ink-2);margin-top:12px;max-width:640px;text-wrap:pretty;}
+  .who p b{font-weight:800;color:var(--ink);}
+  .who p a{font-weight:800;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;}
+  .who p a:hover{text-decoration-thickness:3px;}
+  .who-rv{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:22px 0 0;padding:0;}
+  .who-rv li{display:grid;}
+  .who-rv-a{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 0 0;border-top:2px solid var(--ink);color:var(--ink);text-decoration:none;}
   .who-rv-a b{display:block;font-size:15px;font-weight:800;line-height:1.4;color:var(--indigo-text);}
   .who-rv-a.who-rv-hiring b{color:var(--coral-text);}
-  .who-rv-a > span > span{display:block;margin-top:2px;font-size:clamp(18px,1.7vw,20px);font-weight:800;line-height:1.35;text-wrap:balance;}
-  .who-rv-a .arr{flex:none;margin-right:6px;font-size:20px;font-weight:800;}
+  .who-rv-a > span > span{display:block;margin-top:2px;font-size:18px;font-weight:800;line-height:1.35;text-wrap:balance;}
+  .who-rv-a .arr{flex:none;font-size:20px;font-weight:800;line-height:1.2;}
   .who-rv-a:hover > span > span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
-  .who .tl{display:inline-block;margin-top:22px;font-size:17px;}
-  @media(max-width:640px){.who{grid-template-columns:1fr;gap:18px;}}
-  /* Who makes this with her channels as phones beside her words (Dec 4, 2026). */
-  .who.who-follow{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;max-width:none;gap:clamp(40px,6vw,96px);}
-  .who-follow .fs{padding-top:24px;}
-  @media(max-width:900px){.who.who-follow{grid-template-columns:1fr;gap:56px;}}
+  @media(max-width:900px){.who{grid-template-columns:minmax(0,1fr);gap:40px;}}
+  @media(max-width:560px){.who-rv{grid-template-columns:minmax(0,1fr);gap:20px;}}
 
   /* Signup */
   /* The signup card (Dec 5, 2026): the heading on the indigo to coral gradient, the form on white. */

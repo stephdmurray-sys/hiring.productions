@@ -232,6 +232,7 @@ function ToolRow({ tool, change }: { tool: ToolToReview; change: (t: ToolToRevie
                     </a>
                   </>
                 )}
+                {tool.phone && `, ${tool.phone}`}
               </dd>
             </div>
             {!href && (

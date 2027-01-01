@@ -10,7 +10,7 @@ import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
 import { FollowBand, followBandCss } from '@/app/(rebrand)/_components/follow'
-import { FrontRowBand, frontRowBandCss } from '@/app/(rebrand)/_components/front-row-band'
+import { FrontRowBand, ToolBand, frontRowBandCss } from '@/app/(rebrand)/_components/front-row-band'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
 import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
@@ -43,23 +43,22 @@ export default function Home() {
           /reviews and in the two guides that the first question on each side opens. */}
       <HomeTop />
 
-      {/* Jan 1, 2027: moved up from the bottom, with the signup after it. RepVera, following Stephanie and the newsletter are
-          what the homepage is for, and they sat under everything else. */}
+      {/* Jan 1, 2027: moved up from the bottom and cut to one short row (Stephanie: "I don't want this to be about me but I
+          know I need to be a part of it"). What's left is who she is, the two doors to RepVera and where to follow her. */}
       <section className="wrap sec" id="who-makes-this">
-        <div className="who who-follow">
+        <div className="who">
           <div>
             <h2>Who makes this</h2>
             <p>
-              I&rsquo;m Stephanie Murray. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side, picking and using
-              tools like the ones on this&nbsp;site.
+              I&rsquo;m <a href="/about/stephanie">Stephanie Murray</a>. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side.
+              I also built <b>RepVera</b>, the only tool here I don&rsquo;t&nbsp;score.
             </p>
-            <p className="who-later">I also built <b>RepVera</b>. It&rsquo;s listed here, and it&rsquo;s the only tool I don&rsquo;t&nbsp;score.</p>
             <ul className="who-rv">
               {(['seekers', 'hiring'] as const).map((side) => (
                 <li key={side}>
                   <TrackedLink href={repveraLink(`home-${side}`, REPVERA_SIDES[side].path)} className={`who-rv-a who-rv-${side}`} event="repvera_profile_click" side={side} page={`home-${side}`} newTab>
                     <span>
-                      <b>{side === 'seekers' ? 'Job seekers' : 'Hiring teams'}</b>
+                      <b>{side === 'seekers' ? 'RepVera for job seekers' : 'RepVera for hiring teams'}</b>
                       <span>{keepLast(REPVERA_SIDES[side].line)}</span>
                     </span>
                     <span className="arr" aria-hidden="true">&#8599;</span>
@@ -67,11 +66,8 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <a className="tl tl-strong" href="/about/stephanie">
-              More about Stephanie <span className="arr">&rarr;</span>
-            </a>
           </div>
-          <FollowStephanie />
+          <FollowStephanie small />
         </div>
       </section>
 
@@ -92,6 +88,7 @@ export default function Home() {
       {/* Added Dec 31, 2026: Stephanie asked how to find The Front Row from here, and the footer was the only way.
           Jan 1, 2027: above Who to follow, so her own program comes before links to other people and the page isn't three white sections in a row. */}
       <FrontRowBand />
+      <ToolBand />
 
       {/* Added Dec 29, 2026: Stephanie wants Who to follow to be a key part of the site. */}
       <FollowBand />

@@ -41,7 +41,7 @@ export const CHANNELS: Channel[] = [
     handle: '@hey_stephaniemurray',
     url: 'https://www.tiktok.com/@hey_stephaniemurray',
     tone: 'indigo',
-    still: { src: '/people/stephanie-worth.webp', kind: 'face' },
+    still: { src: '/people/stephanie-tiktok.webp', kind: 'face' },
   },
 ]
 

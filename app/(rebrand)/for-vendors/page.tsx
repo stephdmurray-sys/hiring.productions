@@ -120,6 +120,13 @@ export default function Page() {
               New products can go on the watch list before they have enough reviews to rank.
             </p>
             <p>
+              <a className="tl" href="/front-row/companies">
+                The Front Row
+              </a>{' '}
+              is separate. A company can pay to have talent leaders try its tool and share their notes in private. A company that pays for that can&rsquo;t be
+              scored, ranked or recommended here during the work or for 12 months&nbsp;after.
+            </p>
+            <p>
               <a className="tl tl-strong" href="/how-we-review">
                 Read how we review <span className="arr">&rarr;</span>
               </a>

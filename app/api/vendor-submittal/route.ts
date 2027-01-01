@@ -44,6 +44,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const name = String(body.name ?? '').trim().slice(0, 120)
     const email = String(body.email ?? '').trim().toLowerCase().slice(0, 200)
+    const phone = String(body.phone ?? '').trim().slice(0, 40)
     const product = String(body.product ?? '').trim().slice(0, 120)
     const website = String(body.website ?? '').trim().slice(0, 200)
     const category = String(body.category ?? '').trim()
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Pick what you would like to do.' }, { status: 400 })
     }
 
-    const submission = { name, email, product, website, category, ask, note, submittedAt: new Date().toISOString() }
+    const submission = { name, email, phone, product, website, category, ask, note, submittedAt: new Date().toISOString() }
 
     let kept = false
     const redis = getRedis()
@@ -83,6 +84,7 @@ export async function POST(request: NextRequest) {
       const rows = [
         ['Name', name],
         ['Email', email],
+        ['Phone', phone || '(none given)'],
         ['Product', product],
         ['Website', website],
         ['Category', category],
