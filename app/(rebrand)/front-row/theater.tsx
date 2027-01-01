@@ -1,7 +1,9 @@
+import { Viewer, audienceCss } from './audience'
+
 /**
  * The Front Row's movie theater (Stephanie, Jan 1, 2027: "make it more of the movie scene where talent leaders
  * have the first review"). You sit a few rows back: the words are on the screen, the front row is right under
- * it with one seat held for the reader, and two dark seats frame the corners. Drawn here in the site's own
+ * it with people in it and one empty seat lit up for the reader, and two dark seats frame the corners. Drawn here in the site's own
  * colors and ink lines. Everything but the words is hidden from screen readers.
  */
 const SEATS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
@@ -26,7 +28,7 @@ function signPath(d: number) {
   return `M250 ${t + d} H${r - c} ${arc} ${r - d} ${t + c} V${b - c} ${arc} ${r - c} ${b - d} H${l + c} ${arc} ${l + d} ${b - c} V${t + c} ${arc} ${l + c} ${t + d} Z`
 }
 
-/** A multiple of three, because the lights take turns in three sets, and of four, so the corners match. */
+/** A multiple of four: the lights chase in four sets, and the corners match. */
 const BULBS = 48
 
 /**
@@ -42,8 +44,8 @@ function NowCasting() {
         <path className="th-sign-panel" d={signPath(30)} />
         <path className="th-bulb th-socket" d={signPath(15)} pathLength={BULBS} />
         <path className="th-bulb th-unlit" d={signPath(15)} pathLength={BULBS} />
-        {[0, 1, 2].map((n) => (
-          <path className="th-bulb th-lit" key={n} d={signPath(15)} pathLength={BULBS} style={{ strokeDashoffset: -n, animationDelay: `${n * 1.2 - 3.6}s` }} />
+        {[0, 1, 2, 3].map((n) => (
+          <path className="th-bulb th-lit" key={n} d={signPath(15)} pathLength={BULBS} style={{ strokeDashoffset: -n, animationDelay: `${n * 0.2 - 0.8}s` }} />
         ))}
         <text x="250" y="93" textAnchor="middle">
           Now Casting
@@ -64,16 +66,11 @@ export function Theater({ children }: { children: React.ReactNode }) {
       </div>
       <div className="th-floor" aria-hidden="true">
         <span className="th-light" />
+        <span className="th-beam" />
         <div className="th-row">
           {SEATS.map((n) => (
-            <span className="th-seat" key={n}>
-              {n === 0 && (
-                <span className="th-tag">
-                  Saved
-                  <br />
-                  for you
-                </span>
-              )}
+            <span className={n === 0 ? 'th-seat th-open' : 'th-seat'} key={n}>
+              <Viewer seat={n} />
             </span>
           ))}
         </div>
@@ -84,7 +81,7 @@ export function Theater({ children }: { children: React.ReactNode }) {
   )
 }
 
-export const theaterCss = `
+export const theaterCss = `${audienceCss}
   .th{position:relative;background:#0F0F12;overflow:hidden;}
   .th-wall{max-width:1200px;margin:0 auto;padding:clamp(124px,11.5vw,148px) 32px 0;}
   /* The screen: a film strip down each side, like a frame of film. */
@@ -104,19 +101,23 @@ export const theaterCss = `
   .th-sign text{fill:#fff;font-size:55px;font-weight:900;letter-spacing:-0.025em;}
   .th-bulb{fill:none;stroke-linecap:round;stroke-dasharray:0 1;}
   .th-socket{stroke:var(--ink);stroke-width:17;}
-  .th-unlit{stroke:#C42E48;stroke-width:11;}
-  .th-lit{stroke:#fff;stroke-width:11;stroke-dasharray:0 3;}
-  @media(prefers-reduced-motion:no-preference){.th-lit{animation:th-glow 3.6s ease-in-out infinite;}}
-  @keyframes th-glow{0%,45%,100%{opacity:1;}72%{opacity:.12;}}
-  .th-floor{position:relative;height:clamp(210px,20vw,262px);}
+  .th-unlit{stroke:#8E1D35;stroke-width:11;}
+  .th-lit{stroke:#fff;stroke-width:11;stroke-dasharray:0 4;}
+  /* Two on, two off, running clockwise. Each bulb comes on 1.25 times a second: keep it under 3. */
+  @media(prefers-reduced-motion:no-preference){.th-lit{animation:th-chase .8s linear infinite;}}
+  @keyframes th-chase{0%,44%{opacity:1;}52%,92%{opacity:0;}100%{opacity:1;}}
+  .th-floor{position:relative;height:296px;}
   /* The screen's light on the floor: one flat shape. */
-  .th-light{position:absolute;top:0;left:50%;width:min(1320px,118%);height:100%;transform:translateX(-50%);background:#211457;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);}
+  .th-light{position:absolute;top:0;left:50%;width:min(1320px,118%);height:100%;transform:translateX(-50%);background:var(--indigo);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);}
+  /* It falls on the one empty seat. */
+  .th-beam{position:absolute;top:0;left:50%;width:250px;height:100%;transform:translateX(-50%);background:var(--lavender);clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);}
   .th-row{position:absolute;left:50%;bottom:0;display:flex;align-items:flex-end;gap:12px;transform:translateX(-50%);}
   /* A seat from behind: the back, its stitched panel, and an arm on each side. */
-  .th-seat{position:relative;flex:none;width:128px;height:158px;background:var(--coral);border:3px solid var(--ink);border-bottom:0;border-radius:36px 36px 0 0;}
+  .th-seat{position:relative;flex:none;width:128px;height:158px;background:#D93B56;border:3px solid var(--ink);border-bottom:0;border-radius:36px 36px 0 0;}
   .th-seat::before{content:"";position:absolute;inset:14px 14px 0;border:3px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;opacity:.28;}
   .th-seat::after{content:"";position:absolute;left:-19px;bottom:0;width:22px;height:66px;background:var(--ink);border:3px solid #4B4378;border-bottom:0;border-radius:11px 11px 0 0;z-index:1;}
-  .th-tag{position:absolute;z-index:2;left:50%;top:30px;width:112px;padding:13px 6px 12px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink);font-size:20px;font-weight:900;line-height:1.1;letter-spacing:-0.015em;text-align:center;transform:translateX(-50%) rotate(-5deg);}
+  .th-open{background:#FF7488;}
+  .th-open::before{background:#FF93A3;border-bottom:0;opacity:1;border-color:#D93B56;}
   /* The two seats in front of you, half out of the picture. */
   .th-near{position:absolute;z-index:3;bottom:0;width:clamp(230px,26vw,400px);height:auto;overflow:hidden;}
   .th-near path{fill:#16161D;stroke:var(--coral);stroke-width:12;}
@@ -133,12 +134,12 @@ export const theaterCss = `
     .th-screen::before{left:7px;}
     .th-screen::after{right:7px;}
     .th-pic{padding:56px 18px 34px;}
-    .th-floor{height:178px;}
+    .th-floor{height:232px;}
+    .th-beam{width:190px;}
     .th-seat{width:104px;height:126px;border-radius:30px 30px 0 0;}
     .th-seat::before{inset:11px 11px 0;}
     .th-seat::after{height:52px;}
-    .th-tag{top:24px;width:94px;font-size:17px;padding:10px 4px;}
-    .th-near{width:170px;}
+      .th-near{width:170px;}
     .th-left{left:-78px;}
     .th-right{right:-78px;}
   }
