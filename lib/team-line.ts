@@ -18,6 +18,9 @@ export const ASK = {
 
 export const ASK_TEXT = [ASK.intro, ASK.questions.map((q, i) => `${i + 1}. ${q}`).join('\n'), ASK.outro].join('\n\n')
 
+/** How each half of the line starts. The boxes carry the same words, so both sides always match. */
+export const LINE_STARTS = { join: 'Why people join us:', stay: 'Why they stay:' } as const
+
 export interface TeamAnswers {
   join: string
   stay: string
@@ -25,6 +28,9 @@ export interface TeamAnswers {
 }
 
 export interface TeamLines {
+  /** The line in its two halves, to show one under the other. */
+  parts: { start: string; answer: string }[]
+  /** The same line in one piece, to copy and to email. */
   mainLine: string
   /** What to say about the hard part, without repeating the line. */
   hardLine: string
@@ -51,33 +57,32 @@ const SWAPS: [RegExp, string][] = [
 ]
 const asThey = (x: string) => SWAPS.reduce((t, [from, to]) => t.replace(from, to), x)
 
-const PRONOUN = /^(?:they|we|you|it|there|he|she|nobody|everybody|everyone|this|that)\b/i
-const VERB =
-  /[’'](?:s|re|ve|ll|d)\b(?! \w+$)|\b(?:is|are|was|were|be|has|have|had|do|does|did|can|could|will|would|isn[’']t|aren[’']t|don[’']t|doesn[’']t|get|gets|got|go|goes|let|lets|care|cares|cared|matter|matters|love|loves|like|likes|feel|feels|know|knows|trust|trusts|listen|listens|help|helps|make|makes|made|pay|pays|give|gives|gave|work|works|back|backs|support|supports|teach|teaches|learn|grow|grows|treat|treats|respect|respects|keep|keeps|stay|stays|show|shows|want|wants|believe|believes|see|sees|build|builds|run|runs|say|says|hire|hires|invest|invests|promote|promotes)\b/i
+/**
+ * An answer, ready to follow "Why people join us:". A colon takes a thing ("the people") and a sentence ("they get a
+ * real say in what we build") the same way, so nothing in the line has to change with what gets typed. It used to be
+ * "because", which turned into "because of" for some answers and didn't match the box (Stephanie, Jan 1, 2027).
+ */
+const reason = (x: string) =>
+  asThey(lowerFirst(oneLine(x).replace(/^(?:(?:i|we|people|they) (?:join|joined|stay|stayed|took (?:this|the) job)(?: us| here)? )?because (?:of )?/i, '')))
 
-/** A thing ("flexible hours") needs "because of"; a sentence ("they have flexible hours") doesn't. */
-const isThing = (x: string) => x.split(' ').length <= 5 && !PRONOUN.test(x) && !(VERB.test(x) && !/^(?:the |their |our |great |good |fair |better )?(?:pay|work|support|trust|respect|help|love)\b(?: (?:and|from|of|for) |$)|[’']s (?:support|help|trust|respect|leadership)$/i.test(x))
-
-/** An answer as the words after "because": "I love my team." becomes "they love their team". */
-function reason(x: string): string {
-  const line = oneLine(x)
-  const cut = line.replace(/^(?:(?:i|we|people|they) (?:join|joined|stay|stayed|took (?:this|the) job)(?: us| here)? )?because /i, '')
-  const t = asThey(cut !== line ? cut : lowerFirst(line))
-  return cut === line && t && isThing(t) ? `of ${t}` : t
-}
-
-const hardPart = (x: string) => asThey(lowerFirst(oneLine(x).replace(/^(?:i(?:[’']d)? (?:think|say) )?(?:the |our )?(?:hardest|hard) (?:part|thing)(?: of working here| here)? is /i, '')))
+const hardPart = (x: string) => asThey(lowerFirst(oneLine(x).replace(/^because (?:of )?/i, '').replace(/^(?:i(?:[’']d)? (?:think|say) )?(?:the |our )?(?:hardest|hard) (?:part|thing)(?: of working here| here)? is /i, '')))
 
 export function teamLines(a: TeamAnswers): TeamLines {
   const join = reason(a.join)
   const stay = reason(a.stay)
   const hard = hardPart(a.hard)
-  const j = join || '[why they joined]'
-  const s = stay || '[why they stay]'
-  const h = hard || '[the hardest part]'
+  const j = join || '[your answer]'
+  const s = stay || '[your answer]'
+  const h = hard || '[your answer]'
+
+  const parts = [
+    { start: LINE_STARTS.join, answer: j },
+    { start: LINE_STARTS.stay, answer: s },
+  ]
 
   return {
-    mainLine: `People join us because ${j}, and they stay because ${s}.`,
+    parts,
+    mainLine: parts.map((p) => `${p.start} ${p.answer}.`).join(' '),
     hardLine: `People here will tell you the hardest part: ${h}.`,
     lineReady: Boolean(join && stay),
     filled: Boolean(join && stay && hard),

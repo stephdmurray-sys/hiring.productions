@@ -361,7 +361,7 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
         '',
         v.mainLine,
         '',
-        'Put it in your next job post and your first message to a candidate.',
+        'Put it on your careers page, in your next job post and in your first message to a candidate.',
         '',
         'When they ask about the hard part',
         v.hardLine,

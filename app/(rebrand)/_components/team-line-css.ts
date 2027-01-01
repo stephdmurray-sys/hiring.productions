@@ -17,14 +17,15 @@ export const teamLineCss = `
   .tl-hard-text{margin:6px 0 0;font-size:17.5px;line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty;overflow-wrap:anywhere;}
   .tl-build .vp-in{grid-template-rows:repeat(3,1fr) auto;}
   .tl-field{display:grid;grid-template-rows:auto 1fr;gap:8px;}
-  .tl-row{display:flex;align-items:stretch;gap:10px;}
-  .tl-row .vp-lead-k{align-self:center;}
-  .tl-row textarea{display:block;resize:none;flex:1;min-width:0;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;}
-  .tl-row textarea::placeholder{color:var(--ink-3);}
-  .tl-row textarea:focus{outline:3px solid var(--vp);outline-offset:1px;}
+  .tl-field textarea{display:block;resize:none;min-width:0;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;}
+  .tl-field textarea::placeholder{color:var(--ink-3);}
+  .tl-field textarea:focus{outline:3px solid var(--vp);outline-offset:1px;}
   .tl-build .vp-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;margin:0;padding:clamp(24px,3.4vw,44px);}
   .tl-build .vp-where{font-size:15px;}
   .tl-build .vp-main-text{font-size:clamp(25px,2.9vw,36px);line-height:1.22;letter-spacing:-0.02em;overflow-wrap:anywhere;}
+  .tl-build .vp-main-text > span{display:block;}
+  .tl-build .vp-main-text > span + span{margin-top:14px;}
+  .tl-start{color:var(--vp-text);}
   .tl-mail{margin-top:44px;}
   @media(min-width:901px){
     .tl-mail form.cap{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(28px,3.4vw,44px);}
@@ -33,5 +34,4 @@ export const teamLineCss = `
   }
   @media(max-width:900px){.tl-two{grid-template-columns:minmax(0,1fr);}}
   @media(max-width:700px){.tl-msg{grid-template-columns:minmax(0,1fr);}.tl-msg .btn{justify-self:start;}}
-  @media(max-width:560px){.tl-row{flex-direction:column;gap:4px;}.tl-row .vp-lead-k{align-self:start;}}
 `
