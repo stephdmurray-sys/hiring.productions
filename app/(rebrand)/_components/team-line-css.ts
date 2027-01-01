@@ -25,7 +25,7 @@ export const teamLineCss = `
   .tl-build .vp-main-text{font-size:clamp(25px,2.9vw,36px);line-height:1.22;letter-spacing:-0.02em;overflow-wrap:anywhere;}
   .tl-build .vp-main-text > span{display:block;}
   .tl-build .vp-main-text > span + span{margin-top:14px;}
-  .tl-start{color:var(--vp-text);}
+  .tl-start{display:block;color:var(--vp-text);}
   .tl-mail{margin-top:44px;}
   @media(min-width:901px){
     .tl-mail form.cap{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px clamp(28px,3.4vw,44px);}
