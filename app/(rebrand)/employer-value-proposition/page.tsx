@@ -9,7 +9,6 @@ import { teamLineCss } from '@/app/(rebrand)/_components/team-line-css'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { VoicearooPeek, voicearooPeekCss } from '@/app/(rebrand)/_components/voicearoo-spots'
-import { VOICEAROO_WHY } from '@/lib/voicearoo'
 
 /**
  * "What's our employer value proposition?" The hiring mirror of
@@ -51,19 +50,23 @@ const SOURCES = [
     text: 'Of people who left a new job within 90 days, 46% said it didn’t match what they were promised. That’s from a 2026 survey of more than 1,500 US adults by Employ, which sells hiring software.',
     links: [{ label: 'Job Seeker Nation', url: 'https://www.jobvite.com/blog/job-seeker-nation-2026-why-hiring-has-a-trust-problem/' }],
   },
-  // Step 3's sources. VOICEAROO_WHY in lib/voicearoo.ts has the numbers for the survey quoted there.
+  // Step 3's sources. Its own number is Glassdoor's (VOICEAROO_WHY in lib/voicearoo.ts). Connectr asked Nov 2024 to Jan 2025.
   {
     k: 'Hearing it from employees.',
-    text: 'Connectr, which sells hiring software, ran the survey in step 3. In a 2026 experiment, 198 people in Greece saw the same LinkedIn post from a company or from one of its employees. They trusted the company more when it came from the employee.',
+    text: 'Connectr, which sells hiring software, asked 2,021 candidates what they trust most about an employer. Current employees came first, at 45%. In a 2026 experiment, 198 people in Greece trusted a company more when the same LinkedIn post came from an employee.',
     links: [
-      { label: 'Connectr', url: VOICEAROO_WHY.url },
+      { label: 'Connectr, 2025', url: 'https://cdn.prod.website-files.com/676566d9a1762ef0b8359c47/67c5c621c1282385cf9735ea_State%20of%20Candidate%20Experience%202025%20-%20Full%20Version%20-%20Public%20-%20Released.pdf' },
       { label: 'Platforms journal', url: 'https://www.mdpi.com/2813-4176/4/4/23' },
     ],
   },
   {
+    // Baylor is Phenom's own customer story (July 2025), with no control group, and the site was relaunched too. Report it, never promise it.
     k: 'Your careers page.',
-    text: 'Before they apply, 70% of job seekers say they always visit the company’s website, and 35% always read what current or former employees say. iHire, a job board, asked 1,054 of them in 2026.',
-    links: [{ label: 'iHire', url: 'https://www.ihire.com/resourcecenter/employer/pages/the-state-of-online-recruiting-2026' }],
+    text: '70% of job seekers always visit a company’s website before they apply, in job board iHire’s 2026 survey of 1,054. Baylor Scott & White Health redid its careers site and put employee stories on its job pages. It reported 16% more completed applications, in a 2025 story from Phenom, which sells it the software.',
+    links: [
+      { label: 'iHire', url: 'https://www.ihire.com/resourcecenter/employer/pages/the-state-of-online-recruiting-2026' },
+      { label: 'Phenom', url: 'https://www.phenom.com/blog/employee-stories-healthcare-talent-strategy' },
+    ],
   },
 ]
 

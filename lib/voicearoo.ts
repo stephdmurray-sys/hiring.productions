@@ -49,17 +49,16 @@ export const VOICEAROO_EVP = {
 
 /**
  * Why step 3 is worth doing. Recent research only (Stephanie, Jan 1, 2027, on a 2009 study: "too old... can't have that
- * old research"). Connectr, State of Candidate Experience 2025, 2,021 candidates, asked Nov 2024 to Jan 2025: "What
- * sources do candidates trust the most when reviewing an employer?" First hand experiences shared by current employees
- * 45%, examples of real experiences in the company 23%, anonymous reviews 11%, published policies 8%, types of people
- * hired 6%, news 6%. Connectr sells hiring software; the research section on the page says so. The report doesn't say
- * where the candidates live. It didn't ask about voice recordings, so don't say it did.
+ * old research. use glassdoor research"). Glassdoor.com U.S. Site Survey, May to June 2025, 5,979 respondents: "60% of
+ * Glassdoor users consider employees they don't personally know to be a valuable source of information." These are people
+ * already on Glassdoor, which sells employer branding. It didn't ask about careers pages or voice recordings, so don't
+ * say it did. Customer stories (Baylor and others) stay out of this spot: beside VoiceaRoo they read like a promise.
  */
 export const VOICEAROO_WHY = {
-  stat: '45%',
-  text: 'of candidates say they trust current employees the most when they look at an employer. Anonymous reviews got 11%.',
-  source: 'Connectr survey of 2,021 candidates, 2025',
-  url: 'https://cdn.prod.website-files.com/676566d9a1762ef0b8359c47/67c5c621c1282385cf9735ea_State%20of%20Candidate%20Experience%202025%20-%20Full%20Version%20-%20Public%20-%20Released.pdf',
+  stat: '60%',
+  text: 'of people on Glassdoor say employees they don’t know are a valuable source of information about a company.',
+  source: 'Glassdoor survey of 5,979 people in the US, 2025',
+  url: 'https://www.glassdoor.com/blog/defeating-industry-stereotypes-with-employer-branding/',
 } as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */
