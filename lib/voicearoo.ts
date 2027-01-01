@@ -70,11 +70,11 @@ export const VOICEAROO_SAMPLE = {
   question: 'What would you tell a friend about working here?',
   /** `at` is how far down each photo is cropped, so every chin and hairline stays in. */
   faces: [
-    { name: 'Jenna', job: 'nurse', src: '/voicearoo/jenna.jpg', at: '70%' },
+    { name: 'Jenna', job: 'nurse', src: '/voicearoo/jenna.jpg', at: '62%' },
     { name: 'Marcus', job: 'billing', src: '/voicearoo/marcus.jpg', at: '35%' },
     { name: 'Otis', job: 'recruiter', src: '/voicearoo/otis.jpg', at: '45%' },
-    { name: 'Andre', job: 'nurse', src: '/voicearoo/andre.jpg', at: '40%' },
-    { name: 'Carol', job: 'nurse', src: '/voicearoo/carol.jpg', at: '45%' },
+    { name: 'Andre', job: 'nurse', src: '/voicearoo/andre.jpg', at: '25%' },
+    { name: 'Carol', job: 'nurse', src: '/voicearoo/carol.jpg', at: '30%' },
     { name: 'Walt', job: 'accountant', src: '/voicearoo/walt.jpg', at: '50%' },
   ],
   /** What the first face says. */
