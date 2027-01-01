@@ -109,8 +109,8 @@ export const followStephanieCss = `
     .fs-name{margin-top:16px;font-size:16px;}
   }
   /* The homepage's small set (Stephanie, Jan 1, 2027: her section took too much of the page): the same phones, about half the size. */
-  .fs-small .fs-k{font-size:19px;}
-  .fs-small .fs-phones{grid-template-columns:repeat(var(--n,3),minmax(0,104px));gap:20px;margin-top:22px;}
+  .fs-small .fs-k{margin-top:10px;font-size:19px;}
+  .fs-small .fs-phones{grid-template-columns:repeat(var(--n,3),minmax(0,98px));gap:18px;margin:22px 8px 0 0;}
   .fs-small .fs-screen{border-width:2.5px;border-radius:18px;box-shadow:4px 4px 0 var(--ink);}
   .fs-small .fs-phones li:nth-child(3n+2) .fs-screen{transform:rotate(3deg) translateY(-7px);}
   .fs-small .fs-phone:hover .fs-screen,.fs-small .fs-phone:focus-visible .fs-screen{transform:rotate(0deg) translateY(-6px) scale(1.04);box-shadow:6px 6px 0 var(--ink);}

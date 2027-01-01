@@ -51,7 +51,7 @@ export default function Home() {
             <h2>Who makes this</h2>
             <p>
               I&rsquo;m <a href="/about/stephanie">Stephanie Murray</a>. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side.
-              I also built <b>RepVera</b>, the only tool here I don&rsquo;t&nbsp;score.
+              I also built <b>RepVera</b>, so I don&rsquo;t score&nbsp;it.
             </p>
             <ul className="who-rv">
               {(['seekers', 'hiring'] as const).map((side) => (

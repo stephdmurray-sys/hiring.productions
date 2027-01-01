@@ -10,10 +10,10 @@ export function FrontRowBand() {
   return (
     <section className="frb" id="front-row">
       <Theater>
-        <h2>Talent leaders get the first review of new hiring&nbsp;tools</h2>
+        <h2>Talent leaders review new hiring tools&nbsp;first</h2>
         <p className="frb-dek">
           <b>{FRONT_ROW}</b> is brand new. You use a hiring tool for about an hour, say what you really think and get paid. The first members are being
-          chosen now, before a company brings the first&nbsp;tool.
+          chosen now, before the first tool comes&nbsp;in.
         </p>
         <a className="btn btn-indigo frb-btn" href="/front-row">
           Apply as a talent&nbsp;leader
@@ -34,7 +34,7 @@ export function ToolBand() {
       <div className="wrap">
         <div>
           <h2 id="tb-h">Do you have a hiring&nbsp;tool?</h2>
-          <p>Send it in for a review here. It&rsquo;s free, and nobody can pay for a score or a&nbsp;ranking.</p>
+          <p>Send it in for a review on hiring.productions. It&rsquo;s&nbsp;free, and nobody can pay for a score or a&nbsp;ranking.</p>
         </div>
         <a className="tb-pill" href="/for-vendors#submit">
           Submit your tool <span aria-hidden="true">&rarr;</span>

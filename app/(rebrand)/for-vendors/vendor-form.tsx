@@ -107,7 +107,8 @@ export function VendorForm() {
       )}
       <p className="vf-fine">
         Listing is free and always will be. Nothing on this form buys a score or a ranking. Stephanie may email or call you about your tool and about The Front
-        Row, where companies pay talent leaders for a private review. You can say no to that, and it won&rsquo;t change your&nbsp;listing.
+        Row, where a company pays to have talent leaders try its tool in private. If you say no, nothing changes. If you say yes, we can&rsquo;t score, rank
+        or recommend your tool during the work or for 12 months&nbsp;after.
       </p>
     </form>
   )

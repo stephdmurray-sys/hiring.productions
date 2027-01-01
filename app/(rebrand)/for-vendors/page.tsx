@@ -47,7 +47,8 @@ const vendorCss = `
   .vf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .vf label,.vf legend{display:grid;gap:6px;font-weight:700;font-size:15px;color:var(--ink);}
   .vf textarea{min-height:96px;resize:vertical;}
-  .vf-asks{border:0;display:grid;border-top:1px solid var(--rule);}
+  .vf-asks{border:0;display:grid;}
+  .vf-asks legend + .vf-ask{border-top:1px solid var(--rule);}
   .vf-asks legend{margin-bottom:8px;}
   .vf-ask{display:flex !important;align-items:center;gap:12px;font-weight:600 !important;padding:13px 2px;border-bottom:1px solid var(--rule);cursor:pointer;}
   .vf-ask input{width:18px;height:18px;accent-color:var(--ink);}

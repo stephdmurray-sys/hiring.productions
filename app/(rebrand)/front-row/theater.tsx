@@ -9,7 +9,8 @@ const SEATS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]
 /** A seat right in front of you: the headrest, then the shoulder, with a coral edge. */
 function NearSeat({ side }: { side: string }) {
   return (
-    <svg className={`th-near ${side}`} viewBox="0 0 330 230" aria-hidden="true" focusable="false">
+    <svg className={`th-near ${side}`} viewBox="0 0 340 230" aria-hidden="true" focusable="false">
+      <path className="th-edge" d="M-20 8 H168 Q212 8 212 52 V98 H230 Q286 104 306 158 Q318 192 322 250 H-20 Z" />
       <path d="M-20 8 H168 Q212 8 212 52 V98 H230 Q286 104 306 158 Q318 192 322 250 H-20 Z" />
       <path className="th-seam" d="M-20 34 H160 Q186 34 186 60 V122 H222 Q262 126 280 168 Q290 196 294 250" />
     </svg>
@@ -67,6 +68,7 @@ export const theaterCss = `
   /* The two seats in front of you, half out of the picture. */
   .th-near{position:absolute;z-index:3;bottom:0;width:clamp(230px,26vw,400px);height:auto;overflow:hidden;}
   .th-near path{fill:#16161D;stroke:var(--coral);stroke-width:12;}
+  .th-near .th-edge{stroke:#0F0F12;stroke-width:24;}
   .th-near .th-seam{fill:none;stroke:#3A3550;stroke-width:3;}
   .th-left{left:clamp(-110px,-5vw,-30px);}
   .th-right{right:clamp(-110px,-5vw,-30px);transform:scaleX(-1);}
