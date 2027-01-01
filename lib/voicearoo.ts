@@ -40,11 +40,11 @@ export const VOICEAROO_TEAMS = {
  */
 export const VOICEAROO_EVP = {
   heading: 'Put it on your careers page',
-  sub: 'Add your line, then let candidates hear it from your team.',
+  sub: 'Add your line, then add your team’s voices.',
   before: 'Before',
   after: 'After VoiceaRoo',
   added: 'Added with VoiceaRoo',
-  note: 'From Stephanie, who built VoiceaRoo. This company and its people are made up.',
+  note: 'From Stephanie, who built VoiceaRoo. Bramblewood Clinics and its people are made up.',
 } as const
 
 /**
@@ -85,10 +85,16 @@ export const VOICEAROO_SAMPLE = {
     { title: 'Night shift nurse', team: 'Nursing', place: 'Main clinic' },
     { title: 'Scheduling coordinator', team: 'Operations', place: 'East clinic' },
     { title: 'Recruiter', team: 'Human resources', place: 'Main clinic' },
+    { title: 'Billing specialist', team: 'Finance', place: 'Main clinic' },
+    { title: 'Physical therapist', team: 'Therapy', place: 'West clinic' },
+    { title: 'Nurse manager', team: 'Nursing', place: 'East clinic' },
+    { title: 'Pharmacy technician', team: 'Pharmacy', place: 'Main clinic' },
+    { title: 'IT support', team: 'Technology', place: 'Main clinic' },
+    { title: 'Clinic manager', team: 'Operations', place: 'West clinic' },
   ],
   /** Its line, in step 2's words. Made up, like the company; the friends come from what Jenna says below. */
   line: [
-    { start: LINE_STARTS.join, answer: 'we’ll train them' },
+    { start: LINE_STARTS.join, answer: 'we train them' },
     { start: LINE_STARTS.stay, answer: 'they have friends here' },
   ],
   question: 'What would you tell a friend about working here?',

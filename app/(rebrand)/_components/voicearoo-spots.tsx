@@ -235,10 +235,10 @@ export const voicearooPeekCss = `
   .vr-view{flex:none;font-size:14px;font-weight:700;color:#54204A;text-decoration:underline;text-underline-offset:3px;}
   .vr .vr-all{padding-top:9px;border-top:1px solid #E4E1DA;font-size:14px;line-height:1.35;font-weight:700;color:#54204A;}
   .vr-side-before .vr-all,.vr-side-after li:nth-child(n+4){display:none;}
-  .vr-voices{margin-top:12px;border:solid var(--roo);border-width:0 5px 5px;}
-  .vr .vr-added{display:flex;align-items:center;gap:10px;padding:9px 15px 10px;background:var(--roo);color:#fff;font-size:17px;line-height:1.2;font-weight:800;}
+  .vr-voices{margin-top:12px;padding:0 5px 5px;background:var(--roo);}
+  .vr .vr-added{display:flex;align-items:center;gap:10px;padding:9px 15px 10px;color:#fff;font-size:17px;line-height:1.2;font-weight:800;}
   .vr-added img{display:block;width:30px;height:auto;}
-  .vr .vr-q{padding:10px 15px;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-0.01em;text-wrap:pretty;}
+  .vr .vr-q{padding:10px 15px;background:#fff;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-0.01em;text-wrap:pretty;}
   .vr-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#fff;}
   .vr-face{position:relative;display:block;}
   .vr-face img{display:block;width:100%;height:auto;aspect-ratio:1.28;object-fit:cover;object-position:50% var(--at,45%);background:var(--pale);}
@@ -246,7 +246,7 @@ export const voicearooPeekCss = `
   .vr-tap{position:absolute;z-index:1;right:10px;bottom:10px;width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;background:#fff;}
   .vr-tap::after{content:"";position:absolute;left:10px;top:7px;border-left:11px solid var(--ink);border-block:7px solid transparent;}
   .vr-on .vr-tap{right:13px;bottom:13px;background:var(--mint);}
-  .vr .vr-said{padding:10px 15px 9px;font-size:18px;line-height:1.35;font-weight:700;}
+  .vr .vr-said{padding:10px 15px 9px;background:#fff;font-size:18px;line-height:1.35;font-weight:700;}
   .vr-said > span{display:block;text-wrap:pretty;}
   .vr-said b{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--ink-2);}
   .vr-hear{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 15px;background:var(--pale);color:var(--ink);font-size:17px;line-height:1.3;font-weight:800;text-decoration:none;cursor:pointer;}
@@ -260,12 +260,14 @@ export const voicearooPeekCss = `
     .vr-tap{width:24px;height:24px;right:5px;bottom:5px;}
     .vr-tap::after{left:7px;top:5px;border-left-width:8px;border-block-width:5px;}
     .vr-on .vr-tap{right:7px;bottom:7px;}
+    .vr-line b{display:block;}
     .vr-nav > :not(:last-child){display:none;}.vr-filters span:last-child{display:none;}
   }
   @media(max-width:760px){
     /* On a phone the green runs edge to edge, so the two pages keep their full width. */
     .vr-stage{margin:28px -32px 0;padding:32px 32px 30px;border-width:3px 0;border-radius:0;box-shadow:none;}
-    .vr-hi{grid-template-columns:minmax(0,1fr);}
+    /* The two pages come right after the button, and the study goes under them. */
+    .vr-stage{display:flex;flex-direction:column;}.vr-hi{display:contents;}.vr-why{order:2;margin-top:44px;}.vr-fine{order:3;}
     .vr-logo img:first-child{width:72px;}.vr-logo img:last-child{width:min(230px,calc(100% - 84px));}
     .vr-two{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:40px;}
     .vr .vr-when{font-size:20px;}
@@ -280,12 +282,12 @@ export const voicearooPeekCss = `
     .vr-two[data-big="before"] .vr-side-before,.vr-two[data-big="after"] .vr-side-after{margin-block:var(--room,40px);}
     .vr-bar{padding:10px 14px;font-size:15px;}
     .vr .vr-title{padding:14px 16px 0;font-size:22px;}
-    .vr .vr-line{padding:5px 16px 2px;font-size:16px;}
+    .vr .vr-line{padding:5px 16px 2px;font-size:16px;}.vr-line b{display:inline;}
     .vr .vr-added{padding:8px 11px 9px;font-size:16px;}
     .vr-jobs{padding:10px 16px 14px;}
     .vr-jobs li{padding:8px 0;font-size:15px;}
     .vr-jobs li small{font-size:13.5px;}
-    .vr-side-before li:nth-child(n+5){display:none;}
+    .vr-side-before li:nth-child(n+4){display:none;}
     .vr-side-before .vr-all{display:block;}
     .vr .vr-q{padding:12px 11px;font-size:18px;}
     .vr .vr-said{padding:12px 11px 11px;font-size:16px;}
@@ -294,7 +296,7 @@ export const voicearooPeekCss = `
     .vr .vr-fine{margin-top:36px;}
   }
   @media(max-width:600px){.vr-stage{margin-inline:-18px;padding-inline:18px;}}
-  @media(max-width:359px){.vr .sl-h{font-size:34px;}}
+  @media(max-width:359px){.vr .sl-h{font-size:34px;}.vr-line b{display:block;}}
   @media (prefers-reduced-motion: reduce){.vr-grow,.vr-side{transition:none;}}
 `
 
