@@ -52,7 +52,7 @@ export const theaterCss = `
   .th-wall{max-width:1200px;margin:0 auto;padding:clamp(56px,6vw,80px) 32px 0;}
   /* The screen: a film strip down each side, like a frame of film. */
   .th-screen{position:relative;max-width:1020px;margin:0 auto;padding:0 46px;border:3px solid #fff;border-radius:10px;background:#211457;}
-  .th-screen::before,.th-screen::after{content:"";position:absolute;top:12px;bottom:12px;width:20px;background:repeating-linear-gradient(to bottom,#fff 0 16px,transparent 16px 32px);}
+  .th-screen::before,.th-screen::after{content:"";position:absolute;top:12px;bottom:12px;width:20px;background:linear-gradient(to bottom,transparent 25%,#fff 25% 75%,transparent 75%) 0 0/100% 32px round;}
   .th-screen::before{left:13px;}
   .th-screen::after{right:13px;}
   .th-pic{background:#fff;color:var(--ink);text-align:center;padding:clamp(44px,5vw,68px) clamp(24px,6vw,84px) clamp(40px,4.6vw,60px);}
@@ -75,7 +75,7 @@ export const theaterCss = `
   @media(max-width:640px){
     .th-wall{padding:40px 12px 0;}
     .th-screen{padding:0 24px;border-radius:8px;}
-    .th-screen::before,.th-screen::after{width:10px;top:8px;bottom:8px;background:repeating-linear-gradient(to bottom,#fff 0 10px,transparent 10px 20px);}
+    .th-screen::before,.th-screen::after{width:10px;top:8px;bottom:8px;background-size:100% 20px;}
     .th-screen::before{left:7px;}
     .th-screen::after{right:7px;}
     .th-pic{padding:38px 18px 34px;}
