@@ -33,12 +33,17 @@ export const metadata: Metadata = {
 const SOURCES = [
   {
     k: 'Why they joined and why they stay.',
-    text: 'Researchers asked people in the Belgian Army why they joined, and sorted 24,829 hospitality employees’ own reasons for staying. SHRM asks it in stay interviews.',
+    text: 'A Belgian Army study asked applicants and employees why they joined. A Cornell study sorted 24,829 hospitality employees’ reasons for staying. “Why do you stay here?” is one of SHRM’s five stay interview questions.',
     links: [
-      { label: 'Army study', url: 'https://ink.library.smu.edu.sg/lkcsb_research/5621' },
+      { label: 'Army study', url: 'https://ink.library.smu.edu.sg/context/lkcsb_research/article/6620/viewcontent/hrm_pv.pdf' },
       { label: 'Cornell', url: 'https://ecommons.cornell.edu/entities/publication/22240264-16a8-4819-a62f-761022a5fa57' },
       { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/employee-relations/how-to-conduct-stay-interviews-5-key-questions' },
     ],
+  },
+  {
+    k: 'The hardest part.',
+    text: 'Across 40 studies, telling people what the job is really like was tied to fewer of them quitting.',
+    links: [{ label: 'Academy of Management Journal', url: 'https://pure.psu.edu/en/publications/effects-of-realistic-job-previews-on-multiple-organizational-outc/' }],
   },
   {
     k: 'About 10 people.',
@@ -47,7 +52,7 @@ const SOURCES = [
   },
   {
     k: 'Checking it with them.',
-    text: 'SHRM says to test it with employees first. In 2024, only 33% of employees said their company consistently keeps these promises.',
+    text: 'A partner at Aon told SHRM to test it with current employees before you launch it. In a 2024 Gartner release, only 33% of employees said their company consistently keeps the promises it makes them.',
     links: [
       { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/benefits-compensation/finding-effective-employee-value-proposition' },
       { label: 'Gartner', url: 'https://www.gartner.com/en/newsroom/press-releases/2024-17-09-gartner-hr-research-reveals-only-33-percent-of-employees-say-their-org-consistently-delivers' },
@@ -135,7 +140,7 @@ const css = `
   .evp-src summary::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;}
   .evp-src[open] summary::after{transform:translateY(3px) rotate(-135deg);}
   .evp-src summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;}
-  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(24px,3vw,44px);margin:20px 0 0;padding:0;}
+  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(28px,3.4vw,44px);margin:20px 0 0;padding:0;}
   .evp-src li b{display:block;}
   .evp-src li{font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
   .evp-src b{color:var(--ink);}
