@@ -17,12 +17,49 @@ function NearSeat({ side }: { side: string }) {
   )
 }
 
+/** One outline of the sign, `d` in from its edge. The scooped corners share a center, so every outline runs parallel. It starts at the top center, so the bulbs match on all four corners. */
+function signPath(d: number) {
+  const [l, t, r, b] = [4, 4, 496, 148]
+  const radius = 20 + d
+  const c = Math.round(Math.sqrt(radius * radius - d * d) * 100) / 100
+  const arc = `A${radius} ${radius} 0 0 0`
+  return `M250 ${t + d} H${r - c} ${arc} ${r - d} ${t + c} V${b - c} ${arc} ${r - c} ${b - d} H${l + c} ${arc} ${l + d} ${b - c} V${t + c} ${arc} ${l + c} ${t + d} Z`
+}
+
+/** A multiple of three, because the lights take turns in three sets, and of four, so the corners match. */
+const BULBS = 48
+
+/**
+ * The lit sign over the screen (Stephanie, Jan 1, 2027: "what about “Now Casting” as a fun sign"). It's for
+ * talent leaders: she's choosing the first members. It comes after the words in the page, so a screen reader
+ * hears the heading first. When she stops taking applications, take it down.
+ */
+function NowCasting() {
+  return (
+    <div className="th-sign">
+      <svg viewBox="0 0 500 152" role="img" aria-label="Now Casting" focusable="false">
+        <path className="th-sign-frame" d={signPath(0)} />
+        <path className="th-sign-panel" d={signPath(30)} />
+        <path className="th-bulb th-socket" d={signPath(15)} pathLength={BULBS} />
+        <path className="th-bulb th-unlit" d={signPath(15)} pathLength={BULBS} />
+        {[0, 1, 2].map((n) => (
+          <path className="th-bulb th-lit" key={n} d={signPath(15)} pathLength={BULBS} style={{ strokeDashoffset: -n, animationDelay: `${n * 1.2 - 3.6}s` }} />
+        ))}
+        <text x="250" y="93" textAnchor="middle">
+          Now Casting
+        </text>
+      </svg>
+    </div>
+  )
+}
+
 export function Theater({ children }: { children: React.ReactNode }) {
   return (
     <div className="th">
       <div className="th-wall">
         <div className="th-screen">
           <div className="th-pic">{children}</div>
+          <NowCasting />
         </div>
       </div>
       <div className="th-floor" aria-hidden="true">
@@ -49,13 +86,28 @@ export function Theater({ children }: { children: React.ReactNode }) {
 
 export const theaterCss = `
   .th{position:relative;background:#0F0F12;overflow:hidden;}
-  .th-wall{max-width:1200px;margin:0 auto;padding:clamp(56px,6vw,80px) 32px 0;}
+  .th-wall{max-width:1200px;margin:0 auto;padding:clamp(124px,11.5vw,148px) 32px 0;}
   /* The screen: a film strip down each side, like a frame of film. */
   .th-screen{position:relative;max-width:1020px;margin:0 auto;padding:0 46px;border:3px solid #fff;border-radius:10px;background:#211457;}
   .th-screen::before,.th-screen::after{content:"";position:absolute;top:12px;bottom:12px;width:20px;background:linear-gradient(to bottom,transparent 25%,#fff 25% 75%,transparent 75%) 0 0/100% 32px round;}
   .th-screen::before{left:13px;}
   .th-screen::after{right:13px;}
-  .th-pic{background:#fff;color:var(--ink);text-align:center;padding:clamp(44px,5vw,68px) clamp(24px,6vw,84px) clamp(40px,4.6vw,60px);}
+  .th-pic{background:#fff;color:var(--ink);text-align:center;padding:clamp(92px,8.8vw,120px) clamp(24px,6vw,84px) clamp(40px,4.6vw,60px);}
+  /* The sign hangs from the ceiling on two rods and overlaps the top of the screen. */
+  .th-sign{position:absolute;z-index:2;top:0;left:50%;width:clamp(400px,35vw,500px);transform:translate(-50%,-56%);}
+  .th-sign::before,.th-sign::after{content:"";position:absolute;z-index:-1;bottom:calc(100% - 4px);width:5px;height:300px;background:#8A8A9E;}
+  .th-sign::before{left:20%;}
+  .th-sign::after{right:20%;}
+  .th-sign svg{display:block;width:100%;height:auto;overflow:visible;}
+  .th-sign-frame{fill:var(--coral);stroke:var(--ink);stroke-width:5;}
+  .th-sign-panel{fill:var(--indigo-ink);stroke:var(--ink);stroke-width:4;}
+  .th-sign text{fill:#fff;font-size:55px;font-weight:900;letter-spacing:-0.025em;}
+  .th-bulb{fill:none;stroke-linecap:round;stroke-dasharray:0 1;}
+  .th-socket{stroke:var(--ink);stroke-width:17;}
+  .th-unlit{stroke:#C42E48;stroke-width:11;}
+  .th-lit{stroke:#fff;stroke-width:11;stroke-dasharray:0 3;}
+  @media(prefers-reduced-motion:no-preference){.th-lit{animation:th-glow 3.6s ease-in-out infinite;}}
+  @keyframes th-glow{0%,45%,100%{opacity:1;}72%{opacity:.12;}}
   .th-floor{position:relative;height:clamp(210px,20vw,262px);}
   /* The screen's light on the floor: one flat shape. */
   .th-light{position:absolute;top:0;left:50%;width:min(1320px,118%);height:100%;transform:translateX(-50%);background:#211457;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);}
@@ -73,12 +125,14 @@ export const theaterCss = `
   .th-left{left:clamp(-110px,-5vw,-30px);}
   .th-right{right:clamp(-110px,-5vw,-30px);transform:scaleX(-1);}
   @media(max-width:640px){
-    .th-wall{padding:40px 12px 0;}
+    .th-wall{padding:72px 12px 0;}
+    .th-sign{width:min(272px,70vw);transform:translate(-50%,-58%);}
+    .th-sign::before,.th-sign::after{width:4px;}
     .th-screen{padding:0 24px;border-radius:8px;}
     .th-screen::before,.th-screen::after{width:10px;top:8px;bottom:8px;background-size:100% 20px;}
     .th-screen::before{left:7px;}
     .th-screen::after{right:7px;}
-    .th-pic{padding:38px 18px 34px;}
+    .th-pic{padding:56px 18px 34px;}
     .th-floor{height:178px;}
     .th-seat{width:104px;height:126px;border-radius:30px 30px 0 0;}
     .th-seat::before{inset:11px 11px 0;}
