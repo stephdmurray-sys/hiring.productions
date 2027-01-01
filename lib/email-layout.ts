@@ -94,9 +94,9 @@ const isFooterLine = (l: string) =>
 const isSignOff = (lines: string[]) =>
   (lines.length === 2 && /^Stephanie( Murray)?$/.test(lines[0]) && /hiring\.productions$/i.test(lines[1])) || (lines.length === 1 && /^Stephanie( Murray)?$/.test(lines[0]))
 
-/** The line an inbox shows next to the subject: the email's first sentence, never the subject again. */
+/** The line an inbox shows next to the subject: the email's first sentence, never the greeting or the subject again. */
 function preheader(text: string, subject: string): string {
-  const first = text.split(/\n+/).map((l) => l.trim()).find((l) => l && l !== subject && !/^https?:/.test(l) && !l.startsWith(OWNERSHIP_DISCLOSURE.slice(0, 30)))
+  const first = text.split(/\n+/).map((l) => l.trim()).find((l) => l && l !== subject && !/^Hi\b[^.!?]{0,80},$/.test(l) && !/^https?:/.test(l) && !l.startsWith(OWNERSHIP_DISCLOSURE.slice(0, 30)))
   return (first ?? '').replace(URL_RE, '').slice(0, 140)
 }
 
