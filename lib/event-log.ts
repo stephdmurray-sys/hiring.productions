@@ -46,6 +46,8 @@ export type EventType =
   | 'repvera_profile_click'
   /** Stephanie's booking link on the hiring RepVera card. */
   | 'repvera_call_click'
+  /** A click over to VoiceaRoo, or to its sample careers page (Jan 1, 2027). */
+  | 'voicearoo_click'
   | 'vendor_submit'
   // "Not on the list? Tell us what you're dealing with" (Nov 15, 2026): the unmet need, in the visitor's words
   | 'picker_suggest'

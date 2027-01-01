@@ -160,7 +160,7 @@ export default function Home() {
               I&rsquo;m Stephanie Murray. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side, picking and using
               tools like the ones on this&nbsp;site.
             </p>
-            <p className="who-later">I also built RepVera. It&rsquo;s listed here, and it&rsquo;s the only tool I don&rsquo;t&nbsp;score.</p>
+            <p className="who-later">I also built RepVera and VoiceaRoo, so I don&rsquo;t score either&nbsp;one.</p>
             <ul className="who-rv">
               {(['seekers', 'hiring'] as const).map((side) => (
                 <li key={side}>

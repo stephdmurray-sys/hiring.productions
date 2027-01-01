@@ -14,6 +14,7 @@ import { problemsFor } from '@/lib/evidence/recommend'
 import { FollowBand, followBandCss } from './follow'
 import { KeepLast } from './keep-last'
 import { RepveraNote } from './repvera-note'
+import { BuiltForTeams, builtForTeamsCss } from './voicearoo-spots'
 
 /**
  * Shared layout for the two audience hubs. The hero is a full block of the
@@ -89,7 +90,7 @@ export function Hub(props: HubProps) {
   const sideName = props.side === 'seekers' ? 'For job seekers' : 'For hiring teams'
   return (
     <div className={`hub-${props.side}`}>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + risingCss + calcCss + homeCss + hubCss + retroCss + (props.side === 'hiring' ? followBandCss : '') }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + risingCss + calcCss + homeCss + hubCss + retroCss + (props.side === 'hiring' ? followBandCss + builtForTeamsCss : '') }} />
       <JsonLd
         data={graph(
           rankingLd(
@@ -149,7 +150,8 @@ export function Hub(props: HubProps) {
         <OnTheRise side={props.side} showPicks />
       </section>
 
-      <RepveraNote side={props.side} page={props.side === 'seekers' ? 'for-job-seekers' : 'for-hiring-teams'} />
+      {/* Jan 1, 2027: hiring teams see VoiceaRoo beside RepVera (Stephanie: "it can be an offering just like Repvera is to companies"). */}
+      {props.side === 'seekers' ? <RepveraNote side="seekers" page="for-job-seekers" /> : <BuiltForTeams page="for-hiring-teams" />}
 
       <section className="wrap sec" id="guides">
         <h2>The guides</h2>

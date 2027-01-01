@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { NextStep } from '@/app/(rebrand)/_components/next-step'
 import { REPVERA_CATEGORY, repveraLink } from '@/lib/repvera'
+import { voicearooLink } from '@/lib/voicearoo'
 import { MockPage } from '@/app/(rebrand)/mock-page'
 import { html } from '@/app/(rebrand)/_html/how-we-review'
 import { atsScores, discovery, framework } from '@/lib/evidence'
@@ -45,7 +46,7 @@ function researchSections() {
           <div><h3>What she does</h3><ul>${li(framework.judgment.does)}</ul></div>
           <div><h3>What she never does</h3><ul>${li(framework.judgment.never)}</ul></div>
         </div>
-        <p style="margin-top:24px;max-width:820px;">Stephanie also built <a href="${repveraLink('how-we-review')}" style="text-decoration:underline;text-underline-offset:3px;font-weight:700;color:#5432E0">RepVera</a>. It&rsquo;s listed on this site in its own category, ${REPVERA_CATEGORY.toLowerCase()}, with no score and no rank, and nothing in that category is scored or ranked. <a href="/advertiser-disclosure" style="text-decoration:underline;text-underline-offset:3px;">Who pays for this site</a></p>
+        <p style="margin-top:24px;max-width:820px;">Stephanie also built <a href="${repveraLink('how-we-review')}" style="text-decoration:underline;text-underline-offset:3px;font-weight:700;color:#5432E0">RepVera</a>. It&rsquo;s listed on this site in its own category, ${REPVERA_CATEGORY.toLowerCase()}, with no score and no rank, and nothing in that category is scored or ranked. She built <a href="${voicearooLink('how-we-review')}" style="text-decoration:underline;text-underline-offset:3px;font-weight:700;color:#5432E0">VoiceaRoo</a> too, and it gets no score and no rank here either. <a href="/advertiser-disclosure" style="text-decoration:underline;text-underline-offset:3px;">Who pays for this site</a></p>
       </section>
 `
 }

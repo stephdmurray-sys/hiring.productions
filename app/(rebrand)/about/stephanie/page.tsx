@@ -7,6 +7,7 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
 import { framework } from '@/lib/evidence'
 import { repveraLink } from '@/lib/repvera'
+import { voicearooLink } from '@/lib/voicearoo'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
 import { liveChannels } from '@/lib/follow-stephanie'
 
@@ -186,7 +187,7 @@ export default function AboutStephaniePage() {
                   'She has taught new graduates how to stand out, helped company leaders make their companies worth applying to, built and led recruiting teams, and trained recruiters. She founded hiring.productions to show both sides of the table what she’s seen from every seat.',
                 )}
               </p>
-              <p className="ab-disc">{keepLast('She also built RepVera. It’s listed here in its own category, and she doesn’t score or rank it.')}</p>
+              <p className="ab-disc">{keepLast('She also built RepVera and VoiceaRoo. She doesn’t score or rank either one here.')}</p>
               <p className="dateline">
                 {liveChannels().map((c, i) => (
                   <span key={c.id}>
@@ -308,7 +309,11 @@ export default function AboutStephaniePage() {
             RepVera
           </a>
           , a record of what someone is like to work with, in the words of people who have worked with them. It&rsquo;s listed on this site
-          in its own category, verified professional reputation, and she doesn&rsquo;t score or rank&nbsp;it.{' '}
+          in its own category, verified professional reputation, and she doesn&rsquo;t score or rank&nbsp;it. She built{' '}
+          <a href={voicearooLink('about')} rel="noopener">
+            VoiceaRoo
+          </a>{' '}
+          too, which lets a company put its own team&rsquo;s voices on its careers page, and it gets no score or rank&nbsp;either.{' '}
           <a href="/how-we-review#judgment">How the line is drawn</a>
         </p>
       </section>

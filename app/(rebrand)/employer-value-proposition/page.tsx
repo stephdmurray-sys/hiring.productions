@@ -8,6 +8,7 @@ import { TeamLineBuilder } from '@/app/(rebrand)/_components/team-line-builder'
 import { teamLineCss } from '@/app/(rebrand)/_components/team-line-css'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
+import { VoicearooPeek, voicearooPeekCss } from '@/app/(rebrand)/_components/voicearoo-spots'
 
 /**
  * "What's our employer value proposition?" The hiring mirror of
@@ -30,8 +31,8 @@ export const metadata: Metadata = {
 }
 
 /**
- * Recent research only (Stephanie, Jan 1, 2027, on a 2009 study: "too old... can't have that old research"). Each one is
- * from 2024 or later, with who ran it and how many people. If a claim on this page has no recent source, drop the claim.
+ * Research from this decade only (Stephanie, Jan 1, 2027: "too old... can't have that old research", and "2023 isn't bad"). Each one is
+ * from 2023 or later, with who ran it and how many people. If a claim on this page has no recent source, drop the claim.
  */
 const SOURCES = [
   {
@@ -48,6 +49,24 @@ const SOURCES = [
     k: 'The hardest part.',
     text: 'Of people who left a new job within 90 days, 46% said it didn’t match what they were promised. That’s from a 2026 survey of more than 1,500 US adults by Employ, which sells hiring software.',
     links: [{ label: 'Job Seeker Nation', url: 'https://www.jobvite.com/blog/job-seeker-nation-2026-why-hiring-has-a-trust-problem/' }],
+  },
+  // Step 3's sources. Its own two numbers are VOICEAROO_WHY in lib/voicearoo.ts. Connectr asked Nov 2024 to Jan 2025.
+  {
+    k: 'Hearing it from employees.',
+    text: 'Connectr, which sells hiring software, asked 2,021 candidates what they trust most about an employer. Current employees came first, at 45%. In a 2026 experiment, 198 people in Greece trusted a company more when the same LinkedIn post came from an employee.',
+    links: [
+      { label: 'Connectr, 2025', url: 'https://cdn.prod.website-files.com/676566d9a1762ef0b8359c47/67c5c621c1282385cf9735ea_State%20of%20Candidate%20Experience%202025%20-%20Full%20Version%20-%20Public%20-%20Released.pdf' },
+      { label: 'Platforms journal', url: 'https://www.mdpi.com/2813-4176/4/4/23' },
+    ],
+  },
+  {
+    // Baylor is Phenom's own customer story (July 2025), with no control group, and the site was relaunched too. Report it, never promise it.
+    k: 'Your careers page.',
+    text: '70% of job seekers always visit a company’s website before they apply, in job board iHire’s 2026 survey of 1,054. Baylor Scott & White Health redid its careers site and put employee stories on its job pages. It reported 16% more completed applications, in a 2025 story from Phenom, which sells it the software.',
+    links: [
+      { label: 'iHire', url: 'https://www.ihire.com/resourcecenter/employer/pages/the-state-of-online-recruiting-2026' },
+      { label: 'Phenom', url: 'https://www.phenom.com/blog/employee-stories-healthcare-talent-strategy' },
+    ],
   },
 ]
 
@@ -77,7 +96,7 @@ export default function Page() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + valuePropCss + teamLineCss + captureCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + valuePropCss + teamLineCss + captureCss + voicearooPeekCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="hiring" />
       <ToolHero
@@ -97,9 +116,15 @@ export default function Page() {
 
       <TeamLineBuilder />
 
+      {/* Step 3 (Stephanie, Jan 1, 2027): VoiceaRoo is how the team says it on the careers page. It follows the free
+          steps and carries her note that she built it (lib/voicearoo.ts). Keep its number one after the builder's last. */}
+      <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="hear">
+        <VoicearooPeek page="employer-value-proposition" n={3} />
+      </section>
+
       <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="find">
         <details className="evp-src">
-          <summary>The research behind these questions</summary>
+          <summary>The research behind this page</summary>
           <ul>
             {SOURCES.map((x) => (
               <li key={x.k}>

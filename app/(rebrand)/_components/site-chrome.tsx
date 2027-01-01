@@ -1,6 +1,7 @@
 import { Motion } from './motion'
 import { WEIGHTS, framework } from '@/lib/evidence'
 import { repveraLink } from '@/lib/repvera'
+import { voicearooLink } from '@/lib/voicearoo'
 import { TrackedLink } from './picker-track'
 import { SITE_LINE } from '@/lib/site-line'
 import { FRONT_ROW } from '@/lib/front-row-options'
@@ -256,7 +257,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
           </span>
           <span>
             Nobody pays to be featured, ranked or scored. Made by <a href="/about/stephanie">Stephanie Murray</a>, who also built{' '}
-            <TrackedLink href={repveraLink('footer')} event="repvera_profile_click" page="footer">RepVera</TrackedLink> and <a href="https://voicearoo.com" rel="noopener">VoiceaRoo</a>. RepVera is listed here without&nbsp;a&nbsp;score.
+            <TrackedLink href={repveraLink('footer')} event="repvera_profile_click" page="footer">RepVera</TrackedLink> and <TrackedLink href={voicearooLink('footer')} event="voicearoo_click" page="footer">VoiceaRoo</TrackedLink>. Neither one gets a score or a rank&nbsp;here.
           </span>
         </div>
       </div>

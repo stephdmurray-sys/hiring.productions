@@ -215,6 +215,18 @@ function StatsView({ data }: { data: Stats }) {
         )}
       </Section>
 
+      {/* Clicks over to VoiceaRoo */}
+      <Section title="Clicks over to VoiceaRoo">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
+          <FunnelCard label="Clicked over to VoiceaRoo" value={data.voicearoo?.clicks ?? 0} accent="#5EE6A8" />
+        </div>
+        {(data.voicearoo?.byPage?.length ?? 0) > 0 && (
+          <div style={{ marginTop: 18 }}>
+            <SimpleTable rows={data.voicearoo!.byPage!.map(([page, count]) => [page, count.toString()])} headers={['Clicked from', 'Clicks']} />
+          </div>
+        )}
+      </Section>
+
       {/* Top pages */}
       <Section title="Most-visited pages">
         <SimpleTable
