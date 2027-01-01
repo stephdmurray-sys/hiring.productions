@@ -351,10 +351,10 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
     }
   }
 
-  if (source === 'vp_hiring' && x.mail_join && x.mail_stay && x.mail_hard && x.mail_role) {
-    const v = teamLines({ join: x.mail_join, stay: x.mail_stay, hard: x.mail_hard, role: x.mail_role })
+  if (source === 'vp_hiring' && x.mail_join && x.mail_stay && x.mail_hard) {
+    const v = teamLines({ join: x.mail_join, stay: x.mail_stay, hard: x.mail_hard })
     return {
-      subject: 'Your team’s line, and four ways to use it',
+      subject: 'Your team’s line, ready to use',
       feature: v.mainLine,
       text: [
         'Here’s your team’s line, in writing:',
@@ -363,7 +363,7 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
         '',
         'Before you use it, send it to a few people who answered your questions. Ask if it sounds true to them and what they’d change.',
         '',
-        'Here’s where to use it:',
+        'Then put it in the job post and your first message to a candidate. Here’s what to say when they ask:',
         '',
         ...v.moments.flatMap((m) => [m.where, m.text, '']),
         `Build it again or change it: ${SITE}/employer-value-proposition`,

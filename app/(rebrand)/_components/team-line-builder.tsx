@@ -15,20 +15,19 @@ import { Capture } from './capture'
  */
 
 const WHO = [
-  { who: 'People who started this year', why: 'They still remember why they said yes.' },
-  { who: 'Your best people', why: 'They could work anywhere, and they’re still here.' },
-  { who: 'Somebody who left', why: 'Swap question 2 for “What would have kept you?”' },
+  { who: 'People who started this year', why: 'They remember why they said yes.' },
+  { who: 'Your best people', why: 'They could leave, and they don’t.' },
+  { who: 'Somebody who left', why: 'Ask what would have kept them.' },
 ]
 
 const FIELDS = [
   { key: 'join', q: 'Why do people join?', lead: 'because', example: 'they get a real say in what we build' },
   { key: 'stay', q: 'Why do they stay?', lead: 'because', example: 'their manager goes to bat for them' },
   { key: 'hard', q: 'What’s the hardest part?', lead: '', example: 'the last week of every month is a lot' },
-  { key: 'role', q: 'What role are you hiring for?', lead: '', example: 'Senior data analyst' },
 ] as const
 
 export function TeamLineBuilder() {
-  const [a, setA] = useState({ join: '', stay: '', hard: '', role: '' })
+  const [a, setA] = useState({ join: '', stay: '', hard: '' })
   const [copied, setCopied] = useState<string | null>(null)
   const { mainLine, moments, check, lineReady, filled } = teamLines(a)
 
@@ -45,7 +44,7 @@ export function TeamLineBuilder() {
   return (
     <>
       <section className="wrap sec sl-sec sl-sec-hiring tl-sec tl-first" id="ask">
-        <StepHead n={1} title="Ask your team" sub="Send this to about 10 people. If your team is smaller, ask everybody." />
+        <StepHead n={1} title="Ask your team" sub="Send this to about 10 people, or everybody if your team is small." />
         <div className="tl-ask">
           <div className="tl-msg">
             <p>{ASK.intro}</p>
@@ -82,11 +81,7 @@ export function TeamLineBuilder() {
                 <span className="vp-q">{f.q}</span>
                 <span className="tl-row">
                   {f.lead && <span className="vp-lead-k">{f.lead}</span>}
-                  {f.key === 'role' ? (
-                    <input type="text" value={a.role} onChange={(e) => setA({ ...a, role: e.target.value })} placeholder={f.example} maxLength={60} />
-                  ) : (
-                    <textarea rows={2} value={a[f.key]} onChange={(e) => setA({ ...a, [f.key]: e.target.value })} placeholder={f.example} maxLength={120} />
-                  )}
+                  <textarea rows={2} value={a[f.key]} onChange={(e) => setA({ ...a, [f.key]: e.target.value })} placeholder={f.example} maxLength={120} />
                 </span>
                 {f.key === 'join' && <span className="vp-hint">Change “I” to “they” so it reads&nbsp;right.</span>}
               </label>
@@ -97,13 +92,14 @@ export function TeamLineBuilder() {
           <div className="vp-main">
             <p className="vp-where">Your line</p>
             <p className="vp-main-text">{mainLine}</p>
+            <p className="tl-use">Put it in the job post and your first message to a&nbsp;candidate.</p>
             <button type="button" className="btn btn-coral" disabled={!lineReady} onClick={() => copy('line', mainLine)}>
               {copied === 'line' ? 'Copied' : 'Copy your line'}
             </button>
           </div>
 
           <div className="tl-uses">
-            <h3 className="vp-out-k">Where to use it</h3>
+            <h3 className="vp-out-k">When a candidate asks</h3>
             <div className="vp-cards">
               {moments.map((m) => (
                 <div className="vp-card" key={m.where}>
@@ -133,10 +129,10 @@ export function TeamLineBuilder() {
                 <Capture
                   source="vp_hiring"
                   audience="hiring"
-                  promise="Get your line and all four ways to use it by email, ready for your next job post."
-                  cta="Email me our lines"
-                  done="Sent. Your team’s lines are in your inbox."
-                  extras={{ mail_join: a.join.slice(0, 120), mail_stay: a.stay.slice(0, 120), mail_hard: a.hard.slice(0, 120), mail_role: a.role.slice(0, 60) }}
+                  promise="Get your line and both answers by email, ready for your next job post."
+                  cta="Email me our line"
+                  done="Sent. Your team’s line is in your inbox."
+                  extras={{ mail_join: a.join.slice(0, 120), mail_stay: a.stay.slice(0, 120), mail_hard: a.hard.slice(0, 120) }}
                   newsletter
                 />
               </div>

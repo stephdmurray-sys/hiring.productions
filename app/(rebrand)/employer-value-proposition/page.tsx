@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const SOURCES = [
   {
     k: 'Why they joined and why they stay.',
-    text: 'One study started by asking Belgian Army applicants and employees why they joined. Another sorted 24,829 employees’ own reasons for staying, and SHRM asks that in stay interviews.',
+    text: 'Researchers asked people in the Belgian Army why they joined, and sorted 24,829 hospitality employees’ own reasons for staying. SHRM asks it in stay interviews.',
     links: [
       { label: 'Army study', url: 'https://ink.library.smu.edu.sg/lkcsb_research/5621' },
       { label: 'Cornell', url: 'https://ecommons.cornell.edu/entities/publication/22240264-16a8-4819-a62f-761022a5fa57' },
@@ -42,12 +42,12 @@ const SOURCES = [
   },
   {
     k: 'About 10 people.',
-    text: 'A review of 23 studies found that interviews with similar people mostly stop turning up new answers after 9 to 17.',
+    text: 'In a review of 23 studies, interviews with similar people mostly stopped turning up new answers after 9 to 17.',
     links: [{ label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/34785096/' }],
   },
   {
     k: 'Checking it with them.',
-    text: 'SHRM’s advice is to test it with employees before you launch it. In 2024, only 33% of employees said their company consistently keeps these promises.',
+    text: 'SHRM says to test it with employees first. In 2024, only 33% of employees said their company consistently keeps these promises.',
     links: [
       { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/benefits-compensation/finding-effective-employee-value-proposition' },
       { label: 'Gartner', url: 'https://www.gartner.com/en/newsroom/press-releases/2024-17-09-gartner-hr-research-reveals-only-33-percent-of-employees-say-their-org-consistently-delivers' },
@@ -102,8 +102,8 @@ export default function Page() {
       <TeamLineBuilder />
 
       <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="find">
-        <div className="evp-src">
-          <h2>Where this comes from</h2>
+        <details className="evp-src">
+          <summary>The research behind these questions</summary>
           <ul>
             {SOURCES.map((x) => (
               <li key={x.k}>
@@ -119,8 +119,7 @@ export default function Page() {
               </li>
             ))}
           </ul>
-        </div>
-        <p className="tp-fine">Nobody pays to be featured.</p>
+        </details>
       </section>
 
       <SiteFooter />
@@ -130,14 +129,18 @@ export default function Page() {
 
 const css = `
   .vp-jump{margin-top:24px;font-size:16px;font-weight:700;color:var(--ink-2);}
-  .evp-src{padding-top:28px;border-top:3px solid var(--ink);}
-  .evp-src h2{margin:0;font-size:clamp(22px,2.2vw,26px);line-height:1.2;font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
-  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(24px,3vw,44px);margin:16px 0 0;padding:0;}
+  .evp-src{padding:24px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);}
+  .evp-src summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;font-size:clamp(20px,2vw,24px);line-height:1.25;font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
+  .evp-src summary::-webkit-details-marker{display:none;}
+  .evp-src summary::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;}
+  .evp-src[open] summary::after{transform:translateY(3px) rotate(-135deg);}
+  .evp-src summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;}
+  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(24px,3vw,44px);margin:20px 0 0;padding:0;}
   .evp-src li b{display:block;}
   .evp-src li{font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
   .evp-src b{color:var(--ink);}
   .evp-src a{font-weight:700;color:var(--coral-text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
   .evp-src a:hover{text-decoration-thickness:2px;}
-  #find .tp-fine{margin-top:32px;}
+  @media(prefers-reduced-motion:reduce){.evp-src summary::after{transition:none;}}
   @media(max-width:900px){.evp-src ul{grid-template-columns:minmax(0,1fr);}}
 `

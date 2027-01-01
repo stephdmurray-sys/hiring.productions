@@ -21,17 +21,17 @@ export const teamLineCss = `
   .tl-who li span{font-size:16.5px;line-height:1.5;color:var(--ink-2);}
   .tl-field{display:grid;gap:8px;}
   .tl-row{display:flex;align-items:center;gap:10px;}
-  .tl-row input,.tl-row textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;}
-  .tl-row input::placeholder,.tl-row textarea::placeholder{color:var(--ink-3);}
-  .tl-row input:focus,.tl-row textarea:focus{outline:3px solid var(--vp);outline-offset:1px;}
+  .tl-row textarea{display:block;resize:none;flex:1;min-width:0;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;}
+  .tl-row textarea::placeholder{color:var(--ink-3);}
+  .tl-row textarea:focus{outline:3px solid var(--vp);outline-offset:1px;}
   .tl-build{align-items:stretch;}
   .tl-build .vp-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;margin:0;padding:clamp(24px,3.4vw,44px);}
   .tl-build .vp-where{font-size:15px;}
   .tl-build .vp-main-text{font-size:clamp(25px,2.9vw,36px);line-height:1.22;letter-spacing:-0.02em;overflow-wrap:anywhere;}
+  .tl-build .tl-use{margin:0;font-size:16px;line-height:1.5;color:var(--ink);text-wrap:pretty;}
   .tl-uses{grid-column:1 / -1;margin-top:12px;}
   .tl-uses .vp-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
   .tl-uses .vp-text,.tl-check .tl-line{overflow-wrap:anywhere;}
-  .tl-row textarea{display:block;resize:none;}
   .tl-uses .vp-card{align-content:start;}
   @media(min-width:901px){.tl-uses form.cap{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px clamp(28px,4vw,56px);}.tl-uses form.cap > *{grid-column:2;}.tl-uses form.cap > .cap-promise{grid-column:1;grid-row:1 / span 2;text-wrap:balance;}}
   .tl-sec .vp-copy{transition:transform .12s ease,box-shadow .12s ease;}
