@@ -12,7 +12,7 @@ import { BeforeAfterPages } from './voicearoo-pages'
 /**
  * Where hiring teams see VoiceaRoo (Stephanie, Jan 1, 2027). Two spots, both outside any ranking and both with her
  * note that she built it: a before and after on the employer value proposition page, where a company has just worked out
- * why people like working there, and a short one beside RepVera on the hiring teams page. Words: lib/voicearoo.ts.
+ * why people join and stay, and a short one beside RepVera on the hiring teams page. Words: lib/voicearoo.ts.
  */
 
 /** The top of the made-up company's careers page, the same before and after, so it reads as one page. */
@@ -64,12 +64,12 @@ function Jobs({ show }: { show?: number }) {
   )
 }
 
-/** The employer value proposition page: one company's careers page before VoiceaRoo and after it. */
-export function VoicearooPeek({ page }: { page: string }) {
+/** The employer value proposition page's last step: one company's careers page before VoiceaRoo and after it. */
+export function VoicearooPeek({ page, n }: { page: string; n?: number }) {
   const [first] = S.faces
   return (
     <div className="vr">
-      <StepHead title={VOICEAROO_EVP.heading} />
+      <StepHead n={n} title={VOICEAROO_EVP.heading} sub={VOICEAROO_EVP.sub} />
       <BeforeAfterPages
         before={{
           label: VOICEAROO_EVP.before,
@@ -164,14 +164,13 @@ export function BuiltForTeams({ page }: { page: string }) {
 
 export const voicearooPeekCss = `
   .vr p,.vr h3,.vr ul{margin:0;}
-  .vr .sl-h{max-width:none;}
-  .vr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px);margin-top:50px;}
+  .vr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px);margin-top:48px;}
   .vr-side{min-width:0;cursor:zoom-in;}
   /* The page in hand grows from its outer edge and the other shrinks toward its own, so they never overlap. */
-  .vr-grow{display:flex;flex-direction:column;height:100%;transform-origin:0 30%;transition:transform .28s cubic-bezier(.2,.7,.2,1);}
-  .vr-side-after .vr-grow{transform-origin:100% 30%;}
-  .vr-two[data-big="before"] .vr-side-before .vr-grow,.vr-two[data-big="after"] .vr-side-after .vr-grow{transform:scale(1.12);}
-  .vr-two[data-big="before"] .vr-side-after .vr-grow,.vr-two[data-big="after"] .vr-side-before .vr-grow{transform:scale(.88);}
+  .vr-grow{display:flex;flex-direction:column;height:100%;transform-origin:0 42%;transition:transform .28s cubic-bezier(.2,.7,.2,1);}
+  .vr-side-after .vr-grow{transform-origin:100% 42%;}
+  .vr-two[data-big="before"] .vr-side-before .vr-grow,.vr-two[data-big="after"] .vr-side-after .vr-grow{transform:scale(1.1);}
+  .vr-two[data-big="before"] .vr-side-after .vr-grow,.vr-two[data-big="after"] .vr-side-before .vr-grow{transform:scale(.9);}
   .vr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;}
   .vr .vr-when{font-size:22px;line-height:1.2;font-weight:900;letter-spacing:-0.01em;color:var(--ink-3);}
   .vr .vr-side-after .vr-when{color:var(--coral-text);}
@@ -212,7 +211,7 @@ export const voicearooPeekCss = `
   .vr-hear{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;background:var(--coral-tint);color:var(--ink);font-size:17px;line-height:1.3;font-weight:800;text-decoration:none;cursor:pointer;}
   .vr-hear:hover > span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .vr-hear:focus-visible{outline:3px solid var(--indigo);outline-offset:-3px;}
-  .vr-go{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:94px;}
+  .vr-go{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:72px;}
   .vr .vr-btn{font-size:17px;padding:17px 24px;}
   .vr .vr-fine{flex:1 1 300px;font-size:15px;line-height:1.5;color:var(--ink-3);text-wrap:balance;}
   @media(max-width:1000px){

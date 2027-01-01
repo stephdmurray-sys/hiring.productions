@@ -29,16 +29,20 @@ export const VOICEAROO_TEAMS = {
 } as const
 
 /**
- * The section on the employer value proposition page, right after a company has written its line. Stephanie, Jan 1, 2027:
- * "Could there be a careers site before Voicearoo and then after? The promoting on value prop needs some work and it's
- * really wordy". So the two pages do the selling, with one line above them and one button below. The headline is her
- * point too: "A careers site usually just shows job postings listed, nothing at all".
+ * The last step on the employer value proposition page (Stephanie, Jan 1, 2027: "isn't there a way to bring voicearoo to
+ * the bottom of this page to capture the value prop to put on the careers page?"). The team has just said why they stay,
+ * and here they say it out loud. The careers page before and after does the selling: "A careers site usually just shows
+ * job postings listed, nothing at all".
+ *
+ * VoiceaRoo sends one question at a time, and "Why have you stayed?" is one of the questions it suggests. Don't say it
+ * sends all three from step 1.
  */
 export const VOICEAROO_EVP = {
-  heading: 'Most careers pages just list jobs. Let candidates hear your team, too.',
+  heading: 'Put it on your careers page',
+  sub: 'With VoiceaRoo, you pick a question like “Why have you stayed?” and your team answers it out loud.',
   before: 'Before VoiceaRoo',
   after: 'After VoiceaRoo',
-  note: 'From Stephanie, who built VoiceaRoo to put your team’s voices on your careers page. This company and its people are made up.',
+  note: 'From Stephanie, who built VoiceaRoo. This company and its people are made up.',
 } as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */

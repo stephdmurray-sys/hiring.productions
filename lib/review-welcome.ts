@@ -11,6 +11,7 @@ import { fmt, plural, stackFromQuery, stackLines, stackQuery, stackTotals } from
 import { OWNERSHIP_DISCLOSURE, REPVERA_NOTE_LABEL, REPVERA_TEAMS_LINE, REPVERA_WHAT, repveraLink } from '@/lib/repvera'
 import { cleanRole, pickCompetencies, scorecardData, scorecardFileName, scorecardUrl } from '@/lib/scorecard'
 import { valuePropLines } from '@/lib/value-prop-lines'
+import { teamLines } from '@/lib/team-line'
 import { APPLY_STEPS, KNOCKOUTS, PARSING } from '@/lib/evidence/ats-explainer'
 import { cancelCalendar, cancelDates, longDate, longDay, parseDay } from '@/lib/cancel-by'
 import { cancelTools, freeAlternatives, money, trapFacts, trapHref, trapTools } from '@/lib/pricing-traps'
@@ -329,25 +330,43 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
     }
   }
 
-  if ((source === 'vp_seekers' || source === 'vp_hiring') && x.mail_known && x.mail_so && x.mail_role) {
-    const seekers = source === 'vp_seekers'
-    const v = valuePropLines(seekers ? 'seekers' : 'hiring', x.mail_known, x.mail_so, x.mail_role ?? '')
-    const page = seekers ? '/professional-value-proposition' : '/employer-value-proposition'
+  if (source === 'vp_seekers' && x.mail_known && x.mail_so && x.mail_role) {
+    const v = valuePropLines(x.mail_known, x.mail_so, x.mail_role)
     return {
-      subject: seekers ? 'Your line, and four ways to say it' : 'Your team’s line, and four ways to say it',
+      subject: 'Your line, and four ways to say it',
       feature: v.mainLine,
       text: [
-        seekers ? 'Here’s your line, in writing:' : 'Here’s your team’s line, in writing:',
+        'Here’s your line, in writing:',
         '',
         v.mainLine,
         '',
-        seekers ? 'Say it out loud a few times, until it sounds like you. Here’s how it sounds when someone asks:' : 'Say it the same way at every step, from the job post to the offer. Here’s how it sounds at each one:',
+        'Say it out loud a few times, until it sounds like you. Here’s how it sounds when someone asks:',
         '',
         ...v.moments.flatMap((m) => [m.where, m.text, '']),
-        seekers
-          ? 'Right now, this is your word. Receipts from people who’ve worked with you would back it up.'
-          : 'Right now, this is your word. What your team says about working there would back it up.',
-        `Build it again or change it: ${SITE}${page}`,
+        'Right now, this is your word. Receipts from people who’ve worked with you would back it up.',
+        `Build it again or change it: ${SITE}/professional-value-proposition`,
+        ...gopLine(x),
+        ...SIGN_OFF,
+      ].join('\n'),
+    }
+  }
+
+  if (source === 'vp_hiring' && x.mail_join && x.mail_stay && x.mail_hard) {
+    const v = teamLines({ join: x.mail_join, stay: x.mail_stay, hard: x.mail_hard })
+    return {
+      subject: 'Your team’s line, ready to use',
+      feature: v.mainLine,
+      text: [
+        'Here’s your team’s line, in writing:',
+        '',
+        v.mainLine,
+        '',
+        'Put it in your next job post and your first message to a candidate.',
+        '',
+        'When they ask about the hard part',
+        v.hardLine,
+        '',
+        `Build it again or change it: ${SITE}/employer-value-proposition`,
         ...gopLine(x),
         ...SIGN_OFF,
       ].join('\n'),
