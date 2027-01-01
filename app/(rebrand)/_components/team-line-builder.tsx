@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ASK, ASK_TEXT, teamLines } from '@/lib/team-line'
+import { ASK, ASK_TEXT, LINE_STARTS, teamLines } from '@/lib/team-line'
 import { keepLast } from '@/lib/site-line'
 import { StepHead } from './tool-hero'
 import { Capture } from './capture'
@@ -16,9 +16,9 @@ import { Capture } from './capture'
  */
 
 const FIELDS = [
-  { key: 'join', q: 'Why do people join?', because: true, example: 'they get a real say in what we build' },
-  { key: 'stay', q: 'Why do they stay?', because: true, example: 'their manager goes to bat for them' },
-  { key: 'hard', q: 'What’s the hardest part?', because: false, example: 'the last week of every month is a lot' },
+  { key: 'join', q: LINE_STARTS.join, example: 'they get a real say in what we build' },
+  { key: 'stay', q: LINE_STARTS.stay, example: 'their manager goes to bat for them' },
+  { key: 'hard', q: 'The hardest part:', example: 'the last week of every month is a lot' },
 ] as const
 
 const MAX = 200
@@ -26,7 +26,7 @@ const MAX = 200
 export function TeamLineBuilder() {
   const [a, setA] = useState({ join: '', stay: '', hard: '' })
   const [copied, setCopied] = useState<{ id: string; ok: boolean } | null>(null)
-  const { mainLine, hardLine, lineReady, filled } = teamLines(a)
+  const { parts, mainLine, hardLine, lineReady, filled } = teamLines(a)
 
   const copy = async (id: string, text: string) => {
     let ok = true
@@ -68,10 +68,7 @@ export function TeamLineBuilder() {
             {FIELDS.map((f) => (
               <label className="tl-field" key={f.key}>
                 <span className="vp-q">{f.q}</span>
-                <span className="tl-row">
-                  {f.because && <span className="vp-lead-k">because</span>}
-                  <textarea rows={2} value={a[f.key]} onChange={(e) => setA({ ...a, [f.key]: e.target.value })} placeholder={f.example} maxLength={MAX} />
-                </span>
+                <textarea rows={2} value={a[f.key]} onChange={(e) => setA({ ...a, [f.key]: e.target.value })} placeholder={f.example} maxLength={MAX} />
               </label>
             ))}
             <p className="vp-private">What you type stays on this page unless you email it to&nbsp;yourself.</p>
@@ -79,8 +76,14 @@ export function TeamLineBuilder() {
 
           <div className="vp-main">
             <p className="vp-where">Your line</p>
-            <p className="vp-main-text">{mainLine}</p>
-            <p className="tl-use">For the job post and your first&nbsp;message.</p>
+            <p className="vp-main-text">
+              {parts.map((p) => (
+                <span key={p.start}>
+                  <span className="tl-start">{p.start}</span> {p.answer}.{' '}
+                </span>
+              ))}
+            </p>
+            <p className="tl-use">For your careers page, job posts and first&nbsp;messages.</p>
             <button type="button" className="btn btn-coral" disabled={!lineReady} onClick={() => copy('line', mainLine)}>
               {label('line', 'Copy your line')}
             </button>

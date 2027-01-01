@@ -125,6 +125,8 @@ export default function Page() {
 }
 
 const css = `
+  /* "value proposition?" is one long line on a phone; this keeps it inside the page's edges. */
+  @media(max-width:430px){.sl-hero h1{font-size:10.8vw;}}
   .vp-jump{margin-top:24px;font-size:16px;font-weight:700;color:var(--ink-2);}
   .evp-src{padding:24px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);}
   .evp-src summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;font-size:clamp(20px,2vw,24px);line-height:1.25;font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
