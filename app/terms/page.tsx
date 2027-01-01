@@ -46,7 +46,7 @@ export default function TermsPage() {
 
       <section className="wrap sec-tight tm tm-end">
         <h2>It&rsquo;s free</h2>
-        <p>Everything on hiring.productions is free to use. Nothing is for sale here, and there&rsquo;s no account to make.</p>
+        <p>Everything on hiring.productions is free to use. You can&rsquo;t buy anything here, and there&rsquo;s no account to make. Companies can pay Stephanie to have <a href="/front-row/companies">The Front Row</a> try their tool, and she arranges that with them by email.</p>
 
         <h2>What the ratings are</h2>
         <p>

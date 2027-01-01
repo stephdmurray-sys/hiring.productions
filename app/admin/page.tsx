@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { ADMIN_CSS } from './admin-css'
+import { FrontRow } from './front-row'
 import { NewsletterEmails, ToolsToReview } from './inbox'
 
 /**
- * /admin: Stephanie's private dashboard for hiring.productions. First the
- * tools waiting for her review and the newsletter emails (./inbox.tsx), then
+ * /admin: Stephanie's private dashboard for hiring.productions. First The
+ * Front Row (./front-row.tsx), the tools waiting for her review and the newsletter emails (./inbox.tsx), then
  * the site numbers from /api/admin/stats: visitors, where they came from,
  * clicks over to RepVera, top pages and the tool funnel.
  *
@@ -117,12 +118,14 @@ export default function AdminPage() {
         </header>
 
         <nav className="adm-jump" aria-label="On this page">
+          <a href="#front-row">The Front Row</a>
           <a href="#tools">Tools to review</a>
           <a href="#newsletter">Newsletter</a>
           <a href="#numbers">Numbers</a>
         </nav>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginBottom: 56 }}>
+          <FrontRow />
           <ToolsToReview />
           <NewsletterEmails />
         </div>

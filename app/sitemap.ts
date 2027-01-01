@@ -32,6 +32,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/about/stephanie', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/advertiser-disclosure', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/for-vendors', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/front-row', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/front-row/companies', priority: 0.8, changeFrequency: 'monthly' },
   ]
 
   // tool pages answer the searches people make right before they pay

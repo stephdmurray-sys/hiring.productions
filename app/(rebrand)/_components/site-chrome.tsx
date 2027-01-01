@@ -3,6 +3,7 @@ import { WEIGHTS, framework } from '@/lib/evidence'
 import { repveraLink } from '@/lib/repvera'
 import { TrackedLink } from './picker-track'
 import { SITE_LINE } from '@/lib/site-line'
+import { FRONT_ROW } from '@/lib/front-row-options'
 
 /**
  * Shared navigation and footer. The nav is a solid indigo bar (the brand
@@ -204,6 +205,10 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
           <div>
             <Wordmark />
             <p className="fabout">{SITE_LINE} Every score carries the date we checked it.</p>
+            <p className="fabout">
+              Companies can pay Stephanie to have {FRONT_ROW} try their tools in private. A company that pays can&rsquo;t be scored, ranked or
+              recommended here during the work or for 12 months&nbsp;after.
+            </p>
           </div>
           <div className="flinks">
             <p className="fh">Job seekers</p>
@@ -220,6 +225,8 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
           </div>
           <div className="flinks">
             <p className="fh">Hiring teams</p>
+            <a href="/front-row">{FRONT_ROW}</a>
+            <a href="/front-row/companies">Submit a tool to {FRONT_ROW}</a>
             <a href="/guides/best-ats-for-small-teams">Applicant tracking systems</a>
             <a href="/applicant-tracking-system-cost">What an ATS costs</a>
             <a href="/guides/best-recruiter-training">Recruiter training</a>
