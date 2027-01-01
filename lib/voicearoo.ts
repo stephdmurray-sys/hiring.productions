@@ -31,10 +31,11 @@ export const VOICEAROO_TEAMS = {
 /**
  * The section on the employer value proposition page, right after a company has written its line. Stephanie, Jan 1, 2027:
  * "Could there be a careers site before Voicearoo and then after? The promoting on value prop needs some work and it's
- * really wordy". So the two pages do the selling, with one line above them and one button below.
+ * really wordy". So the two pages do the selling, with one line above them and one button below. The headline is her
+ * point too: "A careers site usually just shows job postings listed, nothing at all".
  */
 export const VOICEAROO_EVP = {
-  heading: 'Every company says it’s a great place to work. Let your team say why.',
+  heading: 'Most careers pages just list jobs. Let candidates hear your team, too.',
   before: 'Before VoiceaRoo',
   after: 'After VoiceaRoo',
   note: 'From Stephanie, who built VoiceaRoo to put your team’s voices on your careers page. This company and its people are made up.',
@@ -47,29 +48,37 @@ export const BUILT_BOTH_LABEL = 'From Stephanie, who built RepVera and VoiceaRoo
 export const BUILT_FOR_TEAMS = { repvera: REPVERA_SIDES.hiring, voicearoo: VOICEAROO_TEAMS }
 
 /**
- * One made-up company's careers page, before and after. The company, the question and the six people are VoiceaRoo's own
- * sample (voicearoo.com/sample-careers.html), and Andre's words are the ones you hear there. That page carries the
- * credit for the voices. All photos are stock (Pexels, free license; before-team.jpg is pexels.com/photo/6129507), so
- * wherever these show, the words beside them say the people are made up.
+ * One made-up company's careers page, before and after: the same page and the same jobs, with the team's faces and voices
+ * added above them. The company, the question and the six people are VoiceaRoo's own sample
+ * (voicearoo.com/sample-careers.html), and Jenna's words are the ones you hear there. That page carries the credit for
+ * the voices. The photos are stock (Pexels, free license), so wherever these show, the words beside them say the people
+ * are made up.
  */
 export const VOICEAROO_SAMPLE = {
   company: 'Bramblewood Clinics',
-  before: {
-    photo: '/voicearoo/before-team.jpg',
-    heading: 'A great place to work',
-    body: 'We offer a collaborative culture, competitive benefits and opportunities to grow.',
-  },
-  question: 'What would you tell a friend about working here?',
-  faces: [
-    { name: 'Andre', job: 'nurse', src: '/voicearoo/andre.jpg' },
-    { name: 'Otis', job: 'recruiter', src: '/voicearoo/otis.jpg' },
-    { name: 'Carol', job: 'nurse', src: '/voicearoo/carol.jpg' },
-    { name: 'Marcus', job: 'billing', src: '/voicearoo/marcus.jpg' },
-    { name: 'Jenna', job: 'nurse', src: '/voicearoo/jenna.jpg' },
-    { name: 'Walt', job: 'accountant', src: '/voicearoo/walt.jpg' },
+  nav: ['About', 'Locations', 'Careers'],
+  jobs: [
+    { title: 'Clinic nurse', team: 'Nursing', place: 'East clinic' },
+    { title: 'Medical assistant', team: 'Medical', place: 'Main clinic' },
+    { title: 'Front desk coordinator', team: 'Patient services', place: 'West clinic' },
+    { title: 'Accountant', team: 'Finance', place: 'Main clinic' },
+    { title: 'Lab technician', team: 'Lab', place: 'Main clinic' },
+    { title: 'Night shift nurse', team: 'Nursing', place: 'Main clinic' },
+    { title: 'Scheduling coordinator', team: 'Operations', place: 'East clinic' },
+    { title: 'Recruiter', team: 'Human resources', place: 'Main clinic' },
   ],
-  /** What the first face says, next to the before page's "competitive benefits". */
-  said: 'The insurance is really nice. It’s really nice to not have to worry about my health.',
+  question: 'What would you tell a friend about working here?',
+  /** `at` is how far down each photo is cropped, so every chin and hairline stays in. */
+  faces: [
+    { name: 'Jenna', job: 'nurse', src: '/voicearoo/jenna.jpg', at: '70%' },
+    { name: 'Marcus', job: 'billing', src: '/voicearoo/marcus.jpg', at: '35%' },
+    { name: 'Otis', job: 'recruiter', src: '/voicearoo/otis.jpg', at: '45%' },
+    { name: 'Andre', job: 'nurse', src: '/voicearoo/andre.jpg', at: '40%' },
+    { name: 'Carol', job: 'nurse', src: '/voicearoo/carol.jpg', at: '45%' },
+    { name: 'Walt', job: 'accountant', src: '/voicearoo/walt.jpg', at: '50%' },
+  ],
+  /** What the first face says. */
+  said: 'It’s not only work, but it’s also fun. We have friends here.',
   hear: 'Hear all 6 people',
   link: 'Listen to a sample careers page',
   caption: 'The company and the people in this sample are made up.',
