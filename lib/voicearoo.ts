@@ -48,16 +48,18 @@ export const VOICEAROO_EVP = {
 } as const
 
 /**
- * Why step 3 is worth doing (her ask, Jan 1, 2027: "find data or research on why having company culture or value props
- * on careers pages wins over candidates"). Walker, Feild, Giles, Armenakis and Bernerth, Journal of Applied Psychology,
- * 2009, 94(5), 1354 to 1364, doi 10.1037/a0014964. 546 students at four universities saw the same made-up company's
- * careers site with employee testimonials or without. Attraction averaged 3.06 without, 3.47 with a photo and text and
- * 3.65 with video; belief in the information 2.87, 3.56 and 3.81. It didn't test voice on its own, so don't say it did.
+ * Why step 3 is worth doing. Recent research only (Stephanie, Jan 1, 2027, on a 2009 study: "too old... can't have that
+ * old research"). Connectr, State of Candidate Experience 2025, 2,021 candidates, asked Nov 2024 to Jan 2025: "What
+ * sources do candidates trust the most when reviewing an employer?" First hand experiences shared by current employees
+ * 45%, examples of real experiences in the company 23%, anonymous reviews 11%, published policies 8%, types of people
+ * hired 6%, news 6%. Connectr sells hiring software; the research section on the page says so. The report doesn't say
+ * where the candidates live. It didn't ask about voice recordings, so don't say it did.
  */
 export const VOICEAROO_WHY = {
-  text: 'Researchers showed 546 college students a company’s careers site. When it had employees talking about their jobs, students liked the company more and believed more of what it said.',
-  source: 'Journal of Applied Psychology, 2009',
-  url: 'https://pubmed.ncbi.nlm.nih.gov/19702377/',
+  stat: '45%',
+  text: 'of candidates say they trust current employees the most when they look at an employer. Anonymous reviews got 11%.',
+  source: 'Connectr survey of 2,021 candidates, 2025',
+  url: 'https://cdn.prod.website-files.com/676566d9a1762ef0b8359c47/67c5c621c1282385cf9735ea_State%20of%20Candidate%20Experience%202025%20-%20Full%20Version%20-%20Public%20-%20Released.pdf',
 } as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */

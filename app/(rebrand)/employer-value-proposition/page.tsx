@@ -50,24 +50,19 @@ const SOURCES = [
     text: 'Of people who left a new job within 90 days, 46% said it didn’t match what they were promised. That’s from a 2026 survey of more than 1,500 US adults by Employ, which sells hiring software.',
     links: [{ label: 'Job Seeker Nation', url: 'https://www.jobvite.com/blog/job-seeker-nation-2026-why-hiring-has-a-trust-problem/' }],
   },
-  // Step 3's sources. VOICEAROO_WHY in lib/voicearoo.ts has the first study's numbers.
+  // Step 3's sources. VOICEAROO_WHY in lib/voicearoo.ts has the numbers for the survey quoted there.
   {
-    k: 'Your people on the careers page.',
-    text: 'The 546 students in step 3 saw a made-up company’s site, and video did a little better than a photo with a quote. In a study of 108 nurses, one person’s own story worked better than a pitch for the company, and a friend’s word worked best.',
+    k: 'Hearing it from employees.',
+    text: 'Connectr, which sells hiring software, ran the survey in step 3. In a 2026 experiment, 198 people in Greece saw the same LinkedIn post from a company or from one of its employees. They trusted the company more when it came from the employee.',
     links: [
-      { label: 'Journal of Applied Psychology', url: VOICEAROO_WHY.url },
-      { label: 'Nurse study', url: 'https://www.researchgate.net/publication/227495219_Investigating_Web-Based_Recruitment_Sources_Employee_testimonials_vs_word-of-mouse' },
+      { label: 'Connectr', url: VOICEAROO_WHY.url },
+      { label: 'Platforms journal', url: 'https://www.mdpi.com/2813-4176/4/4/23' },
     ],
   },
   {
-    k: 'Saying what’s in it for them.',
-    text: 'One company reworded 56 real job ads. The ones about what people would get brought in more applications and stronger applicants than the ones about what the job demands.',
-    links: [{ label: 'Journal of Business and Psychology', url: 'https://link.springer.com/article/10.1007/s10869-014-9353-x' }],
-  },
-  {
-    k: 'Culture before they apply.',
-    text: 'In a survey of 5,113 adults in four countries, 77% said they’d look at a company’s culture before applying. Glassdoor paid for it, and Glassdoor sells employer branding.',
-    links: [{ label: 'The Harris Poll for Glassdoor', url: 'https://prnewswire.com/news-releases/culture-over-cash-glassdoor-multi-country-survey-finds-more-than-half-of-employees-prioritize-workplace-culture-over-salary-300883059.html' }],
+    k: 'Your careers page.',
+    text: 'Before they apply, 70% of job seekers say they always visit the company’s website, and 35% always read what current or former employees say. iHire, a job board, asked 1,054 of them in 2026.',
+    links: [{ label: 'iHire', url: 'https://www.ihire.com/resourcecenter/employer/pages/the-state-of-online-recruiting-2026' }],
   },
 ]
 

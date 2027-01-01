@@ -84,7 +84,9 @@ export function VoicearooPeek({ page, n }: { page: string; n?: number }) {
             </TrackedLink>
           </div>
           <div className="vr-why">
-            <p>{keepLast(VOICEAROO_WHY.text)}</p>
+            <p>
+              <b>{VOICEAROO_WHY.stat}</b> {keepLast(VOICEAROO_WHY.text)}
+            </p>
             <a href={VOICEAROO_WHY.url} rel="nofollow noopener" target="_blank">
               {VOICEAROO_WHY.source}
             </a>
@@ -198,7 +200,8 @@ export const voicearooPeekCss = `
   .vr-logo img:last-child{min-width:0;width:clamp(200px,27vw,340px);height:auto;}
   .vr .vr-pitch{margin-top:20px;font-size:clamp(21px,2vw,25px);line-height:1.3;font-weight:800;text-wrap:balance;}
   .vr-why{padding-left:clamp(20px,2.4vw,32px);border-left:4px solid var(--mint);}
-  .vr-why p{font-size:clamp(17px,1.5vw,19px);line-height:1.5;text-wrap:pretty;}
+  .vr-why p{font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.45;text-wrap:pretty;}
+  .vr-why b{display:block;margin-bottom:6px;font-size:clamp(58px,6.4vw,80px);line-height:.95;font-weight:900;letter-spacing:-0.03em;}
   .vr-why a{display:inline-block;margin-top:8px;padding:4px 0;font-size:15px;line-height:1.5;font-weight:700;color:var(--pale);text-decoration:underline;text-underline-offset:3px;}
   .vr-why a:hover{color:#fff;text-decoration-thickness:2px;}
   .vr-stage > * :focus-visible{outline:3px solid #fff;outline-offset:3px;}
