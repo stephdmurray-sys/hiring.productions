@@ -22,6 +22,8 @@ const OLD_KEY = 'vendor:[object Promise]'
 export interface VendorSubmission {
   name: string
   email: string
+  /** Optional on the form since Jan 1, 2027, and it says Stephanie may call. */
+  phone?: string
   product: string
   website: string
   category: string
@@ -59,6 +61,7 @@ function toTool(id: string, s: Stored): ToolToReview {
     id,
     name: str(s.name),
     email: str(s.email),
+    phone: str(s.phone),
     product: str(s.product),
     website: str(s.website),
     category: str(s.category),

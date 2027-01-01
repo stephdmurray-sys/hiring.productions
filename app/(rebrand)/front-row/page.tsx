@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteFooter, SiteNav, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
-import { FRONT_ROW, FRONT_ROW_PAY } from '@/lib/front-row-options'
+import { FRONT_ROW } from '@/lib/front-row-options'
 import { ApplyForm } from './apply-form'
 import { frontRowCss } from './front-row-css'
-import { Pass } from './pass'
+import { Theater, theaterCss } from './theater'
 
 /**
  * /front-row: where talent leaders apply (Stephanie, Dec 31, 2026: "set up
@@ -25,7 +25,7 @@ const STEPS = [
     body: (
       <>
         You use it yourself for about an hour. Then you say what worked, what didn&rsquo;t and whether you&rsquo;d buy it.{' '}
-        <b>You get {FRONT_ROW_PAY}, whether you love it or hate&nbsp;it.</b>
+        <b>You get paid the same amount whether you love it or hate&nbsp;it.</b>
       </>
     ),
   },
@@ -92,29 +92,23 @@ function Rows({ rows }: { rows: { title: React.ReactNode; body: React.ReactNode 
 export default function Page() {
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + frontRowCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + frontRowCss + theaterCss }} />
       <SiteNav />
       <main className="fr">
         <section className="fr-hero">
-          <div className="wrap">
-            <div>
-              <h1>Talent leaders get paid to try new hiring tools&nbsp;first.</h1>
-              <p className="fr-dek">
-                <b>{FRONT_ROW}</b> is a small group of talent leaders. You try a new hiring tool, you say what you really think, and you get paid.
-                Stephanie Murray is the first member, and she picks everyone&nbsp;else.
-              </p>
-              <div className="fr-act">
-                <a className="btn fr-btn is-white" href="#apply">
-                  Apply as a talent&nbsp;leader
-                </a>
-                <span>It takes about five&nbsp;minutes.</span>
-              </div>
-              <p className="fr-door">
-                Do you have a hiring tool? <a href="/front-row/companies">Submit it on the company&nbsp;page</a>
-              </p>
-            </div>
-            <Pass name="Stephanie Murray" sub="Talent Advisor" state="First member" photo />
-          </div>
+          <Theater>
+            <h1>Talent leaders get paid to try new hiring tools&nbsp;first.</h1>
+            <p className="fr-dek">
+              <b>{FRONT_ROW}</b> is a small group of talent leaders. You try a new hiring tool, you say what you really think, and you get paid. Stephanie
+              Murray is the first member, and she picks everyone&nbsp;else.
+            </p>
+            <a className="btn fr-btn" href="#apply">
+              Apply as a talent&nbsp;leader
+            </a>
+            <p className="fr-door">
+              It takes about five minutes. Do you have a hiring tool? <a href="/front-row/companies">Submit it on the company&nbsp;page</a>
+            </p>
+          </Theater>
         </section>
 
         <section className="wrap fr-sec">

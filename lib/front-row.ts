@@ -50,6 +50,7 @@ function toCompany(id: string, o: Record<string, unknown>): Company {
     id,
     name: str(o.name),
     email: str(o.email),
+    phone: str(o.phone),
     tool: str(o.tool),
     website: str(o.website),
     does: str(o.does),

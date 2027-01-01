@@ -406,6 +406,12 @@ function CompanyRow({ c, decide }: { c: Company; decide: Decide }) {
             {c.name}
             <br />
             <Mail email={c.email} />
+            {c.phone && (
+              <>
+                <br />
+                {c.phone}
+              </>
+            )}
             <br />
             <Address value={c.website} />
           </dd>

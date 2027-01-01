@@ -71,7 +71,8 @@ export default function PrivacyPage() {
 
         <h2>Forms you send us</h2>
         <p>
-          A stack recommendation request or a vendor submission is emailed to Stephanie and kept in the same database, so we can reply.
+          A stack recommendation request or a vendor submission is emailed to Stephanie and kept in the same database, so we can reply. If you send in a
+          tool, she may also email or call you about it and about The Front Row.
         </p>
         <p>
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and

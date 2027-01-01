@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 /**
  * The approved page design lives in _html/guide-ats.ts, but every score on
  * it is rebuilt here from the data (atsScores), so the standings, the picks
- * and the review score rows can never drift from the homepage scoreboard.
+ * and the review score rows can never drift from the scoreboards on the other pages.
  * Scores are public data only: users, market and value.
  */
 

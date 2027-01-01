@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { keepLast } from '@/lib/site-line'
 import { HERO, STUCK, sideName, sideShort } from '@/lib/home-top'
 import { FREE_TOOL_CARDS, freeToolCount } from '@/lib/free-tools'
-import { Tape } from './score-cards'
+import { Tape } from './tape'
 import { KeepLast } from './keep-last'
 
 /**
@@ -78,7 +78,7 @@ export function HomeTop() {
       </header>
 
       <section className="ha-stuck" id="stuck" aria-labelledby="stuck-h">
-        <Tape groups={questionTape} tilt="down" />
+        <Tape groups={questionTape} />
         <div className="wrap">
           <Squiggle className="ha-squig" />
           {/* Stephanie, Dec 5, 2026: one of her faces on the left, pointing at the heading. None of her
@@ -264,6 +264,8 @@ export const homeTopCss = `
   }
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
+    /* Stacked, the raised sticks need room so they never cover the line above them. */
+    .ha-claps{padding-top:84px;}
     .ha-groups{grid-template-columns:1fr;}
     .ha-group,.ha-group-hiring{padding:44px 0 52px;clip-path:inset(0 -100vmax);}
     .ha-group-hiring{padding-bottom:72px;}

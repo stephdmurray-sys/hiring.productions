@@ -49,6 +49,14 @@ export const frontRowCss = `
   .fr-door{margin-top:26px;font-size:16px;color:#C9C8DA;line-height:1.5;}
   .fr-door a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;}
   .fr-door a:hover{text-decoration-thickness:3px;}
+  /* The movie screen at the top of /front-row (theater.tsx): the same words in ink on white. */
+  .fr-hero .th h1{max-width:820px;margin:0 auto;color:var(--ink);font-size:clamp(35px,5vw,62px);text-wrap:balance;}
+  .fr-hero .th .fr-dek{max-width:640px;margin:22px auto 0;color:var(--ink-2);text-wrap:balance;}
+  .fr-hero .th .fr-dek b{color:var(--ink);}
+  .fr-hero .th .fr-btn{margin-top:30px;}
+  .fr-hero .th .fr-door{max-width:520px;margin:22px auto 0;color:var(--ink-2);text-wrap:balance;}
+  .fr-hero .th .fr-door a{color:var(--indigo-text);}
+  .fr-hero .th :focus-visible{outline-color:var(--indigo);}
   .fr-gets{list-style:none;border-top:3px solid #fff;}
   .fr-gets li{padding:22px 0;border-bottom:1px solid #3A3A48;font-size:17px;line-height:1.5;color:#DAD9E8;}
   .fr-gets b{display:block;color:#fff;font-weight:900;font-size:23px;letter-spacing:-.015em;line-height:1.25;margin-bottom:4px;}
@@ -89,6 +97,7 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 20px;align-items:start;}
   .fr-f{border:0;}
   .fr-f > label,.fr-f legend{display:block;font-weight:800;font-size:17px;line-height:1.35;margin-bottom:8px;color:var(--ink);}
+  .fr-opt{font-weight:500;color:var(--ink-3);font-size:15px;}
   .fr-hint{display:block;font-weight:500;color:var(--ink-3);font-size:15px;line-height:1.45;margin-top:2px;}
   .fr .fr-in{width:100%;min-height:54px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:12px 14px;background-color:#fff;color:var(--ink);font-size:17px;font-weight:400;line-height:1.4;}
   .fr .fr-in::placeholder{color:#6B6B7C;opacity:1;}

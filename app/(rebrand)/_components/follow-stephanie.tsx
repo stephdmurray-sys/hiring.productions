@@ -7,12 +7,12 @@ import { liveChannels, type Channel } from '@/lib/follow-stephanie'
  * lib/follow-stephanie.ts). Hover straightens a phone, lifts it and spins its play button.
  * No follower counts, views or likes: nothing on it is a number.
  */
-export function FollowStephanie({ title = 'Follow Stephanie', heading = 'h3' }: { title?: string; heading?: 'h2' | 'h3' }) {
+export function FollowStephanie({ title = 'Follow Stephanie', heading = 'h3', small = false }: { title?: string; heading?: 'h2' | 'h3'; small?: boolean }) {
   const H = heading
   const channels = liveChannels()
   if (!channels.length) return null
   return (
-    <div className="fs">
+    <div className={small ? 'fs fs-small' : 'fs'}>
       <H className={heading === 'h2' ? 'fs-k fs-k2' : 'fs-k'}>{title}</H>
       <ul className="fs-phones" data-n={channels.length}>
         {channels.map((c) => (
@@ -108,5 +108,17 @@ export const followStephanieCss = `
     .fs-play::after{left:13px;top:8px;border-left-width:12px;border-top-width:8px;border-bottom-width:8px;}
     .fs-name{margin-top:16px;font-size:16px;}
   }
+  /* The homepage's small set (Stephanie, Jan 1, 2027: her section took too much of the page): the same phones, about half the size. */
+  .fs-small .fs-k{margin-top:10px;font-size:19px;}
+  .fs-small .fs-phones{grid-template-columns:repeat(var(--n,3),minmax(0,98px));gap:18px;margin:22px 8px 0 0;}
+  .fs-small .fs-screen{border-width:2.5px;border-radius:18px;box-shadow:4px 4px 0 var(--ink);}
+  .fs-small .fs-phones li:nth-child(3n+2) .fs-screen{transform:rotate(3deg) translateY(-7px);}
+  .fs-small .fs-phone:hover .fs-screen,.fs-small .fs-phone:focus-visible .fs-screen{transform:rotate(0deg) translateY(-6px) scale(1.04);box-shadow:6px 6px 0 var(--ink);}
+  .fs-small .fs-notch{top:7px;height:8px;}
+  .fs-small .fs-app{top:20px;left:7px;width:28px;height:28px;border-width:2px;border-radius:8px;}
+  .fs-small .fs-app svg{width:18px;height:18px;}
+  .fs-small .fs-play{right:7px;bottom:7px;width:28px;height:28px;border-width:2px;box-shadow:2px 2px 0 var(--ink);}
+  .fs-small .fs-play::after{left:9px;top:6px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px;}
+  .fs-small .fs-name{margin-top:12px;font-size:15px;}
   @media(prefers-reduced-motion:reduce){.fs-screen,.fs-play{transition:none;}.fs-phone:hover .fs-play{transform:none;}}
 `

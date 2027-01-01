@@ -252,7 +252,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
         </div>
         <div className="fbase">
           <span>
-            &copy; 2026 hiring.productions &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a>
+            &copy; {new Date().getFullYear()} hiring.productions &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a>
           </span>
           <span>
             Nobody pays to be featured, ranked or scored. Made by <a href="/about/stephanie">Stephanie Murray</a>, who also built{' '}

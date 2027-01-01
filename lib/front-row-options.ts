@@ -5,6 +5,8 @@
  * her dashboard. Options and types shared by the forms, their API routes and
  * the dashboard.
  *
+ * No page prints what a talent leader gets paid (Stephanie, Jan 1, 2027: it could be more for other work later).
+ *
  * The promise the pages make: a company that pays for this can't be scored,
  * ranked or recommended on the site during the work or for 12 months after.
  * lib/evidence/REFRESH.md carries it into the monthly check.
@@ -14,9 +16,6 @@
  * section (_components/front-row-band.tsx) and the yes email (lib/front-row-email.ts).
  */
 export const FRONT_ROW = 'The Front Row'
-
-/** What each talent leader gets for about an hour (Stephanie said to print it, Dec 31, 2026). */
-export const FRONT_ROW_PAY = '$150'
 
 export const LEVELS = ['Recruiter or team lead', 'Manager', 'Senior manager', 'Director', 'Senior director', 'Vice president or head of talent'] as const
 
@@ -89,6 +88,8 @@ export interface Leader extends LeaderApplication {
 export interface CompanySubmission {
   name: string
   email: string
+  /** Optional on the form, which says Stephanie may call. */
+  phone?: string
   tool: string
   website: string
   does: string

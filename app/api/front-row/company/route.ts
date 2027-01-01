@@ -20,6 +20,7 @@ export async function POST(request: NextRequest) {
   const c: CompanySubmission = {
     name: text('name', 60).replace(/\s+/g, ' '),
     email: text('email', 120).toLowerCase(),
+    phone: text('phone', 40),
     tool: text('tool', 60).replace(/\s+/g, ' '),
     website: text('website', 200),
     does: text('does', 600),

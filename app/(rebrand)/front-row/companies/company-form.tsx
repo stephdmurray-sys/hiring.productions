@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { STAGES, firstName, isEmail, isName, isWebAddress } from '@/lib/front-row-options'
 import { Field, errorProps, sendForm } from '../field'
 
-const EMPTY = { name: '', email: '', tool: '', website: '', does: '', stage: '', ask: '' }
+const EMPTY = { name: '', email: '', phone: '', tool: '', website: '', does: '', stage: '', ask: '' }
 type Answers = typeof EMPTY
 type Key = keyof Answers
 
@@ -92,6 +92,16 @@ export function CompanyForm() {
           <input {...box('email')} className="fr-in" type="email" autoComplete="email" maxLength={120} />
         </Field>
       </div>
+      <Field
+        id="co-phone"
+        label={
+          <>
+            Your phone number <span className="fr-opt">(optional)</span>
+          </>
+        }
+      >
+        <input {...box('phone')} className="fr-in" type="tel" autoComplete="tel" maxLength={40} />
+      </Field>
       <div className="fr-two">
         <Field id="co-tool" label="Name of the tool" error={bad.includes('tool') && <>Add the tool&rsquo;s&nbsp;name.</>}>
           <input {...box('tool')} className="fr-in" autoComplete="off" maxLength={60} />
@@ -124,7 +134,7 @@ export function CompanyForm() {
           </p>
         )}
       </div>
-      <p className="fr-fine">Submitting doesn&rsquo;t commit you to anything, and you won&rsquo;t be&nbsp;charged.</p>
+      <p className="fr-fine">Stephanie may email or call you about your tool and The Front Row. Submitting doesn&rsquo;t commit you to anything, and you won&rsquo;t be&nbsp;charged.</p>
     </form>
   )
 }
