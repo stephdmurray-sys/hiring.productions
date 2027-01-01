@@ -48,18 +48,30 @@ export const VOICEAROO_EVP = {
 } as const
 
 /**
- * Why step 3 is worth doing. Recent research only (Stephanie, Jan 1, 2027, on a 2009 study: "too old... can't have that
- * old research. use glassdoor research"). Glassdoor.com U.S. Site Survey, May to June 2025, 5,979 respondents: "60% of
- * Glassdoor users consider employees they don't personally know to be a valuable source of information." These are people
- * already on Glassdoor, which sells employer branding. It didn't ask about careers pages or voice recordings, so don't
- * say it did. Customer stories (Baylor and others) stay out of this spot: beside VoiceaRoo they read like a promise.
+ * Why step 3 is worth doing. Research from this decade only (Stephanie, Jan 1, 2027: "too old... can't have that old
+ * research. use glassdoor research", then "2023 isn't bad, it's still in this decade it's ok").
+ * SiteOne: iCIMS's story about its own customer (the PDF went up March 2023; no dates inside). 55% more completed
+ * applications after it overhauled its careers site and added employee videos. Nothing was compared side by side, and the
+ * 55% is for all jobs, not the driver jobs. It's one company's result with someone else's software: keep the company's
+ * name in the sentence, and keep it off the "After VoiceaRoo" side, so nobody reads it as what VoiceaRoo will do.
+ * Glassdoor.com U.S. Site Survey, May to June 2025, 5,979 respondents: "60% of Glassdoor users consider employees they
+ * don't personally know to be a valuable source of information." These are people already on Glassdoor, which sells
+ * employer branding. Neither one is about voice recordings, so don't say so.
  */
-export const VOICEAROO_WHY = {
-  stat: '60%',
-  text: 'of people on Glassdoor say employees they don’t know are a valuable source of information about a company.',
-  source: 'Glassdoor survey of 5,979 people in the US, 2025',
-  url: 'https://www.glassdoor.com/blog/defeating-industry-stereotypes-with-employer-branding/',
-} as const
+export const VOICEAROO_WHY = [
+  {
+    stat: '55%',
+    text: 'more finished applications at SiteOne, where truck drivers were hard to hire. It redid its careers site and added employee videos.',
+    source: 'One company’s result, 2023, from iCIMS, which sold it the software',
+    url: 'https://www.icims.com/community/success-stories/siteone/',
+  },
+  {
+    stat: '60%',
+    text: 'of people on Glassdoor say employees they don’t know are a valuable source of information about a company.',
+    source: 'Glassdoor survey of 5,979 people in the US, 2025',
+    url: 'https://www.glassdoor.com/blog/defeating-industry-stereotypes-with-employer-branding/',
+  },
+] as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */
 export const BUILT_BOTH_LABEL = 'From Stephanie, who built RepVera and VoiceaRoo'

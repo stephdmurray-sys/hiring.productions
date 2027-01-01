@@ -73,24 +73,28 @@ export function VoicearooPeek({ page, n }: { page: string; n?: number }) {
       {/* VoiceaRoo's own logo and green. On the two pages, everything green is what VoiceaRoo adds. */}
       <div className="vr-stage">
         <div className="vr-hi">
+          <p className="vr-logo">
+            <Image src="/voicearoo/logo-white.png" alt="" width={280} height={249} />
+            <Image src="/voicearoo/wordmark-white.svg" alt="VoiceaRoo" width={865} height={141} unoptimized />
+          </p>
           <div>
-            <p className="vr-logo">
-              <Image src="/voicearoo/logo-white.png" alt="" width={280} height={249} />
-              <Image src="/voicearoo/wordmark-white.svg" alt="VoiceaRoo" width={865} height={141} unoptimized />
-            </p>
             <p className="vr-pitch">{keepLast(VOICEAROO_TEAMS.line)}</p>
             <TrackedLink href={voicearooLink(page)} className="btn vr-btn" event="voicearoo_click" side="hiring" page={page} newTab>
               {VOICEAROO_TEAMS.button} <span className="arr" aria-hidden="true">&#8599;</span>
             </TrackedLink>
           </div>
-          <div className="vr-why">
-            <p>
-              <b>{VOICEAROO_WHY.stat}</b> {keepLast(VOICEAROO_WHY.text)}
-            </p>
-            <a href={VOICEAROO_WHY.url} rel="nofollow noopener" target="_blank">
-              {VOICEAROO_WHY.source}
-            </a>
-          </div>
+        </div>
+        <div className="vr-whys">
+          {VOICEAROO_WHY.map((w) => (
+            <div className="vr-why" key={w.url}>
+              <p>
+                <b>{w.stat}</b> {keepLast(w.text)}
+              </p>
+              <a href={w.url} rel="nofollow noopener" target="_blank">
+                {keepLast(w.source)}
+              </a>
+            </div>
+          ))}
         </div>
         <BeforeAfterPages
           before={{
@@ -198,10 +202,11 @@ export const voicearooPeekCss = `
   .vr-logo{display:flex;align-items:center;gap:clamp(12px,1.4vw,18px);}
   .vr-logo img:first-child{flex:none;width:clamp(64px,7.4vw,92px);height:auto;}
   .vr-logo img:last-child{min-width:0;width:clamp(200px,27vw,340px);height:auto;}
-  .vr .vr-pitch{margin-top:20px;font-size:clamp(21px,2vw,25px);line-height:1.3;font-weight:800;text-wrap:balance;}
+  .vr .vr-pitch{font-size:clamp(21px,2vw,25px);line-height:1.3;font-weight:800;text-wrap:balance;}
+  .vr-whys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,3.4vw,48px);margin-top:44px;}
   .vr-why{padding-left:clamp(20px,2.4vw,32px);border-left:4px solid var(--mint);}
   .vr-why p{font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.45;text-wrap:pretty;}
-  .vr-why b{display:block;margin-bottom:6px;font-size:clamp(58px,6.4vw,80px);line-height:.95;font-weight:900;letter-spacing:-0.03em;}
+  .vr-why b{display:block;margin-bottom:6px;font-size:clamp(56px,5.6vw,72px);line-height:.95;font-weight:900;letter-spacing:-0.03em;}
   .vr-why a{display:inline-block;margin-top:8px;padding:4px 0;font-size:15px;line-height:1.5;font-weight:700;color:var(--pale);text-decoration:underline;text-underline-offset:3px;}
   .vr-why a:hover{color:#fff;text-decoration-thickness:2px;}
   .vr-stage > * :focus-visible{outline:3px solid #fff;outline-offset:3px;}
@@ -255,7 +260,7 @@ export const voicearooPeekCss = `
   .vr-hear{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 15px;background:var(--pale);color:var(--ink);font-size:17px;line-height:1.3;font-weight:800;text-decoration:none;cursor:pointer;}
   .vr-hear:hover > span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .vr-stage .vr-hear:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;}
-  .vr .vr-btn{margin-top:22px;font-size:17px;padding:17px 24px;background:var(--mint);color:var(--bush);}
+  .vr .vr-btn{margin-top:18px;font-size:17px;padding:17px 24px;background:var(--mint);color:var(--bush);}
   .vr .vr-btn:hover{background:#7ADBBA;}
   .vr .vr-fine{margin-top:84px;font-size:15px;line-height:1.5;color:var(--pale);text-wrap:balance;}
   @media(max-width:1000px){
@@ -269,8 +274,8 @@ export const voicearooPeekCss = `
   @media(max-width:760px){
     /* On a phone the green runs edge to edge, so the two pages keep their full width. */
     .vr-stage{margin:28px -32px 0;padding:32px 32px 30px;border-width:3px 0;border-radius:0;box-shadow:none;}
-    /* The two pages come right after the button, and the study goes under them. */
-    .vr-stage{display:flex;flex-direction:column;}.vr-hi{display:contents;}.vr-why{order:2;margin-top:44px;}.vr-fine{order:3;}
+    /* The two pages come right after the button, and the two numbers go under them. */
+    .vr-stage{display:flex;flex-direction:column;}.vr-hi{grid-template-columns:minmax(0,1fr);gap:20px;}.vr-whys{order:2;grid-template-columns:minmax(0,1fr);margin-top:44px;}.vr-fine{order:3;}
     .vr-logo img:first-child{width:72px;}.vr-logo img:last-child{width:min(230px,calc(100% - 84px));}
     .vr-two{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:40px;}
     .vr .vr-when{font-size:20px;}

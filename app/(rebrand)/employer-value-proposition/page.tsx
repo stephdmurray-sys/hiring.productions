@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 }
 
 /**
- * Recent research only (Stephanie, Jan 1, 2027, on a 2009 study: "too old... can't have that old research"). Each one is
- * from 2024 or later, with who ran it and how many people. If a claim on this page has no recent source, drop the claim.
+ * Research from this decade only (Stephanie, Jan 1, 2027: "too old... can't have that old research", and "2023 isn't bad"). Each one is
+ * from 2023 or later, with who ran it and how many people. If a claim on this page has no recent source, drop the claim.
  */
 const SOURCES = [
   {
@@ -50,7 +50,7 @@ const SOURCES = [
     text: 'Of people who left a new job within 90 days, 46% said it didn’t match what they were promised. That’s from a 2026 survey of more than 1,500 US adults by Employ, which sells hiring software.',
     links: [{ label: 'Job Seeker Nation', url: 'https://www.jobvite.com/blog/job-seeker-nation-2026-why-hiring-has-a-trust-problem/' }],
   },
-  // Step 3's sources. Its own number is Glassdoor's (VOICEAROO_WHY in lib/voicearoo.ts). Connectr asked Nov 2024 to Jan 2025.
+  // Step 3's sources. Its own two numbers are VOICEAROO_WHY in lib/voicearoo.ts. Connectr asked Nov 2024 to Jan 2025.
   {
     k: 'Hearing it from employees.',
     text: 'Connectr, which sells hiring software, asked 2,021 candidates what they trust most about an employer. Current employees came first, at 45%. In a 2026 experiment, 198 people in Greece trusted a company more when the same LinkedIn post came from an employee.',
