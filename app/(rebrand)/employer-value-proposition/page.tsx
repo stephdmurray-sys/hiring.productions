@@ -4,51 +4,58 @@ import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site
 import { shortListCss } from '@/app/(rebrand)/_components/short-list'
 import { ToolHero, StepHead, toolPageCss } from '@/app/(rebrand)/_components/tool-hero'
 import { JsonLd, graph, SITE } from '@/app/(rebrand)/_components/structured'
-import { AtsFlow, type FlowStep } from '@/app/(rebrand)/_components/ats-flow'
-import { atsFlowCss } from '@/app/(rebrand)/_components/ats-flow-css'
-import { ValuePropBuilder } from '@/app/(rebrand)/_components/value-prop-builder'
+import { TeamLineBuilder } from '@/app/(rebrand)/_components/team-line-builder'
+import { teamLineCss } from '@/app/(rebrand)/_components/team-line-css'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
-import { keepLast } from '@/lib/site-line'
 
 /**
  * "What's our employer value proposition?" The hiring mirror of
  * /professional-value-proposition (Stephanie, Nov 15, 2026): why someone
  * would take this job, built from what the team already says about working
- * there, turned into one line for the job post, outreach, the interview
- * close and the offer.
+ * there, turned into one line for the job post, outreach and the interview.
+ * Jan 1, 2027: rebuilt around what research asks employees (why they joined,
+ * why they stay), with the questions ready to send. It used to start with
+ * "Our team is known for…", which had no research behind it.
  */
 
 const PATH = '/employer-value-proposition'
 const TITLE = 'What’s our employer value proposition?'
 
 export const metadata: Metadata = {
-  title: 'What’s Our Employer Value Proposition? Build Yours From What Your Team Says',
+  title: 'What’s Our Employer Value Proposition? 3 Questions to Ask Your Team',
   description:
-    'Say what your team is known for, easily. Start with what your team says about working there, finish “Our team is known for…”, and see how it sounds when a candidate asks, in your first message and in the job post. Free, and nothing is saved.',
+    'Ask your team why they joined, why they stay and what’s hard. Turn their answers into one honest line for your job post, your first message and the interview. Free.',
   alternates: { canonical: PATH },
 }
 
-export default function Page() {
-  const steps: FlowStep[] = [
-    {
-      title: 'Ask five people on the team',
-      todo: 'Ask: what would you tell a friend about working here?',
-      why: 'Ask people at different levels and on different teams, so one person’s week doesn’t set the whole line.',
-    },
-    {
-      title: 'Look for what repeats',
-      todo: 'Paste their answers into the builder.',
-      why: 'The words more than one person uses are the ones a candidate will hear again when they talk to your team.',
-      more: { href: '#build', label: 'Back to the builder', up: true },
-    },
-    {
-      title: 'Use it everywhere a candidate looks',
-      todo: 'The job post, your first message, the interview close and the offer.',
-      why: 'When the same reason shows up at every step, a candidate hears one clear reason to say yes.',
-    },
-  ].map((s) => ({ ...s, todo: keepLast(s.todo), why: keepLast(s.why) }))
+/** Only claims read at the source, Jan 1, 2027. */
+const SOURCES = [
+  {
+    k: 'Why they joined and why they stay.',
+    text: 'One study started by asking Belgian Army applicants and employees why they joined. Another sorted 24,829 employees’ own reasons for staying, and SHRM asks that in stay interviews.',
+    links: [
+      { label: 'Army study', url: 'https://ink.library.smu.edu.sg/lkcsb_research/5621' },
+      { label: 'Cornell', url: 'https://ecommons.cornell.edu/entities/publication/22240264-16a8-4819-a62f-761022a5fa57' },
+      { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/employee-relations/how-to-conduct-stay-interviews-5-key-questions' },
+    ],
+  },
+  {
+    k: 'About 10 people.',
+    text: 'A review of 23 studies found that interviews with similar people mostly stop turning up new answers after 9 to 17.',
+    links: [{ label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/34785096/' }],
+  },
+  {
+    k: 'Checking it with them.',
+    text: 'SHRM’s advice is to test it with employees before you launch it. In 2024, only 33% of employees said their company consistently keeps these promises.',
+    links: [
+      { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/benefits-compensation/finding-effective-employee-value-proposition' },
+      { label: 'Gartner', url: 'https://www.gartner.com/en/newsroom/press-releases/2024-17-09-gartner-hr-research-reveals-only-33-percent-of-employees-say-their-org-consistently-delivers' },
+    ],
+  },
+]
 
+export default function Page() {
   const url = `${SITE}${PATH}`
   const ld = graph(
     {
@@ -58,7 +65,7 @@ export default function Page() {
       url,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Any',
-      description: 'Finish “Our team is known for…” from what the team says about working there, and hear how it sounds at each step of hiring.',
+      description: 'Three questions to send your team, and a builder that turns the answers into one line on why people join and why they stay.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': `${SITE}/#organization` },
     },
@@ -74,7 +81,7 @@ export default function Page() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + atsFlowCss + valuePropCss + captureCss + css }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + shortListCss + toolPageCss + valuePropCss + teamLineCss + captureCss + css }} />
       <JsonLd data={ld} />
       <SiteNav active="hiring" />
       <ToolHero
@@ -84,23 +91,34 @@ export default function Page() {
             <a href="/">Home</a> / <a href="/for-hiring-teams">For hiring teams</a> / Employer value proposition
           </>
         }
-        sticker="Free, nothing saved"
+        sticker="Free"
         title={TITLE}
-        dek="Why would someone take this job? It starts with “Our team is known for…”, and your team has already said the rest."
+        dek="It’s why people join your team and why they stay. Ask them 3 questions and you’ll have it in their words."
       />
       <p className="wrap vp-jump">
         Job seeker? <a className="tl" href="/professional-value-proposition">Build your professional value&nbsp;proposition</a>
       </p>
 
-      <section className="wrap sec sl-sec sl-sec-hiring" id="build">
-        <StepHead title="Build yours" sub="Start with what your team says. Your line updates as you type." />
-        <ValuePropBuilder side="hiring" />
-      </section>
+      <TeamLineBuilder />
 
-      <section className="wrap sec sl-sec sl-sec-hiring" id="find">
-        <StepHead title="Find it in what your team already says" />
-        <div className="evp-flow">
-          <AtsFlow steps={steps} />
+      <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="find">
+        <div className="evp-src">
+          <h2>Where this comes from</h2>
+          <ul>
+            {SOURCES.map((x) => (
+              <li key={x.k}>
+                <b>{x.k}</b> {x.text}{' '}
+                {x.links.map((l, i) => (
+                  <span key={l.url}>
+                    {i > 0 && ', '}
+                    <a href={l.url} rel="nofollow noopener" target="_blank">
+                      {l.label}
+                    </a>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
         </div>
         <p className="tp-fine">Nobody pays to be featured.</p>
       </section>
@@ -111,9 +129,15 @@ export default function Page() {
 }
 
 const css = `
-  .vp-jump{margin-top:28px;font-size:16px;font-weight:700;color:var(--ink-2);}
-  .evp-flow .af-lit .af-n{background:var(--coral);color:var(--coral-deep);}
-  .evp-flow .af-todo{background:var(--coral-tint);}
-  .evp-flow .af-why-btn{color:var(--coral-text);}
-  #find .tp-fine{margin-top:44px;}
+  .vp-jump{margin-top:24px;font-size:16px;font-weight:700;color:var(--ink-2);}
+  .evp-src{padding-top:28px;border-top:3px solid var(--ink);}
+  .evp-src h2{margin:0;font-size:clamp(22px,2.2vw,26px);line-height:1.2;font-weight:900;letter-spacing:-0.01em;color:var(--ink);}
+  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(24px,3vw,44px);margin:16px 0 0;padding:0;}
+  .evp-src li b{display:block;}
+  .evp-src li{font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
+  .evp-src b{color:var(--ink);}
+  .evp-src a{font-weight:700;color:var(--coral-text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
+  .evp-src a:hover{text-decoration-thickness:2px;}
+  #find .tp-fine{margin-top:32px;}
+  @media(max-width:900px){.evp-src ul{grid-template-columns:minmax(0,1fr);}}
 `

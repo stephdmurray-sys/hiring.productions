@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { article, valuePropLines, type VpSide } from '@/lib/value-prop-lines'
+import { article, valuePropLines } from '@/lib/value-prop-lines'
 import { Capture } from './capture'
 
 /**
@@ -11,13 +11,11 @@ import { Capture } from './capture'
  * doesn't feel like bragging. Out comes one line to say out loud, and how it
  * sounds at the moments people freeze ("Tell me about yourself", "What would
  * your last manager say about you?", "So, what do you do?").
- * The hiring version is the same idea for a team: "Our team is known for..."
+ * The hiring side has its own builder, team-line-builder.tsx (Jan 1, 2027).
  * Nothing here tells anyone what to put at the top of a resume.
  * Everything runs in the browser. Nothing typed is saved or sent anywhere.
  * Styles: value-prop-css.ts.
  */
-
-type Side = VpSide
 
 const STOP = new Set(
   `a an the and or but nor so yet for of in on at by to from with without within into onto over under up down out off about above below across after before during since until while because though although if then than as is am are was were be been being do does did doing done have has had having will would could should can may might must shall it its it's this that these those there here where when what which who whom whose why how all any both each few more most other some such no not only own same too very just also even ever never always often really quite rather still already again once every much many lot lots one two three first last next new old i me my mine myself we us our ours you your yours he him his she her hers they them their theirs i'm i've i'd you're we're they're he's she's it’s let lets get gets got getting make makes made making go goes went going come came see saw seen know knew known think thought say said says tell told give gave take took put use used using want wanted need needed like liked work worked working works job jobs role roles team teams company companies people person someone something anyone everyone everything anything nothing time times year years day days way ways thing things part well good great best better able sure felt feel feels really truly definitely absolutely always`
@@ -78,41 +76,24 @@ function knownFrom(words: string[]): string {
   return words.every((w) => isDescribing(w) || PERSON.has(w)) ? `being ${and(parts)}` : and(parts)
 }
 
-const COPY: Record<
-  Side,
-  { said: [string, string]; empty: string; known: [string, string]; so: [string, string]; role: [string, string]; start: string; main: string }
-> = {
-  seekers: {
-    said: ['What do people say it’s like to work with you?', 'Paste a few lines, one per line: LinkedIn recommendations, review comments, thank-you notes, your RepVera receipts.'],
-    empty: 'Paste a few lines above, and the words people repeat show up here.',
-    known: ['Finish the sentence: I’m known for…', 'being calm when plans change'],
-    so: ['What changes because of it? Finish: …so', 'launches still land on time'],
-    role: ['What do you do?', 'Marketing manager'],
-    start: 'I’m known for',
-    main: 'Say it out loud a few times, until it sounds like you.',
-  },
-  hiring: {
-    said: ['What does your team say it’s like to work here?', 'Paste a few lines, one per line: team shout-outs, stay interview notes, what people wrote in reviews.'],
-    empty: 'Paste a few lines above, and the words your team repeats show up here.',
-    known: ['Finish the sentence: Our team is known for…', 'being supportive and flexible'],
-    so: ['What does that mean for the person who joins? Finish: …so', 'you’re never stuck waiting on an answer'],
-    role: ['What’s the role?', 'Senior data analyst'],
-    start: 'Our team is known for',
-    main: 'Say it the same way at every step, from the job post to the offer.',
-  },
+const c = {
+  said: ['What do people say it’s like to work with you?', 'Paste a few lines, one per line: LinkedIn recommendations, review comments, thank-you notes, your RepVera receipts.'],
+  empty: 'Paste a few lines above, and the words people repeat show up here.',
+  known: ['Finish the sentence: I’m known for…', 'being calm when plans change'],
+  so: ['What changes because of it? Finish: …so', 'launches still land on time'],
+  role: ['What do you do?', 'Marketing manager'],
+  start: 'I’m known for',
+  main: 'Say it out loud a few times, until it sounds like you.',
 }
 
 export function ValuePropBuilder({
-  side,
   noWords,
   proof,
 }: {
-  side: Side
   noWords?: { text: string; href: string; label: string }
   /** Under the line: it's your word until receipts back it up. */
   proof?: { text: string; href: string; label: string }
 }) {
-  const c = COPY[side]
   const [said, setSaid] = useState('')
   const [picked, setPicked] = useState<string[] | null>(null)
   const [known, setKnown] = useState('')
@@ -125,7 +106,7 @@ export function ValuePropBuilder({
   const words = (picked ?? found.slice(0, 2).map((f) => f.word)).filter((w) => found.some((f) => f.word === w))
   const knownValue = knownEdited ? known : knownFrom(words)
 
-  const { mainLine, moments, filled } = valuePropLines(side, knownValue, so, role)
+  const { mainLine, moments, filled } = valuePropLines(knownValue, so, role)
 
   const toggle = (word: string) => {
     const cur = picked ?? found.slice(0, 2).map((f) => f.word)
@@ -145,7 +126,7 @@ export function ValuePropBuilder({
   }
 
   return (
-    <div className={`vp vp-${side}`}>
+    <div className="vp vp-seekers">
       <div className="vp-in">
         <label className="vp-step">
           <span className="vp-n" aria-hidden="true">
@@ -234,7 +215,7 @@ export function ValuePropBuilder({
 
       <div className="vp-out">
         <div className="vp-main">
-          <p className="vp-where">{side === 'seekers' ? 'Your line' : 'Your team’s line'}</p>
+          <p className="vp-where">Your line</p>
           <p className="vp-main-text">{mainLine}</p>
           <p className="vp-note">{c.main}</p>
           {proof && (
@@ -249,7 +230,7 @@ export function ValuePropBuilder({
             {copied === -1 ? 'Copied' : 'Copy'}
           </button>
         </div>
-        <p className="vp-out-k">{side === 'seekers' ? 'How it sounds when someone asks' : 'How it sounds at each step'}</p>
+        <p className="vp-out-k">How it sounds when someone asks</p>
         <div className="vp-cards">
           {moments.map((o, i) => (
             <div className="vp-card" key={o.where}>
@@ -275,15 +256,11 @@ export function ValuePropBuilder({
         {filled && (
           <div className="vp-capture">
             <Capture
-              source={side === 'seekers' ? 'vp_seekers' : 'vp_hiring'}
-              audience={side === 'seekers' ? 'candidate' : 'hiring'}
-              promise={
-                side === 'seekers'
-                  ? 'Get your line and all four ways to say it by email, so they’re ready before your next interview.'
-                  : 'Get your team’s line and all four ways to say it by email, ready for your next job post.'
-              }
-              cta={side === 'seekers' ? 'Email me my lines' : 'Email me our lines'}
-              done={side === 'seekers' ? 'Sent. Your lines are in your inbox.' : 'Sent. Your team’s lines are in your inbox.'}
+              source="vp_seekers"
+              audience="candidate"
+              promise="Get your line and all four ways to say it by email, so they’re ready before your next interview."
+              cta="Email me my lines"
+              done="Sent. Your lines are in your inbox."
               extras={{ mail_known: knownValue.slice(0, 120), mail_so: so.slice(0, 110), mail_role: role.slice(0, 60) }}
               newsletter
             />
