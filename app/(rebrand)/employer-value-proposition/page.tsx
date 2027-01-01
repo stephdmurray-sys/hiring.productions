@@ -35,10 +35,11 @@ export const metadata: Metadata = {
  */
 const SOURCES = [
   {
-    k: 'Why they joined and why they stay.',
-    text: 'SHRM asks more than 15,800 workers in 26 countries what draws them to an employer and what keeps them there. Pay came first for both in 2026. Only about 1 in 4 employers regularly ask their own people why they stay, in iHire’s 2026 survey of 302.',
+    // Gartner, March 2024, more than 1,300 employees (press release, September 2024). iHire, October 2026, 302 employers.
+    k: 'Asking your team.',
+    text: 'Only 16% of employees know what makes up their company’s employee value proposition, in Gartner’s 2024 survey of more than 1,300. And only about 1 in 4 employers regularly ask their people why they stay, in iHire’s 2026 survey of 302.',
     links: [
-      { label: 'SHRM', url: 'https://www.shrm.org/mena/topics-tools/topics/the-talent-attraction-retention-divide' },
+      { label: 'Gartner', url: 'https://www.gartner.com/en/newsroom/press-releases/2024-17-09-gartner-hr-research-reveals-only-33-percent-of-employees-say-their-org-consistently-delivers' },
       { label: 'iHire', url: 'https://www.ihire.com/resourcecenter/employer/pages/talent-retention-report-2026' },
     ],
   },
