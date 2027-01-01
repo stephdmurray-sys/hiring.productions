@@ -163,7 +163,7 @@ export const FREE_TOOL_CARDS: Record<'seekers' | 'hiring', FreeToolCard[]> = {
       id: 'evp',
       side: 'hiring',
       title: 'What’s our employer value proposition?',
-      what: 'Finish “Our team is known for…” with what your team says, and say it the same way at every step.',
+      what: 'Send your team 3 questions, then turn the answers into one line on why people join and why they stay.',
       get: 'Your team’s line, ready to say',
       href: '/employer-value-proposition',
       icon: 'value',

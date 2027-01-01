@@ -69,7 +69,7 @@ export default function Page() {
             <a href="/">Home</a> / <a href="/for-job-seekers">For job seekers</a> / Value proposition
           </>
         }
-        sticker="Free, nothing saved"
+        sticker="Free"
         title={TITLE}
         dek="It starts with “I’m known for…”, and the people you’ve worked with have already said the rest."
       />
@@ -80,7 +80,6 @@ export default function Page() {
       <section className="wrap sec sl-sec sl-sec-seekers" id="build">
         <StepHead title="Build yours" sub="Start with what other people say. Your line updates as you type." />
         <ValuePropBuilder
-          side="seekers"
           noWords={{ text: 'Nobody has said it in writing yet?', href: '#repvera', label: 'Get receipts from the people who’ve worked with you' }}
           proof={{ text: 'Right now, this is your word. Receipts from people who’ve worked with you back it up.', href: '#repvera', label: 'See how' }}
         />
