@@ -19,7 +19,7 @@ const ASKED: Record<string, string> = {
   [VENDOR_ASKS[2]]: 'Wants to be on your watch list',
 }
 
-function day(iso: string): string {
+export function day(iso: string): string {
   const d = new Date(iso)
   if (!iso || Number.isNaN(d.getTime())) return ''
   const sameYear = d.getFullYear() === new Date().getFullYear()
@@ -27,7 +27,7 @@ function day(iso: string): string {
 }
 
 /** Vendors type their own address, so only a plain web address becomes a link. */
-function webLink(website: string): string | null {
+export function webLink(website: string): string | null {
   const w = website.trim()
   try {
     const url = new URL(/^https?:\/\//i.test(w) ? w : `https://${w}`)
@@ -38,7 +38,7 @@ function webLink(website: string): string | null {
 }
 
 /** Loads a private list. Sends a signed-out browser to the sign-in page. */
-async function load<T>(path: string): Promise<T | null> {
+export async function load<T>(path: string): Promise<T | null> {
   const res = await fetch(path, { cache: 'no-store' })
   if (res.status === 401) {
     window.location.href = '/admin/sign-in'
@@ -48,7 +48,7 @@ async function load<T>(path: string): Promise<T | null> {
   return (await res.json()) as T
 }
 
-function LoadError({ what, retry }: { what: string; retry: () => void }) {
+export function LoadError({ what, retry }: { what: string; retry: () => void }) {
   return (
     <div role="alert" style={{ display: 'grid', gap: 12, justifyItems: 'start' }}>
       <p className="adm-bad">{what} didn&rsquo;t&nbsp;load.</p>

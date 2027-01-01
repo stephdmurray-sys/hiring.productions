@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-const UPDATED = '30 Dec 2026'
+const UPDATED = '31 Dec 2026'
 
 const css = `
   .pv{max-width:820px;}
@@ -73,12 +73,17 @@ export default function PrivacyPage() {
         <p>
           A stack recommendation request or a vendor submission is emailed to Stephanie and kept in the same database, so we can reply.
         </p>
+        <p>
+          When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
+          Stephanie gets an email that it came in. She uses it to decide and to write back to you. She won&rsquo;t share your name or your answers with a company unless you say
+          that&rsquo;s okay. What a company sends about its tool can be shown to the talent leaders who try it.
+        </p>
 
         <h2>The free tools</h2>
         <p>
           The interview scorecard, interview practice and cost per hire calculator run in your browser. We never keep what you type in them
           unless you ask us to email it. Interview practice saves your answers in your own browser, on your own device, so they&rsquo;re there
-          when you come back. Tap &ldquo;Clear my answers&rdquo; and they&rsquo;re gone. Nothing on this site is for sale, so we never ask for payment details.
+          when you come back. Tap &ldquo;Clear my answers&rdquo; and they&rsquo;re gone. You can&rsquo;t buy anything on this site, so we never ask for payment details.
         </p>
 
         <h2>Analytics and cookies</h2>

@@ -20,6 +20,18 @@ export default function Page() {
       <SiteNav active="follow" side="hiring" />
       <FollowHeader />
       <WhoToFollow />
+      <section className="wrap sec-tight">
+        <div className="row" style={{ borderTop: '1px solid var(--rule)' }}>
+          <h3 className="row-title">Do you lead&nbsp;hiring?</h3>
+          <p>
+            The Front Row is a small group of talent leaders who get paid to try new hiring tools, and Stephanie picks who gets&nbsp;in.
+            <br />
+            <a className="tl tl-strong" href="/front-row">
+              See The Front Row <span className="arr">&rarr;</span>
+            </a>
+          </p>
+        </div>
+      </section>
       <NextStep side="both" line="Ready to pick your tools? Answer a few questions and get your best match." button="Help me choose" href="/what-should-i-use#questions" />
       <SiteFooter />
     </>

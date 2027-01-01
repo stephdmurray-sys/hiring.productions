@@ -45,7 +45,10 @@ export default function Page() {
             <a href="/">Home</a> / Advertiser disclosure
           </p>
           <h1 className="display">Who pays for this site?</h1>
-          <p className="dek">Stephanie Murray does. No vendor link earns us anything today, and no money can change a score.</p>
+          <p className="dek">
+            Stephanie Murray does. No vendor link earns us anything today. Companies can pay her to have The Front Row try their tools in private, and no
+            money can change a&nbsp;score.
+          </p>
         </div>
       </header>
 
@@ -91,6 +94,24 @@ export default function Page() {
             If we ever join a vendor&rsquo;s affiliate program, the line under its button changes the same day, and it&rsquo;s added to
             this page. A commission costs you nothing extra, and it never changes a score. Every vendor link goes through
             hiring.productions/go/ so we can count clicks and change a link in one place.
+          </p>
+        </div>
+      </section>
+
+      <section className="wrap sec" id="front-row">
+        <h2>The Front Row</h2>
+        <div className="dc">
+          <p>
+            Companies can pay Stephanie to have{' '}
+            <a className="tl" href="/front-row">
+              The Front Row
+            </a>
+            , a small group of talent leaders, try a hiring tool in private. She pays everyone who tries it the same amount and keeps the rest. The notes
+            go to the company and nothing is posted&nbsp;here.
+          </p>
+          <p>
+            <b>A company that pays for this can&rsquo;t be scored, ranked or recommended on this site during the work or for 12 months&nbsp;after.</b>{' '}
+            Stephanie doesn&rsquo;t take on companies that compete with&nbsp;RepVera.
           </p>
         </div>
       </section>
