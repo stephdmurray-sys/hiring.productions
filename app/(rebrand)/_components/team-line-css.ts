@@ -31,7 +31,7 @@ export const teamLineCss = `
   .tl-uses .vp-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:clamp(20px,2.4vw,26px);border-radius:18px;box-shadow:6px 6px 0 var(--ink);}
   .tl-uses .vp-text{overflow-wrap:anywhere;}
   .tl-uses .vp-note{font-size:14.5px;}
-  .tl-uses .vp-copy{margin-top:auto;padding:9px 18px;font-size:15px;transition:transform .12s ease,box-shadow .12s ease;}
+  .tl-uses .vp-copy{align-self:flex-start;margin-top:auto;padding:9px 18px;font-size:15px;transition:transform .12s ease,box-shadow .12s ease;}
   .tl-uses .vp-note + .vp-copy{translate:0 4px;}
   .tl-uses .vp-copy:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);}
   .tl-uses .vp-copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);}
