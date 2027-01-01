@@ -363,7 +363,7 @@ export function reviewSiteWelcome(source: string, extras?: Record<string, string
         '',
         'Put it on your careers page, in your next job post and in your first message to a candidate.',
         '',
-        'When they ask about the hard part',
+        'When candidates ask about the hardest part',
         v.hardLine,
         '',
         `Build it again or change it: ${SITE}/employer-value-proposition`,

@@ -62,7 +62,7 @@ export function TeamLineBuilder() {
       </section>
 
       <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="build">
-        <StepHead n={2} title="Build your line" sub="When the answers come in, use the reason you heard the most." />
+        <StepHead n={2} title="Build your line" sub="When the answers come in, use the one you heard the most for each question." />
         <div className="vp vp-hiring tl-two tl-build">
           <div className="vp-in">
             {FIELDS.map((f) => (
@@ -88,7 +88,7 @@ export function TeamLineBuilder() {
               {label('line', 'Copy your line')}
             </button>
             <div className="tl-hard">
-              <p className="vp-where">When they ask about the hard&nbsp;part</p>
+              <p className="vp-where">When candidates ask about the hardest&nbsp;part</p>
               <p className="tl-hard-text">{hardLine}</p>
             </div>
           </div>

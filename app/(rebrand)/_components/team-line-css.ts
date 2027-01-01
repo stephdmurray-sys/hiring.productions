@@ -12,7 +12,7 @@ export const teamLineCss = `
   .tl-msg li::marker{color:var(--coral-text);}
   .tl-sec .btn-coral:disabled{background:#fff;color:var(--ink-3);border-color:var(--ink-3);box-shadow:none;cursor:not-allowed;transform:none;}
   .tl-build .tl-use{margin:-6px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2);}
-  .tl-hard{align-self:stretch;margin-top:8px;padding-top:20px;border-top:2px dashed var(--ink);}
+  .tl-hard{align-self:stretch;margin-top:auto;padding-top:20px;border-top:2px dashed var(--ink);}
   .tl-hard .vp-where{font-size:14.5px;}
   .tl-hard-text{margin:6px 0 0;font-size:17.5px;line-height:1.45;font-weight:700;color:var(--ink);text-wrap:pretty;overflow-wrap:anywhere;}
   .tl-build .vp-in{grid-template-rows:repeat(3,1fr) auto;}
@@ -20,7 +20,7 @@ export const teamLineCss = `
   .tl-field textarea{display:block;resize:none;min-width:0;width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:11px 13px;}
   .tl-field textarea::placeholder{color:var(--ink-3);}
   .tl-field textarea:focus{outline:3px solid var(--vp);outline-offset:1px;}
-  .tl-build .vp-main{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;margin:0;padding:clamp(24px,3.4vw,44px);}
+  .tl-build .vp-main{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:0;padding:clamp(22px,3vw,30px);}
   .tl-build .vp-where{font-size:15px;}
   .tl-build .vp-main-text{font-size:clamp(25px,2.9vw,36px);line-height:1.22;letter-spacing:-0.02em;overflow-wrap:anywhere;}
   .tl-build .vp-main-text > span{display:block;}
