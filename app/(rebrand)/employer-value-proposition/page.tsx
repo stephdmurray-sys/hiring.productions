@@ -29,26 +29,24 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
 }
 
-/** Only claims read at the source, Jan 1, 2027. */
+/**
+ * Recent research only (Stephanie, Jan 1, 2027, on a 2009 study: "too old... can't have that old research"). Each one is
+ * from 2024 or later, with who ran it and how many people. If a claim on this page has no recent source, drop the claim.
+ */
 const SOURCES = [
   {
     k: 'Why they joined and why they stay.',
-    text: 'A Belgian Army study asked applicants and employees why they joined. A Cornell study sorted 24,829 hospitality employees’ reasons for staying. “Why do you stay here?” is one of SHRM’s five stay interview questions.',
+    text: 'SHRM asks more than 15,800 workers in 26 countries what draws them to an employer and what keeps them there. Pay came first for both in 2026. Only about 1 in 4 employers regularly ask their own people why they stay, in iHire’s 2026 survey of 302.',
     links: [
-      { label: 'Army study', url: 'https://ink.library.smu.edu.sg/context/lkcsb_research/article/6620/viewcontent/hrm_pv.pdf' },
-      { label: 'Cornell', url: 'https://ecommons.cornell.edu/entities/publication/22240264-16a8-4819-a62f-761022a5fa57' },
-      { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/employee-relations/how-to-conduct-stay-interviews-5-key-questions' },
+      { label: 'SHRM', url: 'https://www.shrm.org/mena/topics-tools/topics/the-talent-attraction-retention-divide' },
+      { label: 'iHire', url: 'https://www.ihire.com/resourcecenter/employer/pages/talent-retention-report-2026' },
     ],
   },
   {
+    // Employ, Job Seeker Nation 2026: 1,500+ US adults. 46% is of the people who left a new job within 90 days.
     k: 'The hardest part.',
-    text: 'Across 40 studies, telling people what the job is really like was tied to fewer of them quitting.',
-    links: [{ label: 'Academy of Management Journal', url: 'https://pure.psu.edu/en/publications/effects-of-realistic-job-previews-on-multiple-organizational-outc/' }],
-  },
-  {
-    k: 'About 10 people.',
-    text: 'In a review of 23 studies, interviews with similar people mostly stopped turning up new answers after 9 to 17.',
-    links: [{ label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/34785096/' }],
+    text: 'Of people who left a new job within 90 days, 46% said it didn’t match what they were promised. That’s from a 2026 survey of more than 1,500 US adults by Employ, which sells hiring software.',
+    links: [{ label: 'Job Seeker Nation', url: 'https://www.jobvite.com/blog/job-seeker-nation-2026-why-hiring-has-a-trust-problem/' }],
   },
 ]
 
@@ -134,12 +132,12 @@ const css = `
   .evp-src summary::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;}
   .evp-src[open] summary::after{transform:translateY(3px) rotate(-135deg);}
   .evp-src summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;}
-  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(28px,3.4vw,44px);margin:20px 0 0;padding:0;}
+  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,3.4vw,44px);margin:20px 0 0;padding:0;}
   .evp-src li b{display:block;}
   .evp-src li{font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
   .evp-src b{color:var(--ink);}
   .evp-src a{font-weight:700;color:var(--coral-text);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;}
   .evp-src a:hover{text-decoration-thickness:2px;}
   @media(prefers-reduced-motion:reduce){.evp-src summary::after{transition:none;}}
-  @media(max-width:900px){.evp-src ul{grid-template-columns:minmax(0,1fr);}}
+  @media(max-width:760px){.evp-src ul{grid-template-columns:minmax(0,1fr);}}
 `
