@@ -24,7 +24,7 @@ export function voicearooLink(campaign: string, path: '/companies.html' | '/samp
 /** What a company gets from VoiceaRoo. `line` mirrors RepVera's hiring line (REPVERA_SIDES.hiring.line). */
 export const VOICEAROO_TEAMS = {
   line: 'Let candidates hear what it’s like to work for you.',
-  body: 'VoiceaRoo puts your team’s voices on your careers page. Send everyone one link, they answer a question out loud, and candidates hear it from the people they’d work with.',
+  body: 'VoiceaRoo puts your team’s voices on your careers page. You send your team one link, they each record an answer to a question, and candidates hear from the people they’d work with.',
   button: 'See how VoiceaRoo works',
 } as const
 
@@ -33,14 +33,14 @@ export const VOICEAROO_EVP = {
   heading: 'Let candidates hear it from your team',
   label: 'From Stephanie, who built VoiceaRoo',
   lines: [
-    'Once you have your line, VoiceaRoo lets candidates hear the people behind it, right on your careers page.',
-    'Send your team one link. They answer a question out loud, you approve each answer, and candidates choose who they want to hear from.',
+    'VoiceaRoo puts your own team’s voices on your careers page, so candidates hear what it’s like to work there from the people who do.',
+    'You send your team one link, they each record an answer to a question, and you approve each one before it goes up.',
   ],
-  note: 'I built VoiceaRoo, so I don’t give it a score. Listen to the sample and decide for yourself.',
+  note: 'I don’t score my own tools, so listen to the sample and decide for yourself.',
 } as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */
-export const BUILT_BOTH_LABEL = 'From Stephanie, who built both'
+export const BUILT_BOTH_LABEL = 'From Stephanie, who built RepVera and VoiceaRoo'
 
 /** The two things she built, side by side for hiring teams: what a candidate is like, and what the company is like. */
 export const BUILT_FOR_TEAMS = { repvera: REPVERA_SIDES.hiring, voicearoo: VOICEAROO_TEAMS }
@@ -59,6 +59,6 @@ export const VOICEAROO_SAMPLE = {
     { name: 'Carol', job: 'Nurse', src: '/voicearoo/carol.jpg' },
     { name: 'Walt', job: 'Accountant', src: '/voicearoo/walt.jpg' },
   ],
-  link: 'Hear the sample careers page',
+  link: 'Listen to a sample careers page',
   caption: 'The company and the people in this sample are made up.',
 } as const

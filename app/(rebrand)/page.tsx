@@ -52,7 +52,11 @@ export default function Home() {
             <h2>Who makes this</h2>
             <p>
               I&rsquo;m <a href="/about/stephanie">Stephanie Murray</a>. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side.
-              I also built <b>RepVera</b> and{' '}
+              I also built{' '}
+              <TrackedLink href={repveraLink('home')} event="repvera_profile_click" page="home" newTab>
+                RepVera
+              </TrackedLink>{' '}
+              and{' '}
               <TrackedLink href={voicearooLink('home')} event="voicearoo_click" side="hiring" page="home" newTab>
                 VoiceaRoo
               </TrackedLink>

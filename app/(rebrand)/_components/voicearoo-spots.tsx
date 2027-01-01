@@ -91,6 +91,7 @@ export function BuiltForTeams({ page }: { page: string }) {
               <span className="bft-t">{keepLast(S.link)}</span>&nbsp;<span className="arr" aria-hidden="true">&#8599;</span>
             </span>
           </TrackedLink>
+          <p className="bft-fine">{keepLast(S.caption)}</p>
         </div>
       </div>
     </section>
@@ -102,7 +103,7 @@ export const voicearooPeekCss = `
   .vr p{margin:0;}
   .vr .vr-k{margin-top:24px;font-size:15px;line-height:1.4;font-weight:800;color:var(--coral-text);}
   .vr .vr-body{margin-top:16px;max-width:520px;font-size:18px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
-  .vr .vr-k + .vr-body{margin-top:12px;font-size:clamp(22px,2.1vw,26px);line-height:1.3;font-weight:800;letter-spacing:-0.01em;color:var(--ink);}
+  .vr .vr-k + .vr-body{margin-top:14px;font-size:20px;line-height:1.5;font-weight:600;color:var(--ink);}
   .vr .vr-btn{margin-top:28px;font-size:17px;padding:17px 24px;}
   .vr .vr-fine{margin-top:20px;max-width:460px;font-size:14.5px;line-height:1.5;color:var(--ink-3);text-wrap:pretty;}
   .vr-fig{margin:0;}
@@ -112,30 +113,31 @@ export const voicearooPeekCss = `
   .vr-win:focus-visible{outline:3px solid var(--indigo);outline-offset:4px;}
   .vr-q{display:block;padding:20px 22px 18px;font-size:clamp(19px,1.7vw,22px);line-height:1.25;font-weight:900;letter-spacing:-0.01em;text-wrap:balance;}
   .vr-faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--ink);border-block:3px solid var(--ink);}
-  .vr-face{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--coral-tint);}
-  .vr-face img{display:block;width:100%;height:100%;object-fit:cover;}
-  .vr-name{position:absolute;inset:auto 0 0;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(26,26,34,.86) 48%);color:#fff;font-size:14px;line-height:1.3;font-weight:600;}
-  .vr-name b{display:block;font-weight:900;}
+  .vr-face{display:block;background:#fff;}
+  .vr-face img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--coral-tint);}
+  .vr-name{display:block;padding:9px 12px 11px;font-size:14px;line-height:1.3;font-weight:600;color:var(--ink-2);}
+  .vr-name b{display:block;font-weight:900;color:var(--ink);}
   .vr-hear{display:flex;align-items:center;gap:13px;padding:16px 22px;font-size:17px;line-height:1.3;font-weight:800;}
   .vr-win:hover .vr-hear > span:nth-child(2){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
-  .vr-play{flex:none;position:relative;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:var(--coral);}
+  .vr-play{flex:none;position:relative;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;background:#fff;}
   .vr-play::after{content:"";position:absolute;left:14px;top:10px;border-left:13px solid var(--ink);border-block:8px solid transparent;}
   .vr-hear .arr{margin-left:auto;}
   .vr-fig figcaption{margin-top:20px;font-size:14.5px;line-height:1.5;color:var(--ink-3);}
   @media(max-width:900px){.vr{grid-template-columns:minmax(0,1fr);}.vr-win{box-shadow:6px 6px 0 var(--ink);}.vr-fig{max-width:600px;padding-right:6px;}}
-  @media(max-width:480px){.vr-q{padding:16px 16px 14px;}.vr-hear{padding:14px 16px;font-size:16px;}.vr-name{padding:22px 8px 7px;font-size:13px;}}
+  @media(max-width:480px){.vr-q{padding:16px 16px 14px;}.vr-hear{padding:14px 16px;font-size:16px;}.vr-name{padding:8px 8px 10px;font-size:13px;}}
   @media (prefers-reduced-motion: reduce){.vr-win,.vr-win:hover,.vr-win:active{transition:none;transform:none;}}
 `
 
 export const builtForTeamsCss = `
   .bft-k{margin:0;font-size:15px;line-height:1.4;font-weight:800;color:var(--coral-text);}
   .bft-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;}
-  .bft-one{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start;justify-items:start;padding-left:28px;border-left:4px solid var(--coral);scroll-margin-top:80px;}
+  .bft-one{display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;justify-items:start;padding-left:28px;border-left:4px solid var(--coral);scroll-margin-top:80px;}
   .bft-one:first-child{padding-right:clamp(32px,4vw,56px);}
   .bft h2.bft-h{margin:0;font-size:clamp(26px,2.7vw,34px);line-height:1.15;letter-spacing:-0.02em;text-wrap:balance;}
   .bft .bft-p{margin:14px 0 0;max-width:520px;font-size:18px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
   .bft .bft-btn{margin-top:24px;font-size:16px;padding:15px 22px;}
   .bft-more{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:20px;font-size:16px;line-height:1.3;font-weight:800;color:var(--ink);}
+  .bft .bft-fine{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-3);text-wrap:pretty;}
   .bft-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--coral);}
   .bft-more:hover .bft-t{text-decoration-color:currentColor;}
   .bft-more:focus-visible{outline:3px solid var(--indigo);outline-offset:4px;border-radius:6px;}
