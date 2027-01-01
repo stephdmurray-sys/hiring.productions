@@ -1,13 +1,13 @@
 /**
- * The employer value proposition: the questions to ask, the line they turn
- * into and the note that checks it (Stephanie, Jan 1, 2027: "did you research
+ * The employer value proposition: the questions to ask and the line they turn
+ * into (Stephanie, Jan 1, 2027: "did you research
  * how to acquire the value prop from employees?"). "Our team is known for…"
  * had no research behind it, so the line is now the two things studies and
  * practitioners ask employees: why they joined and why they stay. Sources are
  * on the page. Shared by the page and the email, so both say the same thing.
  * Pure functions.
  */
-import { lowerFirst, type VpMoment } from '@/lib/value-prop-lines'
+import { lowerFirst } from '@/lib/value-prop-lines'
 
 /** The message a talent leader copies and sends to the team. */
 export const ASK = {
@@ -26,12 +26,11 @@ export interface TeamAnswers {
 
 export interface TeamLines {
   mainLine: string
-  moments: VpMoment[]
-  /** The note that asks the team if the line is true. */
-  check: string
+  /** What to say about the hard part, without repeating the line. */
+  hardLine: string
   /** True once the line itself has no blanks. */
   lineReady: boolean
-  /** True once every answer is in, so nothing below has a blank. */
+  /** True once every answer is in. */
   filled: boolean
 }
 
@@ -77,23 +76,9 @@ export function teamLines(a: TeamAnswers): TeamLines {
   const s = stay || '[why they stay]'
   const h = hard || '[the hardest part]'
 
-  const mainLine = `People join us because ${j}, and they stay because ${s}.`
-
   return {
-    mainLine,
-    moments: [
-      {
-        where: '“What’s it like to work there?”',
-        text: `People here say they joined because ${j}, and they stay because ${s}. They’ll also tell you the hard part: ${h}.`,
-        note: 'Say the hard part too. They’ll find out anyway.',
-      },
-      {
-        where: '“Why should I take this job?”',
-        text: `The people on this team stay because ${s}. Want to talk to one of them?`,
-        note: 'Have somebody on the team ready to take that call.',
-      },
-    ],
-    check: `Thank you for your answers! Here’s how we’d like to say it:\n\n“${mainLine}”\n\nDoes that sound true to you? What would you change?`,
+    mainLine: `People join us because ${j}, and they stay because ${s}.`,
+    hardLine: `People here will tell you the hardest part: ${h}.`,
     lineReady: Boolean(join && stay),
     filled: Boolean(join && stay && hard),
   }

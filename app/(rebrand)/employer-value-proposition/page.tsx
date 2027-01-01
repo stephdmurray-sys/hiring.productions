@@ -25,7 +25,7 @@ const TITLE = 'What’s our employer value proposition?'
 export const metadata: Metadata = {
   title: 'What’s Our Employer Value Proposition? 3 Questions to Ask Your Team',
   description:
-    'Ask your team why they joined, why they stay and what’s hard. Turn their answers into one honest line for your job post, your first message and the interview. Free.',
+    'Ask your team why they joined, why they stay and what’s hard. Turn their answers into one honest line for your job post and your first message. Free.',
   alternates: { canonical: PATH },
 }
 
@@ -49,14 +49,6 @@ const SOURCES = [
     k: 'About 10 people.',
     text: 'In a review of 23 studies, interviews with similar people mostly stopped turning up new answers after 9 to 17.',
     links: [{ label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/34785096/' }],
-  },
-  {
-    k: 'Checking it with them.',
-    text: 'A partner at Aon told SHRM to test it with current employees before you launch it. In a 2024 Gartner release, only 33% of employees said their company consistently keeps the promises it makes them.',
-    links: [
-      { label: 'SHRM', url: 'https://www.shrm.org/topics-tools/news/benefits-compensation/finding-effective-employee-value-proposition' },
-      { label: 'Gartner', url: 'https://www.gartner.com/en/newsroom/press-releases/2024-17-09-gartner-hr-research-reveals-only-33-percent-of-employees-say-their-org-consistently-delivers' },
-    ],
   },
 ]
 
@@ -140,7 +132,7 @@ const css = `
   .evp-src summary::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;}
   .evp-src[open] summary::after{transform:translateY(3px) rotate(-135deg);}
   .evp-src summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;}
-  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(28px,3.4vw,44px);margin:20px 0 0;padding:0;}
+  .evp-src ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(28px,3.4vw,44px);margin:20px 0 0;padding:0;}
   .evp-src li b{display:block;}
   .evp-src li{font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty;}
   .evp-src b{color:var(--ink);}
