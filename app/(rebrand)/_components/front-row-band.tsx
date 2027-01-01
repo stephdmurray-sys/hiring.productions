@@ -35,7 +35,6 @@ export function FrontRowBand() {
 
 export const frontRowBandCss = `${passCss}
   .frb{margin-top:clamp(96px,11vw,140px);background:#0F0F12;color:#fff;overflow:hidden;scroll-margin-top:0;}
-  .frb + .band{margin-top:0 !important;}
   .frb .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center;padding-top:clamp(96px,11vw,140px);padding-bottom:clamp(96px,11vw,140px);}
   .frb h2{color:#fff;margin:0;}
   .frb-dek{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:#DAD9E8;margin-top:24px;max-width:560px;text-wrap:balance;}

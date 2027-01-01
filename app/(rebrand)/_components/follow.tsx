@@ -117,7 +117,7 @@ export const followBandCss = `
   .fb-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;}
   .fb-list small{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink-3);}
   .fb-go{margin-top:44px;}
-  @media(max-width:900px){.fb-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 16px;}}
+  @media(max-width:1100px){.fb-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 16px;}}
   @media(max-width:560px){.fb-list{gap:26px 10px;}.fb-list b{font-size:14px;}.fb-list small{font-size:13px;}.fb-list b span,.fb-list small span{display:block;}}
   @media(max-width:360px){.fb-list{gap:24px 6px;}.fb-list b{font-size:13px;}.fb-list small{font-size:12px;}}
 `

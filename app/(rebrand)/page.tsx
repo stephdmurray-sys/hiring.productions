@@ -53,7 +53,7 @@ export default function Home() {
               I&rsquo;m Stephanie Murray. I&rsquo;ve spent nearly 20 years in talent acquisition, most of it on the hiring side, picking and using
               tools like the ones on this&nbsp;site.
             </p>
-            <p className="who-later">I also built RepVera. It&rsquo;s listed here, and it&rsquo;s the only tool I don&rsquo;t&nbsp;score.</p>
+            <p className="who-later">I also built <b>RepVera</b>. It&rsquo;s listed here, and it&rsquo;s the only tool I don&rsquo;t&nbsp;score.</p>
             <ul className="who-rv">
               {(['seekers', 'hiring'] as const).map((side) => (
                 <li key={side}>
@@ -89,11 +89,12 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Added Dec 31, 2026: Stephanie asked how to find The Front Row from here, and the footer was the only way.
+          Jan 1, 2027: above Who to follow, so her own program comes before links to other people and the page isn't three white sections in a row. */}
+      <FrontRowBand />
+
       {/* Added Dec 29, 2026: Stephanie wants Who to follow to be a key part of the site. */}
       <FollowBand />
-
-      {/* Added Dec 31, 2026: Stephanie asked how to find The Front Row from here, and the footer was the only way. */}
-      <FrontRowBand />
 
       {/* Jan 1, 2027: cut to its point. The six list cards are on the page the link opens. */}
       <section className="band" id="lists">
@@ -107,6 +108,9 @@ export default function Home() {
             </p>
             <a className="tl tl-strong" href="/is-this-list-paid-for">
               See all {benchmarks.length} lists <span className="arr">&rarr;</span>
+            </a>
+            <a className="tl tl-strong" href="/reviews">
+              See our scores <span className="arr">&rarr;</span>
             </a>
           </div>
         </div>

@@ -70,11 +70,11 @@ export const homeCss = `
 
   /* The check of other lists, as the page's last word: one row on lavender that runs into the footer.
      Jan 1, 2027: it was a full section with six list cards, and those are on the page its link opens. */
-  .band{background:var(--indigo-tint);color:var(--ink);padding:clamp(72px,8vw,104px) 0;}
+  .band{background:var(--indigo-tint);color:var(--ink);margin-top:clamp(96px,11vw,140px);padding:clamp(72px,8vw,104px) 0;}
   .band-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px clamp(40px,6vw,88px);align-items:center;}
   .band h2{color:var(--ink);margin:0;text-wrap:balance;}
   .band p{color:var(--ink-2);font-size:18px;line-height:1.6;max-width:520px;text-wrap:pretty;}
-  .band .tl{color:var(--indigo-text);display:inline-block;margin-top:18px;}
+  .band .tl{color:var(--indigo-text);display:inline-block;margin:18px 28px 0 0;}
   .band + .site-footer{margin-top:0;}
   .guide .lg-stack .lg{transition:margin .25s ease;}
   .guide:hover .lg-stack .lg{margin-right:4px;}
@@ -99,7 +99,8 @@ export const homeCss = `
   .who-loop{display:block;padding:18px 26px 26px 18px;}
   .who-photo{width:clamp(88px,10vw,120px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);}
   .who p{font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--ink-2);margin-top:14px;max-width:680px;text-wrap:pretty;}
-  .who p.who-later{margin-top:clamp(40px,5vw,56px);}
+  .who p.who-later{margin-top:28px;}
+  .who-later b{font-weight:800;color:var(--ink);}
   /* The two doors to RepVera under her line about it: one ruled row a side. */
   .who-rv{list-style:none;margin:22px 0 0;padding:0;max-width:680px;border-bottom:1px solid var(--rule);}
   .who-rv-a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;}

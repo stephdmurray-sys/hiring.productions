@@ -264,6 +264,8 @@ export const homeTopCss = `
   }
   @media(max-width:1000px){
     .ha-hero{grid-template-columns:1fr;}
+    /* Stacked, the raised sticks need room so they never cover the line above them. */
+    .ha-claps{padding-top:84px;}
     .ha-groups{grid-template-columns:1fr;}
     .ha-group,.ha-group-hiring{padding:44px 0 52px;clip-path:inset(0 -100vmax);}
     .ha-group-hiring{padding-bottom:72px;}
