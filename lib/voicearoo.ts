@@ -24,19 +24,20 @@ export function voicearooLink(campaign: string, path: '/companies.html' | '/samp
 /** What a company gets from VoiceaRoo. `line` mirrors RepVera's hiring line (REPVERA_SIDES.hiring.line). */
 export const VOICEAROO_TEAMS = {
   line: 'Let candidates hear what it’s like to work for you.',
-  body: 'VoiceaRoo puts your team’s voices on your careers page. You send your team one link, they each record an answer to a question, and candidates hear from the people they’d work with.',
+  body: 'VoiceaRoo puts your team’s voices on your careers page, so candidates hear from the people they’d work with.',
   button: 'See how VoiceaRoo works',
 } as const
 
-/** The section on the employer value proposition page, right after a company has written its line. */
+/**
+ * The section on the employer value proposition page, right after a company has written its line. Stephanie, Jan 1, 2027:
+ * "Could there be a careers site before Voicearoo and then after? The promoting on value prop needs some work and it's
+ * really wordy". So the two pages do the selling, with one line above them and one button below.
+ */
 export const VOICEAROO_EVP = {
-  heading: 'Let candidates hear it from your team',
-  label: 'From Stephanie, who built VoiceaRoo',
-  lines: [
-    'VoiceaRoo puts your own team’s voices on your careers page, so candidates hear what it’s like to work there from the people who do.',
-    'You send your team one link, they each record an answer to a question, and you approve each one before it goes up.',
-  ],
-  note: 'I don’t score my own tools, so listen to the sample and decide for yourself.',
+  heading: 'Every company says it’s a great place to work. Let your team say why.',
+  before: 'Before VoiceaRoo',
+  after: 'After VoiceaRoo',
+  note: 'From Stephanie, who built VoiceaRoo to put your team’s voices on your careers page. This company and its people are made up.',
 } as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */
@@ -46,19 +47,30 @@ export const BUILT_BOTH_LABEL = 'From Stephanie, who built RepVera and VoiceaRoo
 export const BUILT_FOR_TEAMS = { repvera: REPVERA_SIDES.hiring, voicearoo: VOICEAROO_TEAMS }
 
 /**
- * VoiceaRoo's own sample careers page, drawn small. The company and the people are made up and the photos are stock
- * (Pexels, free license), so wherever these faces show as a sample, the caption says it's made up.
+ * One made-up company's careers page, before and after. The company, the question and the six people are VoiceaRoo's own
+ * sample (voicearoo.com/sample-careers.html), and Andre's words are the ones you hear there. That page carries the
+ * credit for the voices. All photos are stock (Pexels, free license; before-team.jpg is pexels.com/photo/6129507), so
+ * wherever these show, the words beside them say the people are made up.
  */
 export const VOICEAROO_SAMPLE = {
+  company: 'Bramblewood Clinics',
+  before: {
+    photo: '/voicearoo/before-team.jpg',
+    heading: 'A great place to work',
+    body: 'We offer a collaborative culture, competitive benefits and opportunities to grow.',
+  },
   question: 'What would you tell a friend about working here?',
   faces: [
-    { name: 'Jenna', job: 'Nurse', src: '/voicearoo/jenna.jpg' },
-    { name: 'Marcus', job: 'Billing', src: '/voicearoo/marcus.jpg' },
-    { name: 'Otis', job: 'Recruiter', src: '/voicearoo/otis.jpg' },
-    { name: 'Andre', job: 'Nurse', src: '/voicearoo/andre.jpg' },
-    { name: 'Carol', job: 'Nurse', src: '/voicearoo/carol.jpg' },
-    { name: 'Walt', job: 'Accountant', src: '/voicearoo/walt.jpg' },
+    { name: 'Andre', job: 'nurse', src: '/voicearoo/andre.jpg' },
+    { name: 'Otis', job: 'recruiter', src: '/voicearoo/otis.jpg' },
+    { name: 'Carol', job: 'nurse', src: '/voicearoo/carol.jpg' },
+    { name: 'Marcus', job: 'billing', src: '/voicearoo/marcus.jpg' },
+    { name: 'Jenna', job: 'nurse', src: '/voicearoo/jenna.jpg' },
+    { name: 'Walt', job: 'accountant', src: '/voicearoo/walt.jpg' },
   ],
+  /** What the first face says, next to the before page's "competitive benefits". */
+  said: 'The insurance is really nice. It’s really nice to not have to worry about my health.',
+  hear: 'Hear all 6 people',
   link: 'Listen to a sample careers page',
   caption: 'The company and the people in this sample are made up.',
 } as const
