@@ -120,7 +120,7 @@ const GUESSES = [
   ['/resume-tools', '/guides/best-resume-tools'],
   ['/guides/resume-tools', '/guides/best-resume-tools'],
   ['/rankings', '/guides/best-resume-tools#rankings'],
-  ['/scoreboard', '/#scoreboard'],
+  ['/scoreboard', '/reviews'],
   ['/ats', '/guides/best-ats-for-small-teams'],
   ['/applicant-tracking-systems', '/guides/best-ats-for-small-teams'],
   ['/guides/best-ats', '/guides/best-ats-for-small-teams'],

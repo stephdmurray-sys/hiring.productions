@@ -133,7 +133,7 @@ AI assistants (ChatGPT, Claude, Perplexity, Gemini, Copilot) read the site three
 
 - `app/robots.ts` names each AI crawler and allows the whole public site. Only `/api/`, `/admin`, `/desk` and `/mockups` are closed. Don't block `/_next/`: it stops crawlers seeing images.
 - `/llms.txt` (short map) and `/llms-full.txt` (every score part, price, list and source), from `app/llms.txt` and `app/llms-full.txt`.
-- Structured data (schema.org JSON-LD) on every page, from `app/(rebrand)/_components/structured.tsx`: each review page carries the tool, its four parts and our score as a Review; the guides, hubs and homepage carry the rankings; /who-to-follow carries the people and their profile links. Users' ratings from other sites are listed as plain facts, never as an aggregateRating we didn't collect.
+- Structured data (schema.org JSON-LD) on every page, from `app/(rebrand)/_components/structured.tsx`: each review page carries the tool, its four parts and our score as a Review; the guides, hubs and /reviews carry the rankings (the homepage shows no scores since Jan 1, 2027); /who-to-follow carries the people and their profile links. Users' ratings from other sites are listed as plain facts, never as an aggregateRating we didn't collect.
 
 Check after a build: fetch a page as an AI crawler and confirm it returns 200 with the text in the raw HTML, e.g. `curl -A "ClaudeBot/1.0" localhost:3000/reviews/teal`.
 

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { keepLast } from '@/lib/site-line'
 import { HERO, STUCK, sideName, sideShort } from '@/lib/home-top'
 import { FREE_TOOL_CARDS, freeToolCount } from '@/lib/free-tools'
-import { Tape } from './score-cards'
+import { Tape } from './tape'
 import { KeepLast } from './keep-last'
 
 /**
@@ -78,7 +78,7 @@ export function HomeTop() {
       </header>
 
       <section className="ha-stuck" id="stuck" aria-labelledby="stuck-h">
-        <Tape groups={questionTape} tilt="down" />
+        <Tape groups={questionTape} />
         <div className="wrap">
           <Squiggle className="ha-squig" />
           {/* Stephanie, Dec 5, 2026: one of her faces on the left, pointing at the heading. None of her
