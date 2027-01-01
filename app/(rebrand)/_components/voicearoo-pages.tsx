@@ -21,7 +21,7 @@ export function BeforeAfterPages({ before, after }: { before: { label: string; p
   // Stacked on a phone, the bigger page needs room above and below so it doesn't cover the other one.
   const open = (id: Which) => {
     const page = box.current?.querySelector<HTMLElement>(`.vr-side-${id} .vr-grow`)
-    if (page) box.current?.style.setProperty('--room', `${Math.ceil(page.offsetHeight * 0.06)}px`)
+    if (page) box.current?.style.setProperty('--room', `${Math.ceil(page.offsetHeight * 0.045)}px`)
     setBig(id)
   }
 
@@ -74,7 +74,7 @@ export function BeforeAfterPages({ before, after }: { before: { label: string; p
       <div className="vr-grow">
         <div className="vr-top">
           <h3 className="vr-when">{label}</h3>
-          <button type="button" className="vr-zoom" aria-pressed={big === id} aria-label={`Make this page bigger: ${label}`}>
+          <button type="button" className="vr-zoom" aria-pressed={big === id} aria-label={`Make this page bigger: ${label} VoiceaRoo`}>
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d={big === id ? 'M17 3l-5 5m0-4v4h4M3 17l5-5m-4 0h4v4' : 'M12 8l5-5m-4 0h4v4M8 12l-5 5m0-4v4h4'} />
             </svg>

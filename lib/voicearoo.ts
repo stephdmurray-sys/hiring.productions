@@ -34,14 +34,14 @@ export const VOICEAROO_TEAMS = {
  * and here they say it out loud. The careers page before and after does the selling: "A careers site usually just shows
  * job postings listed, nothing at all".
  *
- * VoiceaRoo sends one question at a time, and "Why have you stayed?" is one of the questions it suggests. Don't say it
- * sends all three from step 1.
+ * VoiceaRoo sends one question at a time ("Why have you stayed?" is one it suggests), so don't say it sends all three
+ * from step 1.
  */
 export const VOICEAROO_EVP = {
   heading: 'Put it on your careers page',
-  sub: 'With VoiceaRoo, you pick a question like “Why have you stayed?” and your team answers it out loud.',
-  before: 'Before VoiceaRoo',
-  after: 'After VoiceaRoo',
+  sub: 'Add your line, then let candidates hear it from your team with VoiceaRoo.',
+  before: 'Before',
+  after: 'After',
   note: 'From Stephanie, who built VoiceaRoo. This company and its people are made up.',
 } as const
 
@@ -52,8 +52,8 @@ export const BUILT_BOTH_LABEL = 'From Stephanie, who built RepVera and VoiceaRoo
 export const BUILT_FOR_TEAMS = { repvera: REPVERA_SIDES.hiring, voicearoo: VOICEAROO_TEAMS }
 
 /**
- * One made-up company's careers page, before and after: the same page and the same jobs, with the team's faces and voices
- * added above them. The company, the question and the six people are VoiceaRoo's own sample
+ * One made-up company's careers page, before and after: the same page and the same jobs, with the line
+ * from step 2 and the team's faces and voices added above them. The company, the question and the six people are VoiceaRoo's own sample
  * (voicearoo.com/sample-careers.html), and Jenna's words are the ones you hear there. That page carries the credit for
  * the voices. The photos are stock (Pexels, free license), so wherever these show, the words beside them say the people
  * are made up.
@@ -71,6 +71,8 @@ export const VOICEAROO_SAMPLE = {
     { title: 'Scheduling coordinator', team: 'Operations', place: 'East clinic' },
     { title: 'Recruiter', team: 'Human resources', place: 'Main clinic' },
   ],
+  /** Its line, in step 2's words. Made up, like the company; the friends come from what Jenna says below. */
+  line: 'People join us because we’ll train them, and they stay because they have friends here.',
   question: 'What would you tell a friend about working here?',
   /** `at` is how far down each photo is cropped, so every chin and hairline stays in. */
   faces: [

@@ -85,6 +85,7 @@ export function VoicearooPeek({ page, n }: { page: string; n?: number }) {
           page: (
             <div className="vr-win vr-win-after">
               <PageTop />
+              <p className="vr-line">{keepLast(S.line)}</p>
               <div className="vr-voices">
                 <p className="vr-q">{keepLast(S.question)}</p>
                 <div className="vr-faces" aria-hidden="true">
@@ -184,6 +185,7 @@ export const voicearooPeekCss = `
   .vr-nav{display:flex;gap:16px;margin-left:auto;font-size:13.5px;font-weight:600;color:var(--ink-3);}
   .vr-nav > :last-child{color:var(--ink);border-bottom:2px solid #54204A;}
   .vr .vr-title{padding:13px 20px 0;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-0.01em;}
+  .vr .vr-line{padding:6px 20px 2px;font-size:18px;line-height:1.4;font-weight:600;color:var(--ink);text-wrap:pretty;}
   .vr-jobs{flex:1;display:flex;flex-direction:column;padding:10px 20px 12px;}
   .vr-filters{display:flex;align-items:center;gap:8px;padding-bottom:10px;font-size:13.5px;line-height:1.3;color:var(--ink-2);}
   .vr-filters b{margin-right:auto;font-size:15px;font-weight:700;color:var(--ink);}
@@ -211,7 +213,7 @@ export const voicearooPeekCss = `
   .vr-hear{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;background:var(--coral-tint);color:var(--ink);font-size:17px;line-height:1.3;font-weight:800;text-decoration:none;cursor:pointer;}
   .vr-hear:hover > span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
   .vr-hear:focus-visible{outline:3px solid var(--indigo);outline-offset:-3px;}
-  .vr-go{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:72px;}
+  .vr-go{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:80px;}
   .vr .vr-btn{font-size:17px;padding:17px 24px;}
   .vr .vr-fine{flex:1 1 300px;font-size:15px;line-height:1.5;color:var(--ink-3);text-wrap:balance;}
   @media(max-width:1000px){
@@ -228,13 +230,14 @@ export const voicearooPeekCss = `
     .vr-win{margin-top:4px;border-radius:16px;}
     .vr-win-after{box-shadow:6px 6px 0 var(--coral);}
     /* Stacked, each page sits a little small, in line with the heading, and a tap brings it out to the edges of the screen. */
-    .vr-grow,.vr-side-after .vr-grow{width:94%;height:auto;transform-origin:22% 50%;}
-    .vr-two[data-big="before"] .vr-side-before .vr-grow,.vr-two[data-big="after"] .vr-side-after .vr-grow{transform:scale(1.11);position:relative;z-index:2;}
+    .vr-grow,.vr-side-after .vr-grow{width:97%;height:auto;transform-origin:29% 50%;}
+    .vr-two[data-big="before"] .vr-side-before .vr-grow,.vr-two[data-big="after"] .vr-side-after .vr-grow{transform:scale(1.08);position:relative;z-index:2;}
     .vr-two[data-big="before"] .vr-side-after .vr-grow,.vr-two[data-big="after"] .vr-side-before .vr-grow{transform:none;}
     .vr-side{transition:margin .28s cubic-bezier(.2,.7,.2,1);}
     .vr-two[data-big="before"] .vr-side-before,.vr-two[data-big="after"] .vr-side-after{margin-block:var(--room,40px);}
     .vr-bar{padding:10px 14px;font-size:15px;}
     .vr .vr-title{padding:14px 16px 0;font-size:22px;}
+    .vr .vr-line{padding:5px 16px 2px;font-size:16px;}
     .vr-jobs{padding:10px 16px 14px;}
     .vr-jobs li{padding:8px 0;font-size:15px;}
     .vr-jobs li small{font-size:13.5px;}
@@ -246,6 +249,7 @@ export const voicearooPeekCss = `
     .vr-side-after li:nth-child(n+4){display:flex;}
     .vr-go{margin-top:44px;}
   }
+  @media(max-width:359px){.vr .sl-h{font-size:34px;}}
   @media (prefers-reduced-motion: reduce){.vr-grow,.vr-side{transition:none;}}
 `
 
