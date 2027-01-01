@@ -9,6 +9,7 @@ import { teamLineCss } from '@/app/(rebrand)/_components/team-line-css'
 import { valuePropCss } from '@/app/(rebrand)/_components/value-prop-css'
 import { captureCss } from '@/app/(rebrand)/_components/widgets-css'
 import { VoicearooPeek, voicearooPeekCss } from '@/app/(rebrand)/_components/voicearoo-spots'
+import { VOICEAROO_WHY } from '@/lib/voicearoo'
 
 /**
  * "What's our employer value proposition?" The hiring mirror of
@@ -50,6 +51,25 @@ const SOURCES = [
     k: 'About 10 people.',
     text: 'In a review of 23 studies, interviews with similar people mostly stopped turning up new answers after 9 to 17.',
     links: [{ label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/34785096/' }],
+  },
+  // Step 3's sources. VOICEAROO_WHY in lib/voicearoo.ts has the first study's numbers.
+  {
+    k: 'Your people on the careers page.',
+    text: 'The 546 students in step 3 saw a made-up company’s site, and video did a little better than a photo with a quote. In a study of 108 nurses, one person’s own story worked better than a pitch for the company, and a friend’s word worked best.',
+    links: [
+      { label: 'Journal of Applied Psychology', url: VOICEAROO_WHY.url },
+      { label: 'Nurse study', url: 'https://www.researchgate.net/publication/227495219_Investigating_Web-Based_Recruitment_Sources_Employee_testimonials_vs_word-of-mouse' },
+    ],
+  },
+  {
+    k: 'Saying what’s in it for them.',
+    text: 'One company reworded 56 real job ads. The ones about what people would get brought in more applications and stronger applicants than the ones about what the job demands.',
+    links: [{ label: 'Journal of Business and Psychology', url: 'https://link.springer.com/article/10.1007/s10869-014-9353-x' }],
+  },
+  {
+    k: 'Culture before they apply.',
+    text: 'In a survey of 5,113 adults in four countries, 77% said they’d look at a company’s culture before applying. Glassdoor paid for it, and Glassdoor sells employer branding.',
+    links: [{ label: 'The Harris Poll for Glassdoor', url: 'https://prnewswire.com/news-releases/culture-over-cash-glassdoor-multi-country-survey-finds-more-than-half-of-employees-prioritize-workplace-culture-over-salary-300883059.html' }],
   },
 ]
 
@@ -107,7 +127,7 @@ export default function Page() {
 
       <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="find">
         <details className="evp-src">
-          <summary>The research behind these questions</summary>
+          <summary>The research behind this page</summary>
           <ul>
             {SOURCES.map((x) => (
               <li key={x.k}>

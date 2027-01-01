@@ -12,6 +12,7 @@
  */
 
 import { REPVERA_SIDES } from './repvera'
+import { LINE_STARTS } from './team-line'
 
 export const VOICEAROO_URL = 'https://voicearoo.com'
 
@@ -39,10 +40,24 @@ export const VOICEAROO_TEAMS = {
  */
 export const VOICEAROO_EVP = {
   heading: 'Put it on your careers page',
-  sub: 'Add your line, then let candidates hear it from your team with VoiceaRoo.',
+  sub: 'Add your line, then let candidates hear it from your team.',
   before: 'Before',
-  after: 'After',
+  after: 'After VoiceaRoo',
+  added: 'Added with VoiceaRoo',
   note: 'From Stephanie, who built VoiceaRoo. This company and its people are made up.',
+} as const
+
+/**
+ * Why step 3 is worth doing (her ask, Jan 1, 2027: "find data or research on why having company culture or value props
+ * on careers pages wins over candidates"). Walker, Feild, Giles, Armenakis and Bernerth, Journal of Applied Psychology,
+ * 2009, 94(5), 1354 to 1364, doi 10.1037/a0014964. 546 students at four universities saw the same made-up company's
+ * careers site with employee testimonials or without. Attraction averaged 3.06 without, 3.47 with a photo and text and
+ * 3.65 with video; belief in the information 2.87, 3.56 and 3.81. It didn't test voice on its own, so don't say it did.
+ */
+export const VOICEAROO_WHY = {
+  text: 'Researchers showed 546 college students a company’s careers site. When it had employees talking about their jobs, students liked the company more and believed more of what it said.',
+  source: 'Journal of Applied Psychology, 2009',
+  url: 'https://pubmed.ncbi.nlm.nih.gov/19702377/',
 } as const
 
 /** The label when RepVera and VoiceaRoo sit side by side. */
@@ -72,7 +87,10 @@ export const VOICEAROO_SAMPLE = {
     { title: 'Recruiter', team: 'Human resources', place: 'Main clinic' },
   ],
   /** Its line, in step 2's words. Made up, like the company; the friends come from what Jenna says below. */
-  line: 'People join us because we’ll train them, and they stay because they have friends here.',
+  line: [
+    { start: LINE_STARTS.join, answer: 'we’ll train them' },
+    { start: LINE_STARTS.stay, answer: 'they have friends here' },
+  ],
   question: 'What would you tell a friend about working here?',
   /** `at` is how far down each photo is cropped, so every chin and hairline stays in. */
   faces: [

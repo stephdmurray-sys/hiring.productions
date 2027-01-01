@@ -13,7 +13,7 @@ type Which = 'before' | 'after'
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function BeforeAfterPages({ before, after }: { before: { label: string; page: ReactNode }; after: { label: string; page: ReactNode } }) {
+export function BeforeAfterPages({ before, after }: { before: { label: ReactNode; page: ReactNode }; after: { label: ReactNode; page: ReactNode } }) {
   const [big, setBig] = useState<Which | null>(null)
   const touched = useRef(false)
   const box = useRef<HTMLDivElement>(null)
@@ -42,7 +42,7 @@ export function BeforeAfterPages({ before, after }: { before: { label: string; p
     }
   }, [big])
 
-  const side = (id: Which, label: string, page: ReactNode) => (
+  const side = (id: Which, label: ReactNode, page: ReactNode) => (
     <div
       className={`vr-side vr-side-${id}`}
       onPointerDown={(e: PointerEvent) => {
@@ -74,7 +74,7 @@ export function BeforeAfterPages({ before, after }: { before: { label: string; p
       <div className="vr-grow">
         <div className="vr-top">
           <h3 className="vr-when">{label}</h3>
-          <button type="button" className="vr-zoom" aria-pressed={big === id} aria-label={`Make this page bigger: ${label} VoiceaRoo`}>
+          <button type="button" className="vr-zoom" aria-pressed={big === id} aria-label={`Make this page bigger: ${id} VoiceaRoo`}>
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d={big === id ? 'M17 3l-5 5m0-4v4h4M3 17l5-5m-4 0h4v4' : 'M12 8l5-5m-4 0h4v4M8 12l-5 5m0-4v4h4'} />
             </svg>
