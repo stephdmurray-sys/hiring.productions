@@ -14,6 +14,7 @@ import { freeToolsCss } from '@/app/(rebrand)/_components/free-tools'
 import { HomeTop, homeTopCss } from '@/app/(rebrand)/_components/home-top'
 import { FollowStephanie, followStephanieCss } from '@/app/(rebrand)/_components/follow-stephanie'
 import { FollowBand, followBandCss } from '@/app/(rebrand)/_components/follow'
+import { FrontRowBand, frontRowBandCss } from '@/app/(rebrand)/_components/front-row-band'
 import { KeepLast } from '@/app/(rebrand)/_components/keep-last'
 import { TrackedLink } from '@/app/(rebrand)/_components/picker-track'
 import { REPVERA_SIDES, repveraLink } from '@/lib/repvera'
@@ -51,7 +52,7 @@ export default function Home() {
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + scoreCardsCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss + followBandCss }} />
+      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + boardCss + scoreCardsCss + homeCss + retroCss + freeToolsCss + homeTopCss + followStephanieCss + followBandCss + frontRowBandCss }} />
       <JsonLd data={graph(resumeRankingLd(), atsRankingLd())} />
       <SiteNav />
 
@@ -120,6 +121,9 @@ export default function Home() {
 
       {/* Added Dec 29, 2026: Stephanie wants Who to follow to be a key part of the site. */}
       <FollowBand />
+
+      {/* Added Dec 31, 2026: Stephanie asked how to find The Front Row from here, and the footer was the only way. */}
+      <FrontRowBand />
 
       <section className="band" id="lists" style={{ marginTop: 'clamp(96px,11vw,140px)' }}>
         <div className="wrap band-grid">

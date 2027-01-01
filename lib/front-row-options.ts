@@ -10,8 +10,8 @@
  * lib/evidence/REFRESH.md carries it into the monthly check.
  *
  * When the first company brings a tool, change the lines that say none has
- * yet: "Where it stands today" on the page, the thank-you page and the yes
- * email (lib/front-row-email.ts).
+ * yet: "Where it stands today" on the page, the thank-you page, the home page
+ * section (_components/front-row-band.tsx) and the yes email (lib/front-row-email.ts).
  */
 export const FRONT_ROW = 'The Front Row'
 

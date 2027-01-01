@@ -1,3 +1,24 @@
+/** The backstage pass itself, shared with the home page's Front Row section. */
+export const passCss = `
+  .fr-pass{position:relative;width:100%;max-width:372px;margin-inline:auto;aspect-ratio:372/540;background:#fff;color:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;border:3px solid var(--ink);container-type:inline-size;}
+  .fr-hole{position:absolute;z-index:3;top:4.4%;left:50%;width:18%;height:2.9%;transform:translateX(-50%);border-radius:99px;background:#0F0F12;}
+  .fr-ptop{position:relative;z-index:2;text-align:center;font-weight:900;font-size:8.3cqw;letter-spacing:-.03em;line-height:1;padding:15.5% 6% 0;}
+  .fr-stage{position:absolute;inset:0 0 25.5% 0;background:var(--indigo);}
+  .fr-stage svg{position:absolute;left:0;top:0;width:100%;height:100%;}
+  .fr-stage img{position:absolute;left:50%;bottom:0;width:81%;transform:translateX(-50%);display:block;}
+  .fr-init{position:absolute;left:50%;top:65.6%;transform:translate(-50%,-50%);font-weight:900;font-size:25cqw;letter-spacing:-.05em;line-height:1;}
+  .fr-strip{position:relative;z-index:2;margin-top:auto;height:25.5%;background:#fff;color:var(--ink);border-top:3px solid var(--ink);padding:0 7%;display:flex;flex-direction:column;justify-content:center;}
+  .fr-strip b{font-weight:900;font-size:8cqw;letter-spacing:-.025em;line-height:1.08;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .fr-strip b.is-long{font-size:6.3cqw;}
+  .fr-strip > span{display:flex;justify-content:space-between;gap:12px;font-size:max(13px,4.3cqw);font-weight:700;color:var(--ink-2);margin-top:5px;line-height:1.3;}
+  .fr-strip > span > span:last-child{color:var(--indigo-text);text-align:right;white-space:nowrap;}
+  .fr-pass.is-wait,.fr-pass.is-wait .fr-stage{background:#16161D;}
+  .fr-pass.is-wait{border-color:#8A8A9E;}
+  .fr-pass.is-wait .fr-hole{background:#fff;}
+  .fr-pass.is-wait .fr-strip{background:#16161D;color:#fff;border-top-color:#8A8A9E;}
+  .fr-pass.is-wait .fr-strip > span,.fr-pass.is-wait .fr-strip > span > span:last-child{color:#C9C8DA;}
+`
+
 /** Styles for The Front Row's three pages, on top of the site's own (site-css.ts). Dark opening, white page, one purple band. */
 export const frontRowCss = `
   .fr{--night:#0F0F12;}
@@ -32,25 +53,8 @@ export const frontRowCss = `
   .fr-gets li{padding:22px 0;border-bottom:1px solid #3A3A48;font-size:17px;line-height:1.5;color:#DAD9E8;}
   .fr-gets b{display:block;color:#fff;font-weight:900;font-size:23px;letter-spacing:-.015em;line-height:1.25;margin-bottom:4px;}
 
-  .fr-pass{position:relative;width:100%;max-width:372px;margin-inline:auto;aspect-ratio:372/540;background:#fff;color:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;border:3px solid var(--ink);container-type:inline-size;}
-  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--coral);}
-  .fr-hole{position:absolute;z-index:3;top:4.4%;left:50%;width:18%;height:2.9%;transform:translateX(-50%);border-radius:99px;background:var(--night);}
-  .fr-ptop{position:relative;z-index:2;text-align:center;font-weight:900;font-size:8.3cqw;letter-spacing:-.03em;line-height:1;padding:15.5% 6% 0;}
-  .fr-stage{position:absolute;inset:0 0 25.5% 0;background:var(--indigo);}
-  .fr-stage svg{position:absolute;left:0;top:0;width:100%;height:100%;}
-  .fr-stage img{position:absolute;left:50%;bottom:0;width:81%;transform:translateX(-50%);display:block;}
-  .fr-init{position:absolute;left:50%;top:65.6%;transform:translate(-50%,-50%);font-weight:900;font-size:25cqw;letter-spacing:-.05em;line-height:1;}
-  .fr-strip{position:relative;z-index:2;margin-top:auto;height:25.5%;background:#fff;color:var(--ink);border-top:3px solid var(--ink);padding:0 7%;display:flex;flex-direction:column;justify-content:center;}
-  .fr-strip b{font-weight:900;font-size:8cqw;letter-spacing:-.025em;line-height:1.08;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-  .fr-strip b.is-long{font-size:6.3cqw;}
-  .fr-strip > span{display:flex;justify-content:space-between;gap:12px;font-size:max(13px,4.3cqw);font-weight:700;color:var(--ink-2);margin-top:5px;line-height:1.3;}
-  .fr-strip > span > span:last-child{color:var(--indigo-text);text-align:right;white-space:nowrap;}
-  .fr-pass.is-wait,.fr-pass.is-wait .fr-stage{background:#16161D;}
-  .fr-pass.is-wait{border-color:#8A8A9E;}
-  .fr-pass.is-wait .fr-hole{background:#fff;}
+${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--coral);}
   .fr-thx .fr-pass.is-wait .fr-hole{background:#3A3A48;}
-  .fr-pass.is-wait .fr-strip{background:#16161D;color:#fff;border-top-color:#8A8A9E;}
-  .fr-pass.is-wait .fr-strip > span,.fr-pass.is-wait .fr-strip > span > span:last-child{color:#C9C8DA;}
 
   .fr-sec{padding-top:clamp(96px,10vw,140px);}
   .fr-hero + .fr-sec{padding-top:clamp(80px,9vw,120px);}
