@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-const UPDATED = '14 Nov 2026'
+const UPDATED = '31 Dec 2026'
 
 const css = `
   .tm{max-width:820px;}
