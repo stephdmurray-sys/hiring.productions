@@ -24,19 +24,19 @@ export function FrontRowBand() {
 }
 
 /**
- * The door for companies (Stephanie, Jan 1, 2027: a larger pill for companies who want their tool on the site, as
- * a lead for her). It opens the free listing form, and it's a band of its own so it never reads as part of the
- * paid program above it: paying for The Front Row keeps a tool off the rankings (see lib/front-row-options.ts).
+ * The door for companies (Stephanie, Jan 1, 2027: a larger pill for companies, as a lead for her, then her own
+ * question for them). Talent professionals trying a tool is The Front Row, so it opens that company form. Don't
+ * add "free" here: sending a tool in is free and the review isn't.
  */
 export function ToolBand() {
   return (
     <section className="tb" id="your-tool" aria-labelledby="tb-h">
       <div className="wrap">
         <div>
-          <h2 id="tb-h">Do you have a hiring&nbsp;tool?</h2>
-          <p>Send it in for a review on hiring.productions. It&rsquo;s&nbsp;free, and nobody can pay for a score or a&nbsp;ranking.</p>
+          <h2 id="tb-h">Do you have a hiring tool you want experienced talent acquisition professionals to&nbsp;review?</h2>
+          <p>Tell us about it and we&rsquo;ll get back to you. Nobody can pay for a score or a&nbsp;ranking.</p>
         </div>
-        <a className="tb-pill" href="/for-vendors#submit">
+        <a className="tb-pill" href="/front-row/companies#submit">
           Submit your tool <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
@@ -52,8 +52,8 @@ export const frontRowBandCss = `${theaterCss}
   .frb .frb-btn{margin-top:28px;padding:18px 26px;font-size:17px;}
   .tb{background:var(--indigo);color:#fff;border-block:3px solid var(--ink);}
   .tb .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px 56px;padding-top:clamp(40px,4.4vw,56px);padding-bottom:clamp(40px,4.4vw,56px);}
-  .tb h2{margin:0;color:#fff;font-size:clamp(30px,3.2vw,42px);line-height:1.08;}
-  .tb p{margin-top:10px;max-width:560px;font-size:18px;font-weight:600;line-height:1.5;text-wrap:balance;}
+  .tb h2{margin:0;color:#fff;font-size:clamp(28px,2.65vw,34px);line-height:1.15;text-wrap:balance;}
+  .tb p{margin-top:14px;font-size:18px;font-weight:600;line-height:1.5;text-wrap:balance;}
   .tb-pill{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:80px;padding:20px 44px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;box-shadow:6px 6px 0 var(--ink);font-size:clamp(21px,2vw,25px);font-weight:900;letter-spacing:-0.01em;line-height:1.1;text-decoration:none;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease;}
   .tb-pill:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink);}
   .tb-pill:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink);}

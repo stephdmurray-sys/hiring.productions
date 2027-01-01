@@ -88,6 +88,8 @@ export interface Leader extends LeaderApplication {
 export interface CompanySubmission {
   name: string
   email: string
+  /** Optional on the form, which says Stephanie may call. */
+  phone?: string
   tool: string
   website: string
   does: string

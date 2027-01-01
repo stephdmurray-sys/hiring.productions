@@ -97,6 +97,7 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 20px;align-items:start;}
   .fr-f{border:0;}
   .fr-f > label,.fr-f legend{display:block;font-weight:800;font-size:17px;line-height:1.35;margin-bottom:8px;color:var(--ink);}
+  .fr-opt{font-weight:500;color:var(--ink-3);font-size:15px;}
   .fr-hint{display:block;font-weight:500;color:var(--ink-3);font-size:15px;line-height:1.45;margin-top:2px;}
   .fr .fr-in{width:100%;min-height:54px;border:1.5px solid var(--rule-field);border-radius:var(--r);padding:12px 14px;background-color:#fff;color:var(--ink);font-size:17px;font-weight:400;line-height:1.4;}
   .fr .fr-in::placeholder{color:#6B6B7C;opacity:1;}
