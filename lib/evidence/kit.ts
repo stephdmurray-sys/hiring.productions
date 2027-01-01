@@ -112,7 +112,7 @@ export const FREE_TOOLS = {
   },
   evp: {
     title: 'What’s our employer value proposition?',
-    detail: 'Finish “Our team is known for…” with what your team says, and say it the same way at every step.',
+    detail: 'Send your team 3 questions, then turn the answers into one line on why people join and why they stay.',
     href: '/employer-value-proposition',
   },
   portfolio: {
