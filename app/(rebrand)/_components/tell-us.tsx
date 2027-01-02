@@ -54,7 +54,7 @@ export function TellUs() {
     return (
       <div className="tu">
         <p className="tu-q" ref={thanks} tabIndex={-1} style={{ outline: 'none' }}>
-          Thank you, that helps. We&rsquo;ll go look at this&nbsp;page.
+          Thanks, we&rsquo;ll take a&nbsp;look.
         </p>
       </div>
     )
@@ -83,7 +83,7 @@ export function TellUs() {
             aria-describedby={`${id}-f`}
           />
           <p className="tu-fine" id={`${id}-f`}>
-            We don&rsquo;t ask who you are, so we can&rsquo;t write back. Please leave out names and phone&nbsp;numbers.
+            Please leave out names and phone&nbsp;numbers.
           </p>
           <div className="tu-trap" aria-hidden="true">
             <input name="company" tabIndex={-1} autoComplete="off" />
