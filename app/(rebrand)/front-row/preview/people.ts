@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { MemberView, Stage } from '@/lib/front-row-member'
 import type { Leader } from '@/lib/front-row-options'
+import { TERMS } from '@/lib/front-row-terms'
 
 /**
  * Made-up people for Stephanie to click through the steps with no sign-in.
@@ -56,7 +57,7 @@ export const LEADERS: Leader[] = [
     why: 'I’ve bought and replaced hiring tools at a hospital system with 9,000 employees, so I know what gets past legal and what never does.',
     decision: 'yes',
     sentAt: '2026-12-31T20:30:00.000Z',
-    agreements: [{ version: 'draft-1', text: '', at: '2027-01-01T18:00:00.000Z' }],
+    agreements: [{ version: TERMS.version, text: '', at: '2027-01-01T18:00:00.000Z' }],
   }),
 ]
 
@@ -64,5 +65,5 @@ export const VIEWS: Record<Stage, MemberView> = {
   review: { name: MAYA.name, level: MAYA.level, stage: 'review', callUrl: '', appliedAt: MAYA.submittedAt, agreedAt: '', agreedVersion: '' },
   call: { name: MAYA.name, level: MAYA.level, stage: 'call', callUrl: 'https://example.com/15-minute-call', appliedAt: MAYA.submittedAt, agreedAt: '', agreedVersion: '' },
   terms: { name: MAYA.name, level: MAYA.level, stage: 'terms', callUrl: '', appliedAt: MAYA.submittedAt, agreedAt: '', agreedVersion: '' },
-  member: { name: MAYA.name, level: MAYA.level, stage: 'member', callUrl: '', appliedAt: MAYA.submittedAt, agreedAt: '2027-01-01T18:00:00.000Z', agreedVersion: 'draft-1' },
+  member: { name: MAYA.name, level: MAYA.level, stage: 'member', callUrl: '', appliedAt: MAYA.submittedAt, agreedAt: '2027-01-01T18:00:00.000Z', agreedVersion: TERMS.version },
 }

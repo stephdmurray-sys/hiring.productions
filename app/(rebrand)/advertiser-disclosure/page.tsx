@@ -106,8 +106,8 @@ export default function Page() {
             <a className="tl" href="/front-row">
               The Front Row
             </a>
-            , a small group of talent leaders, try a hiring tool in private. She pays everyone who tries it the same amount and keeps the rest. The notes
-            go to the company and nothing is posted&nbsp;here.
+            , a small group of talent leaders, try a hiring tool in private. She pays everyone who tries it the same amount and keeps the rest. The
+            company gets a private report and nothing is posted&nbsp;here.
           </p>
           <p>
             <b>A company that pays for this can&rsquo;t be scored, ranked or recommended on this site during the work or for 12 months&nbsp;after.</b>{' '}

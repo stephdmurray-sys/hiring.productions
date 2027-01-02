@@ -12,7 +12,7 @@ export function FrontRowBand() {
       <Theater>
         <h2>Talent leaders review new hiring tools&nbsp;first</h2>
         <p className="frb-dek">
-          <b>{FRONT_ROW}</b> is brand new. You use a hiring tool for about an hour, say what you really think and get&nbsp;paid.
+          <b>{FRONT_ROW}</b> is brand new. You use a hiring tool for about an hour, tell Stephanie what you really think on a 30 minute call and get&nbsp;paid.
         </p>
         <a className="btn btn-indigo frb-btn" href="/front-row">
           Apply as a talent&nbsp;leader

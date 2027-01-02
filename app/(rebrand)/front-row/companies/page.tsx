@@ -9,7 +9,7 @@ import { CompanyForm } from './company-form'
 export const metadata: Metadata = {
   alternates: { canonical: '/front-row/companies' },
   title: `Submit Your Hiring Tool to ${FRONT_ROW}`,
-  description: `Experienced talent leaders use your hiring tool for about an hour, then tell you what worked, what didn’t and whether they’d buy it. Free to submit.`,
+  description: `Experienced talent leaders use your hiring tool for about an hour, then say what worked, what didn’t and whether they’d buy it. You get a private report. Free to submit.`,
 }
 
 export default function Page() {
@@ -23,8 +23,8 @@ export default function Page() {
             <div>
               <h1>Find out what talent leaders really think of your hiring&nbsp;tool.</h1>
               <p className="fr-dek">
-                Submit your tool to <b>{FRONT_ROW}</b>. Experienced talent leaders use it for about an hour, then tell you what worked, what didn&rsquo;t
-                and whether they&rsquo;d buy&nbsp;it.
+                Submit your tool to <b>{FRONT_ROW}</b>. Experienced talent leaders use it for about an hour, then tell Stephanie on a 30 minute call
+                what worked, what didn&rsquo;t and whether they&rsquo;d buy it. You get it all in one&nbsp;report.
               </p>
               <div className="fr-act">
                 <a className="btn fr-btn is-white" href="#submit">
@@ -41,7 +41,7 @@ export default function Page() {
                 <b>The right people</b>Stephanie picks talent leaders who do the kind of hiring your tool is&nbsp;for.
               </li>
               <li>
-                <b>Their honest notes</b>They get paid the same amount whether they love it or hate&nbsp;it.
+                <b>Their honest opinion</b>They get paid the same amount whether they love it or hate&nbsp;it.
               </li>
               <li>
                 <b>Stephanie&rsquo;s own review</b>She uses the tool too and tells you what she&rsquo;d fix&nbsp;first.
@@ -59,7 +59,7 @@ export default function Page() {
                 <b>It&rsquo;s brand new.</b> Stephanie is choosing the first members now, so you&rsquo;d be one of the first&nbsp;companies.
               </p>
               <p>
-                <b>It stays private.</b> The notes go to you. Nothing gets posted on hiring.productions.
+                <b>It stays private.</b> The report goes only to you. Nothing gets posted on hiring.productions.
               </p>
               <p>
                 <b>It doesn&rsquo;t buy a score.</b> A company that pays can&rsquo;t be scored, ranked or recommended on hiring.productions during the work

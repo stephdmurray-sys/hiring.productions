@@ -25,7 +25,7 @@ const STEPS = [
     title: <>You try&nbsp;it</>,
     body: (
       <>
-        You use it yourself for about an hour. Then you say what worked, what didn&rsquo;t and whether you&rsquo;d buy it.{' '}
+        You use it yourself for about an hour. Then you tell Stephanie what worked, what didn&rsquo;t and whether you&rsquo;d buy it, on a 30 minute call.{' '}
         <b>You get paid the same amount whether you love it or hate&nbsp;it.</b>
       </>
     ),

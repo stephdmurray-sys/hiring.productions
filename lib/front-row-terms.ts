@@ -23,13 +23,13 @@ export interface Term {
 }
 
 export const TERMS: { version: string; draft: boolean; intro: string; items: Term[]; confirm: string[] } = {
-  version: 'draft-1',
+  version: 'draft-2',
   draft: true,
   intro: 'These are the terms between you and Stephanie Murray, who runs The Front Row on hiring.productions.',
   items: [
     {
       title: 'You choose your tools',
-      body: ['Before you say yes to a tool, you’ll see what it is, about how long it takes and what it pays. You can say no to any of them.', 'If a tool needs an account in your name, you’ll know that before you say yes too.'],
+      body: ['Before you say yes to a tool, you’ll see what it is, about how long it takes and what it pays. It’s usually about an hour on your own and a 30 minute call with Stephanie. You can say no to any of them.', 'If a tool needs an account in your name, you’ll know that before you say yes too.'],
     },
     {
       title: 'You say what you really think',
@@ -56,7 +56,7 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
     },
     {
       title: 'Your notes',
-      body: ['Your notes go to Stephanie. She adds everyone else’s and her own review, and passes on what you really thought without your name on it.'],
+      body: ['What you tell Stephanie, on the call or in your notes, goes into one report with what everyone else said and her own review. The company gets what you really thought without your name on it.'],
       open: 'Who owns the notes you write, and how the company can use them.',
     },
     {
