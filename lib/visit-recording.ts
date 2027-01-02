@@ -18,7 +18,10 @@ const ANSWER_DAYS = 270
 
 export type Answer = 'yes' | 'no'
 
-/** Pages that hold somebody's details, or a private link in the address. Never recorded, and nobody is asked there. */
+/**
+ * Pages that hold somebody's details, or a private link in the address. Never recorded, and nobody is asked there.
+ * The scorecard and interview practice are here because the job title someone types goes into the address and the heading.
+ */
 const PRIVATE_PAGES = [
   '/admin',
   '/auth',
@@ -31,15 +34,12 @@ const PRIVATE_PAGES = [
   '/front-row/my-page',
   '/front-row/sign-in',
   '/front-row/preview',
+  '/interview-scorecard',
+  '/interview-practice',
 ]
 
 export function isPrivatePage(path: string): boolean {
   return PRIVATE_PAGES.some((p) => path === p || path.startsWith(`${p}/`))
-}
-
-/** The scorecard and interview practice put the job title someone typed in the address. */
-export function hasTypedWords(search: string): boolean {
-  return new URLSearchParams(search).has('role')
 }
 
 /** The browser itself tells every site not to share this person's data. */

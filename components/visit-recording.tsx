@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { browserSaysNo, clarityIsRunning, forgetClarity, hasTypedWords, isPrivatePage, readAnswer, saveAnswer, startClarity, type Answer } from '@/lib/visit-recording'
+import { browserSaysNo, clarityIsRunning, forgetClarity, isPrivatePage, readAnswer, saveAnswer, startClarity, type Answer } from '@/lib/visit-recording'
 
 const ANSWERED = 'hp-recording-answered'
 
@@ -21,7 +21,7 @@ export function VisitRecording() {
   const card = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const keepOut = isPrivatePage(pathname ?? '') || hasTypedWords(window.location.search)
+    const keepOut = isPrivatePage(pathname ?? '')
     if (keepOut) {
       setAsk(false)
       // Moved here from a recorded page without a full load: load again, so recording stops.
