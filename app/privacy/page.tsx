@@ -74,13 +74,13 @@ export default function PrivacyPage() {
 
         <h2>Forms you send us</h2>
         <p>
-          A stack recommendation request or a vendor submission is emailed to Stephanie and kept in the same database, so we can reply. If you send in a
-          tool, she may also email or call you about it and about The Front Row.
+          A stack recommendation request or a vendor submission is emailed to us and kept in the same database, so we can reply. If you send in a
+          tool, we may also email or call you about it and about The Front Row.
         </p>
         <p>
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
-          Stephanie gets an email that it came in. She uses it to decide and to write back to you. She won&rsquo;t share your name or your answers with a company unless you say
-          that&rsquo;s okay. What a company sends about its tool can be shown to the talent leaders who try it.
+          we get an email that it came in. We use it to review your application or your tool and to contact you. If you agree to demo a company&rsquo;s tool, that company sees
+          your name, title and background with your answers about it. We won&rsquo;t share the rest of your application without your permission. What a company sends about its tool can be shown to the talent leaders who demo it.
         </p>
 
         <p>

@@ -3,8 +3,8 @@ import { FRONT_ROW } from '@/lib/front-row-options'
 
 /**
  * The Front Row on the homepage: a movie theater, with the program on the screen (theater.tsx, shared with the
- * top of /front-row). The button goes to the top of /front-row, where people read how it works and where it
- * stands before they apply. No pay amount here (see lib/front-row-options.ts).
+ * top of /front-row). The button goes to the top of /front-row, where people read how it works before they
+ * apply. No pay amount here (see lib/front-row-options.ts).
  */
 export function FrontRowBand() {
   return (
@@ -12,7 +12,7 @@ export function FrontRowBand() {
       <Theater>
         <h2>Talent leaders review new hiring tools&nbsp;first</h2>
         <p className="frb-dek">
-          <b>{FRONT_ROW}</b> is brand new. You use a hiring tool for about an hour, say what you really think and get&nbsp;paid.
+          <b>{FRONT_ROW}</b> pays experienced talent leaders to demo hiring tools and give companies their&nbsp;feedback.
         </p>
         <a className="btn btn-indigo frb-btn" href="/front-row">
           Apply as a talent&nbsp;leader

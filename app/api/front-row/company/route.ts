@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     website: text('website', 200),
     does: text('does', 600),
     stage: text('stage', 40),
-    ask: text('ask', 600),
+    ask: text('ask', 1500),
     submittedAt: new Date().toISOString(),
   }
   const ok =

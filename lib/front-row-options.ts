@@ -1,6 +1,6 @@
 /**
  * The Front Row (Stephanie, Dec 31, 2026): a small group of talent leaders
- * who get paid to try new hiring tools. They apply at /front-row, companies
+ * who get paid to demo new hiring tools. They apply at /front-row, companies
  * submit a tool at /front-row/companies, and Stephanie decides on both from
  * her dashboard. Options and types shared by the forms, their API routes and
  * the dashboard.
@@ -11,11 +11,27 @@
  * ranked or recommended on the site during the work or for 12 months after.
  * lib/evidence/REFRESH.md carries it into the monthly check.
  *
- * When the first company brings a tool, change the lines that say none has
- * yet: "Where it stands today" on the page, the thank-you page, the home page
- * section (_components/front-row-band.tsx) and the yes email (lib/front-row-email.ts).
+ * Don't tell visitors it's new, or what hasn't happened yet (Stephanie, Jan 1, 2027: "Display it to what the
+ * offering actually is"). Don't claim members, companies or results that don't exist either.
  */
 export const FRONT_ROW = 'The Front Row'
+
+/** What a company pays for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
+export const FRONT_ROW_PRICE = '$999'
+
+/** The 10 questions a company can start from. */
+export const ASKS = [
+  'What was your first impression?',
+  'What would you use it for on your team?',
+  'Where did you get stuck?',
+  'What did you like most?',
+  'What’s missing?',
+  'What would it replace that you use today?',
+  'Would you buy it? Why or why not?',
+  'What would you expect to pay?',
+  'Who else at your company would have to say yes?',
+  'What would you tell another talent leader about it?',
+] as const
 
 export const LEVELS = ['Recruiter or team lead', 'Manager', 'Senior manager', 'Director', 'Senior director', 'Vice president or head of talent'] as const
 

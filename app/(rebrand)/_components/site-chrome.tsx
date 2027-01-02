@@ -209,7 +209,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
             <Wordmark />
             <p className="fabout">{SITE_LINE} Every score carries the date we checked it.</p>
             <p className="fabout">
-              Companies can pay Stephanie to have {FRONT_ROW} try their tools in private. A company that pays can&rsquo;t be scored, ranked or
+              Companies can pay us to have {FRONT_ROW} demo their tools in private. A company that pays can&rsquo;t be scored, ranked or
               recommended here during the work or for 12 months&nbsp;after.
             </p>
           </div>

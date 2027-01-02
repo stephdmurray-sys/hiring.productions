@@ -6,7 +6,7 @@ import { frontRowCss } from '../front-row-css'
 import { Thanks } from './thanks'
 
 export const metadata: Metadata = {
-  title: `${FRONT_ROW}: Stephanie Has Your Application`,
+  title: `${FRONT_ROW}: Your Application Is In`,
   robots: { index: false, follow: false },
 }
 

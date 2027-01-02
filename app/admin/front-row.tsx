@@ -183,7 +183,7 @@ export function FrontRow() {
             <details className="adm-fold" open>
               <summary>Already decided ({doneCos.length})</summary>
               <p className="adm-sub" style={{ marginBottom: 12 }}>
-                The form told each of them you&rsquo;d email to say if it&rsquo;s a fit and what it&nbsp;costs.
+                The form told each of them you&rsquo;d email to say if it&rsquo;s a&nbsp;fit.
               </p>
               <ul className="adm-list">
                 {doneCos.map((c) => (

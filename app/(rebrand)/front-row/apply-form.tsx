@@ -23,8 +23,8 @@ const CHECKS: [Key, (a: Answers) => boolean][] = [
 ]
 
 const EMPLOYER_NOTE: Record<string, string> = {
-  'I need to check': 'You can still apply. Stephanie will ask you to confirm it before your first\u00a0tool.',
-  No: 'You can still apply, but you couldn’t take paid work until that\u00a0changes.',
+  'I need to check': 'You can still apply. We’ll ask you to confirm it before your first\u00a0demo.',
+  No: 'You can still apply, but you’ll need your employer’s approval before your first\u00a0demo.',
 }
 
 export function ApplyForm() {
@@ -113,22 +113,25 @@ export function ApplyForm() {
           <Field id="fr-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
             <input {...text('name')} autoComplete="name" maxLength={60} />
           </Field>
-          <Field id="fr-email" label="Your email" error={bad.includes('email') && <>Add an email Stephanie can write back&nbsp;to.</>}>
+          <Field id="fr-email" label="Your email" error={bad.includes('email') && 'Add your email address.'}>
             <input {...text('email')} type="email" autoComplete="email" maxLength={120} />
           </Field>
         </div>
-        <Field id="fr-linkedin" label="Your LinkedIn profile" error={bad.includes('linkedin') && <>Paste the link to your own profile. It has linkedin.com/in/ in&nbsp;it.</>}>
+        <Field id="fr-linkedin" label="Your LinkedIn profile" error={bad.includes('linkedin') && <>Add a link to your profile, like&nbsp;linkedin.com/in/yourname.</>}>
           <input {...text('linkedin')} inputMode="url" autoCapitalize="none" placeholder="linkedin.com/in/yourname" maxLength={200} />
         </Field>
         <Field
           id="fr-portfolio"
-          label="Your RepVera profile or portfolio"
-          hint={<>Only if you have&nbsp;one.</>}
-          error={bad.includes('portfolio') && <>Paste the web address, or leave this&nbsp;empty.</>}
+          label={
+            <>
+              Your RepVera profile or portfolio <span className="fr-opt">(optional)</span>
+            </>
+          }
+          error={bad.includes('portfolio') && <>Add a web address or leave this&nbsp;blank.</>}
         >
           <input {...text('portfolio')} inputMode="url" autoCapitalize="none" placeholder="repvera.com/u/yourname" maxLength={200} />
         </Field>
-        <Field id="fr-level" label="What’s the highest level you’ve held in hiring?" error={bad.includes('level') && <>Pick the closest&nbsp;one.</>}>
+        <Field id="fr-level" label="What’s the highest level you’ve held in hiring?" error={bad.includes('level') && 'Choose your level.'}>
           <select id="fr-level" name="level" className="fr-in" value={a.level} onChange={(e) => put({ level: e.target.value })} {...errorProps('fr-level', bad.includes('level'))}>
             <option value="">Pick one</option>
             {LEVELS.map((l) => (
@@ -140,7 +143,7 @@ export function ApplyForm() {
         <Field
           id="fr-tools"
           label="Which hiring tools do you have experience with?"
-          hint={<>Type the name of one, press Enter, then type the&nbsp;next.</>}
+          hint={<>Type one and press Enter or&nbsp;Add.</>}
           error={bad.includes('tools') && <>Add at least one tool you&rsquo;ve&nbsp;used.</>}
         >
           <div className="fr-adder">
@@ -194,8 +197,7 @@ export function ApplyForm() {
         <Field
           id="fr-why"
           label="Why should you be chosen?"
-          hint={<>Tell Stephanie what you&rsquo;ve done with those tools and what a company would learn from&nbsp;you.</>}
-          error={bad.includes('why') && <>Write a sentence or two about why you&rsquo;re a good&nbsp;pick.</>}
+          error={bad.includes('why') && <>Tell us why you should be&nbsp;chosen.</>}
         >
           <textarea id="fr-why" name="why" className="fr-in" maxLength={1200} value={a.why} onChange={(e) => put({ why: e.target.value })} {...errorProps('fr-why', bad.includes('why'))} />
         </Field>
@@ -213,7 +215,7 @@ export function ApplyForm() {
           {EMPLOYER_NOTE[a.employer] && <p className="fr-say">{EMPLOYER_NOTE[a.employer]}</p>}
           {bad.includes('employer') && (
             <p className="fr-err" id="fr-employer-e">
-              Pick one. &ldquo;I need to check&rdquo; is&nbsp;fine.
+              Choose one.
             </p>
           )}
         </fieldset>
@@ -232,12 +234,12 @@ export function ApplyForm() {
             <div className="fr-which">
               <label htmlFor="fr-vendorName">Which one?</label>
               <input id="fr-vendorName" className="fr-in" maxLength={120} value={a.vendorName} onChange={(e) => put({ vendorName: e.target.value })} />
-              <p className="fr-say">You can still apply, but Stephanie can&rsquo;t add anyone who works with a company that sells hiring&nbsp;tools.</p>
+              <p className="fr-say">You can still apply, but we can&rsquo;t accept anyone who works with a company that sells hiring&nbsp;tools.</p>
             </div>
           )}
           {bad.includes('vendor') && (
             <p className="fr-err" id="fr-vendor-e">
-              Pick yes or&nbsp;no.
+              Choose yes or&nbsp;no.
             </p>
           )}
         </fieldset>
@@ -253,13 +255,12 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          Stephanie uses your answers to decide and to write back to you. She won&rsquo;t share your name or your answers with a company unless you say
-          that&rsquo;s&nbsp;okay.
+          We use this form to review your application and contact you. A company sees your name, title and background only if you agree to demo its tool. We
+          won&rsquo;t share the rest without your&nbsp;permission.
         </p>
       </form>
       <div className="fr-side">
         <Pass name={name || 'Your name'} sub={a.level || 'Your level'} state={name ? 'Not sent yet' : ''} blank={!name} />
-        <p>It turns purple if she says&nbsp;yes.</p>
       </div>
     </div>
   )

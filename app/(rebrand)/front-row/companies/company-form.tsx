@@ -58,10 +58,10 @@ export function CompanyForm() {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1} data-clarity-mask="true">
         <h3>
-          Thanks, {firstName(done.name)}. Stephanie has {done.tool.trim()}.
+          Thanks, {firstName(done.name)}. We received {done.tool.trim()}.
         </h3>
         <p>
-          She&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit and what it costs. Nothing is charged until you say&nbsp;yes.
+          We&rsquo;ll review it and email {done.email.trim()}.
         </p>
         <button type="button" className="btn fr-btn" onClick={() => setDone(null)}>
           Submit another tool
@@ -88,7 +88,7 @@ export function CompanyForm() {
         <Field id="co-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
           <input {...box('name')} className="fr-in" autoComplete="name" maxLength={60} />
         </Field>
-        <Field id="co-email" label="Your work email" error={bad.includes('email') && <>Add an email Stephanie can write back&nbsp;to.</>}>
+        <Field id="co-email" label="Your work email" error={bad.includes('email') && 'Add your work email.'}>
           <input {...box('email')} className="fr-in" type="email" autoComplete="email" maxLength={120} />
         </Field>
       </div>
@@ -110,10 +110,10 @@ export function CompanyForm() {
           <input {...box('website')} className="fr-in" inputMode="url" autoCapitalize="none" placeholder="example.com" maxLength={200} />
         </Field>
       </div>
-      <Field id="co-does" label="What does it do?" hint={<>One or two sentences is&nbsp;plenty.</>} error={bad.includes('does') && <>Write a sentence about what it&nbsp;does.</>}>
+      <Field id="co-does" label="What does it do?" error={bad.includes('does') && <>Tell us what it&nbsp;does.</>}>
         <textarea {...box('does')} className="fr-in is-short" maxLength={600} />
       </Field>
-      <Field id="co-stage" label="How far along is it?" error={bad.includes('stage') && <>Pick the closest&nbsp;one.</>}>
+      <Field id="co-stage" label="How far along is it?" error={bad.includes('stage') && 'Choose one.'}>
         <select {...box('stage')} className="fr-in">
           <option value="">Pick one</option>
           {STAGES.map((s) => (
@@ -121,8 +121,8 @@ export function CompanyForm() {
           ))}
         </select>
       </Field>
-      <Field id="co-ask" label="What do you most want to find out?" error={bad.includes('ask') && <>Tell her one thing you want to find&nbsp;out.</>}>
-        <textarea {...box('ask')} className="fr-in is-short" maxLength={600} placeholder="Would a recruiter switch to it? Is the setup too long?" />
+      <Field id="co-ask" label="What questions do you have for talent leaders?" error={bad.includes('ask') && <>Add at least one&nbsp;question.</>}>
+        <textarea {...box('ask')} className="fr-in is-short" maxLength={1500} placeholder="Would you switch to it? Is the setup too long?" />
       </Field>
       <div>
         <button type="submit" className="btn fr-btn" disabled={sending}>
@@ -134,7 +134,7 @@ export function CompanyForm() {
           </p>
         )}
       </div>
-      <p className="fr-fine">Stephanie may email or call you about your tool and The Front Row. Submitting doesn&rsquo;t commit you to anything, and you won&rsquo;t be&nbsp;charged.</p>
+      <p className="fr-fine">We may email or call you about your tool and The Front&nbsp;Row.</p>
     </form>
   )
 }
