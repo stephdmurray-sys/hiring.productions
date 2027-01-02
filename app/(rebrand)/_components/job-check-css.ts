@@ -30,7 +30,7 @@ export const jobCheckCss = `
   .jc-answer .jc-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px;}
   .jc-go .tl{color:var(--ink);font-size:16px;font-weight:700;}
   .jc-mini{display:none;}
-  @media(max-width:900px){.jc-mini{display:flex;position:sticky;bottom:12px;z-index:2;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:14px 16px;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none;font-size:17px;line-height:1.25;}.jc-mini b{font-weight:900;}.jc-mini span{flex:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;}.jc-mini:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;}}
+  @media(max-width:900px){.jc-mini{display:flex;position:sticky;bottom:calc(12px + var(--ask-room,0px));z-index:2;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:14px 16px;border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none;font-size:17px;line-height:1.25;}.jc-mini b{font-weight:900;}.jc-mini span{flex:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;}.jc-mini:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;}}
   .jc-answer{scroll-margin-top:24px;}
   @media(max-width:900px){.jc{grid-template-columns:minmax(0,1fr);}.jc-answer{position:static;box-shadow:6px 6px 0 var(--ink);}.jc-row{padding:14px 6px;}}
   @media (prefers-reduced-motion: reduce){.jc-row{transition:none;}}

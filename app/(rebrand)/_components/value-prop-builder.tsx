@@ -126,7 +126,8 @@ export function ValuePropBuilder({
   }
 
   return (
-    <div className="vp vp-seekers">
+    // The cards repeat what people type, so all of it stays out of visit recordings.
+    <div className="vp vp-seekers" data-clarity-mask="true">
       <div className="vp-in">
         <label className="vp-step">
           <span className="vp-n" aria-hidden="true">
