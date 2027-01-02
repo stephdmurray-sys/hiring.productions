@@ -102,9 +102,8 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-hero .wrap.fr-cost-wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
   .fr-cost{margin:0;padding:clamp(24px,2.6vw,34px);background:#fff;color:var(--ink);border-radius:var(--r);box-shadow:10px 10px 0 var(--indigo);}
   .fr-cost h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.2;color:var(--ink);}
-  .fr-cost h2 b{display:block;margin-bottom:4px;font-size:clamp(54px,5.4vw,70px);font-weight:900;letter-spacing:-.025em;line-height:1;}
-  .fr-cost p + h2{margin-top:24px;padding-top:24px;border-top:1px solid var(--rule);}
-  .fr-cost svg{display:block;width:100%;height:auto;margin-top:16px;}
+  .fr-cost h2 b{display:block;margin-bottom:4px;font-size:clamp(56px,6.2vw,80px);font-weight:900;letter-spacing:-.025em;line-height:1;}
+  .fr-cost svg{display:block;width:100%;height:auto;margin-top:22px;}
   .fr-cost .is-build{fill:var(--indigo);}
   .fr-cost .is-ask{fill:var(--coral);}
   .fr-cost p{margin-top:10px;font-size:17px;font-weight:600;line-height:1.4;color:var(--ink-2);}
@@ -113,6 +112,12 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-cost a{display:block;width:fit-content;margin-top:2px;color:var(--indigo-text);text-decoration:underline;text-underline-offset:3px;}
   .fr-cost a:hover{color:var(--ink);}
   .fr-hero .fr-cost :focus-visible{outline-color:var(--indigo);}
+  .fr-price{padding-top:26px;border-top:3px solid var(--ink);}
+  .fr-price h3{font-size:clamp(22px,2.1vw,27px);letter-spacing:-.02em;line-height:1.2;color:var(--ink);}
+  .fr-price h3 b{display:block;margin-bottom:6px;font-size:clamp(64px,7vw,92px);font-weight:900;letter-spacing:-.03em;line-height:1;}
+  .fr-price ul{list-style:none;margin:22px 0 30px;border-top:1px solid var(--rule);}
+  .fr-price li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:18px;font-weight:600;line-height:1.4;color:var(--ink-2);}
+  .fr-price > p{margin-top:20px;font-size:16px;line-height:1.5;color:var(--ink-3);}
   .fr-sample{list-style:none;border-top:3px solid var(--ink);}
   .fr-sample li{padding:20px 0;border-bottom:1px solid var(--rule);}
   .fr-sample li p{font-size:clamp(19px,1.8vw,22px);font-weight:800;line-height:1.35;color:var(--ink);}

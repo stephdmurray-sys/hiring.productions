@@ -24,7 +24,7 @@ const SAMPLE = [
 
 const STEPS = [
   { title: <>Submit your&nbsp;tool</>, body: <>Tell us what it does and what you want to&nbsp;learn.</> },
-  { title: <>Choose 10&nbsp;questions</>, body: <>Use ours, edit them or write your&nbsp;own.</> },
+  { title: <>Meet with&nbsp;us</>, body: <>If it&rsquo;s a good fit, we&rsquo;ll discuss how it works on a 30&nbsp;minute&nbsp;call.</> },
   { title: <>Five leaders demo&nbsp;it</>, body: <>We choose leaders who do the kind of hiring your tool is&nbsp;for.</> },
   { title: <>Review the&nbsp;answers</>, body: <>See all 50 side by side, with each leader&rsquo;s name, title and&nbsp;background.</> },
 ]
@@ -32,7 +32,7 @@ const STEPS = [
 const QUESTIONS: Question[] = [
   {
     q: 'How much does it cost?',
-    a: <>It&rsquo;s {FRONT_ROW_PRICE} for an hour from each of the five talent leaders and their answers to your 10 questions. Submitting your tool is free, and you only pay if it&rsquo;s a good fit and you decide to go&nbsp;ahead.</>,
+    a: <>It&rsquo;s {FRONT_ROW_PRICE} for an hour from each of the five talent leaders and their answers to your 10 questions. Submitting your tool and the 30&nbsp;minute call are free, and you only pay if you decide to go&nbsp;ahead.</>,
   },
   RUNS_IT,
   {
@@ -117,6 +117,7 @@ export default function Page() {
 
         <section className="wrap fr-sec">
           <h2>10 questions to get you&nbsp;started</h2>
+          <p className="lead">Use ours, edit them or write your&nbsp;own.</p>
           <ol className="fr-asks is-ten">
             {ASKS.map((q) => (
               <li key={q}>{keepLast(q)}</li>
@@ -124,10 +125,28 @@ export default function Page() {
           </ol>
         </section>
 
+        <section className="wrap fr-sec fr-split">
+          <h2>Pricing</h2>
+          <div className="fr-price">
+            <h3>
+              <b>{FRONT_ROW_PRICE}</b> for feedback from five talent&nbsp;leaders
+            </h3>
+            <ul>
+              <li>One hour from each&nbsp;leader</li>
+              <li>Written answers to your 10&nbsp;questions</li>
+              <li>Each leader&rsquo;s name, title and&nbsp;background</li>
+            </ul>
+            <a className="btn fr-btn" href="#submit">
+              Submit your&nbsp;tool
+            </a>
+            <p>You only pay if you decide to go ahead after our&nbsp;call.</p>
+          </div>
+        </section>
+
         <section className="wrap fr-sec fr-split" id="submit">
           <div>
             <h2>Submit your&nbsp;tool</h2>
-            <p className="lead">If your tool is a good fit, we&rsquo;ll email you the next&nbsp;steps.</p>
+            <p className="lead">If your tool is a good fit, we&rsquo;ll email you to set up a 30&nbsp;minute&nbsp;call.</p>
           </div>
           <CompanyForm />
         </section>
