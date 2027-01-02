@@ -17,10 +17,10 @@ const STEPS: { title: string; body: string; links: [string, string][] }[] = [
   { title: 'The terms', body: 'A draft with all five of your answers in it. The parts that are still my suggestions are marked in red.', links: [['Read the terms', '/front-row/terms']] },
 ]
 const PROJECT: typeof STEPS = [
-  { title: 'The company writes 10 questions', body: 'The page shows $999 flat. They can change any of the 10 questions, list up to three things to try and add the recordings. The $299 for recordings is still a suggestion.', links: [['See the company page', `${P}/company`]] },
+  { title: 'The company writes 10 questions', body: 'The page shows $999 flat. They can change any of the 10 questions and list up to three things to try. Comments on their screens are included.', links: [['See the company page', `${P}/company`]] },
   { title: 'You okay the questions and pick 5 people', body: 'You only check the questions they changed. Then you pick five people and say yes. The company pays before anyone gets asked, and it finds out who someone is after they say yes to the tool.', links: [['See your screen', `${P}/questions`]] },
-  { title: 'Each leader answers all 10', body: 'They look around first, then they see what the company wants them to try, then they answer. It’s an hour in all.', links: [['See the leader’s page', `${P}/leader`], ['See it with the recording', `${P}/leader?recorded=1`]] },
-  { title: 'The company reads all 50 answers', body: 'They see who each leader is, with all five answers to a question next to each other.', links: [['See the answers', `${P}/answers`], ['See it with the recordings', `${P}/answers?recorded=1`]] },
+  { title: 'Each leader answers all 10', body: 'They look around first, then they see what the company wants them to try. They click on any spot that confuses them and leave a comment, then they answer. It’s an hour in all.', links: [['See the leader’s page', `${P}/leader`]] },
+  { title: 'The company sees where people got stuck', body: 'They see who each leader is, the comments on the exact spots and all five answers to a question next to each other.', links: [['See what the company gets', `${P}/answers`]] },
 ]
 
 const Steps = ({ steps }: { steps: typeof STEPS }) => (

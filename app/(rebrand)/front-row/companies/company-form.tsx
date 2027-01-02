@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { FRONT_ROW_PRICE, MAX_TRIES, MAX_TRY_LENGTH, QUESTIONS, RECORDING_PRICE, WITH_RECORDING, firstName, isEmail, isName, isQuestion, isWebAddress } from '@/lib/front-row-options'
+import { FRONT_ROW_PRICE, MAX_TRIES, MAX_TRY_LENGTH, QUESTIONS, firstName, isEmail, isName, isQuestion, isWebAddress } from '@/lib/front-row-options'
 import { Field, errorProps, sendForm } from '../field'
 
 const NO_TRIES: string[] = Array(MAX_TRIES).fill('')
@@ -25,11 +25,10 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
   const [bad, setBad] = useState<Key[]>([])
   const [questions, setQuestions] = useState(QUESTIONS)
   const [tries, setTries] = useState(NO_TRIES)
-  const [recording, setRecording] = useState(false)
   const [badQuestions, setBadQuestions] = useState<number[]>([])
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState('')
-  const [done, setDone] = useState<(Answers & { recording: boolean }) | null>(null)
+  const [done, setDone] = useState<Answers | null>(null)
   const form = useRef<HTMLFormElement>(null)
   const thanks = useRef<HTMLDivElement>(null)
 
@@ -52,17 +51,16 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
       return
     }
     setSending(true)
-    const error = demo ? '' : await sendForm('/api/front-row/company', { ...a, questions, tries, recording })
+    const error = demo ? '' : await sendForm('/api/front-row/company', { ...a, questions, tries })
     setSending(false)
     if (error) {
       setProblem(error)
       return
     }
-    setDone({ ...a, recording })
+    setDone(a)
     setA(EMPTY)
     setQuestions(QUESTIONS)
     setTries(NO_TRIES)
-    setRecording(false)
   }
 
   if (done) {
@@ -72,7 +70,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
           Thanks, {firstName(done.name)}. We got your form for {done.tool.trim()}.
         </h3>
         <p>
-          We&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {done.recording ? `${WITH_RECORDING} with the recordings` : FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
+          We&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
         </p>
         {demo ? (
           <a className="btn fr-btn" href="/front-row/preview/questions">
@@ -194,15 +192,6 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
       >
         <input {...box('phone')} className="fr-in" type="tel" autoComplete="tel" maxLength={40} />
       </Field>
-      <label className="fr-rec">
-        <input type="checkbox" checked={recording} onChange={(e) => setRecording(e.target.checked)} />
-        <span>
-          <b>Add the recordings for {RECORDING_PRICE}&nbsp;more</b>
-          <span>
-            You watch each leader&rsquo;s screen and hear what they&rsquo;re thinking while they use your tool. Every leader who takes part has agreed to be&nbsp;recorded.
-          </span>
-        </span>
-      </label>
       <div>
         <button type="submit" className="btn fr-btn" disabled={sending}>
           {sending ? 'Sending...' : 'Submit my questions'}

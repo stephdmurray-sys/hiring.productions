@@ -28,7 +28,6 @@ export async function POST(request: NextRequest) {
     tries: Array.isArray(body?.tries)
       ? body.tries.slice(0, MAX_TRIES).flatMap((t) => (typeof t === 'string' && t.trim() ? [t.trim().replace(/\s+/g, ' ').slice(0, MAX_TRY_LENGTH)] : []))
       : [],
-    recording: body?.recording === true,
     submittedAt: new Date().toISOString(),
   }
   const ok =
@@ -44,7 +43,7 @@ export async function POST(request: NextRequest) {
     console.error('[front-row] could not save a company')
     return fail(TRY_AGAIN, 503)
   }
-  await tellStephanie(`${c.tool} wants in on ${FRONT_ROW}`, `${c.name} sent it in, with 10 questions for you to okay${c.recording ? ', and wants the recordings' : ''}.`)
+  await tellStephanie(`${c.tool} wants in on ${FRONT_ROW}`, `${c.name} sent it in, with 10 questions for you to okay.`)
   await logEvent('email_capture', { meta: { source: 'front_row_company' } }).catch(() => undefined)
   return NextResponse.json({ ok: true })
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { QUESTIONS, WITH_RECORDING } from '@/lib/front-row-options'
+import { FRONT_ROW_PRICE, QUESTIONS } from '@/lib/front-row-options'
 import { CHANGED, DOES, MEMBERS, TOOL, TRIES } from '../project'
 
 const NEED = 5
@@ -25,9 +25,9 @@ export function Project() {
         <div ref={done} tabIndex={-1} style={{ outline: 'none' }}>
           <h1 className="adm-h2">You said yes to {TOOL}</h1>
           <p className="adm-sub" style={{ margin: '10px 0 24px', fontSize: 17 }}>
-            They get the final 10 questions, the agreement and the {WITH_RECORDING} invoice. Once they&rsquo;ve paid and sent the logins, {names.slice(0, -1).join(', ')} and {names.at(-1)} get asked. They can pass on the tool or on being recorded. If someone does, you pick another person right here, and the company never hears that&nbsp;name.
+            They get the final 10 questions, the agreement and the {FRONT_ROW_PRICE} invoice. Once they&rsquo;ve paid and sent the logins, {names.slice(0, -1).join(', ')} and {names.at(-1)} get asked. They can pass on it. If someone does, you pick another person right here, and the company never hears that&nbsp;name.
           </p>
-          <a className="adm-primary" href="/front-row/preview/leader?recorded=1" style={{ textDecoration: 'none' }}>
+          <a className="adm-primary" href="/front-row/preview/leader" style={{ textDecoration: 'none' }}>
             See what a leader opens
           </a>
         </div>
@@ -40,7 +40,7 @@ export function Project() {
       <header>
         <h1 className="adm-h2" style={{ fontSize: 'clamp(28px,4vw,38px)', margin: 0 }}>{TOOL}</h1>
         <p className="adm-sub" style={{ margin: '8px 0 0', fontSize: 17, maxWidth: '64ch' }}>
-          {DOES} They sent this in today and added the recordings. Nobody has paid or been asked&nbsp;yet.
+          {DOES} They sent this in today. Nobody has paid or been asked&nbsp;yet.
         </p>
       </header>
 
@@ -85,7 +85,7 @@ export function Project() {
             <li key={t}>{t}</li>
           ))}
         </ol>
-        <p className="adm-sub" style={{ marginTop: 10 }}>All three have to fit in about 30 minutes. If one looks long, ask them to shorten&nbsp;it.</p>
+        <p className="adm-sub" style={{ marginTop: 10 }}>All three have to fit in about 25 minutes. If one looks long, ask them to shorten&nbsp;it.</p>
       </section>
 
       <section className="adm-box" aria-labelledby="pj-p">

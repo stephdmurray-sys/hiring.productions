@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { TOOL, TRIES } from '../project'
 
 /** What the hour looks like. The company's list stays hidden until they've looked around, so the first impression is real. */
-export function Hour({ recorded }: { recorded: boolean }) {
+export function Hour() {
   const [shown, setShown] = useState(false)
   const list = useRef<HTMLOListElement>(null)
   useEffect(() => {
@@ -13,28 +13,31 @@ export function Hour({ recorded }: { recorded: boolean }) {
 
   return (
     <div className="fr-rows ld-hour">
-      {recorded && (
+      <div>
+        <h3>
+          Get set up <span>About 5 minutes</span>
+        </h3>
         <div>
-          <h3>Start the recording</h3>
-          <div>
-            <p>
-              Open your Zoom link, leave your camera off and share only the window with {TOOL} in it. Then say what you&rsquo;re thinking as you go, even when
-              you&rsquo;re&nbsp;confused.
-            </p>
-          </div>
+          <p>
+            Open the link in your email on your own computer. It asks you to add a comment button to your browser, then it opens {TOOL}. Type your name once, and
+            you don&rsquo;t need a&nbsp;password.
+          </p>
         </div>
-      )}
+      </div>
       <div>
         <h3>
           Look around <span>About 10 minutes</span>
         </h3>
         <div>
           <p>Click on whatever you&rsquo;d click on if you&rsquo;d just bought it. The company wants to know what it&rsquo;s like to see it for the first time. Use the made-up candidates in there, and don&rsquo;t connect your real calendar or&nbsp;email.</p>
+          <p className="ld-after">
+            <b>When something confuses you, click on that spot and say why.</b> Do that the whole time you&rsquo;re using it. A few words is&nbsp;plenty.
+          </p>
         </div>
       </div>
       <div>
         <h3>
-          Try what they asked for <span>About 30 minutes</span>
+          Try what they asked for <span>About 25 minutes</span>
         </h3>
         <div>
           {shown ? (
@@ -47,7 +50,6 @@ export function Hour({ recorded }: { recorded: boolean }) {
                   </li>
                 ))}
               </ol>
-              {recorded && <p className="ld-after">Stop the recording when you&rsquo;re done. Your answers aren&rsquo;t&nbsp;recorded.</p>}
             </>
           ) : (
             <>

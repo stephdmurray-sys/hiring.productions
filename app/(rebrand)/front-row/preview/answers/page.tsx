@@ -1,9 +1,8 @@
 import { initials } from '@/lib/front-row-options'
 import { Shell } from '../../shell'
 import { previewOnly } from '../people'
-import { ASKED, LEADERS, TOOL } from '../project'
-import { isRecorded, type Search } from '../recorded'
-import { Watch } from './watch'
+import { ASKED, COMMENTS, LEADERS, TOOL } from '../project'
+import { Screen } from './screen'
 
 export const metadata = { title: 'Answers preview', robots: { index: false, follow: false } }
 
@@ -22,11 +21,23 @@ const css = `
   .an-meet h2 + p{margin-top:4px;color:#fff;font-weight:700;font-size:16px;line-height:1.4;}
   .an-meet p{text-wrap:balance;}
   .an-meet p + p{margin-top:8px;color:#C9C8DA;font-size:16px;line-height:1.5;}
-  .an-watch{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:auto;padding:0 18px;border:2px solid #fff;border-radius:var(--r);background:#fff;color:var(--ink);font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap;}
-  .an-watch:hover{background:#C4B5FF;border-color:#C4B5FF;}
-  .an-watch:focus-visible{outline:3px solid #FFD166;outline-offset:3px;}
-  .an-meet .an-said{margin-top:auto;min-height:48px;color:#fff;font-weight:700;}
-  .an-gap{flex:1;min-height:20px;}
+  .an-on{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4vw,56px);align-items:center;margin-top:36px;}
+  .an-on ol{list-style:none;border-top:1px solid var(--rule);}
+  .an-on li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 16px;padding:18px 0;border-bottom:1px solid var(--rule);}
+  .an-on li > b{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:var(--coral);color:var(--ink);font-weight:900;font-size:17px;}
+  .an-on li p{font-size:18px;font-weight:700;line-height:1.4;color:var(--ink);text-wrap:balance;}
+  .an-on li p + p{margin-top:4px;font-size:16px;font-weight:600;color:var(--ink-3);}
+  .sc{display:block;width:100%;height:auto;overflow:visible;}
+  .sc text{fill:var(--ink);font-size:22px;font-weight:600;}
+  .sc .sc-h{font-size:26px;font-weight:900;letter-spacing:-.02em;}
+  .sc .sc-l{font-size:20px;font-weight:800;}
+  .sc .sc-a{fill:var(--indigo-text);font-weight:800;text-decoration:underline;}
+  .sc .sc-on{font-weight:900;}
+  .sc-page{fill:#fff;stroke:var(--ink);stroke-width:3;}
+  .sc-line{fill:none;stroke:var(--ink);stroke-width:2;}
+  .sc-in{fill:#fff;stroke:#8A8A9E;stroke-width:2;}
+  .sc-pin{fill:var(--coral);stroke:var(--ink);stroke-width:3;}
+  .sc .sc-n{font-weight:900;font-size:25px;}
   .an-who{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);}
   .an-who .an-five{padding:16px 0;}
   .an-who b{display:block;font-weight:900;font-size:18px;line-height:1.2;color:var(--ink);}
@@ -40,6 +51,7 @@ const css = `
   .an-jump{display:none;}
   .an-end{max-width:760px;padding-top:44px;font-size:17px;color:var(--ink-2);}
   @media(max-width:900px){
+    .an-on{grid-template-columns:minmax(0,1fr);}
     .an-who{display:none;}
     .an-top .an-five{grid-template-columns:minmax(0,1fr);}
     .an-meet{padding-bottom:24px;border-top:1px solid #3A3A48;}
@@ -48,9 +60,7 @@ const css = `
     .an-meet li > *{grid-column:2;}
     .an-meet .an-face{grid-column:1;grid-row:1 / span 5;width:76px;height:76px;font-size:27px;}
     .an-meet h2{margin-top:0;}
-    .an-meet .an-watch,.an-meet .an-said{margin-top:16px;justify-self:start;}
-    .an-gap{display:none;}
-    .an-jump{display:block;padding-top:48px;}
+      .an-jump{display:block;padding-top:48px;}
     .an-jump ol{list-style:none;margin-top:22px;border-top:3px solid var(--ink);}
     .an-jump a{display:grid;grid-template-columns:36px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:17px;line-height:1.4;color:var(--ink);}
     .an-jump a b{color:var(--indigo-text);font-weight:900;}
@@ -63,17 +73,16 @@ const css = `
   }
 `
 
-/** Everything the company gets: each of its questions with all five answers in a row. */
-export default async function Page({ searchParams }: { searchParams: Search }) {
+/** Everything the company gets: who the five are, their comments on the spots that confused them, then each question with all five answers in a row. */
+export default function Page() {
   previewOnly()
-  const recorded = await isRecorded(searchParams)
   return (
     <Shell>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <section className="an-top">
         <div className="wrap">
-          <h1 className="fr-h1">All 50&nbsp;answers</h1>
-          <p className="fr-dek">Five talent leaders used {TOOL} and answered every one in their own words.{recorded && ' You can watch each of them use it too.'} This page is only for people at your&nbsp;company.</p>
+          <h1 className="fr-h1">What five talent leaders&nbsp;think</h1>
+          <p className="fr-dek">Five talent leaders used {TOOL}, left comments on the spots that confused them and answered every question in their own words. This page is only for people at your&nbsp;company.</p>
           <ul className="an-five an-meet">
             {LEADERS.map((l) => (
               <li key={l.id}>
@@ -85,11 +94,35 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
                   {l.title}, {l.field.toLowerCase()}
                 </p>
                 <p>{l.about}</p>
-                {recorded && <Watch name={l.name} minutes={l.minutes} />}
               </li>
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="wrap fr-sec">
+        <h2>Where they got&nbsp;stuck</h2>
+        <p className="lead">This is one screen. You&rsquo;d get every screen that someone commented&nbsp;on.</p>
+        <div className="an-on">
+          <Screen />
+          <ol>
+            {COMMENTS.map((c, i) => (
+              <li key={c.on}>
+                <b aria-hidden="true">{i + 1}</b>
+                <div>
+                  <p>{c.said}</p>
+                  <p>
+                    {LEADERS[c.who].name}, on &ldquo;{c.on}&rdquo;
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="wrap fr-sec" style={{ paddingBottom: 32 }}>
+        <h2>All 50&nbsp;answers</h2>
       </section>
 
       <div>
@@ -139,7 +172,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
               </ul>
             </section>
           ))}
-          <p className="an-end">You can share this with anyone at your company. You can&rsquo;t use the answers{recorded ? ', the recordings' : ''} or anyone&rsquo;s name in your&nbsp;marketing.</p>
+          <p className="an-end">You can share this with anyone at your company. You can&rsquo;t use the answers, the comments or anyone&rsquo;s name in your&nbsp;marketing.</p>
         </div>
       </div>
     </Shell>

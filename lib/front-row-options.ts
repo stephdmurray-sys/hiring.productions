@@ -17,9 +17,6 @@
  */
 /** What a company pays, for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
 export const FRONT_ROW_PRICE = '$999'
-/** The add on: each leader's screen and voice while they use the tool. A suggestion until Stephanie says yes (Jan 1, 2027). */
-export const RECORDING_PRICE = '$299'
-export const WITH_RECORDING = '$1,298'
 export const FRONT_ROW = 'The Front Row'
 
 export const LEVELS = ['Recruiter or team lead', 'Manager', 'Senior manager', 'Director', 'Senior director', 'Vice president or head of talent'] as const
@@ -152,8 +149,6 @@ export interface CompanySubmission {
   questions: string[]
   /** Up to three things it wants leaders to try, most important first. Optional. */
   tries: string[]
-  /** It wants the recordings too. */
-  recording: boolean
   submittedAt: string
 }
 

@@ -77,7 +77,7 @@ export default function PrivacyPage() {
         <p>
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
           we get an email that it came in. We use it to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, photo, title and a few lines about your background with your answers about it. We won&rsquo;t share the rest of your application unless you say
-          that&rsquo;s okay. If you agree to be recorded, the company can also watch your screen and hear your voice while you use the tool. What a company sends about its tool can be shown to the talent leaders who try it.
+          that&rsquo;s okay. If you leave comments on the tool while you use it, the company sees those too, with your name and a picture of the screen you were on. The comment tool we use keeps them, along with your name and email, until we delete&nbsp;them. What a company sends about its tool can be shown to the talent leaders who try it.
         </p>
         <p>
           If you applied to The Front Row, you can open your own page with a link we email you, unless the answer was a no. It shows your own details and nobody else&rsquo;s.

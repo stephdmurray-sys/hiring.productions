@@ -1,7 +1,6 @@
 import { Shell } from '../../shell'
 import { previewOnly } from '../people'
 import { DOES, TOOL } from '../project'
-import { isRecorded, type Search } from '../recorded'
 import { AnswerForm } from './answer-form'
 import { Hour } from './hour'
 
@@ -32,9 +31,8 @@ const css = `
   @media(prefers-reduced-motion:reduce){.ld-bar i{transition:none;}}
 `
 
-export default async function Page({ searchParams }: { searchParams: Search }) {
+export default function Page() {
   previewOnly()
-  const recorded = await isRecorded(searchParams)
   return (
     <Shell>
       <style dangerouslySetInnerHTML={{ __html: css }} />
@@ -46,19 +44,19 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
           </p>
           <div className="ld-go">
             <a className="btn fr-btn is-white" href="#hour">
-              {recorded ? 'Open your Zoom link' : `Open ${TOOL}`}
+              Open {TOOL}
             </a>
-            <p>{recorded ? 'The Zoom link and your login are' : 'Your login is'} in the email we sent&nbsp;you. In this preview, the button only takes you down the&nbsp;page.</p>
+            <p>Your login is in the email we sent&nbsp;you. In this preview, the button only takes you down the&nbsp;page.</p>
           </div>
         </div>
       </section>
       <section className="wrap fr-sec" id="hour" style={{ paddingTop: 'clamp(56px,6vw,88px)' }}>
         <h2>Your&nbsp;hour</h2>
-        <Hour recorded={recorded} />
+        <Hour />
       </section>
       <section className="wrap fr-sec fr-me-end" id="answers">
         <h2 style={{ marginBottom: 44 }}>The 10&nbsp;questions</h2>
-        <AnswerForm recorded={recorded} />
+        <AnswerForm />
       </section>
     </Shell>
   )

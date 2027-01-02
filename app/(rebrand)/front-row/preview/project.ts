@@ -11,7 +11,7 @@ export const CHANGED = [
 ]
 export const ASKED = QUESTIONS.map((q, i) => CHANGED.find((c) => c.n === i)?.hers ?? q)
 
-/** What the company asked people to try, and how long each recording ran. */
+/** What the company asked people to try. */
 export const TRIES = ['Book an interview with three people', 'Move that interview to another day', 'Find out which candidates haven’t replied yet']
 
 export const MEMBERS = [
@@ -24,10 +24,9 @@ export const MEMBERS = [
   { id: 'tasha', name: 'Tasha Green', title: 'Director of talent acquisition', field: 'Education', about: '11 years in hiring. Hires teachers and school staff.', knows: 'Ashby, Gem' },
 ]
 
-/** The five who said yes, in the same order as MEMBERS, with how long each recording ran and what they wrote. */
-const ANSWERS: { minutes: number; answers: string[] }[] = [
+/** The five who said yes, in the same order as MEMBERS, with what they wrote. */
+const ANSWERS: { answers: string[] }[] = [
   {
-    minutes: 41,
     answers: [
       'I thought it was a calendar. It took me a minute to see it was for interviews.',
       'Phone screens. My coordinator sets up about 30 a week.',
@@ -42,7 +41,6 @@ const ANSWERS: { minutes: number; answers: string[] }[] = [
     ],
   },
   {
-    minutes: 38,
     answers: [
       'The first screen says interview scheduling, so I didn’t have to guess.',
       'Group interviews for store hiring, if it let me put six people in one slot.',
@@ -57,7 +55,6 @@ const ANSWERS: { minutes: number; answers: string[] }[] = [
     ],
   },
   {
-    minutes: 44,
     answers: [
       'I thought it was part of an applicant tracking system.',
       'Nurse interviews with three people on the panel.',
@@ -72,7 +69,6 @@ const ANSWERS: { minutes: number; answers: string[] }[] = [
     ],
   },
   {
-    minutes: 40,
     answers: [
       'I got right away that it’s for booking interviews.',
       'Panel interviews. Phone screens are already easy for us.',
@@ -87,7 +83,6 @@ const ANSWERS: { minutes: number; answers: string[] }[] = [
     ],
   },
   {
-    minutes: 36,
     answers: [
       'It looked like one more scheduling tool. I didn’t see what was different about it.',
       'I don’t think I would, because we already have this.',
@@ -103,3 +98,12 @@ const ANSWERS: { minutes: number; answers: string[] }[] = [
   },
 ]
 export const LEADERS = ANSWERS.map((a, i) => ({ ...MEMBERS[i], ...a }))
+
+/** What they said on the spot while they used it, one for each pin on the made-up screen (answers/screen.tsx). Who: their place in LEADERS. */
+export const COMMENTS = [
+  { who: 4, on: 'Allow calendar access', said: 'It wants my whole calendar. Our security team would never okay that.' },
+  { who: 1, on: 'Interview type', said: 'Where are group interviews? I looked in here twice.' },
+  { who: 2, on: 'Change the time', said: 'I moved it, and I can’t tell if the candidate got an email.' },
+  { who: 0, on: 'Connect a calendar', said: 'I tried this for ten minutes, then I typed the times in myself.' },
+  { who: 3, on: 'Settings', said: 'Panels are in here? I looked everywhere else first.' },
+]

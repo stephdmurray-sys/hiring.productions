@@ -28,7 +28,7 @@ export interface Term {
 }
 
 export const TERMS: { version: string; draft: boolean; intro: string; items: Term[]; confirm: string[] } = {
-  version: 'draft-5',
+  version: 'draft-6',
   draft: true,
   intro: `These are the terms between you and Hiring.Productions (${LEGAL_NAME}), which runs The Front Row. “We” and “us” mean Hiring.Productions.`,
   items: [
@@ -67,13 +67,13 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
       body: ['The company reads what you wrote in your own words, next to everyone else’s. You’re speaking for yourself and not for your employer, so leave your employer’s private information out of it.', 'The company can use your answers anywhere inside the company. It can’t use them, or your name, in its marketing.'],
     },
     {
-      title: 'If a tool is recorded',
+      title: 'Comments on the screen',
       body: [
-        'Some companies ask for a recording. You’ll know that before you say yes to the tool, and you can say no. Nobody is recorded without agreeing to it.',
-        'It records your screen and your voice while you use the tool. Your camera stays off, and it stops before you answer the questions.',
-        'Only Hiring.Productions and that company can watch it. The company can’t post it or use it in its marketing.',
+        'While you use a tool, you can click on a spot that confuses you and leave a comment there. You add a comment button to your browser to do that, so use your own computer and not one from your employer.',
+        'The company gets each comment with your name and a picture of the screen you were on. It can use them the same way as your answers. Nobody records your screen or your voice.',
+        'We delete your comments from the comment tool within 30 days of when the company gets its answers.',
       ],
-      suggested: 'this whole part, because recordings are a new idea.',
+      suggested: 'the 30 days, and using your own computer.',
     },
     {
       title: 'You’re paid as a contractor',
