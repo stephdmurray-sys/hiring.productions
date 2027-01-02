@@ -263,7 +263,7 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          Stephanie uses your answers to decide and to write back to you. A company only sees who you are if you say yes to its&nbsp;tool.
+          Stephanie uses your answers to decide and to write back to you. A company only sees who you are if you say yes to its tool, and it doesn&rsquo;t see this&nbsp;form.
         </p>
       </form>
       <div className="fr-side">
