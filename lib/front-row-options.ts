@@ -14,9 +14,10 @@
  * Don't tell visitors it's new, or what hasn't happened yet (Stephanie, Jan 1, 2027: "Display it to what the
  * offering actually is"). Don't claim members, companies or results that don't exist either.
  */
-/** What a company pays, for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
-export const FRONT_ROW_PRICE = '$999'
 export const FRONT_ROW = 'The Front Row'
+
+/** What a company pays for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
+export const FRONT_ROW_PRICE = '$999'
 
 /** The 10 questions a company can start from. */
 export const ASKS = [
