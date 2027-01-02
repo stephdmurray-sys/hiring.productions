@@ -38,13 +38,13 @@ export default function Page() {
             </div>
             <ul className="fr-gets">
               <li>
-                <b>The right people</b>Stephanie picks talent leaders who do the kind of hiring your tool is&nbsp;for.
+                <b>The right people</b>We pick talent leaders who do the kind of hiring your tool is&nbsp;for.
               </li>
               <li>
                 <b>Their honest notes</b>They get paid the same amount whether they love it or hate&nbsp;it.
               </li>
               <li>
-                <b>Stephanie&rsquo;s own review</b>She uses the tool too and tells you what she&rsquo;d fix&nbsp;first.
+                <b>Where they got stuck</b>You hear what confused them and what would stop them from buying&nbsp;it.
               </li>
             </ul>
           </div>
@@ -53,17 +53,21 @@ export default function Page() {
         <section className="wrap fr-sec fr-split" id="submit">
           <div>
             <h2>Submit your&nbsp;tool</h2>
-            <p className="lead">Stephanie will email you to say if it&rsquo;s a fit and what it&nbsp;costs.</p>
+            <p className="lead">We&rsquo;ll email you to say if it&rsquo;s a fit and what it&nbsp;costs.</p>
             <div className="fr-know">
               <p>
-                <b>It&rsquo;s brand new.</b> Stephanie is choosing the first members now, so you&rsquo;d be one of the first&nbsp;companies.
+                <b>It&rsquo;s brand new.</b> We&rsquo;re choosing the first members now, so you&rsquo;d be one of the first&nbsp;companies.
               </p>
               <p>
-                <b>It stays private.</b> The notes go to you. Nothing gets posted on hiring.productions.
+                <b>It stays private.</b> The notes go to you, with each leader&rsquo;s name and background. Nothing gets posted on Hiring.Productions.
               </p>
               <p>
-                <b>It doesn&rsquo;t buy a score.</b> A company that pays can&rsquo;t be scored, ranked or recommended on hiring.productions during the work
+                <b>It doesn&rsquo;t buy a score.</b> A company that pays can&rsquo;t be scored, ranked or recommended on Hiring.Productions during the work
                 or for 12 months&nbsp;after.
+              </p>
+              <p>
+                <b>Who runs it?</b> Hiring.Productions does. Its founder, Stephanie Murray, also built RepVera, so we don&rsquo;t take on companies that
+                compete with&nbsp;RepVera.
               </p>
               <p>
                 <b>Do you only want to be listed?</b> That&rsquo;s free, and it&rsquo;s on the{' '}

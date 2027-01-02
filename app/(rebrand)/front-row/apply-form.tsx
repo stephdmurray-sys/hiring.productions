@@ -23,7 +23,7 @@ const CHECKS: [Key, (a: Answers) => boolean][] = [
 ]
 
 const EMPLOYER_NOTE: Record<string, string> = {
-  'I need to check': 'You can still apply. Stephanie will ask you to confirm it before your first\u00a0tool.',
+  'I need to check': 'You can still apply. We’ll ask you to confirm it before your first\u00a0tool.',
   No: 'You can still apply, but you couldn’t take paid work until that\u00a0changes.',
 }
 
@@ -113,7 +113,7 @@ export function ApplyForm() {
           <Field id="fr-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
             <input {...text('name')} autoComplete="name" maxLength={60} />
           </Field>
-          <Field id="fr-email" label="Your email" error={bad.includes('email') && <>Add an email Stephanie can write back&nbsp;to.</>}>
+          <Field id="fr-email" label="Your email" error={bad.includes('email') && <>Add an email we can write back&nbsp;to.</>}>
             <input {...text('email')} type="email" autoComplete="email" maxLength={120} />
           </Field>
         </div>
@@ -194,7 +194,7 @@ export function ApplyForm() {
         <Field
           id="fr-why"
           label="Why should you be chosen?"
-          hint={<>Tell Stephanie what you&rsquo;ve done with those tools and what a company would learn from&nbsp;you.</>}
+          hint={<>Tell us what you&rsquo;ve done with those tools and what a company would learn from&nbsp;you.</>}
           error={bad.includes('why') && <>Write a sentence or two about why you&rsquo;re a good&nbsp;pick.</>}
         >
           <textarea id="fr-why" name="why" className="fr-in" maxLength={1200} value={a.why} onChange={(e) => put({ why: e.target.value })} {...errorProps('fr-why', bad.includes('why'))} />
@@ -232,7 +232,7 @@ export function ApplyForm() {
             <div className="fr-which">
               <label htmlFor="fr-vendorName">Which one?</label>
               <input id="fr-vendorName" className="fr-in" maxLength={120} value={a.vendorName} onChange={(e) => put({ vendorName: e.target.value })} />
-              <p className="fr-say">You can still apply, but Stephanie can&rsquo;t add anyone who works with a company that sells hiring&nbsp;tools.</p>
+              <p className="fr-say">You can still apply, but we can&rsquo;t add anyone who works with a company that sells hiring&nbsp;tools.</p>
             </div>
           )}
           {bad.includes('vendor') && (
@@ -253,13 +253,13 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          Stephanie uses your answers to decide and to write back to you. She won&rsquo;t share your name or your answers with a company unless you say
-          that&rsquo;s&nbsp;okay.
+          We use your answers to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, title and
+          background with your notes. We won&rsquo;t share the rest of this form unless you say that&rsquo;s&nbsp;okay.
         </p>
       </form>
       <div className="fr-side">
         <Pass name={name || 'Your name'} sub={a.level || 'Your level'} state={name ? 'Not sent yet' : ''} blank={!name} />
-        <p>It turns purple if she says&nbsp;yes.</p>
+        <p>It turns purple if you get&nbsp;in.</p>
       </div>
     </div>
   )

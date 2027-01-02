@@ -187,8 +187,9 @@ function bodyHtml(text: string, feature?: string): string {
  * The whole branded email. `unsubscribeUrl` is the one-click link; with none
  * (a sign-in link nobody subscribed to), the footer leaves it out.
  */
-export function emailHtml({ subject, text, feature, art }: EmailParts, unsubscribeUrl: string | null, opts: { signOff?: boolean; footer?: boolean } = {}): string {
+export function emailHtml({ subject, text, feature, art }: EmailParts, unsubscribeUrl: string | null, opts: { signOff?: boolean | [name: string, under: string]; footer?: boolean } = {}): string {
   const signOff = opts.signOff ?? true
+  const [signName, signUnder] = Array.isArray(signOff) ? signOff : ['Stephanie', 'Founder, hiring.productions']
   const footer = opts.footer ?? true
   const small = `margin:0 0 8px;font-family:${FONT};font-size:13px;line-height:1.55;color:${C.ink3};`
   return `<!DOCTYPE html>
@@ -224,7 +225,7 @@ export function emailHtml({ subject, text, feature, art }: EmailParts, unsubscri
 ${feature ? `<div style="margin:0 0 24px;padding:20px 22px;background:${C.tint};border:2px solid ${C.ink};border-radius:14px;font-family:${FONT};font-size:21px;line-height:1.4;font-weight:800;color:${C.ink};">${esc(keepLast(feature))}</div>` : ''}
 ${art ?? ''}
 ${bodyHtml(text, feature)}
-${signOff ? `<p style="margin:26px 0 0;padding-top:20px;border-top:1px solid ${C.rule};font-family:${FONT};font-size:17px;line-height:1.4;font-weight:800;color:${C.ink};">Stephanie<br><span style="font-size:14px;font-weight:600;color:${C.ink2};">Founder, hiring.productions</span></p>` : ''}
+${signOff ? `<p style="margin:26px 0 0;padding-top:20px;border-top:1px solid ${C.rule};font-family:${FONT};font-size:17px;line-height:1.4;font-weight:800;color:${C.ink};">${esc(signName)}<br><span style="font-size:14px;font-weight:600;color:${C.ink2};">${esc(signUnder)}</span></p>` : ''}
 </td></tr>
 ${
   footer

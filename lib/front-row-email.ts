@@ -1,10 +1,20 @@
 /**
- * The yes and the no from Stephanie to someone who applied to The Front Row.
+ * The yes and the no to someone who applied to The Front Row. They come from
+ * Hiring.Productions (Stephanie, Jan 1, 2027: "I don't need to be the one
+ * source of everything").
  * The dashboard draws its preview with this same function, so what she sees
  * before she presses Send is what goes out.
  */
 import { emailHtml, MAILING_ADDRESS } from '@/lib/email-layout'
 import { FRONT_ROW, firstName, initials } from '@/lib/front-row-options'
+
+const SIGN_OFF: [string, string] = [FRONT_ROW, 'Hiring.Productions']
+
+/** Who these emails come from: Hiring.Productions, at the address replies already go to. Any other domain keeps its own address. */
+export function frontRowSender(from: string): string {
+  const address = /<([^<>]+)>/.exec(from)?.[1] ?? from.trim()
+  return `Hiring.Productions <${/@hiring\.productions$/i.test(address) ? 'hello@hiring.productions' : address}>`
+}
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const FONT = "'Figtree','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -31,25 +41,25 @@ export function decisionEmail(
   const subject = yes ? 'You’re in' : `Your application to ${FRONT_ROW}`
   const body = yes
     ? [
-        `I read your application, and I’d like you to join us. Welcome to ${FRONT_ROW}.`,
+        `Welcome to ${FRONT_ROW}. We read your application, and we’d like you to join.`,
         own,
-        'When a company brings a tool that fits your background, I’ll email you what it is, how long it takes and what it pays. You can say no to any of them.',
-        'No company has brought one yet, so I can’t give you a date. You’ll hear from me when one fits your background.',
+        'When a company brings a tool that fits your background, we’ll email you what it is, how long it takes and what it pays. You can say no to any of them. If you say yes, the company sees your name, title and background with your notes.',
+        'No company has brought one yet, so we can’t give you a date. You’ll hear from us when one fits your background.',
         person.employer === 'I work for myself'
           ? ''
-          : 'One thing to do now: check that your employer is okay with paid outside work. I’ll ask you to confirm it in writing before your first tool.',
-        'I’m really glad you applied.',
+          : 'One thing to do now: check that your employer is okay with paid outside work. We’ll ask you to confirm it in writing before your first tool.',
+        'We’re really glad you applied.',
       ]
     : [
-        'Thank you for applying. I read your application, and I’m not adding you to the group right now.',
+        'Thank you for applying. We read your application, and we’re not adding you to the group right now.',
         own,
-        'I’m keeping the group small, with a certain mix of levels and tools, so not everyone who applies gets in.',
-        person.vendor === 'Yes' ? 'I also can’t add people who work with a company that sells hiring tools. If that changes, please apply again.' : 'If your role changes or you pick up new tools, please apply again.',
+        'We’re keeping the group small, with a certain mix of levels and tools, so not everyone who applies gets in.',
+        person.vendor === 'Yes' ? 'We also can’t add people who work with a company that sells hiring tools. If that changes, please apply again.' : 'If your role changes or you pick up new tools, please apply again.',
       ]
   const text = [`Hi ${first},`, ...body.filter(Boolean)].join('\n\n')
   return {
     subject,
-    text: `${text}\n\nStephanie\nFounder, hiring.productions\n\n${MAILING_ADDRESS}`,
-    html: emailHtml({ subject, text, ...(yes ? { art: passHtml(person.name, person.level) } : {}) }, null),
+    text: `${text}\n\n${SIGN_OFF.join('\n')}\n\n${MAILING_ADDRESS}`,
+    html: emailHtml({ subject, text, ...(yes ? { art: passHtml(person.name, person.level) } : {}) }, null, { signOff: SIGN_OFF }),
   }
 }
