@@ -6,12 +6,13 @@ import { ASKS, FRONT_ROW } from '@/lib/front-row-options'
 import { frontRowCss } from '../front-row-css'
 import { Questions, RUNS_IT, type Question } from '../questions'
 import { CompanyForm } from './company-form'
+import { Cost } from './cost'
 
 /** /front-row/companies: where a company submits its tool (Stephanie, Dec 31, 2026: "where do companies submit their information for testing"). */
 export const metadata: Metadata = {
   alternates: { canonical: '/front-row/companies' },
   title: `Submit Your Hiring Tool to ${FRONT_ROW}`,
-  description: `Get feedback on your hiring tool from five experienced talent leaders. Each one spends about an hour demoing it and answers your 10 questions. Free to submit.`,
+  description: `Know what talent leaders want before you spend thousands on development. Five of them demo your hiring tool and answer your 10 questions. Free to submit.`,
 }
 
 /** Made up, and the page says so. Don't add names: nobody real said these. */
@@ -65,11 +66,12 @@ export default function Page() {
       <SiteNav />
       <main className="fr">
         <section className="fr-hero">
-          <div className="wrap fr-sample-wrap">
+          <div className="wrap fr-cost-wrap">
             <div>
-              <h1>Get feedback on your hiring tool from five talent&nbsp;leaders.</h1>
+              <h1>Know what talent leaders want before you spend thousands on&nbsp;development.</h1>
               <p className="fr-dek">
-                With <b>{FRONT_ROW}</b>, each one spends an hour demoing your tool and answering your 10&nbsp;questions.
+                With <b>{FRONT_ROW}</b>, five talent leaders each spend an hour demoing your hiring tool and answering your 10&nbsp;questions. Their feedback could save
+                you weeks of&nbsp;work.
               </p>
               <div className="fr-act">
                 <a className="btn fr-btn is-white" href="#submit">
@@ -78,21 +80,10 @@ export default function Page() {
                 <span>Submitting is&nbsp;free.</span>
               </div>
               <p className="fr-door">
-                Are you a talent leader? <a href="/front-row">Apply to join&nbsp;instead</a>
+                Are you a talent leader? <a href="/front-row">Apply to&nbsp;join</a>
               </p>
             </div>
-            <figure className="fr-sample">
-              <figcaption>Example question with sample&nbsp;answers</figcaption>
-              <h2>Would you buy it? Why or why&nbsp;not?</h2>
-              <ul>
-                {SAMPLE.map((s) => (
-                  <li key={s.who}>
-                    <p>{keepLast(s.said)}</p>
-                    <span>{keepLast(s.who)}</span>
-                  </li>
-                ))}
-              </ul>
-            </figure>
+            <Cost />
           </div>
         </section>
 
@@ -107,6 +98,21 @@ export default function Page() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="wrap fr-sec fr-split">
+          <div>
+            <h2>Sample&nbsp;answers</h2>
+            <p className="lead">&ldquo;Would you buy it? Why or why not?&rdquo; asked about an interview scheduling&nbsp;tool</p>
+          </div>
+          <ul className="fr-sample">
+            {SAMPLE.map((s) => (
+              <li key={s.who}>
+                <p>{keepLast(s.said)}</p>
+                <span>{keepLast(s.who)}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="wrap fr-sec">
