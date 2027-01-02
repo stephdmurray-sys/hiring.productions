@@ -19,7 +19,6 @@ const css = `
   .ld-try li::before{content:counter(t);font-weight:900;color:var(--indigo-text);}
   .ld-try:focus{outline:none;}
   .fr .ld-hour .fr-btn{margin-top:20px;}
-  .fr .ld-hour .ld-after{margin-top:16px;}
   .ld-hour h3 span{display:block;margin-top:6px;font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink-3);}
   .ld-q{list-style:none;display:grid;gap:34px;}
   .ld-q .fr-f > label{display:grid;grid-template-columns:44px minmax(0,1fr);font-size:clamp(20px,1.9vw,23px);font-weight:900;line-height:1.25;letter-spacing:-.01em;margin-bottom:12px;}
@@ -52,6 +51,7 @@ export default function Page() {
       </section>
       <section className="wrap fr-sec" id="hour" style={{ paddingTop: 'clamp(56px,6vw,88px)' }}>
         <h2>Your&nbsp;hour</h2>
+        <p className="lead">Any time something confuses you, click on that spot and leave a&nbsp;comment.</p>
         <Hour />
       </section>
       <section className="wrap fr-sec fr-me-end" id="answers">

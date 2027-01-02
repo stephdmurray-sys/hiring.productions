@@ -265,7 +265,7 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          We use this form to review your application and contact you. A company sees your name, title and background only if you agree to demo its tool. We
+          We use this form to review your application and contact you. A company sees your name, photo, title and background only if you agree to demo its tool. We
           won&rsquo;t share the rest without your&nbsp;permission.
         </p>
       </form>

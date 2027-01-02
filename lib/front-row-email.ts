@@ -42,7 +42,7 @@ export function leaderEmail(
   // One paragraph, whatever she types, so it can't turn into a list or a heading.
   const own = line.trim().replace(/\s+/g, ' ')
   const yes = decision === 'yes'
-  const subject = { call: 'Do you have 15 minutes to talk?', yes: 'You’re in', no: `Your application to ${FRONT_ROW}` }[decision]
+  const subject = { call: 'Do you have 15 minutes to talk?', yes: 'You’re accepted', no: `Your application to ${FRONT_ROW}` }[decision]
   const body = {
     call: [
       `Thank you for applying to ${FRONT_ROW}. We’d like to talk with you before we decide.`,

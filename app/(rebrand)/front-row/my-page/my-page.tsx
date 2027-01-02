@@ -36,7 +36,7 @@ export function MyPage({
   const opening: Record<Stage, { h1: ReactNode; dek: ReactNode; button?: ReactNode }> = {
     review: {
       h1: <>Hi {first}.<br />You&rsquo;re in&nbsp;review.</>,
-      dek: <>We&rsquo;ll email you a decision. We may invite you to a 15 minute call&nbsp;first.</>,
+      dek: <>We&rsquo;ll email you a decision. We may invite you to a 15&nbsp;minute&nbsp;call&nbsp;first.</>,
     },
     call: {
       h1: <>Hi {first}.<br />Let&rsquo;s set up a&nbsp;call.</>,
@@ -89,7 +89,7 @@ export function MyPage({
         <section className="wrap fr-sec fr-split">
           <h2>Your&nbsp;tools</h2>
           <p className="fr-who">
-            <>You&rsquo;ll see what each tool is, how long the demo takes and what it pays. Accept or decline it&nbsp;here.</>
+            <>You&rsquo;ll see the tool, the company, how long the demo takes and what it&nbsp;pays. Accept or decline it&nbsp;here.</>
           </p>
         </section>
       )}

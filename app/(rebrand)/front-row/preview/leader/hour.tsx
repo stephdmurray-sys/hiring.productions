@@ -19,8 +19,7 @@ export function Hour() {
         </h3>
         <div>
           <p>
-            Open the link in your email on your own computer. It will ask you to add a comment button to your browser. Then sign in to {TOOL} with the login in
-            the same&nbsp;email.
+            On your personal computer, press Open {TOOL}. It will ask you to add a comment button to your browser. Then sign in with the login we emailed&nbsp;you.
           </p>
         </div>
       </div>
@@ -30,14 +29,11 @@ export function Hour() {
         </h3>
         <div>
           <p>Look around and see how it works. Use the sample candidates, and don&rsquo;t connect your real calendar or&nbsp;email.</p>
-          <p className="ld-after">
-            <b>If something confuses you, click on that spot and leave a&nbsp;comment.</b>
-          </p>
         </div>
       </div>
       <div>
         <h3>
-          Complete their tasks <span>About 25 minutes</span>
+          Complete the tasks <span>About 25 minutes</span>
         </h3>
         <div>
           {shown ? (

@@ -81,8 +81,8 @@ export default function Page() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <section className="an-top">
         <div className="wrap">
-          <h1 className="fr-h1">Your feedback on&nbsp;{TOOL}</h1>
-          <p className="fr-dek">Five talent leaders demoed it, left comments and answered your 10 questions. This page is only for people at your&nbsp;company.</p>
+          <h1 className="fr-h1">Feedback on {TOOL.replace(' ', '\u00a0')}</h1>
+          <p className="fr-dek">Five talent leaders demoed it, left comments and answered your 10&nbsp;questions.</p>
           <ul className="an-five an-meet">
             {LEADERS.map((l) => (
               <li key={l.id}>

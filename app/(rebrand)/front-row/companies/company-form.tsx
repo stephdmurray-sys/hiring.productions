@@ -144,7 +144,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
         <legend>
           Up to three tasks <span className="fr-opt">(optional)</span>
           <span className="fr-hint">
-            Leaders see these after 10 minutes of exploring on their&nbsp;own.
+            Leaders work on these for about 25&nbsp;minutes.
           </span>
         </legend>
         <ol className="fr-qs">

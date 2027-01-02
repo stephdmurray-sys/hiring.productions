@@ -50,7 +50,7 @@ export function AnswerForm() {
         </div>
         <div className="fr-know">
           <p>Write a sentence or two for each one. You can edit your answers until you send&nbsp;them.</p>
-          <p>The company sees your name with your answers. Please leave out private information about your employer or real&nbsp;candidates.</p>
+          <p>The company sees your name with your answers and&nbsp;comments. Please leave out private information about your employer or real&nbsp;candidates.</p>
         </div>
       </div>
       <div>

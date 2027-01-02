@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 /** The hour. A wider block takes longer. */
 const HOUR = [
-  { time: '15 min', title: <>Explore the&nbsp;tool</>, body: <>Get set up and look&nbsp;around.</> },
+  { time: '15 min', title: <>Explore the&nbsp;tool</>, body: <>Get set up on your personal computer and look&nbsp;around.</> },
   { time: '25 min', title: <>Complete a few&nbsp;tasks</>, body: <>Like scheduling an interview or finding a&nbsp;candidate.</> },
   { time: '20 min', title: <>Answer 10&nbsp;questions</>, body: <>The company chooses the&nbsp;questions.</> },
   { time: 'Done', title: <>Get&nbsp;paid</>, body: <>You&rsquo;ll see the amount before you&nbsp;agree.</> },
@@ -46,7 +46,7 @@ const QUESTIONS: Question[] = [
   { q: 'How often will I be asked to demo a tool?', a: <>It depends on which tools fit your background. You can accept or decline each&nbsp;one.</> },
   {
     q: 'Who sees my name?',
-    a: <>Only companies whose tools you agree to demo. They see your name, photo, title and background with your answers, and they can&rsquo;t use them in their marketing. You&rsquo;ll know which company it is before you&nbsp;agree.</>,
+    a: <>Only companies whose tools you agree to demo. They see your name, photo, title and background with your answers and comments, and they can&rsquo;t use them in their marketing. You&rsquo;ll know which company it is before you&nbsp;agree.</>,
   },
   {
     q: 'Do I need my employer’s approval?',
@@ -145,7 +145,7 @@ export default function Page() {
         <section className="wrap fr-sec" id="apply">
           <h2>Apply as a talent&nbsp;leader</h2>
           <p className="lead">
-            It takes about five minutes. We&rsquo;ll email you a decision and may invite you to a 15 minute call&nbsp;first.
+            It takes about five minutes. We&rsquo;ll email you a decision and may invite you to a 15&nbsp;minute&nbsp;call&nbsp;first.
           </p>
           <ApplyForm />
         </section>

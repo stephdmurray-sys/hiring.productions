@@ -30,7 +30,7 @@ const ANSWERS: { answers: string[] }[] = [
     answers: [
       'I thought it was a calendar. It took me a minute to see it was for interviews.',
       'Phone screens. My coordinator sets up about 30 a week.',
-      'Connecting a hiring manager’s calendar. I gave up after ten minutes and typed the times in myself.',
+      'Connecting the sample calendar. I gave up after ten minutes and typed the times in myself.',
       'Candidates pick their own time. That part took me two minutes.',
       'It would save me time on phone screens. Onsites would take the same.',
       'Calendly, and the spreadsheet we keep next to it.',
@@ -87,7 +87,7 @@ const ANSWERS: { answers: string[] }[] = [
       'It looked like one more scheduling tool. I didn’t see what was different about it.',
       'I don’t think I would, because we already have this.',
       'Signing in. It wanted access to my whole calendar, and I’d never get that approved.',
-      'It looks clean, and it’s easy to read on my phone.',
+      'It looks clean, and the text is easy to read.',
       'It would cost me time. I’d have two places to check.',
       'Nothing. Our applicant tracking system already schedules interviews.',
       'No. I’d have to explain why we’re paying for the same thing twice.',

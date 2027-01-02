@@ -33,7 +33,7 @@ export function ThanksView({ name, level, email, signIn = SIGN_IN_PATH }: { name
           </h1>
           <ul>
             <li>
-              We&rsquo;ll email our decision to {email || 'the email you gave us'}. We may invite you to a 15 minute call&nbsp;first.
+              We&rsquo;ll email our decision to {email || 'the email you gave us'}. We may invite you to a 15&nbsp;minute&nbsp;call&nbsp;first.
             </li>
             <li>
               <b>If you&rsquo;re accepted,</b> you&rsquo;ll read and agree to the terms on your own&nbsp;page.

@@ -34,7 +34,7 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
   items: [
     {
       title: 'You choose your tools',
-      body: ['Before you agree to demo a tool, you’ll see what it is, which company makes it, how long it takes and what it pays. Most demos take about an hour, including 10 questions. You can decline any of them, and the company won’t know you were asked.', 'We’ll also tell you first if a tool needs an account in your name.'],
+      body: ['Before you agree to demo a tool, you’ll see what it is, which company makes it, how long it takes and what it pays. Most demos take about an hour, including 10 questions. You can decline any of them, and the company won’t know you were asked.'],
     },
     {
       title: 'You give honest feedback',
@@ -69,11 +69,11 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
     {
       title: 'Comments on the screen',
       body: [
-        'During a demo, you can click on a spot that confuses you and leave a comment. This needs a comment button in your browser, so use your own computer and not one from your employer.',
-        'The company gets each comment with your name and a picture of the screen you were on. It can use them the same way as your answers. Nobody records your screen or your voice.',
+        'During a demo, you can click on a spot that confuses you and leave a comment. This needs a comment button in your browser, so use a personal computer.',
+        'The company gets each comment with your name and a picture of the screen you were on. It can use them the same way as your answers.',
         'We delete your comments from the comment tool within 30 days of when the company gets its answers.',
       ],
-      suggested: 'the 30 days, and using your own computer.',
+      suggested: 'the 30 days, and using a personal computer.',
     },
     {
       title: 'You’re paid as a contractor',
