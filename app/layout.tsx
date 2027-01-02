@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next'
 import { SITE_LINE } from '@/lib/site-line'
-import Script from 'next/script'
 import { Figtree } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { UsageProvider } from '@/components/usage-provider'
 import { PageViewTracker } from '@/components/page-view-tracker'
 import { ScrollReset } from '@/components/scroll-reset'
+import { VisitRecording } from '@/components/visit-recording'
 import './globals.css'
 
 const figtree = Figtree({ 
@@ -194,17 +194,9 @@ export default function RootLayout({
         {/* Real-user Core Web Vitals (LCP, INP, CLS) — feeds the page-speed
             ranking signals Google uses. Data in Project → Speed Insights. */}
         <SpeedInsights />
-        {/* Microsoft Clarity — session recordings + heatmaps + scroll-depth.
-            Answers "what did visitors actually do before leaving / where did
-            they click / what did they look at." Privacy-friendly: anonymized
-            by default, form inputs masked. Data lives at clarity.microsoft.com. */}
-        <Script id="ms-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "wqmovtuagm");`}
-        </Script>
+        {/* Microsoft Clarity recordings and click maps, only after a visitor says yes
+            (Jan 2, 2027). Rules in lib/visit-recording.ts, results at clarity.microsoft.com. */}
+        <VisitRecording />
       </body>
     </html>
   )

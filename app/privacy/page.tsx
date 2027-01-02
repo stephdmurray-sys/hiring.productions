@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
+import { RecordingChoice } from '@/components/visit-recording'
 
 /**
  * Privacy, in plain words. Every line here describes what the code does
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-const UPDATED = '31 Dec 2026'
+const UPDATED = '1 Jan 2027'
 
 const css = `
   .pv{max-width:820px;}
@@ -27,6 +28,8 @@ const css = `
   .pv ul{margin-top:14px;padding-left:20px;display:grid;gap:8px;}
   .pv b{color:var(--ink);}
   .pv a{color:var(--indigo-text);text-decoration:underline;text-underline-offset:3px;}
+  .pv li#recording{scroll-margin-top:32px;}
+  .pv .rec-choice{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:14px 0 10px;}
   .pv-end{padding-bottom:clamp(96px,11vw,150px);}
 `
 
@@ -80,6 +83,11 @@ export default function PrivacyPage() {
           that&rsquo;s okay. What a company sends about its tool can be shown to the talent leaders who try it.
         </p>
 
+        <p>
+          When you tell us something on a page didn&rsquo;t make sense, we keep what you wrote, which page it was, and the date. We don&rsquo;t ask who
+          you are.
+        </p>
+
         <h2>The free tools</h2>
         <p>
           The interview scorecard, interview practice and cost per hire calculator run in your browser. We never keep what you type in them
@@ -95,9 +103,15 @@ export default function PrivacyPage() {
           <li>
             <b>Vercel Speed Insights:</b> measures how fast pages load, anonymously.
           </li>
+          <li id="recording">
+            <b>Microsoft Clarity:</b> only if you say yes, it records how you move through our pages (clicks, scrolling, where you stop), so we can fix
+            what&rsquo;s confusing. It hides what you type into forms, it uses cookies, and Microsoft gets the recordings too. Here&rsquo;s{' '}
+            <a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener">what Microsoft does with data</a>. If you say no, or
+            don&rsquo;t answer, it never starts.
+            <RecordingChoice />
+          </li>
           <li>
-            <b>Microsoft Clarity:</b> records how visitors move through pages (clicks, scrolling, where people stop) as anonymized session
-            recordings and heatmaps, so we can fix what&rsquo;s confusing. It hides what you type into forms, and it uses cookies.
+            <b>A visitor count:</b> a cookie with a random number, so we don&rsquo;t count the same browser twice.
           </li>
           <li>
             <b>Our own cookie:</b> once you give us your email, a cookie remembers that you signed up.
