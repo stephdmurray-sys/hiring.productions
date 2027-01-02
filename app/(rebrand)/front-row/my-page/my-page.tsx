@@ -40,7 +40,7 @@ export function MyPage({
     },
     call: {
       h1: <>Hi {first}.<br />Let&rsquo;s set up a&nbsp;call.</>,
-      dek: <>Stephanie would like to talk with you for 15 minutes before she decides. Bring your questions too. If you already picked a time, you&rsquo;re all&nbsp;set.</>,
+      dek: <>We&rsquo;d like to talk with you for 15 minutes before we decide. Bring your questions too. If you already picked a time, you&rsquo;re all&nbsp;set.</>,
       button: me.callUrl && (
         <a className="btn fr-btn is-white" href={me.callUrl} target="_blank" rel="noopener noreferrer">
           Pick a time

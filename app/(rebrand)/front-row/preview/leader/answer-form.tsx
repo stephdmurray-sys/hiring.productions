@@ -31,7 +31,7 @@ export function AnswerForm({ recorded }: { recorded: boolean }) {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1}>
         <h3>Thanks, Maya. That&rsquo;s all&nbsp;10.</h3>
-        <p>Your answers go to the company with your name on them, next to everyone else&rsquo;s. Stephanie will email you when your payment is on its&nbsp;way.</p>
+        <p>Your answers go to the company with your name on them, next to everyone else&rsquo;s. We&rsquo;ll email you when your payment is on its&nbsp;way.</p>
         <a className="btn fr-btn" href={`/front-row/preview/answers${recorded ? '?recorded=1' : ''}`}>
           See what the company&nbsp;sees
         </a>

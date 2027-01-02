@@ -46,7 +46,7 @@ export default function Page() {
           </p>
           <h1 className="display">Who pays for this site?</h1>
           <p className="dek">
-            Stephanie Murray does. No vendor link earns us anything today. Companies can pay her to have The Front Row try their tools in private, and no
+            Stephanie Murray does. No vendor link earns us anything today. Companies can pay us to have The Front Row try their tools in private, and no
             money can change a&nbsp;score.
           </p>
         </div>
@@ -102,16 +102,16 @@ export default function Page() {
         <h2>The Front Row</h2>
         <div className="dc">
           <p>
-            Companies can pay Stephanie to have{' '}
+            Companies can pay us to have{' '}
             <a className="tl" href="/front-row">
               The Front Row
             </a>
-            , a small group of talent leaders, try a hiring tool in private. She pays everyone who tries it the same amount and keeps the rest. The
+            , a small group of talent leaders, try a hiring tool in private. Everyone who tries it gets paid the same amount, and we keep the rest. The
             company reads their answers in private and nothing is posted&nbsp;here.
           </p>
           <p>
             <b>A company that pays for this can&rsquo;t be scored, ranked or recommended on this site during the work or for 12 months&nbsp;after.</b>{' '}
-            Stephanie doesn&rsquo;t take on companies that compete with&nbsp;RepVera.
+            The Front Row doesn&rsquo;t take on companies that compete with RepVera, because our founder built&nbsp;it.
           </p>
         </div>
       </section>

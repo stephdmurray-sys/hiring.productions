@@ -48,7 +48,7 @@ export default async function Page({ searchParams }: { searchParams: Search }) {
             <a className="btn fr-btn is-white" href="#hour">
               {recorded ? 'Open your Zoom link' : `Open ${TOOL}`}
             </a>
-            <p>{recorded ? 'The Zoom link and your login are' : 'Your login is'} in the email Stephanie sent&nbsp;you. In this preview, the button only takes you down the&nbsp;page.</p>
+            <p>{recorded ? 'The Zoom link and your login are' : 'Your login is'} in the email we sent&nbsp;you. In this preview, the button only takes you down the&nbsp;page.</p>
           </div>
         </div>
       </section>

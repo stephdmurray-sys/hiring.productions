@@ -114,7 +114,7 @@ export function ApplyForm() {
           <Field id="fr-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
             <input {...text('name')} autoComplete="name" maxLength={60} />
           </Field>
-          <Field id="fr-email" label="Your email" error={bad.includes('email') && <>Add an email Stephanie can write back&nbsp;to.</>}>
+          <Field id="fr-email" label="Your email" error={bad.includes('email') && <>Add an email we can write back&nbsp;to.</>}>
             <input {...text('email')} type="email" autoComplete="email" maxLength={120} />
           </Field>
         </div>
@@ -141,7 +141,7 @@ export function ApplyForm() {
         <Field
           id="fr-hires"
           label="What kind of hiring do you do?"
-          hint={<>If you get in, a company sees this and your level instead of your&nbsp;name.</>}
+          hint={<>Healthcare, retail or engineering, for example. We use it to match you with&nbsp;tools.</>}
           error={bad.includes('hires') && <>Add the kind of people you&nbsp;hire.</>}
         >
           <input {...text('hires')} autoComplete="off" placeholder="Nurses, engineers, store teams" maxLength={80} />
@@ -204,7 +204,7 @@ export function ApplyForm() {
         <Field
           id="fr-why"
           label="Why should you be chosen?"
-          hint={<>Tell Stephanie what you&rsquo;ve done with those tools and what a company would learn from&nbsp;you.</>}
+          hint={<>Tell us what you&rsquo;ve done with those tools and what a company would learn from&nbsp;you.</>}
           error={bad.includes('why') && <>Write a sentence or two about why you&rsquo;re a good&nbsp;pick.</>}
         >
           <textarea id="fr-why" name="why" className="fr-in" maxLength={1200} value={a.why} onChange={(e) => put({ why: e.target.value })} {...errorProps('fr-why', bad.includes('why'))} />
@@ -242,7 +242,7 @@ export function ApplyForm() {
             <div className="fr-which">
               <label htmlFor="fr-vendorName">Which one?</label>
               <input id="fr-vendorName" className="fr-in" maxLength={120} value={a.vendorName} onChange={(e) => put({ vendorName: e.target.value })} />
-              <p className="fr-say">You can still apply, but Stephanie can&rsquo;t add anyone who works with a company that sells hiring&nbsp;tools.</p>
+              <p className="fr-say">You can still apply, but we can&rsquo;t add anyone who works with a company that sells hiring&nbsp;tools.</p>
             </div>
           )}
           {bad.includes('vendor') && (
@@ -263,12 +263,12 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          Stephanie uses your answers to decide and to write back to you. A company only sees who you are if you say yes to its tool, and it doesn&rsquo;t see this&nbsp;form.
+          We use your answers to decide and to write back to you. A company only sees who you are if you say yes to its tool, and it doesn&rsquo;t see this&nbsp;form.
         </p>
       </form>
       <div className="fr-side">
         <Pass name={name || 'Your name'} sub={a.level || 'Your level'} state={name ? 'Not sent yet' : ''} blank={!name} />
-        <p>It turns purple if she says&nbsp;yes.</p>
+        <p>It turns purple if you get&nbsp;in.</p>
       </div>
     </div>
   )

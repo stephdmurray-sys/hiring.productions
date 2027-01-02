@@ -71,17 +71,17 @@ export default function PrivacyPage() {
 
         <h2>Forms you send us</h2>
         <p>
-          A stack recommendation request or a vendor submission is emailed to Stephanie and kept in the same database, so we can reply. If you send in a
-          tool, she may also email or call you about it and about The Front Row.
+          A stack recommendation request or a vendor submission is emailed to us and kept in the same database, so we can reply. If you send in a
+          tool, we may also email or call you about it and about The Front Row.
         </p>
         <p>
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
-          Stephanie gets an email that it came in. She uses it to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, photo, title and background with your answers about it. She won&rsquo;t share the rest of your application unless you say
+          we get an email that it came in. We use it to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, photo, title and a few lines about your background with your answers about it. We won&rsquo;t share the rest of your application unless you say
           that&rsquo;s okay. If you agree to be recorded, the company can also watch your screen and hear your voice while you use the tool. What a company sends about its tool can be shown to the talent leaders who try it.
         </p>
         <p>
           If you applied to The Front Row, you can open your own page with a link we email you, unless the answer was a no. It shows your own details and nobody else&rsquo;s.
-          When you agree to The Front Row&rsquo;s terms there, we keep which version you agreed to and when. If you book a call with Stephanie, the booking site she uses gets what you type there.
+          When you agree to The Front Row&rsquo;s terms there, we keep which version you agreed to and when. If you book a call with us, the booking site we use gets what you type there.
         </p>
 
         <h2>The free tools</h2>

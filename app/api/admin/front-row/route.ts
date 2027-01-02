@@ -10,7 +10,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SESSION_COOKIE, adminRedis, isValidSession } from '@/lib/admin-auth'
 import { decideCompany, getLeader, holdSend, keepCallUrl, lastCallUrl, listCompanies, listLeaders, releaseSend, updateLeader } from '@/lib/front-row'
-import { leaderEmail } from '@/lib/front-row-email'
+import { frontRowSender, leaderEmail } from '@/lib/front-row-email'
 import { bookingLink, isDecision, isLeaderDecision } from '@/lib/front-row-options'
 import { hash } from '@/lib/usage'
 
@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       // The key makes a second try of the same email safe: Resend sends it once.
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, 'Idempotency-Key': `front-row-${id}-${decision}-${await hash(`${line}|${callUrl}`)}` },
-      body: JSON.stringify({ from, to: [leader.email], reply_to: REPLY_TO, subject: mail.subject, text: mail.text, html: mail.html }),
+      body: JSON.stringify({ from: frontRowSender(from), to: [leader.email], reply_to: REPLY_TO, subject: mail.subject, text: mail.text, html: mail.html }),
       signal: AbortSignal.timeout(20_000),
     }).catch(() => undefined)
     if (!res?.ok) {

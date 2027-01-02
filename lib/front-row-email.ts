@@ -1,11 +1,21 @@
 /**
- * The emails someone who applied to The Front Row gets: Stephanie's invite to
- * a call, her yes, her no, and the sign-in link to their own page. The
- * dashboard draws its preview with leaderEmail, so what she sees before she
- * presses Send is what goes out.
+ * The emails someone who applied to The Front Row gets: the invite to a
+ * call, the yes, the no, and the sign-in link to their own page. They come
+ * from Hiring.Productions (Stephanie, Jan 1, 2027: "I don't need to be the
+ * one source of everything"). The dashboard draws its preview with
+ * leaderEmail, so what she sees before she presses Send is what goes out.
  */
 import { emailHtml, MAILING_ADDRESS } from '@/lib/email-layout'
 import { FRONT_ROW, SIGN_IN_PATH, firstName, initials } from '@/lib/front-row-options'
+
+const SIGN_OFF: [string, string] = [FRONT_ROW, 'Hiring.Productions']
+const OWNER = 'Stephanie Murray founded Hiring.Productions and also built RepVera. We never share your email with any vendor.'
+
+/** Who these emails come from: Hiring.Productions, at the address replies already go to. Any other domain keeps its own address. */
+export function frontRowSender(from: string): string {
+  const address = /<([^<>]+)>/.exec(from)?.[1] ?? from.trim()
+  return `Hiring.Productions <${/@hiring\.productions$/i.test(address) ? 'hello@hiring.productions' : address}>`
+}
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const SITE = 'https://hiring.productions'
@@ -38,34 +48,34 @@ export function leaderEmail(
   const subject = { call: 'Do you have 15 minutes to talk?', yes: 'You’re in', no: `Your application to ${FRONT_ROW}` }[decision]
   const body = {
     call: [
-      `I read your application to ${FRONT_ROW}, and I’d like to talk before I decide.`,
+      `We read your application to ${FRONT_ROW}, and we’d like to talk before we decide.`,
       own,
-      'It’s a 15 minute call. I’ll ask about the tools you’ve used, and you can ask me anything about how this works.',
+      'It’s a 15 minute call. We’ll ask about the tools you’ve used, and you can ask anything about how this works.',
       `Pick a time: ${callUrl || NO_LINK}`,
-      'If none of those times work for you, reply and tell me what does.',
+      'If none of those times work for you, reply and tell us what does.',
     ],
     yes: [
-      `I’d like you to join us. Welcome to ${FRONT_ROW}.`,
+      `We read your application, and we’d love to have you in ${FRONT_ROW}.`,
       own,
       'You have your own page now. Type the email you applied with, and we’ll send you a link that opens it. Read the terms there and agree to them, and you’re a member.',
       `Sign in to your page: ${SITE}${SIGN_IN_PATH}`,
-      'When a company brings a tool that fits your background, I’ll email you what it is, how long it takes and what it pays. You can say no to any of them.',
+      'When a company brings a tool that fits your background, we’ll email you what it is, how long it takes and what it pays. You can say no to any of them.',
       person.employer === 'I need to check' && 'The terms ask you to confirm that your employer allows paid outside work, so check that first.',
-      person.employer === 'No' && 'You told me your employer doesn’t allow paid outside work. You’d need their okay before you agree to the terms.',
-      'I’m really glad you applied.',
+      person.employer === 'No' && 'You told us your employer doesn’t allow paid outside work. You’d need their okay before you agree to the terms.',
+      'We’re really glad you applied.',
     ],
     no: [
-      'Thank you for applying. I read your application, and I’m not adding you to the group right now.',
+      'Thank you for applying. We read your application, and we’re not adding you to the group right now.',
       own,
-      'I’m keeping the group small, with a certain mix of levels and tools, so not everyone who applies gets in.',
-      person.vendor === 'Yes' ? 'I also can’t add people who work with a company that sells hiring tools. If that changes, please apply again.' : 'If your role changes or you pick up new tools, please apply again.',
+      'We’re keeping the group small, with a certain mix of levels and tools, so not everyone who applies gets in.',
+      person.vendor === 'Yes' ? 'We also can’t add people who work with a company that sells hiring tools. If that changes, please apply again.' : 'If your role changes or you pick up new tools, please apply again.',
     ],
   }[decision]
   const text = [`Hi ${first},`, ...body.filter(Boolean)].join('\n\n')
   return {
     subject,
-    text: `${text}\n\nStephanie\nFounder, hiring.productions\n\n${MAILING_ADDRESS}`,
-    html: emailHtml({ subject, text, ...(yes ? { art: passHtml(person.name, person.level) } : {}) }, null),
+    text: `${text}\n\n${SIGN_OFF.join('\n')}\n\n${MAILING_ADDRESS}`,
+    html: emailHtml({ subject, text, ...(yes ? { art: passHtml(person.name, person.level) } : {}) }, null, { signOff: SIGN_OFF, owner: OWNER }),
   }
 }
 
@@ -77,5 +87,5 @@ export function signInEmail(link: string): { subject: string; text: string; html
     `Open my page: ${link}`,
     'If you didn’t ask for this, ignore it. Nobody gets in without the link.',
   ].join('\n\n')
-  return { subject, text, html: emailHtml({ subject, text }, null, { signOff: false }) }
+  return { subject, text, html: emailHtml({ subject, text }, null, { signOff: false, owner: OWNER }) }
 }

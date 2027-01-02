@@ -8,7 +8,7 @@
  */
 import { NextRequest, NextResponse, after } from 'next/server'
 import { adminRedis, clientIp, sha256, underLimit } from '@/lib/admin-auth'
-import { signInEmail } from '@/lib/front-row-email'
+import { frontRowSender, signInEmail } from '@/lib/front-row-email'
 import { createMemberLink, findMember } from '@/lib/front-row-member'
 import { FRONT_ROW, SIGN_IN_PATH, isEmail } from '@/lib/front-row-options'
 import { siteOrigin } from '@/lib/site-origin'
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-        body: JSON.stringify({ from, to: [email], subject: mail.subject, text: mail.text, html: mail.html, tags: [{ name: 'category', value: 'front-row-sign-in' }] }),
+        body: JSON.stringify({ from: frontRowSender(from), to: [email], subject: mail.subject, text: mail.text, html: mail.html, tags: [{ name: 'category', value: 'front-row-sign-in' }] }),
       })
       if (!res.ok) console.error(`[front-row/sign-in] ${FRONT_ROW} link refused`, res.status)
     } catch {

@@ -17,6 +17,9 @@
  * and never in its marketing, Washington law, and the company knows who the
  * leaders are.
  */
+/** Who signs: the full legal name behind Hiring.Productions. Only Stephanie can say what it is, so don't guess it. Fill it in before `draft` turns false. */
+export const LEGAL_NAME = '[full legal name goes here]'
+
 export interface Term {
   title: string
   body: string[]
@@ -25,9 +28,9 @@ export interface Term {
 }
 
 export const TERMS: { version: string; draft: boolean; intro: string; items: Term[]; confirm: string[] } = {
-  version: 'draft-4',
+  version: 'draft-5',
   draft: true,
-  intro: 'These are the terms between you and Stephanie Murray, who runs The Front Row on hiring.productions.',
+  intro: `These are the terms between you and Hiring.Productions (${LEGAL_NAME}), which runs The Front Row. “We” and “us” mean Hiring.Productions.`,
   items: [
     {
       title: 'You choose your tools',
@@ -35,12 +38,12 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
     },
     {
       title: 'You say what you really think',
-      body: ['You use the tool yourself and answer the questions honestly. You’re paid the amount you said yes to whether you love the tool or hate it, and everyone who does the same work on a tool is paid the same. Stephanie pays you within 15 days of when you finish.'],
+      body: ['You use the tool yourself and answer the questions honestly. You’re paid the amount you said yes to whether you love the tool or hate it, and everyone who does the same work on a tool is paid the same. We pay you within 15 days of when you finish.'],
     },
     {
       title: 'What you see stays private',
       body: [
-        'Anything you learn about a company or its tool stays between you, Stephanie and that company, unless it’s already public or the law says you have to share it. That includes which company it is.',
+        'Anything you learn about a company or its tool stays between you, us and that company, unless it’s already public or the law says you have to share it. That includes which company it is.',
         'Don’t put your employer’s private information, or anything about real candidates, into the tool or your answers.',
       ],
     },
@@ -48,7 +51,7 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
       title: 'You’re free to do this work',
       body: [
         'You don’t work for, advise or own part of a company that sells hiring tools. If you have an employer, they allow paid outside work.',
-        'If any of that changes, tell Stephanie before you say yes to another tool.',
+        'If any of that changes, tell us before you say yes to another tool.',
       ],
     },
     {
@@ -68,17 +71,17 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
       body: [
         'Some companies ask for a recording. You’ll know that before you say yes to the tool, and you can say no. Nobody is recorded without agreeing to it.',
         'It records your screen and your voice while you use the tool. Your camera stays off, and it stops before you answer the questions.',
-        'Only Stephanie and people who work at that company can watch it. The company can’t post it or use it in its marketing.',
+        'Only Hiring.Productions and that company can watch it. The company can’t post it or use it in its marketing.',
       ],
       suggested: 'this whole part, because recordings are a new idea.',
     },
     {
       title: 'You’re paid as a contractor',
-      body: ['You’re an independent contractor, not an employee, and you take care of your own taxes. Stephanie sets up payment with you directly, and this site never asks for your tax, bank or ID details.'],
+      body: ['You’re an independent contractor, not an employee, and you take care of your own taxes. We set up payment with you directly, and this site never asks for your tax, bank or ID details.'],
     },
     {
       title: 'Joining doesn’t promise you work',
-      body: ['How many tools you see depends on which companies come in, so there’s no set amount of work. You or Stephanie can end this at any time by email. You’re still paid for what you finished, and what you learned stays private.'],
+      body: ['How many tools you see depends on which companies come in, so there’s no set amount of work. You or we can end this at any time by email. You’re still paid for what you finished, and what you learned stays private.'],
     },
     {
       title: 'If these terms change',

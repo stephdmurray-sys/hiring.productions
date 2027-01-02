@@ -42,8 +42,8 @@ export function ThanksView({ name, level, email, signIn = SIGN_IN_PATH }: { name
               <b>Want to check on it?</b> <a href={signIn}>Sign in to your page</a> any time with the email you applied&nbsp;with.
             </li>
           </ul>
-          <a className="btn fr-btn is-white" href="https://www.linkedin.com/in/stephaniemurray11/" target="_blank" rel="noopener noreferrer">
-            Follow Stephanie on LinkedIn
+          <a className="btn fr-btn is-white" href="https://www.linkedin.com/company/113016216/" target="_blank" rel="noopener noreferrer">
+            Follow us on LinkedIn
           </a>
         </div>
         <Pass name={name || 'Your name'} sub={level || 'Talent leader'} state="In review" blank={!name} />

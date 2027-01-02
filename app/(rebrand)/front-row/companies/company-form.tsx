@@ -69,14 +69,14 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1} data-clarity-mask="true">
         <h3>
-          Thanks, {firstName(done.name)}. Stephanie has {done.tool.trim()}.
+          Thanks, {firstName(done.name)}. We got your form for {done.tool.trim()}.
         </h3>
         <p>
-          She&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {done.recording ? `${WITH_RECORDING} with the recordings` : FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
+          We&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {done.recording ? `${WITH_RECORDING} with the recordings` : FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
         </p>
         {demo ? (
           <a className="btn fr-btn" href="/front-row/preview/questions">
-            See what Stephanie&nbsp;sees
+            See what happens&nbsp;next
           </a>
         ) : (
           <button type="button" className="btn fr-btn" onClick={() => setDone(null)}>
@@ -180,7 +180,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
         <Field id="co-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
           <input {...box('name')} className="fr-in" autoComplete="name" maxLength={60} />
         </Field>
-        <Field id="co-email" label="Your work email" error={bad.includes('email') && <>Add an email Stephanie can write back&nbsp;to.</>}>
+        <Field id="co-email" label="Your work email" error={bad.includes('email') && <>Add an email we can write back&nbsp;to.</>}>
           <input {...box('email')} className="fr-in" type="email" autoComplete="email" maxLength={120} />
         </Field>
       </div>
@@ -213,7 +213,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
           </p>
         )}
       </div>
-      <p className="fr-fine">Stephanie may email or call you about your tool and The Front Row. Submitting doesn&rsquo;t commit you to anything, and you won&rsquo;t be&nbsp;charged.</p>
+      <p className="fr-fine">We may email or call you about your tool and The Front Row. Submitting doesn&rsquo;t commit you to anything, and you won&rsquo;t be&nbsp;charged.</p>
     </form>
   )
 }

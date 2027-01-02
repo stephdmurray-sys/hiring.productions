@@ -16,7 +16,7 @@ const PRIVATE = { headers: { 'Cache-Control': 'private, no-store' } }
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status, ...PRIVATE })
 
 export async function POST(request: NextRequest) {
-  if (TERMS.draft && process.env.VERCEL_ENV === 'production') return fail('The terms aren’t ready yet. Stephanie will email you when they are.', 503)
+  if (TERMS.draft && process.env.VERCEL_ENV === 'production') return fail('The terms aren’t ready yet. We’ll email you when they are.', 503)
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   let held: (() => Promise<unknown>) | undefined
   try {
