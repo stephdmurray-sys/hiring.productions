@@ -4,7 +4,7 @@ import { COMMENTS, TOOL } from '../project'
 const PINS = [
   [700, 38],
   [560, 190],
-  [690, 326],
+  [700, 326],
   [700, 438],
   [158, 262],
 ]
