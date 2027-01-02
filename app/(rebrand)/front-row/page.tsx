@@ -108,6 +108,7 @@ export default function Page() {
         <section className="wrap fr-sec fr-split">
           <div>
             <h2>Questions you might&nbsp;answer</h2>
+            <p className="lead">Think about all kinds of hiring teams, not only your&nbsp;own.</p>
           </div>
           <ul className="fr-asks">
             {[0, 2, 6, 7, 9].map((n) => (

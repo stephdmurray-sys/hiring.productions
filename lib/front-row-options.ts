@@ -19,17 +19,20 @@ export const FRONT_ROW = 'The Front Row'
 /** What a company pays for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
 export const FRONT_ROW_PRICE = '$999'
 
-/** The 10 questions a company can start from. */
+/**
+ * Example questions. The company chooses the 10 that every leader answers. They ask about hiring teams in general, because
+ * one leader's company not having the problem doesn't mean nobody does (Stephanie, Jan 1, 2027).
+ */
 export const ASKS = [
   'What was your first impression?',
-  'What would you use it for on your team?',
+  'Which hiring teams need this most?',
   'Where did you get stuck?',
   'What did you like most?',
   'What’s missing?',
-  'What would it replace that you use today?',
-  'Would you buy it? Why or why not?',
-  'What would you expect to pay?',
-  'Who else at your company would have to say yes?',
+  'What would it replace?',
+  'Why would a hiring team buy it, or not?',
+  'What should a tool like this cost?',
+  'Who usually has to approve a tool like this?',
   'What would you tell another talent leader about it?',
 ] as const
 

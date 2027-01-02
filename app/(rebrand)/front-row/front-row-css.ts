@@ -96,9 +96,8 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-four p{margin-top:8px;font-size:17px;line-height:1.5;color:var(--ink-2);text-wrap:balance;}
   .fr-asks{list-style:none;border-top:3px solid var(--ink);margin-top:10px;}
   .fr-asks li{padding:20px 0;border-bottom:1px solid var(--rule);font-size:clamp(20px,2vw,25px);font-weight:900;letter-spacing:-.015em;line-height:1.25;color:var(--ink);}
-  .fr-asks.is-ten{counter-reset:q;display:grid;grid-auto-flow:column;grid-template:repeat(5,auto)/repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);margin-top:36px;}
-  .fr-asks.is-ten li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;font-size:clamp(18px,1.7vw,21px);}
-  .fr-asks.is-ten li::before{content:counter(q);color:var(--indigo-text);}
+  .fr-asks.is-ten{display:grid;grid-auto-flow:column;grid-template:repeat(5,auto)/repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);margin-top:36px;}
+  .fr-asks.is-ten li{font-size:clamp(18px,1.7vw,21px);}
   .fr-hero .wrap.fr-cost-wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);}
   .fr-cost{margin:0;padding:clamp(24px,2.6vw,34px);background:#fff;color:var(--ink);border-radius:var(--r);box-shadow:10px 10px 0 var(--indigo);}
   .fr-cost h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.2;color:var(--ink);}
@@ -118,10 +117,6 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-price ul{list-style:none;margin:22px 0 30px;border-top:1px solid var(--rule);}
   .fr-price li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:18px;font-weight:600;line-height:1.4;color:var(--ink-2);}
   .fr-price > p{margin-top:20px;font-size:16px;line-height:1.5;color:var(--ink-3);}
-  .fr-sample{list-style:none;border-top:3px solid var(--ink);}
-  .fr-sample li{padding:20px 0;border-bottom:1px solid var(--rule);}
-  .fr-sample li p{font-size:clamp(19px,1.8vw,22px);font-weight:800;line-height:1.35;color:var(--ink);}
-  .fr-sample li span{display:block;margin-top:6px;font-size:16px;font-weight:600;line-height:1.4;color:var(--ink-3);}
   .fr-qa{border-top:3px solid var(--ink);margin-top:10px;}
   .fr-qa details{border-bottom:1px solid var(--rule);}
   .fr-qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:800;font-size:20px;line-height:1.3;border-radius:4px;}

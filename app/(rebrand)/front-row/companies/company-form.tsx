@@ -122,7 +122,7 @@ export function CompanyForm() {
         </select>
       </Field>
       <Field id="co-ask" label="What questions do you have for talent leaders?" error={bad.includes('ask') && <>Add at least one&nbsp;question.</>}>
-        <textarea {...box('ask')} className="fr-in is-short" maxLength={1500} placeholder="Would you switch to it? Is the setup too long?" />
+        <textarea {...box('ask')} className="fr-in is-short" maxLength={1500} placeholder="Why would a hiring team switch to it? Is the setup too long?" />
       </Field>
       <div>
         <button type="submit" className="btn fr-btn" disabled={sending}>

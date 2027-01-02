@@ -15,17 +15,10 @@ export const metadata: Metadata = {
   description: `Know what talent leaders want before you spend thousands on development. Five of them demo your hiring tool and answer your 10 questions. Free to submit.`,
 }
 
-/** Made up, and the page says so. Don't add names: nobody real said these. */
-const SAMPLE = [
-  { who: 'Senior recruiting manager, retail', said: 'Yes. No-shows are our biggest problem, and the reminder texts would help.' },
-  { who: 'Director of talent acquisition, healthcare', said: 'Maybe. It would need to connect to our applicant tracking system.' },
-  { who: 'Director of recruiting, banking', said: 'No. Our current system already schedules interviews.' },
-]
-
 const STEPS = [
   { title: <>Submit your&nbsp;tool</>, body: <>Tell us what it does and what you want to&nbsp;learn.</> },
   { title: <>Meet with&nbsp;us</>, body: <>If it&rsquo;s a good fit, we&rsquo;ll discuss how it works on a 30&nbsp;minute&nbsp;call.</> },
-  { title: <>Five leaders demo&nbsp;it</>, body: <>We choose leaders who do the kind of hiring your tool is&nbsp;for.</> },
+  { title: <>Five leaders demo&nbsp;it</>, body: <>They each answer the 10 questions you&nbsp;choose.</> },
   { title: <>Review the&nbsp;answers</>, body: <>See all 50 side by side, with each leader&rsquo;s name, title and&nbsp;background.</> },
 ]
 
@@ -37,7 +30,7 @@ const QUESTIONS: Question[] = [
   RUNS_IT,
   {
     q: 'Who are the talent leaders?',
-    a: <>They lead hiring, with titles like senior recruiting manager, director of talent acquisition and head of talent. You&rsquo;ll see who they are once they agree to demo your&nbsp;tool.</>,
+    a: <>They lead hiring, with titles like senior recruiting manager, director of talent acquisition and head of talent. We choose leaders who do the kind of hiring your tool is for, and they answer for all kinds of hiring teams, not only their&nbsp;own. You&rsquo;ll see who they are once they agree to demo your&nbsp;tool.</>,
   },
   { q: 'How do we know the feedback is honest?', a: <>Every leader is paid the same amount, whether the feedback is positive or&nbsp;negative.</> },
   { q: 'How can we use the answers?', a: <>You can share them with anyone at your company. You can&rsquo;t use them in your marketing, and we don&rsquo;t publish&nbsp;them.</> },
@@ -100,29 +93,14 @@ export default function Page() {
           </ol>
         </section>
 
-        <section className="wrap fr-sec fr-split">
-          <div>
-            <h2>Sample&nbsp;answers</h2>
-            <p className="lead">&ldquo;Would you buy it? Why or why not?&rdquo; asked about an interview scheduling&nbsp;tool</p>
-          </div>
-          <ul className="fr-sample">
-            {SAMPLE.map((s) => (
-              <li key={s.who}>
-                <p>{keepLast(s.said)}</p>
-                <span>{keepLast(s.who)}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section className="wrap fr-sec">
-          <h2>10 questions to get you&nbsp;started</h2>
-          <p className="lead">Use ours, edit them or write your&nbsp;own.</p>
-          <ol className="fr-asks is-ten">
+          <h2>You choose the 10&nbsp;questions</h2>
+          <p className="lead">Every talent leader answers them. Here are some&nbsp;examples.</p>
+          <ul className="fr-asks is-ten">
             {ASKS.map((q) => (
               <li key={q}>{keepLast(q)}</li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         <section className="wrap fr-sec fr-split">
