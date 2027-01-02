@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { browserSaysNo, clarityIsRunning, forgetClarity, hasTypedWords, isPrivatePage, readAnswer, saveAnswer, startClarity, type Answer } from '@/lib/visit-recording'
 
+const ANSWERED = 'hp-recording-answered'
+
 /**
  * Asks once whether we can record the visit, and starts Microsoft Clarity
  * only after a yes. Lives in the root layout. The rules are in
@@ -50,6 +52,7 @@ export function VisitRecording() {
     saveAnswer(answer)
     setAsk(false)
     if (answer === 'yes') startClarity()
+    window.dispatchEvent(new Event(ANSWERED))
   }
 
   return (
@@ -77,7 +80,13 @@ export function VisitRecording() {
 /** On the privacy page: says what this browser answered, and lets people change it. */
 export function RecordingChoice() {
   const [answer, setAnswer] = useState<Answer | null | 'loading'>('loading')
-  useEffect(() => setAnswer(readAnswer()), [])
+  useEffect(() => {
+    const read = () => setAnswer(readAnswer())
+    read()
+    // The question can be answered while this page is open.
+    window.addEventListener(ANSWERED, read)
+    return () => window.removeEventListener(ANSWERED, read)
+  }, [])
   if (answer === 'loading') return null
 
   const on = answer === 'yes'
@@ -110,7 +119,7 @@ const CSS = `
 html{scroll-padding-bottom:var(--ask-room,0px);}
 body{padding-bottom:var(--ask-room,0px);}
 .ask-rec{position:fixed;z-index:60;left:24px;right:24px;bottom:20px;max-width:1136px;margin:0 auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 28px;padding:12px 16px 12px 22px;background:#fff;color:#1A1A22;border:2px solid #1A1A22;border-radius:14px;box-shadow:4px 4px 0 #1A1A22;font-size:15px;line-height:1.45;text-align:left;}
-.ask-rec p{margin:0;color:#4A4A5A;text-wrap:pretty;}
+.ask-rec p{margin:0;color:#4A4A5A;text-wrap:balance;}
 .ask-rec .ask-rec-q{grid-column:1;font-size:17px;line-height:1.35;font-weight:900;color:#1A1A22;}
 .ask-rec .ask-rec-why{grid-column:1;}
 .ask-rec a{color:#5432E0;font-weight:700;text-decoration:underline;text-underline-offset:3px;border-radius:3px;}
