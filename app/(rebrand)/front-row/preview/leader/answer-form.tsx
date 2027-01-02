@@ -5,7 +5,7 @@ import { Field, errorProps } from '../../field'
 import { ASKED, LEADERS } from '../project'
 
 /** The company's 10 questions and a box for each. Maya's answers are filled in so you can press through it. */
-export function AnswerForm() {
+export function AnswerForm({ recorded }: { recorded: boolean }) {
   const [answers, setAnswers] = useState(LEADERS[0].answers)
   const [bad, setBad] = useState<number[]>([])
   const [sent, setSent] = useState(false)
@@ -31,8 +31,8 @@ export function AnswerForm() {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1}>
         <h3>Thanks, Maya. That&rsquo;s all&nbsp;10.</h3>
-        <p>Your answers go next to everyone else&rsquo;s, without your name. Stephanie will email you when your payment is on its&nbsp;way.</p>
-        <a className="btn fr-btn" href="/front-row/preview/answers">
+        <p>Your answers go to the company with your name on them, next to everyone else&rsquo;s. Stephanie will email you when your payment is on its&nbsp;way.</p>
+        <a className="btn fr-btn" href={`/front-row/preview/answers${recorded ? '?recorded=1' : ''}`}>
           See what the company&nbsp;sees
         </a>
       </div>
@@ -50,13 +50,13 @@ export function AnswerForm() {
         </div>
         <div className="fr-know">
           <p>
-            <b>Answer as you go if that&rsquo;s easier.</b> You can change anything until you send&nbsp;it.
+            <b>{recorded ? 'Stop the recording before you answer.' : 'Answer as you go if that’s easier.'}</b> You can change anything until you send&nbsp;it.
           </p>
           <p>
             <b>A sentence or two is plenty.</b> Say what you really think. You&rsquo;re paid the same either&nbsp;way.
           </p>
           <p>
-            <b>Leave names out.</b> The company sees your level and the kind of hiring you do, so don&rsquo;t name yourself or your&nbsp;employer.
+            <b>Your name is on these.</b> You&rsquo;re speaking for yourself, so leave out anything private about your employer or a real&nbsp;candidate.
           </p>
         </div>
       </div>

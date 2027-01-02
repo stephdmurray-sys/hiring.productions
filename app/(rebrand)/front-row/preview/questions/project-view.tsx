@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { FRONT_ROW_PRICE, QUESTIONS } from '@/lib/front-row-options'
-import { CHANGED, DOES, MEMBERS, TOOL } from '../project'
+import { QUESTIONS, WITH_RECORDING } from '@/lib/front-row-options'
+import { CHANGED, DOES, MEMBERS, TOOL, TRIES } from '../project'
 
 const NEED = 5
 
@@ -25,9 +25,9 @@ export function Project() {
         <div ref={done} tabIndex={-1} style={{ outline: 'none' }}>
           <h1 className="adm-h2">You said yes to {TOOL}</h1>
           <p className="adm-sub" style={{ margin: '10px 0 24px', fontSize: 17 }}>
-            They get the final 10 questions, the agreement and the {FRONT_ROW_PRICE} invoice. Once they&rsquo;ve paid and sent the logins, {names.slice(0, -1).join(', ')} and {names.at(-1)} get asked. If someone says no, you pick another person right&nbsp;here.
+            They get the final 10 questions, the agreement and the {WITH_RECORDING} invoice. Once they&rsquo;ve paid and sent the logins, {names.slice(0, -1).join(', ')} and {names.at(-1)} get asked. They can pass on the tool or on being recorded. If someone does, you pick another person right here, and the company never hears that&nbsp;name.
           </p>
-          <a className="adm-primary" href="/front-row/preview/leader" style={{ textDecoration: 'none' }}>
+          <a className="adm-primary" href="/front-row/preview/leader?recorded=1" style={{ textDecoration: 'none' }}>
             See what a leader opens
           </a>
         </div>
@@ -40,7 +40,7 @@ export function Project() {
       <header>
         <h1 className="adm-h2" style={{ fontSize: 'clamp(28px,4vw,38px)', margin: 0 }}>{TOOL}</h1>
         <p className="adm-sub" style={{ margin: '8px 0 0', fontSize: 17, maxWidth: '64ch' }}>
-          {DOES} They sent this in today, and nobody has paid or been asked&nbsp;yet.
+          {DOES} They sent this in today and added the recordings. Nobody has paid or been asked&nbsp;yet.
         </p>
       </header>
 
@@ -79,13 +79,20 @@ export function Project() {
             {QUESTIONS.map((q, i) => (CHANGED.some((c) => c.n === i) ? null : <li key={q} value={i + 1}>{q}</li>))}
           </ol>
         </details>
+        <h3 className="adm-label" style={{ margin: '28px 0 8px' }}>What they want people to try</h3>
+        <ol className="pj-list">
+          {TRIES.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ol>
+        <p className="adm-sub" style={{ marginTop: 10 }}>All three have to fit in about 30 minutes. If one looks long, ask them to shorten&nbsp;it.</p>
       </section>
 
       <section className="adm-box" aria-labelledby="pj-p">
         <div className="adm-head">
           <div>
             <h2 id="pj-p" className="adm-h2">2. Pick {NEED} people</h2>
-            <p className="adm-sub">Everyone here has agreed to the terms. Nobody hears from you until the company&nbsp;pays.</p>
+            <p className="adm-sub">Everyone here has agreed to the terms. Nobody hears from you until the company pays, and the company only gets the names of people who say&nbsp;yes.</p>
           </div>
         </div>
         <ul className="pj-list-p">
@@ -97,7 +104,7 @@ export function Project() {
                   <input type="checkbox" checked={on} disabled={full && !on} onChange={() => setPicked(on ? picked.filter((x) => x !== m.id) : [...picked, m.id])} />
                   <span>
                     <b>{m.name}</b>
-                    {m.level}, {m.field.toLowerCase()}
+                    {m.title}, {m.field.toLowerCase()}
                   </span>
                   <span>Knows {m.knows}</span>
                 </label>

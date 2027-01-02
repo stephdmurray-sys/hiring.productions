@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminRedis } from '@/lib/admin-auth'
 import { logEvent } from '@/lib/event-log'
 import { saveCompany } from '@/lib/front-row'
-import { FRONT_ROW, QUESTIONS, isEmail, isName, isQuestion, isWebAddress, type CompanySubmission } from '@/lib/front-row-options'
+import { FRONT_ROW, MAX_TRIES, MAX_TRY_LENGTH, QUESTIONS, isEmail, isName, isQuestion, isWebAddress, type CompanySubmission } from '@/lib/front-row-options'
 import { TOO_MANY, TRY_AGAIN, tellStephanie, underHourlyLimit } from '@/lib/front-row-intake'
 
 export const runtime = 'nodejs'
@@ -25,6 +25,10 @@ export async function POST(request: NextRequest) {
     website: text('website', 200),
     does: text('does', 600),
     questions: Array.isArray(body?.questions) ? body.questions.slice(0, QUESTIONS.length).map((q) => (typeof q === 'string' ? q.trim().replace(/\s+/g, ' ') : '')) : [],
+    tries: Array.isArray(body?.tries)
+      ? body.tries.slice(0, MAX_TRIES).flatMap((t) => (typeof t === 'string' && t.trim() ? [t.trim().replace(/\s+/g, ' ').slice(0, MAX_TRY_LENGTH)] : []))
+      : [],
+    recording: body?.recording === true,
     submittedAt: new Date().toISOString(),
   }
   const ok =
@@ -40,7 +44,7 @@ export async function POST(request: NextRequest) {
     console.error('[front-row] could not save a company')
     return fail(TRY_AGAIN, 503)
   }
-  await tellStephanie(`${c.tool} wants in on ${FRONT_ROW}`, `${c.name} sent it in, with 10 questions for you to okay.`)
+  await tellStephanie(`${c.tool} wants in on ${FRONT_ROW}`, `${c.name} sent it in, with 10 questions for you to okay${c.recording ? ', and wants the recordings' : ''}.`)
   await logEvent('email_capture', { meta: { source: 'front_row_company' } }).catch(() => undefined)
   return NextResponse.json({ ok: true })
 }

@@ -68,7 +68,7 @@ const QUESTIONS = [
   { q: 'Do I get paid if I don’t like the tool?', a: <>Yes, and it&rsquo;s the same amount. The company hears what you really thought either&nbsp;way.</> },
   {
     q: 'Who sees my name?',
-    a: <>Stephanie does. A company sees your level and the kind of hiring you do. It only gets your name, or anything else on the form, if you say that&rsquo;s&nbsp;okay.</>,
+    a: <>Stephanie does, and so does a company once you say yes to its tool. It sees your name, photo, title and background with your answers. You&rsquo;ll know which company it is first, so you can pass before it knows who you&nbsp;are.</>,
   },
   {
     q: 'What about my employer?',

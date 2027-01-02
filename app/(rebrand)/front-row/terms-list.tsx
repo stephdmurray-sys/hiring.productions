@@ -1,7 +1,7 @@
 import { TERMS } from '@/lib/front-row-terms'
 import { KeepLast } from '../_components/keep-last'
 
-/** The terms, word for word from lib/front-row-terms.ts. While they're a draft, the open questions show too. */
+/** The terms, word for word from lib/front-row-terms.ts. While they're a draft, the parts that are still suggestions are marked. */
 export function TermsList() {
   return (
     <>
@@ -16,7 +16,7 @@ export function TermsList() {
                 <KeepLast text={p} size={18} inset={76} ls={0} />
               </p>
             ))}
-            {TERMS.draft && t.open && <p className="fr-open">Stephanie still has to decide: {t.open}</p>}
+            {TERMS.draft && t.suggested && <p className="fr-open">Still a suggestion: {t.suggested}</p>}
           </li>
         ))}
       </ol>

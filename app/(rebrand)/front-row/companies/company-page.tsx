@@ -1,17 +1,17 @@
-import { FRONT_ROW, FRONT_ROW_PRICE } from '@/lib/front-row-options'
+import { FRONT_ROW, FRONT_ROW_PRICE, RECORDING_PRICE } from '@/lib/front-row-options'
 import { Shell } from '../shell'
 import { CompanyForm } from './company-form'
 
 const STEPS = [
   {
     title: <>You write the&nbsp;questions</>,
-    body: <>Start with our 10 and change any of them. If your tool&rsquo;s a fit, Stephanie emails you the final questions, a one page agreement and an invoice. You pay before anyone&nbsp;starts.</>,
+    body: <>Start with our 10 and change any of them. You can also add up to three things you want people to try. If your tool&rsquo;s a fit, Stephanie emails you the final questions, a one page agreement and an invoice. You pay before she asks any&nbsp;leaders.</>,
   },
   {
     title: <>Five leaders answer&nbsp;them</>,
-    body: <>You send five logins with made-up candidates in them. Each leader uses your tool on their own and answers all 10 questions. You don&rsquo;t have to set up any&nbsp;calls.</>,
+    body: <>You send five logins with made-up candidates in them. Each leader looks around for 10 minutes first, so you find out what it&rsquo;s like to see your tool for the first time. Then they try what you asked and answer your&nbsp;questions.</>,
   },
-  { title: <>You read every&nbsp;answer</>, body: <>You open one private page with all 50 answers on it. Plan on about two weeks from the day you&rsquo;ve paid and the logins&nbsp;work.</> },
+  { title: <>You read every&nbsp;answer</>, body: <>You open one private page with all 50 answers and who wrote each&nbsp;one. Plan on about two weeks from the day you&rsquo;ve paid and the logins&nbsp;work.</> },
 ]
 
 /** /front-row/companies. The preview shows the same page with a form that saves nothing. */
@@ -44,12 +44,15 @@ export function CompanyPage({ demo = false }: { demo?: boolean }) {
                 <b>Your 10 questions</b>Use ours, change them or write your&nbsp;own.
               </li>
               <li>
-                <b>Five talent leaders</b>Stephanie picks people who do the kind of hiring your tool is&nbsp;for.
+                <b>Five talent leaders</b>Stephanie picks people who do the kind of hiring your tool is for, and you find out who they&nbsp;are.
               </li>
               <li>
-                <b>All 50 answers</b>You see them side by side, in their own words and without their&nbsp;names.
+                <b>All 50 answers</b>You see them side by side, in their own&nbsp;words.
               </li>
             </ul>
+            <p className="fr-plus">
+              <b>Do you want to watch them use it?</b> Add all five recordings for&nbsp;{RECORDING_PRICE}.
+            </p>
           </div>
         </div>
       </section>
@@ -74,13 +77,19 @@ export function CompanyPage({ demo = false }: { demo?: boolean }) {
         <CompanyForm demo={demo} />
         <div className="fr-know">
           <p>
+            <b>You know who they are.</b> Once a leader says yes to your tool, you see their name, photo, title and&nbsp;background.
+          </p>
+          <p>
+            <b>You get all five.</b> If a leader can&rsquo;t finish, Stephanie asks someone else. If she can&rsquo;t find anyone, you get $200&nbsp;back.
+          </p>
+          <p>
             <b>It&rsquo;s brand new.</b> Stephanie is choosing the first members now, so you&rsquo;d be one of the first&nbsp;companies.
           </p>
           <p>
             <b>It&rsquo;s honest.</b> Everyone gets paid the same amount whether they love your tool or hate&nbsp;it.
           </p>
           <p>
-            <b>It stays private.</b> The answers are for your company to use and not to quote in your marketing. Nothing gets posted on this&nbsp;site.
+            <b>It stays private.</b> The answers and recordings are for people at your company, and you can&rsquo;t use them or anyone&rsquo;s name in your marketing. The leaders agree to keep what they see private&nbsp;too. Nothing gets posted on this&nbsp;site.
           </p>
           <p>
             <b>It doesn&rsquo;t buy a score.</b> A company that pays can&rsquo;t be scored, ranked or recommended on hiring.productions during the work

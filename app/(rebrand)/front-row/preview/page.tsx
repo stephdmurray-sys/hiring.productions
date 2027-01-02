@@ -11,16 +11,16 @@ const STEPS: { title: string; body: string; links: [string, string][] }[] = [
   { title: 'They sign in', body: 'They type their email and get a link that opens their page. There’s no password.', links: [['See the sign-in page', `${P}/sign-in`], ['See the emails', `${P}/emails`]] },
   {
     title: 'They have their own page',
-    body: 'It changes as they go. On the third one you can check the boxes and agree, the way they would.',
+    body: 'It changes as they go. Open the one with the terms, and you can check the boxes and agree, the way they would.',
     links: [['Waiting for your answer', `${P}/my-page?step=review`], ['Invited to a call', `${P}/my-page?step=call`], ['Accepted, reading the terms', `${P}/my-page?step=terms`], ['Member', `${P}/my-page?step=member`]],
   },
-  { title: 'The terms', body: 'A draft, with the three things only you can decide marked in red.', links: [['Read the terms', '/front-row/terms']] },
+  { title: 'The terms', body: 'A draft with all five of your answers in it. The parts that are still my suggestions are marked in red.', links: [['Read the terms', '/front-row/terms']] },
 ]
 const PROJECT: typeof STEPS = [
-  { title: 'The company writes 10 questions', body: 'The page shows $999 flat. The form starts with 10 questions, and they can change any of them.', links: [['See the company page', `${P}/company`]] },
-  { title: 'You okay them and pick 5 people', body: 'You only check the questions they changed. Then you pick five people and say yes. They pay before anyone gets asked.', links: [['See your screen', `${P}/questions`]] },
-  { title: 'Each leader answers all 10', body: 'They use the tool and answer on one page. It’s an hour in all, and there’s no call.', links: [['See the leader’s page', `${P}/leader`]] },
-  { title: 'The company reads all 50 answers', body: 'Every question has the five answers next to each other, without names.', links: [['See the answers', `${P}/answers`]] },
+  { title: 'The company writes 10 questions', body: 'The page shows $999 flat. They can change any of the 10 questions, list up to three things to try and add the recordings. The $299 for recordings is still a suggestion.', links: [['See the company page', `${P}/company`]] },
+  { title: 'You okay the questions and pick 5 people', body: 'You only check the questions they changed. Then you pick five people and say yes. The company pays before anyone gets asked, and it finds out who someone is after they say yes to the tool.', links: [['See your screen', `${P}/questions`]] },
+  { title: 'Each leader answers all 10', body: 'They look around first, then they see what the company wants them to try, then they answer. It’s an hour in all.', links: [['See the leader’s page', `${P}/leader`], ['See it with the recording', `${P}/leader?recorded=1`]] },
+  { title: 'The company reads all 50 answers', body: 'They see who each leader is, with all five answers to a question next to each other.', links: [['See the answers', `${P}/answers`], ['See it with the recordings', `${P}/answers?recorded=1`]] },
 ]
 
 const Steps = ({ steps }: { steps: typeof STEPS }) => (

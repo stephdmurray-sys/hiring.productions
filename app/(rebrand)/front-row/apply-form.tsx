@@ -263,8 +263,7 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          Stephanie uses your answers to decide and to write back to you. She won&rsquo;t share your name with a company unless you say
-          that&rsquo;s&nbsp;okay.
+          Stephanie uses your answers to decide and to write back to you. A company only sees who you are if you say yes to its&nbsp;tool.
         </p>
       </form>
       <div className="fr-side">

@@ -11,21 +11,23 @@ export const CHANGED = [
 ]
 export const ASKED = QUESTIONS.map((q, i) => CHANGED.find((c) => c.n === i)?.hers ?? q)
 
+/** What the company asked people to try, and how long each recording ran. */
+export const TRIES = ['Book an interview with three people', 'Move that interview to another day', 'Find out which candidates haven’t replied yet']
+
 export const MEMBERS = [
-  { id: 'maya', name: 'Maya Torres', level: 'Director', field: 'Software', knows: 'Calendly, Greenhouse, Ashby' },
-  { id: 'dev', name: 'Dev Patel', level: 'Senior manager', field: 'Retail', knows: 'Lever, HireVue, Calendly' },
-  { id: 'renee', name: 'Renee Brooks', level: 'Director', field: 'Healthcare', knows: 'Workday, SmartRecruiters' },
-  { id: 'sam', name: 'Sam Whitfield', level: 'Senior manager', field: 'Biotech', knows: 'GoodTime, Greenhouse' },
-  { id: 'lena', name: 'Lena Ortiz', level: 'Director', field: 'Banking', knows: 'Workday, iCIMS' },
-  { id: 'chris', name: 'Chris Nguyen', level: 'Senior manager', field: 'Logistics', knows: 'Paradox, Indeed' },
-  { id: 'tasha', name: 'Tasha Green', level: 'Director', field: 'Education', knows: 'Ashby, Gem' },
+  { id: 'maya', name: 'Maya Torres', title: 'Director of talent acquisition', field: 'Software', about: '12 years in hiring. Moved two companies to a new applicant tracking system.', knows: 'Calendly, Greenhouse, Ashby' },
+  { id: 'dev', name: 'Dev Patel', title: 'Senior recruiting manager', field: 'Retail', about: '9 years in hiring. Runs hourly hiring for 40 stores.', knows: 'Lever, HireVue, Calendly' },
+  { id: 'renee', name: 'Renee Brooks', title: 'Director of talent acquisition', field: 'Healthcare', about: '15 years in hiring. Hires nurses for a hospital system.', knows: 'Workday, SmartRecruiters' },
+  { id: 'sam', name: 'Sam Whitfield', title: 'Senior recruiting manager', field: 'Biotech', about: '8 years in hiring. Hires scientists, mostly with panel interviews.', knows: 'GoodTime, Greenhouse' },
+  { id: 'lena', name: 'Lena Ortiz', title: 'Director of recruiting', field: 'Banking', about: '14 years in hiring. Took six tools through a bank’s security review.', knows: 'Workday, iCIMS' },
+  { id: 'chris', name: 'Chris Nguyen', title: 'Senior recruiting manager', field: 'Logistics', about: '10 years in hiring. Hires drivers and warehouse teams.', knows: 'Paradox, Indeed' },
+  { id: 'tasha', name: 'Tasha Green', title: 'Director of talent acquisition', field: 'Education', about: '11 years in hiring. Hires teachers and school staff.', knows: 'Ashby, Gem' },
 ]
 
-/** What the company sees about each person: a level and the kind of hiring they do. */
-export const LEADERS: { level: string; field: string; answers: string[] }[] = [
+/** The five who said yes, in the same order as MEMBERS, with how long each recording ran and what they wrote. */
+const ANSWERS: { minutes: number; answers: string[] }[] = [
   {
-    level: 'Director',
-    field: 'Software',
+    minutes: 41,
     answers: [
       'I thought it was a calendar. It took me a minute to see it was for interviews.',
       'Phone screens. My coordinator sets up about 30 a week.',
@@ -40,10 +42,9 @@ export const LEADERS: { level: string; field: string; answers: string[] }[] = [
     ],
   },
   {
-    level: 'Senior manager',
-    field: 'Retail',
+    minutes: 38,
     answers: [
-      'Interview scheduling. The first screen says it, so I didn’t have to guess.',
+      'The first screen says interview scheduling, so I didn’t have to guess.',
       'Group interviews for store hiring, if it let me put six people in one slot.',
       'I looked for group interviews and never found them.',
       'The reminder texts. They sound like a person wrote them.',
@@ -56,8 +57,7 @@ export const LEADERS: { level: string; field: string; answers: string[] }[] = [
     ],
   },
   {
-    level: 'Director',
-    field: 'Healthcare',
+    minutes: 44,
     answers: [
       'I thought it was part of an applicant tracking system.',
       'Nurse interviews with three people on the panel.',
@@ -72,10 +72,9 @@ export const LEADERS: { level: string; field: string; answers: string[] }[] = [
     ],
   },
   {
-    level: 'Senior manager',
-    field: 'Biotech',
+    minutes: 40,
     answers: [
-      'A tool for booking interviews. I got that right away.',
+      'I got right away that it’s for booking interviews.',
       'Panel interviews. Phone screens are already easy for us.',
       'Setting up a panel. I looked everywhere, and it was under settings.',
       'It shows the candidate’s time zone next to mine.',
@@ -88,10 +87,9 @@ export const LEADERS: { level: string; field: string; answers: string[] }[] = [
     ],
   },
   {
-    level: 'Director',
-    field: 'Banking',
+    minutes: 36,
     answers: [
-      'Another scheduling tool. I didn’t see what was different about it.',
+      'It looked like one more scheduling tool. I didn’t see what was different about it.',
       'I don’t think I would, because we already have this.',
       'Signing in. It wanted access to my whole calendar, and I’d never get that approved.',
       'It looks clean, and it’s easy to read on my phone.',
@@ -104,3 +102,4 @@ export const LEADERS: { level: string; field: string; answers: string[] }[] = [
     ],
   },
 ]
+export const LEADERS = ANSWERS.map((a, i) => ({ ...MEMBERS[i], ...a }))

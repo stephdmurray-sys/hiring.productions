@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { FRONT_ROW_PRICE, QUESTIONS, firstName, isEmail, isName, isQuestion, isWebAddress } from '@/lib/front-row-options'
+import { FRONT_ROW_PRICE, MAX_TRIES, MAX_TRY_LENGTH, QUESTIONS, RECORDING_PRICE, WITH_RECORDING, firstName, isEmail, isName, isQuestion, isWebAddress } from '@/lib/front-row-options'
 import { Field, errorProps, sendForm } from '../field'
+
+const NO_TRIES: string[] = Array(MAX_TRIES).fill('')
+const TRY_HINTS = ['Book an interview with three people', 'Move that interview to another day', 'Find out who hasn’t replied yet']
 
 const EMPTY = { name: '', email: '', phone: '', tool: '', website: '', does: '' }
 type Answers = typeof EMPTY
@@ -21,10 +24,12 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
   const [a, setA] = useState<Answers>(EMPTY)
   const [bad, setBad] = useState<Key[]>([])
   const [questions, setQuestions] = useState(QUESTIONS)
+  const [tries, setTries] = useState(NO_TRIES)
+  const [recording, setRecording] = useState(false)
   const [badQuestions, setBadQuestions] = useState<number[]>([])
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState('')
-  const [done, setDone] = useState<Answers | null>(null)
+  const [done, setDone] = useState<(Answers & { recording: boolean }) | null>(null)
   const form = useRef<HTMLFormElement>(null)
   const thanks = useRef<HTMLDivElement>(null)
 
@@ -47,15 +52,17 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
       return
     }
     setSending(true)
-    const error = demo ? '' : await sendForm('/api/front-row/company', { ...a, questions })
+    const error = demo ? '' : await sendForm('/api/front-row/company', { ...a, questions, tries, recording })
     setSending(false)
     if (error) {
       setProblem(error)
       return
     }
-    setDone(a)
+    setDone({ ...a, recording })
     setA(EMPTY)
     setQuestions(QUESTIONS)
+    setTries(NO_TRIES)
+    setRecording(false)
   }
 
   if (done) {
@@ -65,7 +72,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
           Thanks, {firstName(done.name)}. Stephanie has {done.tool.trim()}.
         </h3>
         <p>
-          She&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
+          She&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {done.recording ? `${WITH_RECORDING} with the recordings` : FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
         </p>
         {demo ? (
           <a className="btn fr-btn" href="/front-row/preview/questions">
@@ -135,6 +142,29 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
           })}
         </ol>
       </fieldset>
+      <fieldset className="fr-f">
+        <legend>
+          Up to three things to try <span className="fr-opt">(optional)</span>
+          <span className="fr-hint">
+            Leaders look around on their own for 10 minutes before they see this. Put the one you care about most&nbsp;first.
+          </span>
+        </legend>
+        <ol className="fr-qs">
+          {tries.map((t, i) => (
+            <li key={i}>
+              <input
+                className="fr-in"
+                aria-label={`Thing to try ${i + 1}`}
+                autoComplete="off"
+                maxLength={MAX_TRY_LENGTH}
+                placeholder={TRY_HINTS[i]}
+                value={t}
+                onChange={(e) => setTries(tries.map((x, n) => (n === i ? e.target.value : x)))}
+              />
+            </li>
+          ))}
+        </ol>
+      </fieldset>
       <div className="fr-two">
         <Field id="co-tool" label="Name of your tool" error={bad.includes('tool') && <>Add the tool&rsquo;s&nbsp;name.</>}>
           <input {...box('tool')} className="fr-in" autoComplete="off" maxLength={60} />
@@ -143,7 +173,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
           <input {...box('website')} className="fr-in" inputMode="url" autoCapitalize="none" placeholder="example.com" maxLength={200} />
         </Field>
       </div>
-      <Field id="co-does" label="What does it do?" hint={<>One or two sentences is&nbsp;plenty.</>} error={bad.includes('does') && <>Write a sentence about what it&nbsp;does.</>}>
+      <Field id="co-does" label="What does it do?" hint={<>One sentence is plenty. Leaders read it before they say&nbsp;yes.</>} error={bad.includes('does') && <>Write a sentence about what it&nbsp;does.</>}>
         <textarea {...box('does')} className="fr-in is-short" maxLength={600} />
       </Field>
       <div className="fr-two">
@@ -164,6 +194,15 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
       >
         <input {...box('phone')} className="fr-in" type="tel" autoComplete="tel" maxLength={40} />
       </Field>
+      <label className="fr-rec">
+        <input type="checkbox" checked={recording} onChange={(e) => setRecording(e.target.checked)} />
+        <span>
+          <b>Add the recordings for {RECORDING_PRICE}&nbsp;more</b>
+          <span>
+            You watch each leader&rsquo;s screen and hear what they&rsquo;re thinking while they use your tool. Every leader who takes part has agreed to be&nbsp;recorded.
+          </span>
+        </span>
+      </label>
       <div>
         <button type="submit" className="btn fr-btn" disabled={sending}>
           {sending ? 'Sending...' : 'Submit my questions'}

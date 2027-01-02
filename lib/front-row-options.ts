@@ -17,6 +17,9 @@
  */
 /** What a company pays, for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
 export const FRONT_ROW_PRICE = '$999'
+/** The add on: each leader's screen and voice while they use the tool. A suggestion until Stephanie says yes (Jan 1, 2027). */
+export const RECORDING_PRICE = '$299'
+export const WITH_RECORDING = '$1,298'
 export const FRONT_ROW = 'The Front Row'
 
 export const LEVELS = ['Recruiter or team lead', 'Manager', 'Senior manager', 'Director', 'Senior director', 'Vice president or head of talent'] as const
@@ -30,7 +33,7 @@ export const EMPLOYER_ANSWERS = [
 
 /** What a company's 10 questions start as. It can keep, change or replace every one. */
 export const QUESTIONS = [
-  'What did you think this tool does when you first opened it?',
+  'What was your first impression when you opened it?',
   'What would you use it for on your team?',
   'Where did you get stuck?',
   'What did you like most?',
@@ -41,6 +44,9 @@ export const QUESTIONS = [
   'Who else at your company would have to say yes?',
   'What would you tell another talent leader about it?',
 ]
+/** What a company can ask leaders to try, after they've looked around on their own. */
+export const MAX_TRIES = 3
+export const MAX_TRY_LENGTH = 160
 export const isQuestion = (v: string) => v.trim().length >= 5 && v.trim().length <= 200
 
 export const MAX_TOOLS = 40
@@ -101,7 +107,7 @@ export interface LeaderApplication {
   /** A RepVera profile or a portfolio. Optional. */
   portfolio: string
   level: string
-  /** The kind of hiring they do. A company sees this and the level in place of a name. Blank before Jan 2027. */
+  /** The kind of hiring they do. Blank before Jan 2027. */
   hires: string
   tools: string[]
   why: string
@@ -144,6 +150,10 @@ export interface CompanySubmission {
   does: string
   /** The 10 things it wants answered, in its own words. */
   questions: string[]
+  /** Up to three things it wants leaders to try, most important first. Optional. */
+  tries: string[]
+  /** It wants the recordings too. */
+  recording: boolean
   submittedAt: string
 }
 

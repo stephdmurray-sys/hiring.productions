@@ -63,6 +63,8 @@ export const frontRowCss = `
   .fr-gets{list-style:none;border-top:3px solid #fff;}
   .fr-gets li{padding:22px 0;border-bottom:1px solid #3A3A48;font-size:17px;line-height:1.5;color:#DAD9E8;}
   .fr-gets b{display:block;color:#fff;font-weight:900;font-size:23px;letter-spacing:-.015em;line-height:1.25;margin-bottom:4px;}
+  .fr-plus{margin-top:22px;font-size:17px;line-height:1.5;color:#DAD9E8;text-wrap:balance;}
+  .fr-plus b{display:block;color:#fff;font-weight:800;}
 
 ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--coral);}
   .fr-thx .fr-pass.is-wait .fr-hole{background:#3A3A48;}
@@ -120,6 +122,11 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-opts label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 2px;border-bottom:1px solid var(--rule);font-weight:600;font-size:17px;line-height:1.35;cursor:pointer;}
   .fr-opts label:hover{color:var(--indigo-text);}
   .fr-opts input{width:21px;height:21px;accent-color:var(--indigo);flex:none;cursor:pointer;}
+  .fr-rec{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 14px;padding:22px 0;border-block:3px solid var(--ink);cursor:pointer;}
+  .fr-rec input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--indigo);cursor:pointer;}
+  .fr-rec b{display:block;font-weight:900;font-size:21px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);}
+  @media(hover:hover){.fr-rec:hover b{color:var(--indigo-text);}}
+  .fr-rec span span{display:block;margin-top:6px;font-size:16.5px;line-height:1.5;color:var(--ink-2);}
   .fr-which{margin-top:16px;}
   .fr-which label{display:block;font-weight:700;font-size:16px;margin-bottom:8px;}
   .fr-adder{display:flex;gap:10px;}

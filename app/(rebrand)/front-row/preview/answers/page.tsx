@@ -1,6 +1,9 @@
+import { initials } from '@/lib/front-row-options'
 import { Shell } from '../../shell'
 import { previewOnly } from '../people'
 import { ASKED, LEADERS, TOOL } from '../project'
+import { isRecorded, type Search } from '../recorded'
+import { Watch } from './watch'
 
 export const metadata = { title: 'Answers preview', robots: { index: false, follow: false } }
 
@@ -12,12 +15,18 @@ const css = `
   .an-top .fr-h1{color:#fff;max-width:900px;}
   .an-top .fr-dek{max-width:720px;}
   .an-five{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;}
-  .an-seats{margin-top:clamp(40px,4vw,56px);}
-  .an-seats svg{display:block;width:min(100%,150px);height:auto;}
-  .an-seats path{stroke:#0B0A0E;stroke-width:3;}
-  .an-seats .a{fill:#FF4F6A;}
-  .an-seats .b{fill:#E03C57;}
-  @media(min-width:901px){.an-seats svg{margin-left:-10px;}}
+  .an-meet{margin-top:clamp(40px,4vw,56px);padding-bottom:clamp(48px,5vw,72px);}
+  .an-meet li{display:flex;flex-direction:column;align-items:flex-start;}
+  .an-face{display:grid;place-items:center;width:112px;height:112px;border:3px solid #fff;border-radius:50%;background:#C4B5FF;color:var(--ink);font-weight:900;font-size:40px;letter-spacing:-.04em;}
+  .an-meet h2{margin-top:20px;color:#fff;font-size:23px;line-height:1.2;letter-spacing:-.015em;}
+  .an-meet h2 + p{margin-top:4px;color:#fff;font-weight:700;font-size:16px;line-height:1.4;}
+  .an-meet p{text-wrap:balance;}
+  .an-meet p + p{margin-top:8px;color:#C9C8DA;font-size:16px;line-height:1.5;}
+  .an-watch{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:auto;padding:0 18px;border:2px solid #fff;border-radius:var(--r);background:#fff;color:var(--ink);font-weight:800;font-size:16px;cursor:pointer;white-space:nowrap;}
+  .an-watch:hover{background:#C4B5FF;border-color:#C4B5FF;}
+  .an-watch:focus-visible{outline:3px solid #FFD166;outline-offset:3px;}
+  .an-meet .an-said{margin-top:auto;min-height:48px;color:#fff;font-weight:700;}
+  .an-gap{flex:1;min-height:20px;}
   .an-who{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);}
   .an-who .an-five{padding:16px 0;}
   .an-who b{display:block;font-weight:900;font-size:18px;line-height:1.2;color:var(--ink);}
@@ -32,7 +41,15 @@ const css = `
   .an-end{max-width:760px;padding-top:44px;font-size:17px;color:var(--ink-2);}
   @media(max-width:900px){
     .an-who{display:none;}
-    .an-top .an-five{gap:0 10px;}
+    .an-top .an-five{grid-template-columns:minmax(0,1fr);}
+    .an-meet{padding-bottom:24px;border-top:1px solid #3A3A48;}
+    .an-meet li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 18px;padding:24px 0;border-bottom:1px solid #3A3A48;}
+    .an-meet li:last-child{border-bottom:0;}
+    .an-meet li > *{grid-column:2;}
+    .an-meet .an-face{grid-column:1;grid-row:1 / span 5;width:76px;height:76px;font-size:27px;}
+    .an-meet h2{margin-top:0;}
+    .an-meet .an-watch,.an-meet .an-said{margin-top:16px;justify-self:start;}
+    .an-gap{display:none;}
     .an-jump{display:block;padding-top:48px;}
     .an-jump ol{list-style:none;margin-top:22px;border-top:3px solid var(--ink);}
     .an-jump a{display:grid;grid-template-columns:36px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:17px;line-height:1.4;color:var(--ink);}
@@ -47,22 +64,28 @@ const css = `
 `
 
 /** Everything the company gets: each of its questions with all five answers in a row. */
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Search }) {
   previewOnly()
+  const recorded = await isRecorded(searchParams)
   return (
     <Shell>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <section className="an-top">
         <div className="wrap">
           <h1 className="fr-h1">All 50&nbsp;answers</h1>
-          <p className="fr-dek">Five talent leaders used {TOOL} and answered every one. These are their own words, and this page is private to your&nbsp;company.</p>
-          <ul className="an-five an-seats" aria-hidden="true">
+          <p className="fr-dek">Five talent leaders used {TOOL} and answered every one in their own words.{recorded && ' You can watch each of them use it too.'} This page is only for people at your&nbsp;company.</p>
+          <ul className="an-five an-meet">
             {LEADERS.map((l) => (
-              <li key={l.field}>
-                <svg viewBox="0 0 140 112" focusable="false">
-                  <path className="a" d="M9 170C7 130 7 82 12 52C15 27 30 17 46 13Q70 7 94 13C110 17 125 27 128 52C133 82 133 130 131 170Z" />
-                  <path className="b" d="M25 170C23 140 23 96 27 68C29 50 38 43 50 40Q70 36 90 40C102 43 111 50 113 68C117 96 117 140 115 170Z" />
-                </svg>
+              <li key={l.id}>
+                <span className="an-face" aria-hidden="true">
+                  {initials(l.name)}
+                </span>
+                <h2>{l.name}</h2>
+                <p>
+                  {l.title}, {l.field.toLowerCase()}
+                </p>
+                <p>{l.about}</p>
+                {recorded && <Watch name={l.name} minutes={l.minutes} />}
               </li>
             ))}
           </ul>
@@ -74,8 +97,8 @@ export default function Page() {
           <div className="wrap">
             <ul className="an-five">
               {LEADERS.map((l) => (
-                <li key={l.field}>
-                  <b>{l.level}</b>
+                <li key={l.id}>
+                  <b>{l.name}</b>
                   <span>{l.field}</span>
                 </li>
               ))}
@@ -106,9 +129,9 @@ export default function Page() {
               </h2>
               <ul className="an-five">
                 {LEADERS.map((l) => (
-                  <li key={l.field}>
+                  <li key={l.id}>
                     <b>
-                      {l.level}, {l.field.toLowerCase()}
+                      {l.name}, {l.field.toLowerCase()}
                     </b>
                     {l.answers[i]}
                   </li>
@@ -116,7 +139,7 @@ export default function Page() {
               </ul>
             </section>
           ))}
-          <p className="an-end">Share this with anyone at your company. Please don&rsquo;t quote it in your&nbsp;marketing.</p>
+          <p className="an-end">You can share this with anyone at your company. You can&rsquo;t use the answers{recorded ? ', the recordings' : ''} or anyone&rsquo;s name in your&nbsp;marketing.</p>
         </div>
       </div>
     </Shell>

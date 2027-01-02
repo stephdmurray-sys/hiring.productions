@@ -506,6 +506,18 @@ function CompanyRow({ c, decide }: { c: Company; decide: (c: Company, d: Decisio
           <dt>What they want to find out</dt>
           <dd>{c.questions.length ? c.questions.map((q, i) => `${i + 1}. ${q}`).join('\n') : c.ask}</dd>
         </div>
+        {c.tries.length > 0 && (
+          <div>
+            <dt>What they want people to try</dt>
+            <dd>{c.tries.map((t, i) => `${i + 1}. ${t}`).join('\n')}</dd>
+          </div>
+        )}
+        {c.recording && (
+          <div>
+            <dt>Add on</dt>
+            <dd>They want the recordings</dd>
+          </div>
+        )}
         <div>
           <dt>Who sent it</dt>
           <dd>

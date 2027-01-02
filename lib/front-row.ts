@@ -64,6 +64,8 @@ function toCompany(id: string, o: Record<string, unknown>): Company {
     website: str(o.website),
     does: str(o.does),
     questions: Array.isArray(o.questions) ? o.questions.map(str).filter(Boolean) : [],
+    tries: Array.isArray(o.tries) ? o.tries.map(str).filter(Boolean) : [],
+    recording: o.recording === true,
     ask: str(o.ask),
     submittedAt: str(o.submittedAt),
     decision: isDecision(o.decision) ? o.decision : 'new',

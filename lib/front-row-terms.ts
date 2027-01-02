@@ -11,30 +11,31 @@
  * Git keeps the older words.
  *
  * DRAFT: nobody can agree to these on the live site while `draft` is true
- * (app/api/front-row/terms). Before it turns false, every `open` question
- * needs Stephanie's answer written into the words, and a lawyer should have
- * read them.
+ * (app/api/front-row/terms). Before it turns false, Stephanie says yes or no
+ * to every `suggested` part, and a lawyer should have read them. Her answers
+ * of Jan 1, 2027 are in: paid within 15 days, answers used inside the company
+ * and never in its marketing, Washington law, and the company knows who the
+ * leaders are.
  */
 export interface Term {
   title: string
   body: string[]
-  /** A decision only Stephanie can make. Shown on the page while this is a draft. */
-  open?: string
+  /** A part she hasn't said yes to yet. Shown on the page while this is a draft. */
+  suggested?: string
 }
 
 export const TERMS: { version: string; draft: boolean; intro: string; items: Term[]; confirm: string[] } = {
-  version: 'draft-3',
+  version: 'draft-4',
   draft: true,
   intro: 'These are the terms between you and Stephanie Murray, who runs The Front Row on hiring.productions.',
   items: [
     {
       title: 'You choose your tools',
-      body: ['Before you say yes to a tool, you’ll see what it is, about how long it takes and what it pays. It’s usually about an hour in all, which covers using the tool and answering 10 questions about it. You can say no to any of them.', 'If a tool needs an account in your name, you’ll know that before you say yes too.'],
+      body: ['Before you say yes to a tool, you’ll see what it is, which company makes it, about how long it takes and what it pays. It’s usually about an hour in all, which covers using the tool and answering 10 questions about it. You can say no to any of them, and the company won’t know you were asked.', 'If a tool needs an account in your name, you’ll know that before you say yes too.'],
     },
     {
       title: 'You say what you really think',
-      body: ['You use the tool yourself and answer the questions honestly. You’re paid the amount you said yes to whether you love the tool or hate it, and everyone who does the same work on a tool is paid the same.'],
-      open: 'How soon after you finish you’re paid.',
+      body: ['You use the tool yourself and answer the questions honestly. You’re paid the amount you said yes to whether you love the tool or hate it, and everyone who does the same work on a tool is paid the same. Stephanie pays you within 15 days of when you finish.'],
     },
     {
       title: 'What you see stays private',
@@ -51,13 +52,25 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
       ],
     },
     {
-      title: 'Your name is yours to share',
-      body: ['A company sees your level and the kind of hiring you do. It sees your name, or anything else from your application, only if you say that’s okay.'],
+      title: 'The company knows who you are',
+      body: [
+        'When you say yes to a tool, the company sees your name, photo, title and a few lines about your background, and your name is on your answers. You okay those lines before they go to anyone.',
+        'You always know which company it is first, so you can pass before it finds out who you are. It doesn’t see the rest of your application.',
+      ],
+      suggested: 'exactly what the company sees, and that you can pass first.',
     },
     {
       title: 'Your answers',
-      body: ['The company reads what you wrote in your own words, next to everyone else’s. Leave out your name, your employer’s name and anything that points to either one.'],
-      open: 'Who owns what you write, and how the company can use it.',
+      body: ['The company reads what you wrote in your own words, next to everyone else’s. You’re speaking for yourself and not for your employer, so leave your employer’s private information out of it.', 'The company can use your answers anywhere inside the company. It can’t use them, or your name, in its marketing.'],
+    },
+    {
+      title: 'If a tool is recorded',
+      body: [
+        'Some companies ask for a recording. You’ll know that before you say yes to the tool, and you can say no. Nobody is recorded without agreeing to it.',
+        'It records your screen and your voice while you use the tool. Your camera stays off, and it stops before you answer the questions.',
+        'Only Stephanie and people who work at that company can watch it. The company can’t post it or use it in its marketing.',
+      ],
+      suggested: 'this whole part, because recordings are a new idea.',
     },
     {
       title: 'You’re paid as a contractor',
@@ -69,8 +82,7 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
     },
     {
       title: 'If these terms change',
-      body: ['You’ll see the new version on your page, and you choose whether to agree to it before your next tool.'],
-      open: 'Which state’s law covers these terms.',
+      body: ['You’ll see the new version on your page, and you choose whether to agree to it before your next tool.', 'Washington state law covers these terms.'],
     },
   ],
   confirm: ['I’ve read these terms and I agree to them.', 'My employer allows paid outside work, or I don’t have an employer.'],
@@ -80,6 +92,7 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
 export const TERMS_SHORT = [
   'You see the tool, the time and the pay before you say yes, and you can say no.',
   'You’re paid the same whether you love the tool or hate it.',
+  'A company sees who you are once you say yes to its tool. You can pass before that.',
   'What you learn about a company or its tool stays private.',
   'You don’t work for, advise or own part of a company that sells hiring tools. If you have an employer, they’re okay with paid outside work.',
   'You work as an independent contractor and take care of your own taxes.',
