@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteFooter, SiteNav, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
 import { keepLast } from '@/lib/site-line'
-import { ASKS, FRONT_ROW } from '@/lib/front-row-options'
+import { ASKS, FRONT_ROW, FRONT_ROW_PRICE } from '@/lib/front-row-options'
 import { frontRowCss } from '../front-row-css'
 import { Questions, RUNS_IT, type Question } from '../questions'
 import { CompanyForm } from './company-form'
@@ -32,7 +32,7 @@ const STEPS = [
 const QUESTIONS: Question[] = [
   {
     q: 'How much does it cost?',
-    a: <>It&rsquo;s one flat price for all five talent leaders. We&rsquo;ll email it to you if your tool is a good fit, and you won&rsquo;t be charged unless you agree to&nbsp;it.</>,
+    a: <>It&rsquo;s {FRONT_ROW_PRICE} for an hour from each of the five talent leaders and their answers to your 10 questions. Submitting your tool is free, and you only pay if it&rsquo;s a good fit and you decide to go&nbsp;ahead.</>,
   },
   RUNS_IT,
   {
@@ -127,7 +127,7 @@ export default function Page() {
         <section className="wrap fr-sec fr-split" id="submit">
           <div>
             <h2>Submit your&nbsp;tool</h2>
-            <p className="lead">If your tool is a good fit, we&rsquo;ll email you next steps and the&nbsp;price.</p>
+            <p className="lead">If your tool is a good fit, we&rsquo;ll email you the next&nbsp;steps.</p>
           </div>
           <CompanyForm />
         </section>

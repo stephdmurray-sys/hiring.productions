@@ -16,6 +16,9 @@
  */
 export const FRONT_ROW = 'The Front Row'
 
+/** What a company pays for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
+export const FRONT_ROW_PRICE = '$999'
+
 /** The 10 questions a company can start from. */
 export const ASKS = [
   'What was your first impression?',
