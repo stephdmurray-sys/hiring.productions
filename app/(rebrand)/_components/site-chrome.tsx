@@ -2,6 +2,7 @@ import { Motion } from './motion'
 import { WEIGHTS, framework } from '@/lib/evidence'
 import { repveraLink } from '@/lib/repvera'
 import { TrackedLink } from './picker-track'
+import { TellUs, tellUsCss } from './tell-us'
 import { SITE_LINE } from '@/lib/site-line'
 import { FRONT_ROW } from '@/lib/front-row-options'
 
@@ -168,7 +169,9 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
   return (
     <footer className="site-footer">
       <Motion />
+      <style dangerouslySetInnerHTML={{ __html: tellUsCss }} />
       <div className="wrap">
+        <TellUs />
         {ratings === 'short' ? (
           <p className="frate-one">
             Scores come from public data and are checked every month. <a href="/how-we-review">See how ratings work.</a>
