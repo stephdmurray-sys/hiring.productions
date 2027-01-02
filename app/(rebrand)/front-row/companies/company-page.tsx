@@ -1,35 +1,27 @@
 import { FRONT_ROW, FRONT_ROW_PRICE } from '@/lib/front-row-options'
-import { keepLast } from '@/lib/site-line'
 import { Questions, RUNS_IT, type Question } from '../questions'
 import { Shell } from '../shell'
 import { CompanyForm } from './company-form'
 import { Cost } from './cost'
 
-/** Made up, and the page says so. Don't add names: nobody real said these. */
-const SAMPLE = [
-  { who: 'Senior recruiting manager, retail', said: 'Yes. No-shows are our biggest problem, and the reminder texts would help.' },
-  { who: 'Director of talent acquisition, healthcare', said: 'Maybe. It would need to connect to our applicant tracking system.' },
-  { who: 'Director of recruiting, banking', said: 'No. Our current system already schedules interviews.' },
-]
-
 const STEPS = [
   { title: <>Submit your&nbsp;tool</>, body: <>Choose 10 questions and up to three&nbsp;tasks.</> },
-  { title: <>Set up the&nbsp;demo</>, body: <>If it&rsquo;s a good fit, you pay {FRONT_ROW_PRICE} and send us five demo&nbsp;logins.</> },
-  { title: <>Five leaders demo&nbsp;it</>, body: <>We choose leaders who do the kind of hiring your tool is&nbsp;for.</> },
+  { title: <>Meet with&nbsp;us</>, body: <>If it&rsquo;s a good fit, we&rsquo;ll discuss how it works on a 30&nbsp;minute&nbsp;call.</> },
+  { title: <>Five leaders demo&nbsp;it</>, body: <>You pay, send five demo logins, and they each answer your&nbsp;questions.</> },
   { title: <>Review the&nbsp;answers</>, body: <>See all 50 side by side, with comments on the spots that confused&nbsp;them.</> },
 ]
 
 const QUESTIONS: Question[] = [
   {
     q: 'How much does it cost?',
-    a: <>{FRONT_ROW_PRICE} for all five talent leaders. You won&rsquo;t be charged unless your tool is a good fit and you sign the&nbsp;agreement.</>,
+    a: <>It&rsquo;s {FRONT_ROW_PRICE} for all five talent leaders. Submitting your tool and the 30&nbsp;minute call are free, and you only pay if you sign the&nbsp;agreement.</>,
   },
   RUNS_IT,
   { q: 'How long does it take?', a: <>About two weeks from the day you&rsquo;ve paid and the logins&nbsp;work.</> },
   { q: 'What do we need to provide?', a: <>Five logins to a demo account with made-up candidates in it. Please don&rsquo;t include real candidate&nbsp;data.</> },
   {
     q: 'Who are the talent leaders?',
-    a: <>They lead hiring, with titles like senior recruiting manager, director of talent acquisition and head of talent. You&rsquo;ll see each person&rsquo;s name, photo, title and background once they agree to demo your&nbsp;tool.</>,
+    a: <>They lead hiring, with titles like senior recruiting manager, director of talent acquisition and head of talent. We choose leaders who do the kind of hiring your tool is for, and they answer for all kinds of hiring teams, not only their&nbsp;own. You&rsquo;ll see each person&rsquo;s name, photo, title and background once they agree to demo your&nbsp;tool.</>,
   },
   { q: 'What if a leader can’t finish?', a: <>We&rsquo;ll ask someone else. If we can&rsquo;t find anyone, you get $200 back for each person we&rsquo;re&nbsp;short.</> },
   { q: 'How do we know the feedback is honest?', a: <>Every leader is paid the same amount, whether the feedback is positive or&nbsp;negative.</> },
@@ -96,24 +88,28 @@ export function CompanyPage({ demo = false }: { demo?: boolean }) {
       </section>
 
       <section className="wrap fr-sec fr-split">
-        <div>
-          <h2>Sample&nbsp;answers</h2>
-          <p className="lead">&ldquo;Would you buy it? Why or why not?&rdquo; asked about an interview scheduling&nbsp;tool</p>
+        <h2>Pricing</h2>
+        <div className="fr-price">
+          <h3>
+            <b>{FRONT_ROW_PRICE}</b> for feedback from five talent&nbsp;leaders
+          </h3>
+          <ul>
+            <li>One hour from each&nbsp;leader</li>
+            <li>Written answers to your 10&nbsp;questions</li>
+            <li>Comments on the spots that confused&nbsp;them</li>
+            <li>Each leader&rsquo;s name, title and&nbsp;background</li>
+          </ul>
+          <a className="btn fr-btn" href="#submit">
+            Submit your&nbsp;tool
+          </a>
+          <p>You only pay if you decide to go ahead after our&nbsp;call.</p>
         </div>
-        <ul className="fr-sample">
-          {SAMPLE.map((s) => (
-            <li key={s.who}>
-              <p>{keepLast(s.said)}</p>
-              <span>{keepLast(s.who)}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="wrap fr-sec fr-split fr-ask" id="submit">
         <div>
           <h2>Submit your&nbsp;tool</h2>
-          <p className="lead">If it&rsquo;s a good fit, we&rsquo;ll email you the agreement and next&nbsp;steps.</p>
+          <p className="lead">If your tool is a good fit, we&rsquo;ll email you to set up a 30&nbsp;minute&nbsp;call.</p>
         </div>
         <CompanyForm demo={demo} />
       </section>

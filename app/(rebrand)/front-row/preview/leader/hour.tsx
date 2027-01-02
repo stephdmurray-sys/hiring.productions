@@ -62,7 +62,7 @@ export function Hour() {
           Answer 10 questions <span>About 20 minutes</span>
         </h3>
         <div>
-          <p>The company chose these&nbsp;questions.</p>
+          <p>The company chose these questions. Think about all kinds of hiring teams, not only your&nbsp;own.</p>
         </div>
       </div>
     </div>

@@ -17,8 +17,8 @@ const STEPS: { title: string; body: string; links: [string, string][] }[] = [
   { title: 'The terms', body: 'A draft with all five of your answers in it. The parts that are still my suggestions are marked in red.', links: [['Read the terms', '/front-row/terms']] },
 ]
 const PROJECT: typeof STEPS = [
-  { title: 'The company writes 10 questions', body: 'The page shows $999 for all five. They can edit the 10 questions and add up to three tasks. Comments on their screens are included.', links: [['See the company page', `${P}/company`]] },
-  { title: 'You okay the questions and pick 5 people', body: 'You only check the questions they changed, then pick five people. The company pays before anyone is asked, and it sees who a leader is once they agree to the demo.', links: [['See your screen', `${P}/questions`]] },
+  { title: 'The company chooses 10 questions', body: 'The page shows $999 for all five. They can edit our examples or write their own, and add up to three tasks. Comments on their screens are included.', links: [['See the company page', `${P}/company`]] },
+  { title: 'You okay the questions and pick 5 people', body: 'You meet with the company for 30 minutes first. Then you only check the questions they changed, then pick five people. The company pays before anyone is asked, and it sees who a leader is once they agree to the demo.', links: [['See your screen', `${P}/questions`]] },
   { title: 'Each leader answers all 10', body: 'They explore the tool, complete the tasks and answer the questions. If something confuses them, they click on that spot and leave a comment. It takes an hour.', links: [['See the leader’s page', `${P}/leader`]] },
   { title: 'The company sees where people got stuck', body: 'They see who each leader is, the comments on their screens and all 50 answers side by side.', links: [['See what the company gets', `${P}/answers`]] },
 ]

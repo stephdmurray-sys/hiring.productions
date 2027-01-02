@@ -101,9 +101,9 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
     <form className="fr-form" method="post" ref={form} onSubmit={submit} noValidate>
       <fieldset className="fr-f">
         <legend>
-          Your 10 questions
+          You choose the 10 questions
           <span className="fr-hint">
-            Use ours, edit them or write your own. Please don&rsquo;t ask for private information about a leader&rsquo;s&nbsp;employer.
+            Every talent leader answers them. Edit these examples or write your own, and ask about hiring teams in general. Please don&rsquo;t ask for private information about a leader&rsquo;s&nbsp;employer.
           </span>
         </legend>
         <ol className="fr-qs">
