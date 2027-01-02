@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 }
 
-const UPDATED = '31 Dec 2026'
+const UPDATED = '1 Jan 2027'
 
 const css = `
   .pv{max-width:820px;}
@@ -61,7 +61,7 @@ export default function PrivacyPage() {
             <b>What we never do:</b> sell your email, or share it with any company we review.
           </li>
           <li>
-            <b>Leaving:</b> every email has a one-click unsubscribe.
+            <b>Leaving:</b> every newsletter has a one-click unsubscribe.
           </li>
           <li>
             <b>Who we are:</b> hiring.productions is made by Stephanie Murray, who also built RepVera. Some emails include a note about
@@ -78,6 +78,10 @@ export default function PrivacyPage() {
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
           Stephanie gets an email that it came in. She uses it to decide and to write back to you. She won&rsquo;t share your name or your answers with a company unless you say
           that&rsquo;s okay. What a company sends about its tool can be shown to the talent leaders who try it.
+        </p>
+        <p>
+          If you applied to The Front Row, you can open your own page with a link we email you, unless the answer was a no. It shows your own details and nobody else&rsquo;s.
+          When you agree to The Front Row&rsquo;s terms there, we keep which version you agreed to and when. If you book a call with Stephanie, the booking site she uses gets what you type there.
         </p>
 
         <h2>The free tools</h2>
@@ -100,7 +104,8 @@ export default function PrivacyPage() {
             recordings and heatmaps, so we can fix what&rsquo;s confusing. It hides what you type into forms, and it uses cookies.
           </li>
           <li>
-            <b>Our own cookie:</b> once you give us your email, a cookie remembers that you signed up.
+            <b>Our own cookies:</b> once you give us your email, a cookie remembers that you signed up. If you sign in to your Front Row page, another
+            one keeps you signed in for 30 days or until you sign out.
           </li>
         </ul>
         <p>No Google Analytics, no Meta pixel, no LinkedIn tag, no selling data to advertisers.</p>

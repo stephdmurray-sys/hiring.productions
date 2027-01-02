@@ -8,7 +8,7 @@
  * write one to a log or to this repository, which is public.
  */
 import type { Redis } from '@upstash/redis'
-import { isDecision, type Company, type CompanySubmission, type Decision, type Leader, type LeaderApplication } from '@/lib/front-row-options'
+import { bookingLink, isDecision, isLeaderDecision, type Agreement, type Company, type CompanySubmission, type Decision, type Leader, type LeaderApplication } from '@/lib/front-row-options'
 import { hash } from '@/lib/usage'
 
 const LEADERS = 'frontrow:leaders'
@@ -25,6 +25,11 @@ function parse(v: unknown): Record<string, unknown> | null {
   }
 }
 
+function toAgreements(v: unknown): Agreement[] {
+  if (!Array.isArray(v)) return []
+  return v.map((x) => ({ version: str(x?.version), text: str(x?.text), at: str(x?.at) })).filter((x) => x.version && x.at)
+}
+
 function toLeader(id: string, o: Record<string, unknown>): Leader {
   return {
     id,
@@ -39,9 +44,12 @@ function toLeader(id: string, o: Record<string, unknown>): Leader {
     vendor: o.vendor === 'Yes' ? 'Yes' : 'No',
     vendorName: str(o.vendorName),
     submittedAt: str(o.submittedAt),
-    decision: isDecision(o.decision) ? o.decision : 'new',
+    decision: isLeaderDecision(o.decision) ? o.decision : 'new',
     line: str(o.line),
     sentAt: str(o.sentAt),
+    callSentAt: str(o.callSentAt),
+    callUrl: bookingLink(o.callUrl),
+    agreements: toAgreements(o.agreements),
   }
 }
 
@@ -69,7 +77,7 @@ function toCompany(id: string, o: Record<string, unknown>): Company {
 async function save(redis: Redis, key: string, who: string, record: LeaderApplication | CompanySubmission): Promise<void> {
   let id = await hash(who)
   const before = parse(await redis.hget(key, id))
-  if (before && isDecision(before.decision) && before.decision !== 'new') id = await hash(`${who}|${record.submittedAt}`)
+  if (before && isLeaderDecision(before.decision) && before.decision !== 'new') id = await hash(`${who}|${record.submittedAt}`)
   await redis.hset(key, { [id]: JSON.stringify({ ...record, decision: 'new' }) })
 }
 
@@ -94,7 +102,7 @@ export async function getLeader(redis: Redis, id: string): Promise<Leader | null
   return o ? toLeader(id, o) : null
 }
 
-export async function updateLeader(redis: Redis, leader: Leader, change: Partial<Pick<Leader, 'decision' | 'line' | 'sentAt'>>): Promise<void> {
+export async function updateLeader(redis: Redis, leader: Leader, change: Partial<Pick<Leader, 'decision' | 'line' | 'sentAt' | 'callSentAt' | 'callUrl' | 'agreements'>>): Promise<void> {
   const { id, ...record } = { ...leader, ...change }
   await redis.hset(LEADERS, { [id]: JSON.stringify(record) })
 }
@@ -105,6 +113,11 @@ export async function decideCompany(redis: Redis, id: string, decision: Decision
   await redis.hset(COMPANIES, { [id]: JSON.stringify({ ...o, decision }) })
   return true
 }
+
+/** The booking link she used last, so she pastes it once. */
+const CALL_URL = 'frontrow:call-url'
+export const lastCallUrl = async (redis: Redis) => bookingLink(await redis.get(CALL_URL))
+export const keepCallUrl = (redis: Redis, url: string) => redis.set(CALL_URL, url)
 
 /** One send at a time per person, so two taps or two open tabs never send two emails. */
 export async function holdSend(redis: Redis, id: string): Promise<boolean> {

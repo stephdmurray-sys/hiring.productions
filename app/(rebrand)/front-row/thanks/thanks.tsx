@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { firstName } from '@/lib/front-row-options'
+import { SIGN_IN_PATH, firstName } from '@/lib/front-row-options'
 import { Pass } from '../pass'
 
 /** What the form left in this tab. Without it (a shared link, a new tab), the page says the same thing without a name. */
@@ -18,29 +18,35 @@ export function Thanks() {
     }
   }, [])
 
+  return <ThanksView {...who} />
+}
+
+export function ThanksView({ name, level, email, signIn = SIGN_IN_PATH }: { name: string; level: string; email: string; signIn?: string }) {
   return (
     <section className="fr-thx" data-clarity-mask="true">
       <div className="wrap">
         <div>
           <h1>
-            {who.name ? `Thanks, ${firstName(who.name)}.` : 'Thank you.'} Stephanie has your&nbsp;application.
+            {name ? `Thanks, ${firstName(name)}.` : 'Thank you.'}
+            <br />
+            Your application is&nbsp;in.
           </h1>
           <ul>
             <li>
-              <b>You&rsquo;ll hear back.</b> Her answer comes to {who.email || 'the email you gave'}, whether it&rsquo;s a yes or a&nbsp;no.
+              <b>You&rsquo;ll get an answer either way.</b> It comes to {email || 'the email you gave'}. You might be invited to a 15 minute call&nbsp;first.
             </li>
             <li>
-              <b>If it&rsquo;s a yes,</b> your pass turns purple and you&rsquo;re on the list she picks from when a company brings a tool. None has&nbsp;yet.
+              <b>If it&rsquo;s a yes,</b> your pass turns purple. You read and agree to the terms on your own page, and then you&rsquo;re a&nbsp;member.
             </li>
             <li>
-              <b>While you wait,</b> check what your employer says about paid outside work if you weren&rsquo;t&nbsp;sure.
+              <b>Want to check on it?</b> <a href={signIn}>Sign in to your page</a> any time with the email you applied&nbsp;with.
             </li>
           </ul>
           <a className="btn fr-btn is-white" href="https://www.linkedin.com/in/stephaniemurray11/" target="_blank" rel="noopener noreferrer">
             Follow Stephanie on LinkedIn
           </a>
         </div>
-        <Pass name={who.name || 'Your name'} sub={who.level || 'Talent leader'} state="In review" blank={!who.name} />
+        <Pass name={name || 'Your name'} sub={level || 'Talent leader'} state="In review" blank={!name} />
       </div>
     </section>
   )

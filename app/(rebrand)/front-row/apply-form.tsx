@@ -23,8 +23,8 @@ const CHECKS: [Key, (a: Answers) => boolean][] = [
 ]
 
 const EMPLOYER_NOTE: Record<string, string> = {
-  'I need to check': 'You can still apply. Stephanie will ask you to confirm it before your first\u00a0tool.',
-  No: 'You can still apply, but you couldn’t take paid work until that\u00a0changes.',
+  'I need to check': 'You can still apply. If you get in, you’ll confirm it when you agree to the\u00a0terms.',
+  No: 'You can still apply, but you’d need your employer’s okay before you could\u00a0join.',
 }
 
 export function ApplyForm() {

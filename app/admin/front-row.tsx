@@ -1,24 +1,52 @@
 'use client'
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { decisionEmail } from '@/lib/front-row-email'
-import { FRONT_ROW, firstName, type Company, type Decision, type Leader } from '@/lib/front-row-options'
+import { leaderEmail } from '@/lib/front-row-email'
+import { TERMS } from '@/lib/front-row-terms'
+import { FRONT_ROW, bookingLink, firstName, type Company, type Decision, type Leader, type LeaderDecision } from '@/lib/front-row-options'
 import { LoadError, day, load, webLink } from './inbox'
 
 /**
  * The Front Row on the dashboard: who applied and which companies sent a
  * tool (Stephanie, Dec 31, 2026: "I'll review their background and determine
- * adding"). Accept and Decline only sort the list. The email goes out when
- * she presses Send, and it's the one she's looking at.
+ * adding"). She can also ask someone to a 15 minute call first (Jan 1, 2027:
+ * "should I schedule a time to meet with them?"). The buttons only sort the
+ * list. The email goes out when she presses Send, and it's the one she's
+ * looking at.
  */
 
-type Change = (body: Record<string, unknown>, method?: 'PATCH' | 'POST') => Promise<Record<string, unknown>>
+interface Lists {
+  leaders: Leader[]
+  companies: Company[]
+  /** The booking link she used last. */
+  callUrl: string
+}
+
+/** Where the lists come from and where a change goes. The preview page passes made-up people instead. */
+export interface FrontRowApi {
+  load: () => Promise<Lists | null>
+  change: (body: Record<string, unknown>, method?: 'PATCH' | 'POST') => Promise<Record<string, unknown>>
+}
 
 class Refused extends Error {}
 
-export function FrontRow() {
+const live: FrontRowApi = {
+  load: () => load<Lists>('/api/admin/front-row'),
+  async change(body, method = 'PATCH') {
+    const res = await fetch('/api/admin/front-row', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    if (res.status === 401) window.location.href = '/admin/sign-in'
+    const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
+    if (!res.ok) throw new Refused(String(json.error ?? res.status))
+    return json
+  },
+}
+
+const SORTED: Record<'call' | 'yes' | 'no', string> = { call: 'call', yes: 'accepted', no: 'declined' }
+
+export function FrontRow({ api = live }: { api?: FrontRowApi }) {
   const [leaders, setLeaders] = useState<Leader[] | null>(null)
   const [companies, setCompanies] = useState<Company[]>([])
+  const [callUrl, setCallUrl] = useState('')
   const [failed, setFailed] = useState(false)
   const [said, setSaid] = useState('')
   const [problem, setProblem] = useState('')
@@ -26,51 +54,63 @@ export function FrontRow() {
   const refresh = useCallback(async () => {
     setFailed(false)
     try {
-      const json = await load<{ leaders: Leader[]; companies: Company[] }>('/api/admin/front-row')
+      const json = await api.load()
       if (json) {
         setLeaders(json.leaders)
         setCompanies(json.companies)
+        setCallUrl(json.callUrl)
       }
     } catch {
       setFailed(true)
     }
-  }, [])
+  }, [api])
 
   useEffect(() => {
     void refresh()
   }, [refresh])
 
-  const change: Change = async (body, method = 'PATCH') => {
-    const res = await fetch('/api/admin/front-row', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-    if (res.status === 401) window.location.href = '/admin/sign-in'
-    const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
-    if (!res.ok) throw new Refused(String(json.error ?? res.status))
-    return json
-  }
-
-  async function decide(kind: 'leader' | 'company', item: Leader | Company, decision: Decision) {
-    const name = 'tool' in item ? item.tool : item.name
+  async function decideLeader(p: Leader, decision: LeaderDecision) {
     setSaid('')
     setProblem('')
     try {
-      await change({ kind, id: item.id, decision })
-      if (kind === 'leader') setLeaders((l) => (l ?? []).map((x) => (x.id === item.id ? { ...x, decision } : x)))
-      else setCompanies((l) => l.map((x) => (x.id === item.id ? { ...x, decision } : x)))
-      if (decision === 'new') setSaid(`${name} is back on the list.`)
-      else if (kind === 'leader') setSaid(`${name} is in the ${decision === 'yes' ? 'accepted' : 'declined'} list below. Nothing has been sent yet.`)
-      else setSaid(`${name} moved to Already decided. They’re expecting an email from you.`)
-    } catch {
-      setProblem(`${name} didn’t save. Try that again.`)
+      const json = await api.change({ kind: 'leader', id: p.id, decision, submittedAt: p.submittedAt })
+      // Undo can land on "call" instead of "new", when the invite already went out.
+      const now = (json.decision as LeaderDecision | undefined) ?? decision
+      setLeaders((l) => (l ?? []).map((x) => (x.id === p.id ? { ...x, decision: now } : x)))
+      if (decision === 'new') setSaid(`${p.name} is back ${now === 'call' ? 'in the call list' : 'on the list'}.`)
+      else setSaid(`${p.name} is in the ${SORTED[decision]} list below. Nothing has been sent yet.`)
+    } catch (e) {
+      if (e instanceof Refused && e.message === 'changed') {
+        await refresh()
+        setProblem(`${p.name} sent the form again, so the list now shows the newest answers. Read them, then decide.`)
+        return
+      }
+      setProblem(`${p.name} didn’t save. Try that again.`)
     }
   }
 
-  async function send(leader: Leader, line: string): Promise<string> {
+  async function decideCompany(c: Company, decision: Decision) {
     setSaid('')
     setProblem('')
     try {
-      const json = await change({ id: leader.id, decision: leader.decision, line }, 'POST')
-      setLeaders((l) => (l ?? []).map((x) => (x.id === leader.id ? { ...x, line, sentAt: String(json.sentAt) } : x)))
-      setSaid(`Your email went to ${leader.name}.`)
+      await api.change({ kind: 'company', id: c.id, decision })
+      setCompanies((l) => l.map((x) => (x.id === c.id ? { ...x, decision } : x)))
+      setSaid(decision === 'new' ? `${c.tool} is back on the list.` : `${c.tool} moved to Already decided. They’re expecting an email from you.`)
+    } catch {
+      setProblem(`${c.tool} didn’t save. Try that again.`)
+    }
+  }
+
+  async function send(leader: Leader, line: string, url: string): Promise<string> {
+    const call = leader.decision === 'call'
+    setSaid('')
+    setProblem('')
+    try {
+      const json = await api.change({ id: leader.id, decision: leader.decision, submittedAt: leader.submittedAt, line, ...(call ? { callUrl: url } : {}) }, 'POST')
+      const sentAt = String(json.sentAt)
+      setLeaders((l) => (l ?? []).map((x) => (x.id === leader.id ? { ...x, ...(call ? { line: '', callSentAt: sentAt, callUrl: url } : { line, sentAt }) } : x)))
+      if (call) setCallUrl(url)
+      setSaid(call ? `Your invite went to ${leader.name}. Accept or decline them after you’ve talked.` : `Your email went to ${leader.name}.`)
       return ''
     } catch (e) {
       const why = e instanceof Refused ? e.message : ''
@@ -85,11 +125,14 @@ export function FrontRow() {
 
   const people = leaders ?? []
   const open = people.filter((p) => p.decision === 'new')
+  const call = people.filter((p) => p.decision === 'call')
   const yes = people.filter((p) => p.decision === 'yes')
   const no = people.filter((p) => p.decision === 'no')
   const openCos = companies.filter((c) => c.decision === 'new')
   const doneCos = companies.filter((c) => c.decision !== 'new')
   const have = (level: string) => yes.filter((p) => p.level === level).length
+
+  const person = (p: Leader) => <Person key={p.id} p={p} lastUrl={callUrl} decide={decideLeader} send={send} />
 
   const messages = (
     <>
@@ -112,7 +155,7 @@ export function FrontRow() {
             <h2 id="fr-people" className="adm-h2">
               {FRONT_ROW}: people who want in{leaders ? ` (${open.length})` : ''}
             </h2>
-            <p className="adm-sub">Accept or Decline sorts your list and shows you the email. It goes out only when you press Send on&nbsp;it.</p>
+            <p className="adm-sub">Accept someone, invite them to a call first, or decline. You see the email before anything goes out, and it goes only when you press&nbsp;Send.</p>
           </div>
         </div>
         {messages}
@@ -131,30 +174,24 @@ export function FrontRow() {
             </p>
             {open.length === 0 && <p className="adm-empty">Nobody is waiting. New applications show up&nbsp;here.</p>}
             {open.length > 0 && (
-              <ul className="adm-list">
-                {open.map((p) => (
-                  <Person key={p.id} p={p} decide={decide} send={send} />
-                ))}
-              </ul>
+              <ul className="adm-list">{open.map(person)}</ul>
+            )}
+            {call.length > 0 && (
+              <details className="adm-fold" open>
+                <summary>A call first ({call.length})</summary>
+                <ul className="adm-list">{call.map(person)}</ul>
+              </details>
             )}
             {yes.length > 0 && (
               <details className="adm-fold" open>
                 <summary>You accepted ({yes.length})</summary>
-                <ul className="adm-list">
-                  {yes.map((p) => (
-                    <Person key={p.id} p={p} decide={decide} send={send} />
-                  ))}
-                </ul>
+                <ul className="adm-list">{yes.map(person)}</ul>
               </details>
             )}
             {no.length > 0 && (
               <details className="adm-fold" open={no.some((p) => !p.sentAt) || undefined}>
                 <summary>You declined ({no.length})</summary>
-                <ul className="adm-list">
-                  {no.map((p) => (
-                    <Person key={p.id} p={p} decide={decide} send={send} />
-                  ))}
-                </ul>
+                <ul className="adm-list">{no.map(person)}</ul>
               </details>
             )}
           </>
@@ -175,7 +212,7 @@ export function FrontRow() {
           {openCos.length > 0 && (
             <ul className="adm-list">
               {openCos.map((c) => (
-                <CompanyRow key={c.id} c={c} decide={decide} />
+                <CompanyRow key={c.id} c={c} decide={decideCompany} />
               ))}
             </ul>
           )}
@@ -187,7 +224,7 @@ export function FrontRow() {
               </p>
               <ul className="adm-list">
                 {doneCos.map((c) => (
-                  <CompanyRow key={c.id} c={c} decide={decide} />
+                  <CompanyRow key={c.id} c={c} decide={decideCompany} />
                 ))}
               </ul>
             </details>
@@ -198,32 +235,26 @@ export function FrontRow() {
   )
 }
 
-type Decide = (kind: 'leader' | 'company', item: Leader | Company, decision: Decision) => Promise<void>
-
-/** Accept and Decline, or Undo once it's decided. */
-function Buttons({ name, yes, no, decision, onPick }: { name: string; yes: string; no: string; decision: Decision; onPick: (d: Decision) => Promise<void> }) {
+/** The choices for one row, or Undo once it's decided. The first choice is the purple one. */
+function Buttons<D extends LeaderDecision>({ name, choices, onPick }: { name: string; choices: [D, string][]; onPick: (d: D | 'new') => Promise<void> }) {
   const [busy, setBusy] = useState(false)
-  const pick = async (d: Decision) => {
+  const pick = async (d: D | 'new') => {
     setBusy(true)
     await onPick(d)
     setBusy(false)
   }
-  if (decision !== 'new')
-    return (
-      <div className="adm-controls adm-two">
+  return (
+    <div className="adm-controls adm-two">
+      {!choices.length && (
         <button type="button" className="adm-btn" disabled={busy} aria-label={`Undo for ${name}`} onClick={() => pick('new')}>
           Undo
         </button>
-      </div>
-    )
-  return (
-    <div className="adm-controls adm-two">
-      <button type="button" className="adm-btn adm-yes" disabled={busy} aria-label={`${yes}: ${name}`} onClick={() => pick('yes')}>
-        {yes}
-      </button>
-      <button type="button" className="adm-btn" disabled={busy} aria-label={`${no}: ${name}`} onClick={() => pick('no')}>
-        {no}
-      </button>
+      )}
+      {choices.map(([d, label], i) => (
+        <button key={d} type="button" className={`adm-btn${i ? '' : ' adm-yes'}`} disabled={busy} aria-label={`${label}: ${name}`} onClick={() => pick(d)}>
+          {label}
+        </button>
+      ))}
     </div>
   )
 }
@@ -247,13 +278,23 @@ const Mail = ({ email }: { email: string }) => (
   </a>
 )
 
-function Person({ p, decide, send }: { p: Leader; decide: Decide; send: (p: Leader, line: string) => Promise<string> }) {
+type Send = (p: Leader, line: string, url: string) => Promise<string>
+
+const YES: [LeaderDecision, string] = ['yes', 'Accept']
+const CALL: [LeaderDecision, string] = ['call', 'Invite to a call']
+const NO: [LeaderDecision, string] = ['no', 'Decline']
+
+function Person({ p, lastUrl, decide, send }: { p: Leader; lastUrl: string; decide: (p: Leader, d: LeaderDecision) => Promise<void>; send: Send }) {
+  // Invited and waiting: what's left is a yes or a no.
+  const invited = p.decision === 'call' && !!p.callSentAt
+  const unsent = p.decision !== 'new' && !invited && !p.sentAt
+  const agreed = p.agreements.find((a) => a.version === TERMS.version)
   const flags = [
     p.employer === 'I need to check' && 'Still has to check with their employer',
     p.employer === 'No' && 'Their employer doesn’t allow paid outside work',
     p.vendor === 'Yes' && `Works with a company that sells hiring tools${p.vendorName ? `: ${p.vendorName}` : ''}`,
   ].filter((f): f is string => !!f)
-  const state = p.sentAt ? `Email sent ${day(p.sentAt)}` : p.decision === 'new' ? `Applied ${day(p.submittedAt)}` : 'Email not sent yet'
+  const state = p.sentAt ? `Email sent ${day(p.sentAt)}` : invited ? `Invited to a call ${day(p.callSentAt)}` : unsent ? 'Email not sent yet' : `Applied ${day(p.submittedAt)}`
 
   return (
     <li>
@@ -262,13 +303,14 @@ function Person({ p, decide, send }: { p: Leader; decide: Decide; send: (p: Lead
           <div className="adm-tool-name">{p.name}</div>
           <p className="adm-meta">
             <span>{p.level}</span>
-            <span className={p.decision !== 'new' && !p.sentAt ? 'adm-wait' : undefined}>{state}</span>
+            <span className={unsent ? 'adm-wait' : undefined}>{state}</span>
+            {p.decision === 'yes' && p.sentAt && <span className={agreed ? undefined : 'adm-wait'}>{agreed ? `Agreed to the terms ${day(agreed.at)}` : 'Hasn’t agreed to the terms yet'}</span>}
           </p>
           <p className="adm-meta">
             <span>{p.tools.join(', ')}</span>
           </p>
         </div>
-        {!p.sentAt && <Buttons name={p.name} yes="Accept" no="Decline" decision={p.decision} onPick={(d) => decide('leader', p, d)} />}
+        {!p.sentAt && <Buttons name={p.name} choices={unsent ? [] : invited ? [YES, NO] : [YES, CALL, NO]} onPick={(d) => decide(p, d)} />}
       </div>
       <p className="adm-why">{p.why}</p>
       <p className="adm-links">
@@ -302,24 +344,46 @@ function Person({ p, decide, send }: { p: Leader; decide: Decide; send: (p: Lead
               <dt>Works with a company that sells hiring tools</dt>
               <dd>{[p.vendor, p.vendorName].filter(Boolean).join(', ')}</dd>
             </div>
+            {p.agreements.length > 0 && (
+              <div>
+                <dt>Terms they agreed to</dt>
+                <dd>
+                  {p.agreements.map((a) => (
+                    <div key={a.version}>
+                      Version {a.version}, {new Date(a.at).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })}
+                    </div>
+                  ))}
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
       </details>
-      {p.decision !== 'new' && !p.sentAt && <Letter p={p} decision={p.decision} send={send} />}
+      {unsent && p.decision !== 'new' && <Letter key={p.decision} p={p} decision={p.decision} lastUrl={lastUrl} send={send} />}
+      {invited && (
+        <details className="adm-fold">
+          <summary>Send {firstName(p.name)} a different booking link</summary>
+          <Letter key={p.callSentAt} p={p} decision="call" lastUrl={p.callUrl} send={send} />
+        </details>
+      )}
     </li>
   )
 }
 
 /** The email, as it will arrive, with room for a line of hers and the only button that sends it. */
-function Letter({ p, decision, send }: { p: Leader; decision: 'yes' | 'no'; send: (p: Leader, line: string) => Promise<string> }) {
+function Letter({ p, decision, lastUrl, send }: { p: Leader; decision: 'call' | 'yes' | 'no'; lastUrl: string; send: Send }) {
   const [line, setLine] = useState(p.line)
+  const [url, setUrl] = useState(lastUrl)
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState('')
   const [height, setHeight] = useState(720)
   const frame = useRef<HTMLIFrameElement>(null)
   const id = useId()
   const first = firstName(p.name)
-  const mail = useMemo(() => decisionEmail(decision, p, line), [decision, p, line])
+  const call = decision === 'call'
+  const again = call && !!p.callSentAt
+  const link = bookingLink(url)
+  const mail = useMemo(() => leaderEmail(decision, p, line, link), [decision, p, line, link])
 
   // The whole email shows with no scrolling inside it, also after a phone is turned on its side.
   const fit = useCallback(() => {
@@ -334,9 +398,37 @@ function Letter({ p, decision, send }: { p: Leader; decision: 'yes' | 'no'; send
   return (
     <div className="adm-more">
       <div>
-        <p className="adm-letter-h">Nothing has gone to {first}&nbsp;yet</p>
-        <p className="adm-sub">This is the {decision === 'yes' ? 'yes' : 'no'} they&rsquo;ll&nbsp;get.</p>
+        <p className="adm-letter-h">{again ? <>{first} already has an invite with the link&nbsp;below</> : <>Nothing has gone to {first}&nbsp;yet</>}</p>
+        <p className="adm-sub">{again ? 'Change the link, and a new invite goes out with it. ' : ''}This is the {call ? 'invite' : decision} they&rsquo;ll&nbsp;get.</p>
       </div>
+      {call && (
+        <div>
+          <label className="adm-label" htmlFor={`${id}-url`}>
+            Your 15 minute booking&nbsp;link
+          </label>
+          <input
+            id={`${id}-url`}
+            className="adm-field"
+            type="url"
+            inputMode="url"
+            autoCapitalize="none"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="https://"
+            maxLength={300}
+            value={url}
+            disabled={sending}
+            aria-describedby={`${id}-url-h`}
+            onChange={(e) => {
+              setUrl(e.target.value)
+              setProblem('')
+            }}
+          />
+          <p id={`${id}-url-h`} className={link ? 'adm-note' : 'adm-note adm-need'} style={{ marginTop: 8 }}>
+            {link ? <>The button in the email opens this, and it&rsquo;s filled in for you next&nbsp;time.</> : <>Paste it here before you send. The button in the email opens&nbsp;it.</>}
+          </p>
+        </div>
+      )}
       <div>
         <label className="adm-label" htmlFor={id}>
           Add a line of your own (optional)
@@ -359,9 +451,19 @@ function Letter({ p, decision, send }: { p: Leader; decision: 'yes' | 'no'; send
           className="adm-primary"
           disabled={sending}
           onClick={async () => {
+            if (call && !link) {
+              setProblem('Add your booking link first. It starts with https://')
+              document.getElementById(`${id}-url`)?.focus()
+              return
+            }
+            if (again && link === p.callUrl) {
+              setProblem(`${first} already has this link. Change it, then send.`)
+              document.getElementById(`${id}-url`)?.focus()
+              return
+            }
             setSending(true)
             setProblem('')
-            const why = await send(p, line.trim())
+            const why = await send(p, line.trim(), link)
             if (why) {
               setProblem(why)
               setSending(false)
@@ -381,7 +483,12 @@ function Letter({ p, decision, send }: { p: Leader; decision: 'yes' | 'no'; send
   )
 }
 
-function CompanyRow({ c, decide }: { c: Company; decide: Decide }) {
+const FIT: [Decision, string][] = [
+  ['yes', 'Interested'],
+  ['no', 'Not a fit'],
+]
+
+function CompanyRow({ c, decide }: { c: Company; decide: (c: Company, d: Decision) => Promise<void> }) {
   return (
     <li>
       <div className="adm-tool">
@@ -392,7 +499,7 @@ function CompanyRow({ c, decide }: { c: Company; decide: Decide }) {
             {c.decision === 'new' ? <span>Sent in {day(c.submittedAt)}</span> : <span className="adm-wait">{c.decision === 'yes' ? 'You’re interested' : 'Not a fit'}</span>}
           </p>
         </div>
-        <Buttons name={c.tool} yes="Interested" no="Not a fit" decision={c.decision} onPick={(d) => decide('company', c, d)} />
+        <Buttons name={c.tool} choices={c.decision === 'new' ? FIT : []} onPick={(d) => decide(c, d)} />
       </div>
       <p className="adm-why">{c.does}</p>
       <dl className="adm-pairs" style={{ marginTop: 16 }}>

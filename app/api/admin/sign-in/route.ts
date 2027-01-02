@@ -9,18 +9,12 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { emailHtml } from '@/lib/email-layout'
 import { LINK_MINUTES, clientIp, createLink, isAllowedEmail, sha256, underLimit } from '@/lib/admin-auth'
+import { siteOrigin } from '@/lib/site-origin'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const SAME_ANSWER = { ok: true }
-
-/** Where the link points: the live site in production, this deployment on a preview. */
-function siteOrigin(request: NextRequest): string {
-  if (process.env.VERCEL_ENV === 'production') return process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hiring.productions'
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`
-  return request.nextUrl.origin
-}
 
 export async function POST(request: NextRequest) {
   // A preview has no email key, so saying "check your email" there would be wrong.

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteFooter, SiteNav, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
-import { FRONT_ROW } from '@/lib/front-row-options'
+import { FRONT_ROW, SIGN_IN_PATH, TERMS_PATH } from '@/lib/front-row-options'
+import { TERMS_SHORT } from '@/lib/front-row-terms'
 import { ApplyForm } from './apply-form'
 import { frontRowCss } from './front-row-css'
 import { Theater, theaterCss } from './theater'
@@ -36,7 +37,11 @@ const GETTING_IN = [
   { title: <>You apply</>, body: <>It&rsquo;s a short form. You list the tools you know and say why you should be&nbsp;chosen.</> },
   {
     title: <>Stephanie decides</>,
-    body: <>She looks at what you&rsquo;ve led, the tools you know and what you wrote. Not everyone gets in, and you&rsquo;ll get an email from her either&nbsp;way.</>,
+    body: <>She looks at what you&rsquo;ve led, the tools you know and what you wrote. She may invite you to a 15 minute call first. Not everyone gets in, and you&rsquo;ll get an email from her either&nbsp;way.</>,
+  },
+  {
+    title: <>You get your own page</>,
+    body: <>You open it with a link we email you, so there&rsquo;s no password. Read the terms there and agree to them, and you&rsquo;re a&nbsp;member.</>,
   },
   {
     title: <>You choose your tools</>,
@@ -60,14 +65,14 @@ const QUESTIONS = [
     a: <>The company pays Stephanie. She pays every talent leader who tries the tool the same amount and keeps the rest for running it and adding her own&nbsp;review.</>,
   },
   { q: 'Does it cost anything to join?', a: <>No. Applying is free and so is being a&nbsp;member.</> },
-  { q: 'Do I get paid if I don’t like the tool?', a: <>Yes, and it&rsquo;s the same amount. The company gets your honest notes either&nbsp;way.</> },
+  { q: 'Do I get paid if I don’t like the tool?', a: <>Yes, and it&rsquo;s the same amount. The company hears what you really thought either&nbsp;way.</> },
   {
     q: 'Who sees my name?',
     a: <>Stephanie does. A company only gets your name, or anything you put on the form, if you say that&rsquo;s&nbsp;okay.</>,
   },
   {
     q: 'What about my employer?',
-    a: <>Check before you apply, because some companies don&rsquo;t allow paid outside work. Stephanie will ask you to confirm it in writing before your first&nbsp;tool.</>,
+    a: <>Check before you apply, because some companies don&rsquo;t allow paid outside work. If you get in, you&rsquo;ll confirm it when you agree to the&nbsp;terms.</>,
   },
   {
     q: 'Can a company pay to get a better score on hiring.productions?',
@@ -107,6 +112,8 @@ export default function Page() {
             </a>
             <p className="fr-door">
               It takes about five minutes. Do you have a hiring tool? <a href="/front-row/companies">Submit it on the company&nbsp;page</a>
+              <br />
+              Already applied? <a href={SIGN_IN_PATH}>Sign in to your&nbsp;page</a>
             </p>
           </Theater>
         </section>
@@ -151,6 +158,25 @@ export default function Page() {
                 <p>{x.a}</p>
               </details>
             ))}
+          </div>
+        </section>
+
+        <section className="wrap fr-sec fr-split" id="terms">
+          <div>
+            <h2>What you&rsquo;d agree&nbsp;to</h2>
+            <p className="lead">You&rsquo;re not agreeing to anything when you apply. If you get in, these are the terms in&nbsp;short.</p>
+          </div>
+          <div>
+            <ul className="fr-sum">
+              {TERMS_SHORT.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <p>
+              <a className="fr-tl" href={TERMS_PATH}>
+                Read the full&nbsp;terms
+              </a>
+            </p>
           </div>
         </section>
 

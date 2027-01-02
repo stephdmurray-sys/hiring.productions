@@ -91,10 +91,13 @@ input[type="date"].adm-field{color-scheme:dark}
 .adm-btn.adm-yes{background:#6C47FF;border-color:#6C47FF;color:#FFFFFF}
 .adm-btn.adm-yes:hover{background:#5B38F0;border-color:#5B38F0}
 .adm-box .adm-letter-h{color:#F2F0FF;font-weight:800;font-size:18px;line-height:1.35}
+.adm-box .adm-note.adm-need{color:#FFD9A0;font-weight:700}
 .adm-letter{display:block;width:100%;border:0;border-radius:12px;background:#F5F5F8}
 .adm-send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;overflow-wrap:anywhere}
 @media (max-width:720px){
 .adm-controls.adm-two{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.adm-controls.adm-two:has(>:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.adm-controls.adm-two:has(>:nth-child(3))>:first-child{grid-column:1/-1}
 .adm-pairs,.adm-more .adm-pairs{grid-template-columns:minmax(0,1fr)}
 .adm-more .adm-letter{width:calc(100% + 16px);margin:0 -8px}
 .adm-send .adm-primary{width:100%}

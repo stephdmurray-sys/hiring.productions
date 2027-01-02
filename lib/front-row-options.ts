@@ -32,7 +32,7 @@ export const MAX_TOOLS = 40
 export const MAX_TOOL_LENGTH = 50
 
 /** Shared by the forms and the API, so both agree on what counts as filled in. */
-export const isEmail = (s: string) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s)
+export const isEmail = (s: string) => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(s)
 export const isLinkedIn = (s: string) => /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s/]+/i.test(s)
 export const isWebAddress = (s: string) => /^(https?:\/\/)?[^\s/@]+\.[^\s/@]{2,}(\/\S*)?$/i.test(s)
 /** The name goes into the greeting of an email, so it can't hold a link or an address. */
@@ -60,6 +60,25 @@ export function addTools(current: string[], typed: string): string[] {
 export type Decision = 'new' | 'yes' | 'no'
 export const isDecision = (v: unknown): v is Decision => v === 'new' || v === 'yes' || v === 'no'
 
+/** A talent leader can also be asked to a 15 minute call before Stephanie decides (Jan 1, 2027). */
+export type LeaderDecision = Decision | 'call'
+export const isLeaderDecision = (v: unknown): v is LeaderDecision => v === 'call' || isDecision(v)
+
+/** Where a yes email and the pages send someone who already applied. */
+export const SIGN_IN_PATH = '/front-row/sign-in'
+export const MY_PAGE_PATH = '/front-row/my-page'
+export const TERMS_PATH = '/front-row/terms'
+
+/** Stephanie's booking link, as she pastes it: a full https address, or nothing. */
+export function bookingLink(v: unknown): string {
+  try {
+    const url = new URL(typeof v === 'string' ? v.trim() : '')
+    return url.protocol === 'https:' && url.hostname.includes('.') && !url.username && !url.password && url.href.length <= 300 ? url.href : ''
+  } catch {
+    return ''
+  }
+}
+
 export interface LeaderApplication {
   name: string
   email: string
@@ -76,13 +95,26 @@ export interface LeaderApplication {
   submittedAt: string
 }
 
+/** One version of the terms, agreed to once. Added to, never changed. */
+export interface Agreement {
+  /** TERMS.version in lib/front-row-terms.ts. */
+  version: string
+  /** SHA-256 of the exact words that were on the page. */
+  text: string
+  at: string
+}
+
 export interface Leader extends LeaderApplication {
   id: string
-  decision: Decision
+  decision: LeaderDecision
   /** Stephanie's own line, added to the email. */
   line: string
   /** When the yes or no email went out. Empty until she presses Send. */
   sentAt: string
+  /** When the invite to a call went out, and the booking link in it. */
+  callSentAt: string
+  callUrl: string
+  agreements: Agreement[]
 }
 
 export interface CompanySubmission {

@@ -29,6 +29,8 @@ let _redis: Redis | null | undefined
 
 export function adminRedis(): Redis | null {
   if (_redis !== undefined) return _redis
+  // A preview is open to anyone with its link, so it never touches the real lists, whatever settings it was built with.
+  if (process.env.VERCEL_ENV === 'preview') return (_redis = null)
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL ?? process.env.REDIS_URL
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.REDIS_TOKEN
   _redis = url && token ? new Redis({ url, token }) : null
