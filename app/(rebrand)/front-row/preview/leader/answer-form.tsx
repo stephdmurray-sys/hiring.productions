@@ -30,8 +30,8 @@ export function AnswerForm() {
   if (sent) {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1}>
-        <h3>Thanks, Maya. That&rsquo;s all&nbsp;10.</h3>
-        <p>Your answers and comments go to the company with your name on them, next to everyone else&rsquo;s. We&rsquo;ll email you when your payment is on its&nbsp;way.</p>
+        <h3>Thanks, Maya. We have your&nbsp;answers.</h3>
+        <p>We&rsquo;ll email you when your payment is on its&nbsp;way.</p>
         <a className="btn fr-btn" href="/front-row/preview/answers">
           See what the company&nbsp;sees
         </a>
@@ -49,15 +49,8 @@ export function AnswerForm() {
           <i style={{ width: `${count * 10}%` }} />
         </div>
         <div className="fr-know">
-          <p>
-            <b>Answer as you go if that&rsquo;s easier.</b> You can change anything until you send&nbsp;it.
-          </p>
-          <p>
-            <b>A sentence or two is plenty.</b> Say what you really think. You&rsquo;re paid the same either&nbsp;way.
-          </p>
-          <p>
-            <b>Your name is on these.</b> You&rsquo;re speaking for yourself, so leave out anything private about your employer or a real&nbsp;candidate.
-          </p>
+          <p>Write a sentence or two for each one. You can edit your answers until you send&nbsp;them.</p>
+          <p>The company sees your name with your answers. Please leave out private information about your employer or real&nbsp;candidates.</p>
         </div>
       </div>
       <div>
@@ -72,7 +65,7 @@ export function AnswerForm() {
                     <span>{q}</span>
                   </>
                 }
-                error={bad.includes(i) && <>Write a sentence, even if it&rsquo;s a short&nbsp;one.</>}
+                error={bad.includes(i) && <>Add an&nbsp;answer.</>}
               >
                 <textarea
                   id={`ld-${i}`}

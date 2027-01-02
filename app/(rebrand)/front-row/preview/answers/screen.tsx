@@ -2,10 +2,10 @@ import { COMMENTS, TOOL } from '../project'
 
 /** Where each pin sits on the screen below, in the same order as COMMENTS. */
 const PINS = [
-  [694, 36],
+  [700, 38],
   [560, 190],
-  [694, 312],
-  [694, 434],
+  [690, 326],
+  [700, 438],
   [158, 262],
 ]
 
@@ -33,7 +33,7 @@ export function Screen() {
       <text x="28" y="46" className="sc-h">
         {TOOL}
       </text>
-      <text x="446" y="45" className="sc-a">
+      <text x="430" y="45" className="sc-a">
         Allow calendar access
       </text>
       {['Interviews', 'Candidates', 'Reminders', 'Settings'].map((t, i) => (

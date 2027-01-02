@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteNav, SiteFooter, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
+import { RecordingChoice } from '@/components/visit-recording'
 
 /**
  * Privacy, in plain words. Every line here describes what the code does
@@ -27,6 +28,8 @@ const css = `
   .pv ul{margin-top:14px;padding-left:20px;display:grid;gap:8px;}
   .pv b{color:var(--ink);}
   .pv a{color:var(--indigo-text);text-decoration:underline;text-underline-offset:3px;}
+  .pv li#recording{scroll-margin-top:32px;}
+  .pv .rec-choice{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:14px 0 10px;}
   .pv-end{padding-bottom:clamp(96px,11vw,150px);}
 `
 
@@ -76,12 +79,17 @@ export default function PrivacyPage() {
         </p>
         <p>
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
-          we get an email that it came in. We use it to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, photo, title and a few lines about your background with your answers about it. We won&rsquo;t share the rest of your application unless you say
-          that&rsquo;s okay. If you leave comments on the tool while you use it, the company sees those too, with your name and a picture of the screen you were on. The comment tool we use keeps them, along with your name and email, until we delete&nbsp;them. What a company sends about its tool can be shown to the talent leaders who try it.
+          we get an email that it came in. We use it to review your application or your tool and to contact you. If you agree to demo a company&rsquo;s tool, that company sees your name, photo, title and background with your answers about it. We won&rsquo;t share the rest of your application without your permission.
+          If you leave comments on the tool, the company sees those too, with your name and a picture of the screen you were on. The comment tool we use keeps them, along with your name and email, until we delete&nbsp;them. What a company sends about its tool can be shown to the talent leaders who demo it.
         </p>
         <p>
           If you applied to The Front Row, you can open your own page with a link we email you, unless the answer was a no. It shows your own details and nobody else&rsquo;s.
           When you agree to The Front Row&rsquo;s terms there, we keep which version you agreed to and when. If you book a call with us, the booking site we use gets what you type there.
+        </p>
+
+        <p>
+          When you tell us something on a page didn&rsquo;t make sense, we keep what you wrote, which page it was, and the date. We don&rsquo;t ask who
+          you are.
         </p>
 
         <h2>The free tools</h2>
@@ -99,9 +107,15 @@ export default function PrivacyPage() {
           <li>
             <b>Vercel Speed Insights:</b> measures how fast pages load, anonymously.
           </li>
+          <li id="recording">
+            <b>Microsoft Clarity:</b> only if you say yes, it records how you move through our pages (clicks, scrolling, where you stop), so we can fix
+            what&rsquo;s confusing. It hides what you type into forms, it uses cookies, and Microsoft gets the recordings too. Here&rsquo;s{' '}
+            <a href="https://www.microsoft.com/privacy/privacystatement" rel="noopener">what Microsoft does with data</a>. If you say no, or
+            don&rsquo;t answer, it never starts.
+            <RecordingChoice />
+          </li>
           <li>
-            <b>Microsoft Clarity:</b> records how visitors move through pages (clicks, scrolling, where people stop) as anonymized session
-            recordings and heatmaps, so we can fix what&rsquo;s confusing. It hides what you type into forms, and it uses cookies.
+            <b>A visitor count:</b> a cookie with a random number, so we don&rsquo;t count the same browser twice.
           </li>
           <li>
             <b>Our own cookies:</b> once you give us your email, a cookie remembers that you signed up. If you sign in to your Front Row page, another

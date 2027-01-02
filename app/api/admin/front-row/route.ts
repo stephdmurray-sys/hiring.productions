@@ -19,7 +19,8 @@ export const dynamic = 'force-dynamic'
 
 const PRIVATE = { headers: { 'Cache-Control': 'private, no-store' } }
 /** Replies to a yes or a no go to the site's own inbox. */
-const REPLY_TO = 'hello@hiring.productions'
+/** Replies go where mail is known to arrive. Change it to hello@ once Stephanie says that one works. */
+const REPLY_TO = 'stephanie@hiring.productions'
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status, ...PRIVATE })
 const ID = /^[a-f0-9]{24}$/

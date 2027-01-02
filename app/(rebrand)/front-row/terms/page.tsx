@@ -22,7 +22,7 @@ export default function Page() {
       <SiteNav />
       <main className="fr">
         <section className="wrap fr-sec fr-me-end" style={{ paddingTop: 'clamp(48px,6vw,80px)' }}>
-          <h1 className="fr-h1">The terms, in plain&nbsp;words</h1>
+          <h1 className="fr-h1">The Front Row&nbsp;terms</h1>
           <TermsList />
           <p className="lead" style={{ marginTop: 36 }}>
             <a className="fr-tl" href="/front-row">

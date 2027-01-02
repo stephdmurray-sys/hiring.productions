@@ -19,30 +19,30 @@ export function Hour() {
         </h3>
         <div>
           <p>
-            Open the link in your email on your own computer. It asks you to add a comment button to your browser, then it opens {TOOL}. Type your name once, and
-            you don&rsquo;t need a&nbsp;password.
+            Open the link in your email on your own computer. It will ask you to add a comment button to your browser. Then sign in to {TOOL} with the login in
+            the same&nbsp;email.
           </p>
         </div>
       </div>
       <div>
         <h3>
-          Look around <span>About 10 minutes</span>
+          Explore the tool <span>About 10 minutes</span>
         </h3>
         <div>
-          <p>Click on whatever you&rsquo;d click on if you&rsquo;d just bought it. The company wants to know what it&rsquo;s like to see it for the first time. Use the made-up candidates in there, and don&rsquo;t connect your real calendar or&nbsp;email.</p>
+          <p>Look around and see how it works. Use the sample candidates, and don&rsquo;t connect your real calendar or&nbsp;email.</p>
           <p className="ld-after">
-            <b>When something confuses you, click on that spot and say why.</b> Do that the whole time you&rsquo;re using it. A few words is&nbsp;plenty.
+            <b>If something confuses you, click on that spot and leave a&nbsp;comment.</b>
           </p>
         </div>
       </div>
       <div>
         <h3>
-          Try what they asked for <span>About 25 minutes</span>
+          Complete their tasks <span>About 25 minutes</span>
         </h3>
         <div>
           {shown ? (
             <>
-              <p>These are in order, and the first one matters most to them. If you run out of time, skip the last&nbsp;one.</p>
+              <p>If you run out of time, skip the last&nbsp;one.</p>
               <ol className="ld-try" ref={list} tabIndex={-1}>
                 {TRIES.map((t) => (
                   <li key={t}>
@@ -53,9 +53,9 @@ export function Hour() {
             </>
           ) : (
             <>
-              <p>They sent three things for you to try. Look around first, then open the&nbsp;list.</p>
+              <p>The company sent three tasks. Open them after you&rsquo;ve looked&nbsp;around.</p>
               <button type="button" className="btn fr-btn" onClick={() => setShown(true)}>
-                I&rsquo;ve looked around. Show&nbsp;me
+                Show the&nbsp;tasks
               </button>
             </>
           )}
@@ -66,7 +66,7 @@ export function Hour() {
           Answer 10 questions <span>About 20 minutes</span>
         </h3>
         <div>
-          <p>They&rsquo;re right below, and a sentence or two for each one is&nbsp;plenty.</p>
+          <p>The company chose these&nbsp;questions.</p>
         </div>
       </div>
     </div>

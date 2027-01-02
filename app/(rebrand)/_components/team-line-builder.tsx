@@ -61,7 +61,7 @@ export function TeamLineBuilder() {
         </div>
       </section>
 
-      <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="build">
+      <section className="wrap sec sl-sec sl-sec-hiring tl-sec" id="build" data-clarity-mask="true">
         <StepHead n={2} title="Build your line" sub="When the answers come in, use the one you heard the most for each question." />
         <div className="vp vp-hiring tl-two tl-build">
           <div className="vp-in">

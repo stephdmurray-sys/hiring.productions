@@ -2,6 +2,7 @@ import { Motion } from './motion'
 import { WEIGHTS, framework } from '@/lib/evidence'
 import { repveraLink } from '@/lib/repvera'
 import { TrackedLink } from './picker-track'
+import { TellUs, tellUsCss } from './tell-us'
 import { SITE_LINE } from '@/lib/site-line'
 import { FRONT_ROW } from '@/lib/front-row-options'
 
@@ -168,7 +169,9 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
   return (
     <footer className="site-footer">
       <Motion />
+      <style dangerouslySetInnerHTML={{ __html: tellUsCss }} />
       <div className="wrap">
+        <TellUs />
         {ratings === 'short' ? (
           <p className="frate-one">
             Scores come from public data and are checked every month. <a href="/how-we-review">See how ratings work.</a>
@@ -206,7 +209,7 @@ export function SiteFooter({ ratings = 'short' }: { ratings?: 'short' | 'full' }
             <Wordmark />
             <p className="fabout">{SITE_LINE} Every score carries the date we checked it.</p>
             <p className="fabout">
-              Companies can pay us to have {FRONT_ROW} try their tools in private. A company that pays can&rsquo;t be scored, ranked or
+              Companies can pay us to have {FRONT_ROW} demo their tools in private. A company that pays can&rsquo;t be scored, ranked or
               recommended here during the work or for 12 months&nbsp;after.
             </p>
           </div>

@@ -40,13 +40,13 @@ export default function Page() {
         <div className="wrap" style={{ gridTemplateColumns: 'minmax(0,1fr)', gap: 0, paddingBottom: 'clamp(56px,6vw,84px)' }}>
           <h1>{TOOL}</h1>
           <p className="fr-dek" style={{ maxWidth: 760 }}>
-            {DOES} You said yes to an hour with it, so the company knows who you are and is waiting to hear what you&nbsp;think.
+            {DOES}
           </p>
           <div className="ld-go">
             <a className="btn fr-btn is-white" href="#hour">
               Open {TOOL}
             </a>
-            <p>Your login is in the email we sent&nbsp;you. In this preview, the button only takes you down the&nbsp;page.</p>
+            <p>Your login is in the email we sent&nbsp;you.</p>
           </div>
         </div>
       </section>

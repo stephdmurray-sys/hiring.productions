@@ -79,7 +79,7 @@ export function Project() {
             {QUESTIONS.map((q, i) => (CHANGED.some((c) => c.n === i) ? null : <li key={q} value={i + 1}>{q}</li>))}
           </ol>
         </details>
-        <h3 className="adm-label" style={{ margin: '28px 0 8px' }}>What they want people to try</h3>
+        <h3 className="adm-label" style={{ margin: '28px 0 8px' }}>Their three tasks</h3>
         <ol className="pj-list">
           {TRIES.map((t) => (
             <li key={t}>{t}</li>

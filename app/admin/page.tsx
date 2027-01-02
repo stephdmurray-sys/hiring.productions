@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { ADMIN_CSS } from './admin-css'
+import { VisitorComments } from './comments'
 import { FrontRow } from './front-row'
 import { NewsletterEmails, ToolsToReview } from './inbox'
 
@@ -120,6 +121,7 @@ export default function AdminPage() {
         <nav className="adm-jump" aria-label="On this page">
           <a href="#front-row">The Front Row</a>
           <a href="#tools">Tools to review</a>
+          <a href="#stuck">Where people get stuck</a>
           <a href="#newsletter">Newsletter</a>
           <a href="#numbers">Numbers</a>
         </nav>
@@ -127,6 +129,7 @@ export default function AdminPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, marginBottom: 56 }}>
           <FrontRow />
           <ToolsToReview />
+          <VisitorComments />
           <NewsletterEmails />
         </div>
 

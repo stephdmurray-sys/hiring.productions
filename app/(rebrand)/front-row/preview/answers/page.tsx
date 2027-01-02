@@ -81,8 +81,8 @@ export default function Page() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <section className="an-top">
         <div className="wrap">
-          <h1 className="fr-h1">What five talent leaders&nbsp;think</h1>
-          <p className="fr-dek">Five talent leaders used {TOOL}, left comments on the spots that confused them and answered every question in their own words. This page is only for people at your&nbsp;company.</p>
+          <h1 className="fr-h1">Your feedback on&nbsp;{TOOL}</h1>
+          <p className="fr-dek">Five talent leaders demoed it, left comments and answered your 10 questions. This page is only for people at your&nbsp;company.</p>
           <ul className="an-five an-meet">
             {LEADERS.map((l) => (
               <li key={l.id}>
@@ -102,7 +102,7 @@ export default function Page() {
 
       <section className="wrap fr-sec">
         <h2>Where they got&nbsp;stuck</h2>
-        <p className="lead">This is one screen. You&rsquo;d get every screen that someone commented&nbsp;on.</p>
+        <p className="lead">This sample shows one screen. You&rsquo;ll get every screen with a comment on&nbsp;it.</p>
         <div className="an-on">
           <Screen />
           <ol>

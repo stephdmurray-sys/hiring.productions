@@ -125,7 +125,7 @@ export const stackCss = `
   .sb-capture{grid-column:1 / 2;}
   .sb-mini{display:none;}
   @media(max-width:980px){
-    .sb-mini{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surface);box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none;}
+    .sb-mini{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + var(--ask-room,0px));z-index:40;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surface);box-shadow:4px 4px 0 var(--ink);color:var(--ink);text-decoration:none;}
     .sb-mini span{font-weight:800;font-size:14.5px;color:var(--ink-2);}
     .sb-mini b{font-size:26px;font-weight:900;color:var(--indigo);font-variant-numeric:tabular-nums;}
     .sb-mini .sb-mini-words{font-size:19px;}

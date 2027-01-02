@@ -33,13 +33,13 @@ export function ThanksView({ name, level, email, signIn = SIGN_IN_PATH }: { name
           </h1>
           <ul>
             <li>
-              <b>You&rsquo;ll get an answer either way.</b> It comes to {email || 'the email you gave'}. You might be invited to a 15 minute call&nbsp;first.
+              We&rsquo;ll email our decision to {email || 'the email you gave us'}. We may invite you to a 15 minute call&nbsp;first.
             </li>
             <li>
-              <b>If it&rsquo;s a yes,</b> your pass turns purple. You read and agree to the terms on your own page, and then you&rsquo;re a&nbsp;member.
+              <b>If you&rsquo;re accepted,</b> you&rsquo;ll read and agree to the terms on your own&nbsp;page.
             </li>
             <li>
-              <b>Want to check on it?</b> <a href={signIn}>Sign in to your page</a> any time with the email you applied&nbsp;with.
+              <a href={signIn}>Sign in to your page</a> any time with the email you applied&nbsp;with.
             </li>
           </ul>
           <a className="btn fr-btn is-white" href="https://www.linkedin.com/company/113016216/" target="_blank" rel="noopener noreferrer">

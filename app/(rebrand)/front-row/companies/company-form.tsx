@@ -67,10 +67,10 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1} data-clarity-mask="true">
         <h3>
-          Thanks, {firstName(done.name)}. We got your form for {done.tool.trim()}.
+          Thanks, {firstName(done.name)}. We received {done.tool.trim()}.
         </h3>
         <p>
-          We&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
+          We&rsquo;ll review it and email {done.email.trim()}. You haven&rsquo;t been&nbsp;charged.
         </p>
         {demo ? (
           <a className="btn fr-btn" href="/front-row/preview/questions">
@@ -103,7 +103,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
         <legend>
           Your 10 questions
           <span className="fr-hint">
-            Keep them, change them or write your own. A question can&rsquo;t push for an answer or ask for private information about someone&rsquo;s&nbsp;employer.
+            Use ours, edit them or write your own. Please don&rsquo;t ask for private information about a leader&rsquo;s&nbsp;employer.
           </span>
         </legend>
         <ol className="fr-qs">
@@ -127,7 +127,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
                 />
                 {wrong && (
                   <p className="fr-err" id={`co-q${i}-e`}>
-                    Write a question here, or put ours&nbsp;back.
+                    Add a question or put ours&nbsp;back.
                   </p>
                 )}
                 {q !== QUESTIONS[i] && (
@@ -142,9 +142,9 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
       </fieldset>
       <fieldset className="fr-f">
         <legend>
-          Up to three things to try <span className="fr-opt">(optional)</span>
+          Up to three tasks <span className="fr-opt">(optional)</span>
           <span className="fr-hint">
-            Leaders look around on their own for 10 minutes before they see this. Put the one you care about most&nbsp;first.
+            Leaders see these after 10 minutes of exploring on their&nbsp;own.
           </span>
         </legend>
         <ol className="fr-qs">
@@ -152,7 +152,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
             <li key={i}>
               <input
                 className="fr-in"
-                aria-label={`Thing to try ${i + 1}`}
+                aria-label={`Task ${i + 1}`}
                 autoComplete="off"
                 maxLength={MAX_TRY_LENGTH}
                 placeholder={TRY_HINTS[i]}
@@ -164,21 +164,21 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
         </ol>
       </fieldset>
       <div className="fr-two">
-        <Field id="co-tool" label="Name of your tool" error={bad.includes('tool') && <>Add the tool&rsquo;s&nbsp;name.</>}>
+        <Field id="co-tool" label="Name of the tool" error={bad.includes('tool') && <>Add the tool&rsquo;s&nbsp;name.</>}>
           <input {...box('tool')} className="fr-in" autoComplete="off" maxLength={60} />
         </Field>
         <Field id="co-website" label="Website" error={bad.includes('website') && <>Add the web&nbsp;address.</>}>
           <input {...box('website')} className="fr-in" inputMode="url" autoCapitalize="none" placeholder="example.com" maxLength={200} />
         </Field>
       </div>
-      <Field id="co-does" label="What does it do?" hint={<>One sentence is plenty. Leaders read it before they say&nbsp;yes.</>} error={bad.includes('does') && <>Write a sentence about what it&nbsp;does.</>}>
+      <Field id="co-does" label="What does it do?" error={bad.includes('does') && <>Tell us what it&nbsp;does.</>}>
         <textarea {...box('does')} className="fr-in is-short" maxLength={600} />
       </Field>
       <div className="fr-two">
         <Field id="co-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
           <input {...box('name')} className="fr-in" autoComplete="name" maxLength={60} />
         </Field>
-        <Field id="co-email" label="Your work email" error={bad.includes('email') && <>Add an email we can write back&nbsp;to.</>}>
+        <Field id="co-email" label="Your work email" error={bad.includes('email') && 'Add your work email.'}>
           <input {...box('email')} className="fr-in" type="email" autoComplete="email" maxLength={120} />
         </Field>
       </div>
@@ -194,7 +194,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
       </Field>
       <div>
         <button type="submit" className="btn fr-btn" disabled={sending}>
-          {sending ? 'Sending...' : 'Submit my questions'}
+          {sending ? 'Sending...' : 'Submit my tool'}
         </button>
         {problem && (
           <p className="fr-err" role="alert" style={{ marginTop: 20 }}>
@@ -202,7 +202,7 @@ export function CompanyForm({ demo = false }: { demo?: boolean }) {
           </p>
         )}
       </div>
-      <p className="fr-fine">We may email or call you about your tool and The Front Row. Submitting doesn&rsquo;t commit you to anything, and you won&rsquo;t be&nbsp;charged.</p>
+      <p className="fr-fine">We may email or call you about your tool and The Front&nbsp;Row.</p>
     </form>
   )
 }

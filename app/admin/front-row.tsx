@@ -508,7 +508,7 @@ function CompanyRow({ c, decide }: { c: Company; decide: (c: Company, d: Decisio
         </div>
         {c.tries.length > 0 && (
           <div>
-            <dt>What they want people to try</dt>
+            <dt>Their tasks</dt>
             <dd>{c.tries.map((t, i) => `${i + 1}. ${t}`).join('\n')}</dd>
           </div>
         )}

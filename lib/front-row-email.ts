@@ -11,11 +11,8 @@ import { FRONT_ROW, SIGN_IN_PATH, firstName, initials } from '@/lib/front-row-op
 const SIGN_OFF: [string, string] = [FRONT_ROW, 'Hiring.Productions']
 const OWNER = 'Stephanie Murray founded Hiring.Productions and also built RepVera. We never share your email with any vendor.'
 
-/** Who these emails come from: Hiring.Productions, at the address replies already go to. Any other domain keeps its own address. */
-export function frontRowSender(from: string): string {
-  const address = /<([^<>]+)>/.exec(from)?.[1] ?? from.trim()
-  return `Hiring.Productions <${/@hiring\.productions$/i.test(address) ? 'hello@hiring.productions' : address}>`
-}
+/** Who these emails come from: Hiring.Productions, whatever name the setting has. The address stays the one that's set up to send. */
+export const frontRowSender = (from: string) => `Hiring.Productions <${/<([^<>]+)>/.exec(from)?.[1] ?? from.trim()}>`
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const SITE = 'https://hiring.productions'
@@ -48,27 +45,24 @@ export function leaderEmail(
   const subject = { call: 'Do you have 15 minutes to talk?', yes: 'You’re in', no: `Your application to ${FRONT_ROW}` }[decision]
   const body = {
     call: [
-      `We read your application to ${FRONT_ROW}, and we’d like to talk before we decide.`,
+      `Thank you for applying to ${FRONT_ROW}. We’d like to talk with you before we decide.`,
       own,
-      'It’s a 15 minute call. We’ll ask about the tools you’ve used, and you can ask anything about how this works.',
+      'It’s a 15 minute call about your experience with hiring tools and any questions you have.',
       `Pick a time: ${callUrl || NO_LINK}`,
-      'If none of those times work for you, reply and tell us what does.',
+      'If none of those times work, reply with a few that do.',
     ],
     yes: [
-      `We read your application, and we’d love to have you in ${FRONT_ROW}.`,
+      `You’ve been accepted to ${FRONT_ROW}.`,
       own,
-      'You have your own page now. Type the email you applied with, and we’ll send you a link that opens it. Read the terms there and agree to them, and you’re a member.',
+      'To join, sign in with the email you applied with, then read and agree to the terms.',
       `Sign in to your page: ${SITE}${SIGN_IN_PATH}`,
-      'When a company brings a tool that fits your background, we’ll email you what it is, how long it takes and what it pays. You can say no to any of them.',
-      person.employer === 'I need to check' && 'The terms ask you to confirm that your employer allows paid outside work, so check that first.',
-      person.employer === 'No' && 'You told us your employer doesn’t allow paid outside work. You’d need their okay before you agree to the terms.',
-      'We’re really glad you applied.',
+      'When a tool fits your background, we’ll email you the details and what it pays. You can accept or decline each one.',
+      person.employer !== 'I work for myself' && 'The terms ask you to confirm that your employer allows paid outside work, so please check first.',
     ],
     no: [
-      'Thank you for applying. We read your application, and we’re not adding you to the group right now.',
+      `Thank you for applying to ${FRONT_ROW}. We can’t offer you a spot right now.`,
       own,
-      'We’re keeping the group small, with a certain mix of levels and tools, so not everyone who applies gets in.',
-      person.vendor === 'Yes' ? 'We also can’t add people who work with a company that sells hiring tools. If that changes, please apply again.' : 'If your role changes or you pick up new tools, please apply again.',
+      person.vendor === 'Yes' ? 'We also can’t accept people who work with a company that sells hiring tools. If that changes, you’re welcome to apply again.' : 'If your role changes or you get experience with new tools, you’re welcome to apply again.',
     ],
   }[decision]
   const text = [`Hi ${first},`, ...body.filter(Boolean)].join('\n\n')
@@ -85,7 +79,7 @@ export function signInEmail(link: string): { subject: string; text: string; html
   const text = [
     'Tap the button to open your page. It works once and stops working in 15 minutes.',
     `Open my page: ${link}`,
-    'If you didn’t ask for this, ignore it. Nobody gets in without the link.',
+    'If you didn’t ask for this, ignore it.',
   ].join('\n\n')
   return { subject, text, html: emailHtml({ subject, text }, null, { signOff: false, owner: OWNER }) }
 }

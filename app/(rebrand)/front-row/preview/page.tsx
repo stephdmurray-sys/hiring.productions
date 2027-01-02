@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'The Front Row: Preview', robots: { i
 
 const P = '/front-row/preview'
 const STEPS: { title: string; body: string; links: [string, string][] }[] = [
-  { title: 'They apply', body: 'The form is the same. The page now says what they’d agree to if they get in.', links: [['See that part of the page', '/front-row#terms'], ['See the thank-you page', `${P}/thanks`]] },
+  { title: 'They apply', body: 'The page links to the terms, so they can read them before they apply.', links: [['See the page', '/front-row'], ['See the thank-you page', `${P}/thanks`]] },
   { title: 'You decide', body: 'Accept, Invite to a call or Decline. Press any of them to see the email before it goes.', links: [['Open the dashboard', `${P}/dashboard`]] },
   { title: 'They sign in', body: 'They type their email and get a link that opens their page. There’s no password.', links: [['See the sign-in page', `${P}/sign-in`], ['See the emails', `${P}/emails`]] },
   {
@@ -17,10 +17,10 @@ const STEPS: { title: string; body: string; links: [string, string][] }[] = [
   { title: 'The terms', body: 'A draft with all five of your answers in it. The parts that are still my suggestions are marked in red.', links: [['Read the terms', '/front-row/terms']] },
 ]
 const PROJECT: typeof STEPS = [
-  { title: 'The company writes 10 questions', body: 'The page shows $999 flat. They can change any of the 10 questions and list up to three things to try. Comments on their screens are included.', links: [['See the company page', `${P}/company`]] },
-  { title: 'You okay the questions and pick 5 people', body: 'You only check the questions they changed. Then you pick five people and say yes. The company pays before anyone gets asked, and it finds out who someone is after they say yes to the tool.', links: [['See your screen', `${P}/questions`]] },
-  { title: 'Each leader answers all 10', body: 'They look around first, then they see what the company wants them to try. They click on any spot that confuses them and leave a comment, then they answer. It’s an hour in all.', links: [['See the leader’s page', `${P}/leader`]] },
-  { title: 'The company sees where people got stuck', body: 'They see who each leader is, the comments on the exact spots and all five answers to a question next to each other.', links: [['See what the company gets', `${P}/answers`]] },
+  { title: 'The company writes 10 questions', body: 'The page shows $999 for all five. They can edit the 10 questions and add up to three tasks. Comments on their screens are included.', links: [['See the company page', `${P}/company`]] },
+  { title: 'You okay the questions and pick 5 people', body: 'You only check the questions they changed, then pick five people. The company pays before anyone is asked, and it sees who a leader is once they agree to the demo.', links: [['See your screen', `${P}/questions`]] },
+  { title: 'Each leader answers all 10', body: 'They explore the tool, complete the tasks and answer the questions. If something confuses them, they click on that spot and leave a comment. It takes an hour.', links: [['See the leader’s page', `${P}/leader`]] },
+  { title: 'The company sees where people got stuck', body: 'They see who each leader is, the comments on their screens and all 50 answers side by side.', links: [['See what the company gets', `${P}/answers`]] },
 ]
 
 const Steps = ({ steps }: { steps: typeof STEPS }) => (
