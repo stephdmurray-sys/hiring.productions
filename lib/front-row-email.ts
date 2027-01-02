@@ -11,11 +11,8 @@ import { FRONT_ROW, firstName, initials } from '@/lib/front-row-options'
 const SIGN_OFF: [string, string] = [FRONT_ROW, 'Hiring.Productions']
 const OWNER = 'Stephanie Murray founded Hiring.Productions and also built RepVera. We never share your email with any vendor.'
 
-/** Who these emails come from: Hiring.Productions, at the address replies already go to. Any other domain keeps its own address. */
-export function frontRowSender(from: string): string {
-  const address = /<([^<>]+)>/.exec(from)?.[1] ?? from.trim()
-  return `Hiring.Productions <${/@hiring\.productions$/i.test(address) ? 'hello@hiring.productions' : address}>`
-}
+/** Who these emails come from: Hiring.Productions, whatever name the setting has. The address stays the one that's set up to send. */
+export const frontRowSender = (from: string) => `Hiring.Productions <${/<([^<>]+)>/.exec(from)?.[1] ?? from.trim()}>`
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const FONT = "'Figtree','Avenir Next','Helvetica Neue',Helvetica,Arial,sans-serif"
@@ -42,20 +39,17 @@ export function decisionEmail(
   const subject = yes ? 'You’re in' : `Your application to ${FRONT_ROW}`
   const body = yes
     ? [
-        `We read your application, and we’d love to have you in ${FRONT_ROW}.`,
+        `You’ve been accepted to ${FRONT_ROW}.`,
         own,
-        'When a company brings a tool that fits your background, we’ll email you what it is, how long it takes and what it pays. You can say no to any of them. If you say yes, the company sees your name, title and a few lines about your background with your notes.',
-        'No company has brought one yet, so we can’t give you a date. You’ll hear from us when one fits your background.',
+        'When a tool fits your background, we’ll email you the details and what it pays. You can accept or decline each one. If you accept, the company sees your name, title and background with your answers.',
         person.employer === 'I work for myself'
           ? ''
-          : 'One thing to do now: check that your employer is okay with paid outside work. We’ll ask you to confirm it in writing before your first tool.',
-        'We’re really glad you applied.',
+          : 'Please check your employer’s policy on paid outside work. We’ll ask you to confirm it in writing before your first demo.',
       ]
     : [
-        'Thank you for applying. We read your application, and we’re not adding you to the group right now.',
+        `Thank you for applying to ${FRONT_ROW}. We can’t offer you a spot right now.`,
         own,
-        'We’re keeping the group small, with a certain mix of levels and tools, so not everyone who applies gets in.',
-        person.vendor === 'Yes' ? 'We also can’t add people who work with a company that sells hiring tools. If that changes, please apply again.' : 'If your role changes or you pick up new tools, please apply again.',
+        person.vendor === 'Yes' ? 'We also can’t accept people who work with a company that sells hiring tools. If that changes, you’re welcome to apply again.' : 'If your role changes or you get experience with new tools, you’re welcome to apply again.',
       ]
   const text = [`Hi ${first},`, ...body.filter(Boolean)].join('\n\n')
   return {

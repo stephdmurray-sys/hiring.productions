@@ -76,8 +76,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           When you apply to The Front Row or submit a tool to it, we keep everything you put in the form in the same database, and
-          we get an email that it came in. We use it to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees
-          your name, title and a few lines about your background with your notes about it. We won&rsquo;t share the rest of your application unless you say that&rsquo;s okay. What a company sends about its tool can be shown to the talent leaders who try it.
+          we get an email that it came in. We use it to review your application or your tool and to contact you. If you agree to demo a company&rsquo;s tool, that company sees
+          your name, title and background with your answers about it. We won&rsquo;t share the rest of your application without your permission. What a company sends about its tool can be shown to the talent leaders who demo it.
         </p>
 
         <h2>The free tools</h2>

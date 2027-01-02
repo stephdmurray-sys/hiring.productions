@@ -1,16 +1,62 @@
 import type { Metadata } from 'next'
 import { siteCss } from '@/app/(rebrand)/_components/site-css'
 import { SiteFooter, SiteNav, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
-import { FRONT_ROW } from '@/lib/front-row-options'
+import { keepLast } from '@/lib/site-line'
+import { ASKS, FRONT_ROW } from '@/lib/front-row-options'
 import { frontRowCss } from '../front-row-css'
+import { Questions, RUNS_IT, type Question } from '../questions'
 import { CompanyForm } from './company-form'
 
 /** /front-row/companies: where a company submits its tool (Stephanie, Dec 31, 2026: "where do companies submit their information for testing"). */
 export const metadata: Metadata = {
   alternates: { canonical: '/front-row/companies' },
   title: `Submit Your Hiring Tool to ${FRONT_ROW}`,
-  description: `Experienced talent leaders use your hiring tool for about an hour, then tell you what worked, what didn’t and whether they’d buy it. Free to submit.`,
+  description: `Get feedback on your hiring tool from five experienced talent leaders. Each one spends about an hour demoing it and answers your 10 questions. Free to submit.`,
 }
+
+/** Made up, and the page says so. Don't add names: nobody real said these. */
+const SAMPLE = [
+  { who: 'Senior recruiting manager, retail', said: 'Yes. No-shows are our biggest problem, and the reminder texts would help.' },
+  { who: 'Director of talent acquisition, healthcare', said: 'Maybe. It would need to connect to our applicant tracking system.' },
+  { who: 'Director of recruiting, banking', said: 'No. Our current system already schedules interviews.' },
+]
+
+const STEPS = [
+  { title: <>Submit your&nbsp;tool</>, body: <>Tell us what it does and what you want to&nbsp;learn.</> },
+  { title: <>Choose 10&nbsp;questions</>, body: <>Use ours, edit them or write your&nbsp;own.</> },
+  { title: <>Five leaders demo&nbsp;it</>, body: <>We choose leaders who do the kind of hiring your tool is&nbsp;for.</> },
+  { title: <>Review the&nbsp;answers</>, body: <>See all 50 side by side, with each leader&rsquo;s name, title and&nbsp;background.</> },
+]
+
+const QUESTIONS: Question[] = [
+  {
+    q: 'How much does it cost?',
+    a: <>It&rsquo;s one flat price for all five talent leaders. We&rsquo;ll email it to you if your tool is a good fit, and you won&rsquo;t be charged unless you agree to&nbsp;it.</>,
+  },
+  RUNS_IT,
+  {
+    q: 'Who are the talent leaders?',
+    a: <>They lead hiring, with titles like senior recruiting manager, director of talent acquisition and head of talent. You&rsquo;ll see who they are once they agree to demo your&nbsp;tool.</>,
+  },
+  { q: 'How do we know the feedback is honest?', a: <>Every leader is paid the same amount, whether the feedback is positive or&nbsp;negative.</> },
+  { q: 'How can we use the answers?', a: <>You can share them with anyone at your company. You can&rsquo;t use them in your marketing, and we don&rsquo;t publish&nbsp;them.</> },
+  {
+    q: 'Does this affect our score on Hiring.Productions?',
+    a: <>Yes. A company that pays us can&rsquo;t be scored, ranked or recommended on Hiring.Productions during the work or for 12 months&nbsp;after.</>,
+  },
+  {
+    q: 'Can we be listed on Hiring.Productions?',
+    a: (
+      <>
+        Yes, and it&rsquo;s free. Submit your tool on the{' '}
+        <a className="fr-tl" href="/for-vendors">
+          For vendors
+        </a>
+        &nbsp;page.
+      </>
+    ),
+  },
+]
 
 export default function Page() {
   return (
@@ -19,67 +65,68 @@ export default function Page() {
       <SiteNav />
       <main className="fr">
         <section className="fr-hero">
-          <div className="wrap">
+          <div className="wrap fr-sample-wrap">
             <div>
-              <h1>Find out what talent leaders really think of your hiring&nbsp;tool.</h1>
+              <h1>Get feedback on your hiring tool from five talent&nbsp;leaders.</h1>
               <p className="fr-dek">
-                Submit your tool to <b>{FRONT_ROW}</b>, run by Hiring.Productions. Experienced talent leaders use it for about an hour, then tell you what worked, what didn&rsquo;t
-                and whether they&rsquo;d buy&nbsp;it.
+                With <b>{FRONT_ROW}</b>, each one spends an hour demoing your tool and answering your 10&nbsp;questions.
               </p>
               <div className="fr-act">
                 <a className="btn fr-btn is-white" href="#submit">
                   Submit your&nbsp;tool
                 </a>
-                <span>It&rsquo;s free to submit. You&rsquo;ll see the price before you commit to&nbsp;anything.</span>
+                <span>Submitting is&nbsp;free.</span>
               </div>
               <p className="fr-door">
                 Are you a talent leader? <a href="/front-row">Apply to join&nbsp;instead</a>
               </p>
             </div>
-            <ul className="fr-gets">
-              <li>
-                <b>The right people</b>We pick talent leaders who do the kind of hiring your tool is&nbsp;for.
-              </li>
-              <li>
-                <b>Their honest notes</b>They get paid the same amount whether they love it or hate&nbsp;it.
-              </li>
-              <li>
-                <b>Where they got stuck</b>You hear what confused them and what would stop them from buying&nbsp;it.
-              </li>
-            </ul>
+            <figure className="fr-sample">
+              <figcaption>Example question with sample&nbsp;answers</figcaption>
+              <h2>Would you buy it? Why or why&nbsp;not?</h2>
+              <ul>
+                {SAMPLE.map((s) => (
+                  <li key={s.who}>
+                    <p>{keepLast(s.said)}</p>
+                    <span>{keepLast(s.who)}</span>
+                  </li>
+                ))}
+              </ul>
+            </figure>
           </div>
+        </section>
+
+        <section className="wrap fr-sec">
+          <h2>How it&nbsp;works</h2>
+          <ol className="fr-four">
+            {STEPS.map((s, i) => (
+              <li key={i}>
+                <b aria-hidden="true">{i + 1}</b>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="wrap fr-sec">
+          <h2>10 questions to get you&nbsp;started</h2>
+          <ol className="fr-asks is-ten">
+            {ASKS.map((q) => (
+              <li key={q}>{keepLast(q)}</li>
+            ))}
+          </ol>
         </section>
 
         <section className="wrap fr-sec fr-split" id="submit">
           <div>
             <h2>Submit your&nbsp;tool</h2>
-            <p className="lead">We&rsquo;ll email you to say if it&rsquo;s a fit and what it&nbsp;costs.</p>
-            <div className="fr-know">
-              <p>
-                <b>It&rsquo;s brand new.</b> We&rsquo;re choosing the first members now, and no company has brought a tool&nbsp;yet.
-              </p>
-              <p>
-                <b>It stays private.</b> The notes go to you, with each leader&rsquo;s name and background. Nothing gets posted on Hiring.Productions.
-              </p>
-              <p>
-                <b>It doesn&rsquo;t buy a score.</b> A company that pays can&rsquo;t be scored, ranked or recommended on Hiring.Productions during the work
-                or for 12 months&nbsp;after.
-              </p>
-              <p>
-                <b>Who runs it?</b> The Front Row is part of Hiring.Productions. Its founder, Stephanie Murray, also built RepVera, so we don&rsquo;t take on
-                companies that compete with&nbsp;RepVera.
-              </p>
-              <p>
-                <b>Do you only want to be listed?</b> That&rsquo;s free, and it&rsquo;s on the{' '}
-                <a className="fr-tl" href="/for-vendors">
-                  For vendors
-                </a>
-                &nbsp;page.
-              </p>
-            </div>
+            <p className="lead">If your tool is a good fit, we&rsquo;ll email you next steps and the&nbsp;price.</p>
           </div>
           <CompanyForm />
         </section>
+
+        <Questions list={QUESTIONS} />
       </main>
       <SiteFooter />
     </>

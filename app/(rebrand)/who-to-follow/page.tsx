@@ -24,7 +24,7 @@ export default function Page() {
         <div className="row" style={{ borderTop: '1px solid var(--rule)' }}>
           <h3 className="row-title">Do you lead&nbsp;hiring?</h3>
           <p>
-            The Front Row is a small group of talent leaders who get paid to try new hiring tools. Not everyone who applies gets&nbsp;in.
+            The Front Row pays experienced talent leaders to demo hiring tools and give companies their&nbsp;feedback.
             <br />
             <a className="tl tl-strong" href="/front-row">
               See The Front Row <span className="arr">&rarr;</span>
