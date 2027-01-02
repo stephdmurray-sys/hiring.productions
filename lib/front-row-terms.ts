@@ -23,24 +23,24 @@ export interface Term {
 }
 
 export const TERMS: { version: string; draft: boolean; intro: string; items: Term[]; confirm: string[] } = {
-  version: 'draft-2',
+  version: 'draft-3',
   draft: true,
   intro: 'These are the terms between you and Stephanie Murray, who runs The Front Row on hiring.productions.',
   items: [
     {
       title: 'You choose your tools',
-      body: ['Before you say yes to a tool, you’ll see what it is, about how long it takes and what it pays. It’s usually about an hour on your own and a 30 minute call with Stephanie. You can say no to any of them.', 'If a tool needs an account in your name, you’ll know that before you say yes too.'],
+      body: ['Before you say yes to a tool, you’ll see what it is, about how long it takes and what it pays. It’s usually about an hour in all, which covers using the tool and answering 10 questions about it. You can say no to any of them.', 'If a tool needs an account in your name, you’ll know that before you say yes too.'],
     },
     {
       title: 'You say what you really think',
-      body: ['You use the tool yourself and give your honest opinion. You’re paid the amount you said yes to whether you love the tool or hate it, and everyone who does the same work on a tool is paid the same.'],
+      body: ['You use the tool yourself and answer the questions honestly. You’re paid the amount you said yes to whether you love the tool or hate it, and everyone who does the same work on a tool is paid the same.'],
       open: 'How soon after you finish you’re paid.',
     },
     {
       title: 'What you see stays private',
       body: [
         'Anything you learn about a company or its tool stays between you, Stephanie and that company, unless it’s already public or the law says you have to share it. That includes which company it is.',
-        'Don’t put your employer’s private information, or anything about real candidates, into the tool or your notes.',
+        'Don’t put your employer’s private information, or anything about real candidates, into the tool or your answers.',
       ],
     },
     {
@@ -52,12 +52,12 @@ export const TERMS: { version: string; draft: boolean; intro: string; items: Ter
     },
     {
       title: 'Your name is yours to share',
-      body: ['A company sees your name, or anything from your application, only if you say that’s okay.'],
+      body: ['A company sees your level and the kind of hiring you do. It sees your name, or anything else from your application, only if you say that’s okay.'],
     },
     {
-      title: 'Your notes',
-      body: ['What you tell Stephanie, on the call or in your notes, goes into one report with what everyone else said and her own review. The company gets what you really thought without your name on it.'],
-      open: 'Who owns the notes you write, and how the company can use them.',
+      title: 'Your answers',
+      body: ['The company reads what you wrote in your own words, next to everyone else’s. Leave out your name, your employer’s name and anything that points to either one.'],
+      open: 'Who owns what you write, and how the company can use it.',
     },
     {
       title: 'You’re paid as a contractor',

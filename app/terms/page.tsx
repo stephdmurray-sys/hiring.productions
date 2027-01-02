@@ -46,7 +46,7 @@ export default function TermsPage() {
 
       <section className="wrap sec-tight tm tm-end">
         <h2>It&rsquo;s free</h2>
-        <p>Everything on hiring.productions is free to use. You can&rsquo;t buy anything here, and you don&rsquo;t need an account to use it. Talent leaders who apply to The Front Row get their own page, opened with an emailed link, and agree to <a href="/front-row/terms">its own terms</a> there. Companies can pay Stephanie to have <a href="/front-row/companies">The Front Row</a> try their tool, and she arranges that with them by email.</p>
+        <p>Everything on hiring.productions is free to use. Nothing is sold or paid for on the site itself, and you don&rsquo;t need an account to use it. Talent leaders who apply to The Front Row get their own page, opened with an emailed link, and agree to <a href="/front-row/terms">its own terms</a> there. Companies can pay Stephanie to have <a href="/front-row/companies">The Front Row</a> try their tool, and she arranges that with them by email.</p>
 
         <h2>What the ratings are</h2>
         <p>

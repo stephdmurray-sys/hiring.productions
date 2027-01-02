@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminRedis } from '@/lib/admin-auth'
 import { logEvent } from '@/lib/event-log'
 import { saveCompany } from '@/lib/front-row'
-import { FRONT_ROW, STAGES, isEmail, isName, isWebAddress, type CompanySubmission } from '@/lib/front-row-options'
+import { FRONT_ROW, QUESTIONS, isEmail, isName, isQuestion, isWebAddress, type CompanySubmission } from '@/lib/front-row-options'
 import { TOO_MANY, TRY_AGAIN, tellStephanie, underHourlyLimit } from '@/lib/front-row-intake'
 
 export const runtime = 'nodejs'
@@ -24,12 +24,11 @@ export async function POST(request: NextRequest) {
     tool: text('tool', 60).replace(/\s+/g, ' '),
     website: text('website', 200),
     does: text('does', 600),
-    stage: text('stage', 40),
-    ask: text('ask', 600),
+    questions: Array.isArray(body?.questions) ? body.questions.slice(0, QUESTIONS.length).map((q) => (typeof q === 'string' ? q.trim().replace(/\s+/g, ' ') : '')) : [],
     submittedAt: new Date().toISOString(),
   }
   const ok =
-    isName(c.name) && isEmail(c.email) && c.tool && isWebAddress(c.website) && c.does.length >= 10 && (STAGES as readonly string[]).includes(c.stage) && c.ask.length >= 5
+    isName(c.name) && isEmail(c.email) && c.tool && isWebAddress(c.website) && c.does.length >= 10 && c.questions.length === QUESTIONS.length && c.questions.every(isQuestion)
   if (!ok) return fail('Something on the form is missing. Check it and send it again.', 400)
 
   try {
@@ -41,7 +40,7 @@ export async function POST(request: NextRequest) {
     console.error('[front-row] could not save a company')
     return fail(TRY_AGAIN, 503)
   }
-  await tellStephanie(`${c.tool} wants in on ${FRONT_ROW}`, `${c.name} sent it in. Where it is now: ${c.stage.toLowerCase()}.`)
+  await tellStephanie(`${c.tool} wants in on ${FRONT_ROW}`, `${c.name} sent it in, with 10 questions for you to okay.`)
   await logEvent('email_capture', { meta: { source: 'front_row_company' } }).catch(() => undefined)
   return NextResponse.json({ ok: true })
 }

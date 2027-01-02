@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
     linkedin: text('linkedin', 200),
     portfolio: text('portfolio', 200),
     level: text('level', 60),
+    hires: text('hires', 80).replace(/\s+/g, ' '),
     tools: Array.isArray(body?.tools) ? body.tools.filter((t): t is string => typeof t === 'string').reduce<string[]>(addTools, []) : [],
     why: text('why', 1200),
     employer: text('employer', 40),
@@ -36,6 +37,7 @@ export async function POST(request: NextRequest) {
     isLinkedIn(a.linkedin) &&
     (!a.portfolio || isWebAddress(a.portfolio)) &&
     (LEVELS as readonly string[]).includes(a.level) &&
+    a.hires.length >= 3 &&
     a.tools.length > 0 &&
     a.why.length >= 20 &&
     EMPLOYER_ANSWERS.some((e) => e.value === a.employer) &&

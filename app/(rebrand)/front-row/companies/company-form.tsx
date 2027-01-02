@@ -1,26 +1,27 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { STAGES, firstName, isEmail, isName, isWebAddress } from '@/lib/front-row-options'
+import { FRONT_ROW_PRICE, QUESTIONS, firstName, isEmail, isName, isQuestion, isWebAddress } from '@/lib/front-row-options'
 import { Field, errorProps, sendForm } from '../field'
 
-const EMPTY = { name: '', email: '', phone: '', tool: '', website: '', does: '', stage: '', ask: '' }
+const EMPTY = { name: '', email: '', phone: '', tool: '', website: '', does: '' }
 type Answers = typeof EMPTY
 type Key = keyof Answers
 
 const CHECKS: [Key, (a: Answers) => boolean][] = [
-  ['name', (a) => isName(a.name.trim())],
-  ['email', (a) => isEmail(a.email.trim())],
   ['tool', (a) => !!a.tool.trim()],
   ['website', (a) => isWebAddress(a.website.trim())],
   ['does', (a) => a.does.trim().length >= 10],
-  ['stage', (a) => !!a.stage],
-  ['ask', (a) => a.ask.trim().length >= 5],
+  ['name', (a) => isName(a.name.trim())],
+  ['email', (a) => isEmail(a.email.trim())],
 ]
 
-export function CompanyForm() {
+/** `demo` is the preview page: it checks the form the same way and saves nothing. */
+export function CompanyForm({ demo = false }: { demo?: boolean }) {
   const [a, setA] = useState<Answers>(EMPTY)
   const [bad, setBad] = useState<Key[]>([])
+  const [questions, setQuestions] = useState(QUESTIONS)
+  const [badQuestions, setBadQuestions] = useState<number[]>([])
   const [sending, setSending] = useState(false)
   const [problem, setProblem] = useState('')
   const [done, setDone] = useState<Answers | null>(null)
@@ -30,21 +31,23 @@ export function CompanyForm() {
   useEffect(() => {
     if (!done) return
     thanks.current?.focus({ preventScroll: true })
-    thanks.current?.scrollIntoView({ block: 'nearest' })
+    thanks.current?.scrollIntoView({ block: 'center' })
   }, [done])
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (sending) return
     const wrong = CHECKS.filter(([, ok]) => !ok(a)).map(([k]) => k)
+    const wrongQuestions = questions.flatMap((q, i) => (isQuestion(q) ? [] : [i]))
     setBad(wrong)
+    setBadQuestions(wrongQuestions)
     setProblem('')
-    if (wrong.length) {
-      form.current?.querySelector<HTMLElement>(`#co-${wrong[0]}`)?.focus()
+    if (wrong.length || wrongQuestions.length) {
+      form.current?.querySelector<HTMLElement>(wrongQuestions.length ? `#co-q${wrongQuestions[0]}` : `#co-${wrong[0]}`)?.focus()
       return
     }
     setSending(true)
-    const error = await sendForm('/api/front-row/company', a)
+    const error = demo ? '' : await sendForm('/api/front-row/company', { ...a, questions })
     setSending(false)
     if (error) {
       setProblem(error)
@@ -52,6 +55,7 @@ export function CompanyForm() {
     }
     setDone(a)
     setA(EMPTY)
+    setQuestions(QUESTIONS)
   }
 
   if (done) {
@@ -61,11 +65,17 @@ export function CompanyForm() {
           Thanks, {firstName(done.name)}. Stephanie has {done.tool.trim()}.
         </h3>
         <p>
-          She&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit and what it costs. Nothing is charged until you say&nbsp;yes.
+          She&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit. It&rsquo;s {FRONT_ROW_PRICE} if you both say yes, and you haven&rsquo;t been charged&nbsp;anything.
         </p>
-        <button type="button" className="btn fr-btn" onClick={() => setDone(null)}>
-          Submit another tool
-        </button>
+        {demo ? (
+          <a className="btn fr-btn" href="/front-row/preview/questions">
+            See what Stephanie&nbsp;sees
+          </a>
+        ) : (
+          <button type="button" className="btn fr-btn" onClick={() => setDone(null)}>
+            Submit another tool
+          </button>
+        )}
       </div>
     )
   }
@@ -84,6 +94,58 @@ export function CompanyForm() {
 
   return (
     <form className="fr-form" method="post" ref={form} onSubmit={submit} noValidate>
+      <fieldset className="fr-f">
+        <legend>
+          Your 10 questions
+          <span className="fr-hint">
+            Keep them, change them or write your own. A question can&rsquo;t push for an answer or ask for private information about someone&rsquo;s&nbsp;employer.
+          </span>
+        </legend>
+        <ol className="fr-qs">
+          {questions.map((q, i) => {
+            const wrong = badQuestions.includes(i)
+            const put = (v: string) => {
+              setQuestions(questions.map((x, n) => (n === i ? v : x)))
+              if (isQuestion(v)) setBadQuestions((list) => list.filter((n) => n !== i))
+            }
+            return (
+              <li key={i} className={wrong ? 'is-bad' : undefined}>
+                <textarea
+                  id={`co-q${i}`}
+                  className="fr-in"
+                  aria-label={`Question ${i + 1}`}
+                  rows={1}
+                  maxLength={200}
+                  value={q}
+                  onChange={(e) => put(e.target.value.replace(/\n/g, ' '))}
+                  {...errorProps(`co-q${i}`, wrong)}
+                />
+                {wrong && (
+                  <p className="fr-err" id={`co-q${i}-e`}>
+                    Write a question here, or put ours&nbsp;back.
+                  </p>
+                )}
+                {q !== QUESTIONS[i] && (
+                  <button type="button" onClick={() => put(QUESTIONS[i])} aria-label={`Put our question ${i + 1} back`}>
+                    Put ours back
+                  </button>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+      </fieldset>
+      <div className="fr-two">
+        <Field id="co-tool" label="Name of your tool" error={bad.includes('tool') && <>Add the tool&rsquo;s&nbsp;name.</>}>
+          <input {...box('tool')} className="fr-in" autoComplete="off" maxLength={60} />
+        </Field>
+        <Field id="co-website" label="Website" error={bad.includes('website') && <>Add the web&nbsp;address.</>}>
+          <input {...box('website')} className="fr-in" inputMode="url" autoCapitalize="none" placeholder="example.com" maxLength={200} />
+        </Field>
+      </div>
+      <Field id="co-does" label="What does it do?" hint={<>One or two sentences is&nbsp;plenty.</>} error={bad.includes('does') && <>Write a sentence about what it&nbsp;does.</>}>
+        <textarea {...box('does')} className="fr-in is-short" maxLength={600} />
+      </Field>
       <div className="fr-two">
         <Field id="co-name" label="Your name" error={bad.includes('name') && 'Add your name.'}>
           <input {...box('name')} className="fr-in" autoComplete="name" maxLength={60} />
@@ -102,31 +164,9 @@ export function CompanyForm() {
       >
         <input {...box('phone')} className="fr-in" type="tel" autoComplete="tel" maxLength={40} />
       </Field>
-      <div className="fr-two">
-        <Field id="co-tool" label="Name of the tool" error={bad.includes('tool') && <>Add the tool&rsquo;s&nbsp;name.</>}>
-          <input {...box('tool')} className="fr-in" autoComplete="off" maxLength={60} />
-        </Field>
-        <Field id="co-website" label="Website" error={bad.includes('website') && <>Add the web&nbsp;address.</>}>
-          <input {...box('website')} className="fr-in" inputMode="url" autoCapitalize="none" placeholder="example.com" maxLength={200} />
-        </Field>
-      </div>
-      <Field id="co-does" label="What does it do?" hint={<>One or two sentences is&nbsp;plenty.</>} error={bad.includes('does') && <>Write a sentence about what it&nbsp;does.</>}>
-        <textarea {...box('does')} className="fr-in is-short" maxLength={600} />
-      </Field>
-      <Field id="co-stage" label="How far along is it?" error={bad.includes('stage') && <>Pick the closest&nbsp;one.</>}>
-        <select {...box('stage')} className="fr-in">
-          <option value="">Pick one</option>
-          {STAGES.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </Field>
-      <Field id="co-ask" label="What do you most want to find out?" error={bad.includes('ask') && <>Tell her one thing you want to find&nbsp;out.</>}>
-        <textarea {...box('ask')} className="fr-in is-short" maxLength={600} placeholder="Would a recruiter switch to it? Is the setup too long?" />
-      </Field>
       <div>
         <button type="submit" className="btn fr-btn" disabled={sending}>
-          {sending ? 'Sending...' : 'Submit my tool'}
+          {sending ? 'Sending...' : 'Submit my questions'}
         </button>
         {problem && (
           <p className="fr-err" role="alert" style={{ marginTop: 20 }}>

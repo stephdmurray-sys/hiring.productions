@@ -25,12 +25,12 @@ const STEPS = [
     title: <>You try&nbsp;it</>,
     body: (
       <>
-        You use it yourself for about an hour. Then you tell Stephanie what worked, what didn&rsquo;t and whether you&rsquo;d buy it, on a 30 minute call.{' '}
+        You use it yourself, then answer 10 questions the company wrote. It&rsquo;s about an hour in&nbsp;all.{' '}
         <b>You get paid the same amount whether you love it or hate&nbsp;it.</b>
       </>
     ),
   },
-  { title: <>Stephanie pulls it&nbsp;together</>, body: <>She picks the talent leaders for each tool, adds her own review and gives the company the honest&nbsp;version.</> },
+  { title: <>The company reads every&nbsp;answer</>, body: <>Stephanie picks five talent leaders for each tool. The company sees all of their answers side by side, without your&nbsp;name.</> },
 ]
 
 const GETTING_IN = [
@@ -62,13 +62,13 @@ const LOOKING_FOR = [
 const QUESTIONS = [
   {
     q: 'Where does the money come from?',
-    a: <>The company pays Stephanie. She pays every talent leader who tries the tool the same amount and keeps the rest for running it and adding her own&nbsp;review.</>,
+    a: <>The company pays Stephanie. She pays every talent leader who tries the tool the same amount and keeps the rest for running&nbsp;it.</>,
   },
   { q: 'Does it cost anything to join?', a: <>No. Applying is free and so is being a&nbsp;member.</> },
   { q: 'Do I get paid if I don’t like the tool?', a: <>Yes, and it&rsquo;s the same amount. The company hears what you really thought either&nbsp;way.</> },
   {
     q: 'Who sees my name?',
-    a: <>Stephanie does. A company only gets your name, or anything you put on the form, if you say that&rsquo;s&nbsp;okay.</>,
+    a: <>Stephanie does. A company sees your level and the kind of hiring you do. It only gets your name, or anything else on the form, if you say that&rsquo;s&nbsp;okay.</>,
   },
   {
     q: 'What about my employer?',

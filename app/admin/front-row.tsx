@@ -220,7 +220,7 @@ export function FrontRow({ api = live }: { api?: FrontRowApi }) {
             <details className="adm-fold" open>
               <summary>Already decided ({doneCos.length})</summary>
               <p className="adm-sub" style={{ marginBottom: 12 }}>
-                The form told each of them you&rsquo;d email to say if it&rsquo;s a fit and what it&nbsp;costs.
+                The form told each of them you&rsquo;d email to say if it&rsquo;s a&nbsp;fit.
               </p>
               <ul className="adm-list">
                 {doneCos.map((c) => (
@@ -302,7 +302,7 @@ function Person({ p, lastUrl, decide, send }: { p: Leader; lastUrl: string; deci
         <div>
           <div className="adm-tool-name">{p.name}</div>
           <p className="adm-meta">
-            <span>{p.level}</span>
+            <span>{p.hires ? `${p.level}, ${p.hires}` : p.level}</span>
             <span className={unsent ? 'adm-wait' : undefined}>{state}</span>
             {p.decision === 'yes' && p.sentAt && <span className={agreed ? undefined : 'adm-wait'}>{agreed ? `Agreed to the terms ${day(agreed.at)}` : 'Hasn’t agreed to the terms yet'}</span>}
           </p>
@@ -495,7 +495,6 @@ function CompanyRow({ c, decide }: { c: Company; decide: (c: Company, d: Decisio
         <div>
           <div className="adm-tool-name">{c.tool}</div>
           <p className="adm-meta">
-            <span>{c.stage}</span>
             {c.decision === 'new' ? <span>Sent in {day(c.submittedAt)}</span> : <span className="adm-wait">{c.decision === 'yes' ? 'You’re interested' : 'Not a fit'}</span>}
           </p>
         </div>
@@ -505,7 +504,7 @@ function CompanyRow({ c, decide }: { c: Company; decide: (c: Company, d: Decisio
       <dl className="adm-pairs" style={{ marginTop: 16 }}>
         <div>
           <dt>What they want to find out</dt>
-          <dd>{c.ask}</dd>
+          <dd>{c.questions.length ? c.questions.map((q, i) => `${i + 1}. ${q}`).join('\n') : c.ask}</dd>
         </div>
         <div>
           <dt>Who sent it</dt>

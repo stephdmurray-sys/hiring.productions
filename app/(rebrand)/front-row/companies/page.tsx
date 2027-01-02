@@ -1,83 +1,14 @@
 import type { Metadata } from 'next'
-import { siteCss } from '@/app/(rebrand)/_components/site-css'
-import { SiteFooter, SiteNav, chromeCss } from '@/app/(rebrand)/_components/site-chrome'
-import { FRONT_ROW } from '@/lib/front-row-options'
-import { frontRowCss } from '../front-row-css'
-import { CompanyForm } from './company-form'
+import { CompanyPage } from './company-page'
+import { FRONT_ROW, FRONT_ROW_PRICE } from '@/lib/front-row-options'
 
 /** /front-row/companies: where a company submits its tool (Stephanie, Dec 31, 2026: "where do companies submit their information for testing"). */
 export const metadata: Metadata = {
   alternates: { canonical: '/front-row/companies' },
   title: `Submit Your Hiring Tool to ${FRONT_ROW}`,
-  description: `Experienced talent leaders use your hiring tool for about an hour, then say what worked, what didn’t and whether they’d buy it. You get a private report. Free to submit.`,
+  description: `You write 10 questions about your hiring tool. Five talent leaders use it and answer every one, in private. ${FRONT_ROW_PRICE} flat.`,
 }
 
 export default function Page() {
-  return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: siteCss + chromeCss + frontRowCss }} />
-      <SiteNav />
-      <main className="fr">
-        <section className="fr-hero">
-          <div className="wrap">
-            <div>
-              <h1>Find out what talent leaders really think of your hiring&nbsp;tool.</h1>
-              <p className="fr-dek">
-                Submit your tool to <b>{FRONT_ROW}</b>. Experienced talent leaders use it for about an hour, then tell Stephanie on a 30 minute call
-                what worked, what didn&rsquo;t and whether they&rsquo;d buy it. You get it all in one&nbsp;report.
-              </p>
-              <div className="fr-act">
-                <a className="btn fr-btn is-white" href="#submit">
-                  Submit your&nbsp;tool
-                </a>
-                <span>It&rsquo;s free to submit. You&rsquo;ll see the price before you commit to&nbsp;anything.</span>
-              </div>
-              <p className="fr-door">
-                Are you a talent leader? <a href="/front-row">Apply to join&nbsp;instead</a>
-              </p>
-            </div>
-            <ul className="fr-gets">
-              <li>
-                <b>The right people</b>Stephanie picks talent leaders who do the kind of hiring your tool is&nbsp;for.
-              </li>
-              <li>
-                <b>Their honest opinion</b>They get paid the same amount whether they love it or hate&nbsp;it.
-              </li>
-              <li>
-                <b>Stephanie&rsquo;s own review</b>She uses the tool too and tells you what she&rsquo;d fix&nbsp;first.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="wrap fr-sec fr-split" id="submit">
-          <div>
-            <h2>Submit your&nbsp;tool</h2>
-            <p className="lead">Stephanie will email you to say if it&rsquo;s a fit and what it&nbsp;costs.</p>
-            <div className="fr-know">
-              <p>
-                <b>It&rsquo;s brand new.</b> Stephanie is choosing the first members now, so you&rsquo;d be one of the first&nbsp;companies.
-              </p>
-              <p>
-                <b>It stays private.</b> The report goes only to you. Nothing gets posted on hiring.productions.
-              </p>
-              <p>
-                <b>It doesn&rsquo;t buy a score.</b> A company that pays can&rsquo;t be scored, ranked or recommended on hiring.productions during the work
-                or for 12 months&nbsp;after.
-              </p>
-              <p>
-                <b>Do you only want to be listed?</b> That&rsquo;s free, and it&rsquo;s on the{' '}
-                <a className="fr-tl" href="/for-vendors">
-                  For vendors
-                </a>
-                &nbsp;page.
-              </p>
-            </div>
-          </div>
-          <CompanyForm />
-        </section>
-      </main>
-      <SiteFooter />
-    </>
-  )
+  return <CompanyPage />
 }

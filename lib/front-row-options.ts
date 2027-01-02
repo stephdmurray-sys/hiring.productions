@@ -15,6 +15,8 @@
  * yet: "Where it stands today" on the page, the thank-you page, the home page
  * section (_components/front-row-band.tsx) and the yes email (lib/front-row-email.ts).
  */
+/** What a company pays, for five talent leaders and its own 10 questions (Stephanie, Jan 1, 2027: "a flat $999"). What a leader is paid never goes on the site. */
+export const FRONT_ROW_PRICE = '$999'
 export const FRONT_ROW = 'The Front Row'
 
 export const LEVELS = ['Recruiter or team lead', 'Manager', 'Senior manager', 'Director', 'Senior director', 'Vice president or head of talent'] as const
@@ -26,7 +28,20 @@ export const EMPLOYER_ANSWERS = [
   { value: 'No', label: 'No' },
 ] as const
 
-export const STAGES = ['Still being built', 'Ready, with no customers yet', 'A few customers', 'Lots of customers'] as const
+/** What a company's 10 questions start as. It can keep, change or replace every one. */
+export const QUESTIONS = [
+  'What did you think this tool does when you first opened it?',
+  'What would you use it for on your team?',
+  'Where did you get stuck?',
+  'What did you like most?',
+  'What’s missing?',
+  'What would it replace that you use today?',
+  'Would you buy it? Why or why not?',
+  'What would you expect to pay?',
+  'Who else at your company would have to say yes?',
+  'What would you tell another talent leader about it?',
+]
+export const isQuestion = (v: string) => v.trim().length >= 5 && v.trim().length <= 200
 
 export const MAX_TOOLS = 40
 export const MAX_TOOL_LENGTH = 50
@@ -86,6 +101,8 @@ export interface LeaderApplication {
   /** A RepVera profile or a portfolio. Optional. */
   portfolio: string
   level: string
+  /** The kind of hiring they do. A company sees this and the level in place of a name. Blank before Jan 2027. */
+  hires: string
   tools: string[]
   why: string
   employer: string
@@ -125,12 +142,14 @@ export interface CompanySubmission {
   tool: string
   website: string
   does: string
-  stage: string
-  ask: string
+  /** The 10 things it wants answered, in its own words. */
+  questions: string[]
   submittedAt: string
 }
 
 export interface Company extends CompanySubmission {
   id: string
+  /** The one question the form asked before Jan 2027. */
+  ask: string
   decision: Decision
 }

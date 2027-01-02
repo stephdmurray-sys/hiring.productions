@@ -124,7 +124,7 @@ export default function Page() {
               <a className="tl" href="/front-row/companies">
                 The Front Row
               </a>{' '}
-              is separate. A company can pay to have talent leaders try its tool and share their notes in private. A company that pays for that can&rsquo;t be
+              is separate. A company can pay to have talent leaders try its tool and tell it what they think in private. A company that pays for that can&rsquo;t be
               scored, ranked or recommended here during the work or for 12 months&nbsp;after.
             </p>
             <p>

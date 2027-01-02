@@ -58,6 +58,8 @@ export const frontRowCss = `
   .fr-hero .th .fr-door{max-width:520px;margin:22px auto 0;color:var(--ink-2);text-wrap:balance;}
   .fr-hero .th .fr-door a{color:var(--indigo-text);}
   .fr-hero .th :focus-visible{outline-color:var(--indigo);}
+  .fr-price{font-size:20px;font-weight:700;line-height:1.3;color:#fff;margin-bottom:22px;}
+  .fr-price b{display:block;font-weight:900;font-size:clamp(76px,8vw,104px);line-height:.9;letter-spacing:-.05em;margin-bottom:12px;}
   .fr-gets{list-style:none;border-top:3px solid #fff;}
   .fr-gets li{padding:22px 0;border-bottom:1px solid #3A3A48;font-size:17px;line-height:1.5;color:#DAD9E8;}
   .fr-gets b{display:block;color:#fff;font-weight:900;font-size:23px;letter-spacing:-.015em;line-height:1.25;margin-bottom:4px;}
@@ -107,6 +109,13 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr textarea.fr-in{min-height:148px;resize:vertical;display:block;}
   .fr textarea.fr-in.is-short{min-height:104px;}
   .fr select.fr-in{appearance:none;cursor:pointer;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231A1A22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") no-repeat right 16px center;}
+  .fr-qs{list-style:none;counter-reset:q;display:grid;gap:12px;margin-top:16px;}
+  .fr-qs li{counter-increment:q;position:relative;padding-left:44px;}
+  .fr-qs li::before{content:counter(q);position:absolute;left:0;top:13px;width:30px;font-weight:900;font-size:21px;line-height:28px;color:var(--indigo-text);}
+  .fr textarea.fr-in[rows="1"]{min-height:54px;resize:none;field-sizing:content;font-weight:600;}
+  @supports not (field-sizing:content){.fr textarea.fr-in[rows="1"]{min-height:80px;}}
+  .fr-qs button{min-height:44px;padding:0;border:0;background:none;color:var(--indigo-text);font-weight:700;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;}
+  .fr-qs button:hover{text-decoration-thickness:3px;}
   .fr-opts{border-top:1px solid var(--rule);}
   .fr-opts label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 2px;border-bottom:1px solid var(--rule);font-weight:600;font-size:17px;line-height:1.35;cursor:pointer;}
   .fr-opts label:hover{color:var(--indigo-text);}
@@ -130,6 +139,9 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
   .fr-know{margin-top:30px;border-top:1px solid var(--rule);}
   .fr-know p{padding:16px 0;border-bottom:1px solid var(--rule);color:var(--ink-2);font-size:16.5px;line-height:1.5;}
   .fr-know p b{color:var(--ink);font-weight:800;}
+  /* The company form: the questions come first, and on a phone the small print comes after them. */
+  .fr-ask{grid-template-rows:auto 1fr;row-gap:0;}
+  .fr-ask > .fr-form,.fr-ask > .fr-done{grid-column:2;grid-row:1 / span 2;}
   .fr-done{scroll-margin-top:28px;border-top:3px solid var(--ink);padding-top:26px;}
   .fr .fr-done:focus-visible{outline:none;}
   .fr-done h3{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere;}
@@ -189,6 +201,9 @@ ${passCss}  .fr-hero .fr-pass{border-color:#fff;box-shadow:14px 14px 0 var(--cor
     .fr-hero .wrap,.fr-thx .wrap,.fr-split,.fr-now .wrap,.fr-apply{grid-template-columns:minmax(0,1fr);}
     .fr-hero .fr-pass,.fr-thx .fr-pass{max-width:330px;margin-inline:0;}
     .fr-side{display:none;}
+    .fr-ask{row-gap:36px;grid-template-rows:none;}
+    .fr-ask > .fr-form,.fr-ask > .fr-done{grid-column:1;grid-row:auto;}
+    .fr-ask .fr-know{margin-top:20px;}
   }
   @media(max-width:640px){
     .fr-hero .wrap{padding-top:28px;gap:56px;}

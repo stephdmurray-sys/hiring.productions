@@ -5,7 +5,7 @@ import { EMPLOYER_ANSWERS, LEVELS, MAX_TOOLS, addTools, isEmail, isLinkedIn, isN
 import { Field, errorProps, sendForm } from './field'
 import { Pass } from './pass'
 
-const EMPTY = { name: '', email: '', linkedin: '', portfolio: '', level: '', tools: [] as string[], why: '', employer: '', vendor: '', vendorName: '' }
+const EMPTY = { name: '', email: '', linkedin: '', portfolio: '', level: '', hires: '', tools: [] as string[], why: '', employer: '', vendor: '', vendorName: '' }
 type Answers = typeof EMPTY
 type Key = keyof Answers
 
@@ -16,6 +16,7 @@ const CHECKS: [Key, (a: Answers) => boolean][] = [
   ['linkedin', (a) => isLinkedIn(a.linkedin.trim())],
   ['portfolio', (a) => !a.portfolio.trim() || isWebAddress(a.portfolio.trim())],
   ['level', (a) => !!a.level],
+  ['hires', (a) => a.hires.trim().length >= 3],
   ['tools', (a) => a.tools.length > 0],
   ['why', (a) => a.why.trim().length >= 20],
   ['employer', (a) => !!a.employer],
@@ -95,7 +96,7 @@ export function ApplyForm() {
     window.location.assign('/front-row/thanks')
   }
 
-  const text = (k: 'name' | 'email' | 'linkedin' | 'portfolio') => ({
+  const text = (k: 'name' | 'email' | 'linkedin' | 'portfolio' | 'hires') => ({
     id: `fr-${k}`,
     name: k,
     className: 'fr-in',
@@ -135,6 +136,15 @@ export function ApplyForm() {
               <option key={l}>{l}</option>
             ))}
           </select>
+        </Field>
+
+        <Field
+          id="fr-hires"
+          label="What kind of hiring do you do?"
+          hint={<>If you get in, a company sees this and your level instead of your&nbsp;name.</>}
+          error={bad.includes('hires') && <>Add the kind of people you&nbsp;hire.</>}
+        >
+          <input {...text('hires')} autoComplete="off" placeholder="Nurses, engineers, store teams" maxLength={80} />
         </Field>
 
         <Field
@@ -253,7 +263,7 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          Stephanie uses your answers to decide and to write back to you. She won&rsquo;t share your name or your answers with a company unless you say
+          Stephanie uses your answers to decide and to write back to you. She won&rsquo;t share your name with a company unless you say
           that&rsquo;s&nbsp;okay.
         </p>
       </form>

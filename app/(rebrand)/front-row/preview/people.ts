@@ -14,7 +14,7 @@ export function previewOnly() {
 
 const blank = { portfolio: '', vendor: 'No', vendorName: '', line: '', sentAt: '', callSentAt: '', callUrl: '', agreements: [] } as const
 
-const person = (p: Partial<Leader> & Pick<Leader, 'id' | 'name' | 'email' | 'linkedin' | 'level' | 'tools' | 'why'>): Leader => ({
+const person = (p: Partial<Leader> & Pick<Leader, 'id' | 'name' | 'email' | 'linkedin' | 'level' | 'hires' | 'tools' | 'why'>): Leader => ({
   ...blank,
   agreements: [],
   employer: 'Yes',
@@ -29,6 +29,7 @@ export const MAYA = person({
   email: 'maya@example.com',
   linkedin: 'https://linkedin.com/in/example-maya',
   level: 'Director',
+  hires: 'software engineers',
   tools: ['Greenhouse', 'Ashby', 'Gem'],
   why: 'I’ve moved two companies to a new applicant tracking system and trained every hiring manager on it. I can tell you where people get lost in the first week.',
 })
@@ -41,6 +42,7 @@ export const LEADERS: Leader[] = [
     email: 'dev@example.com',
     linkedin: 'https://linkedin.com/in/example-dev',
     level: 'Senior manager',
+    hires: 'store teams',
     tools: ['Lever', 'HireVue', 'Calendly'],
     why: 'I run high volume hiring for 40 stores. I’ve tried most of the video interview tools, and I know which ones candidates quit halfway through.',
     decision: 'call',
@@ -53,6 +55,7 @@ export const LEADERS: Leader[] = [
     email: 'renee@example.com',
     linkedin: 'https://linkedin.com/in/example-renee',
     level: 'Director',
+    hires: 'nurses',
     tools: ['Workday', 'SmartRecruiters'],
     why: 'I’ve bought and replaced hiring tools at a hospital system with 9,000 employees, so I know what gets past legal and what never does.',
     decision: 'yes',
