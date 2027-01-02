@@ -30,7 +30,7 @@ export function Thanks() {
               <b>You&rsquo;ll hear back.</b> The answer comes to {who.email || 'the email you gave'}, whether it&rsquo;s a yes or a&nbsp;no.
             </li>
             <li>
-              <b>If it&rsquo;s a yes,</b> your pass turns purple and you&rsquo;re on the list we pick from when a company brings a tool. None has&nbsp;yet.
+              <b>If it&rsquo;s a yes,</b> your purple pass comes in the email and you&rsquo;re on the list we pick from when a company brings a tool. None has&nbsp;yet.
             </li>
             <li>
               <b>While you wait,</b> check what your employer says about paid outside work if you weren&rsquo;t&nbsp;sure.

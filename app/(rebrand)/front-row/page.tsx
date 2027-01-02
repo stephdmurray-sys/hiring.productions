@@ -47,7 +47,7 @@ const GETTING_IN = [
 const LOOKING_FOR = [
   { title: <>You&rsquo;ve led hiring</>, body: <>Mostly senior managers and directors to start. If your title is different and you&rsquo;ve run the work, apply&nbsp;anyway.</> },
   { title: <>You know the tools</>, body: <>You&rsquo;ve picked one, rolled one out, or used one long enough to have strong feelings about&nbsp;it.</> },
-  { title: <>You&rsquo;ll say it straight</>, body: <>If the tool is confusing, you&rsquo;ll say where you got lost, even when the founder is&nbsp;nice.</> },
+  { title: <>You&rsquo;ll say it straight</>, body: <>If the tool is confusing, you&rsquo;ll say where you got lost, even when the person who built it is&nbsp;nice.</> },
   {
     title: <>You&rsquo;re free to do it</>,
     body: <>Your employer is okay with paid outside work, and you don&rsquo;t work for a company that sells hiring&nbsp;tools.</>,
@@ -57,21 +57,21 @@ const LOOKING_FOR = [
 const QUESTIONS = [
   {
     q: 'Where does the money come from?',
-    a: <>The company pays Hiring.Productions. Every talent leader who tries the tool gets the same amount, and Hiring.Productions keeps the rest for running&nbsp;it.</>,
+    a: <>The company pays Hiring.Productions. Every talent leader who tries the tool gets the same amount, and we keep the rest for running The Front&nbsp;Row.</>,
   },
   { q: 'Does it cost anything to join?', a: <>No. Applying is free and so is being a&nbsp;member.</> },
   { q: 'Do I get paid if I don’t like the tool?', a: <>Yes, and it&rsquo;s the same amount. The company gets your honest notes either&nbsp;way.</> },
   {
     q: 'Who sees my name?',
-    a: <>We do, and so does a company once you say yes to its tool. It sees your name, title and background with your notes. You&rsquo;ll know which company it is first, so you can pass before it knows who you&nbsp;are.</>,
+    a: <>We do, and so does a company once you say yes to its tool. It sees your name, title and a few lines about your background with your notes. You&rsquo;ll know which company it is first, so you can pass before it knows who you&nbsp;are.</>,
   },
   {
     q: 'What about my employer?',
     a: <>Check before you apply, because some companies don&rsquo;t allow paid outside work. We&rsquo;ll ask you to confirm it in writing before your first&nbsp;tool.</>,
   },
   {
-    q: 'Can a company pay to get a better score on Hiring.Productions?',
-    a: <>No. A company that pays can&rsquo;t be scored, ranked or recommended here during the work or for 12 months&nbsp;after.</>,
+    q: 'Can a company pay to get a better score here?',
+    a: <>No. A company that pays can&rsquo;t be scored, ranked or recommended on Hiring.Productions during the work or for 12 months&nbsp;after.</>,
   },
 ]
 
@@ -156,7 +156,7 @@ export default function Page() {
         <section className="wrap fr-sec fr-split">
           <h2>Who runs&nbsp;this</h2>
           <p className="fr-who">
-            Hiring.Productions does. Stephanie Murray founded it, and she also built RepVera. So The Front Row doesn&rsquo;t take on companies that compete
+            The Front Row is part of Hiring.Productions. Its founder, Stephanie Murray, also built RepVera, so we don&rsquo;t take on companies that compete
             with RepVera, and you&rsquo;d never be asked to review a&nbsp;rival.
           </p>
         </section>

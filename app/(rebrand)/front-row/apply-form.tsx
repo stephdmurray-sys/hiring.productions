@@ -253,8 +253,8 @@ export function ApplyForm() {
           )}
         </div>
         <p className="fr-fine">
-          We use your answers to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, title and
-          background with your notes. We won&rsquo;t share the rest of this form unless you say that&rsquo;s&nbsp;okay.
+          We use your answers to decide and to write back to you. If you say yes to trying a company&rsquo;s tool, that company sees your name, title and a
+          few lines about your background with your notes. We won&rsquo;t share the rest of this form unless you say that&rsquo;s&nbsp;okay.
         </p>
       </form>
       <div className="fr-side">

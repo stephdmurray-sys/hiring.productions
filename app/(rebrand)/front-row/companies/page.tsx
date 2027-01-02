@@ -23,7 +23,7 @@ export default function Page() {
             <div>
               <h1>Find out what talent leaders really think of your hiring&nbsp;tool.</h1>
               <p className="fr-dek">
-                Submit your tool to <b>{FRONT_ROW}</b>. Experienced talent leaders use it for about an hour, then tell you what worked, what didn&rsquo;t
+                Submit your tool to <b>{FRONT_ROW}</b>, run by Hiring.Productions. Experienced talent leaders use it for about an hour, then tell you what worked, what didn&rsquo;t
                 and whether they&rsquo;d buy&nbsp;it.
               </p>
               <div className="fr-act">
@@ -56,7 +56,7 @@ export default function Page() {
             <p className="lead">We&rsquo;ll email you to say if it&rsquo;s a fit and what it&nbsp;costs.</p>
             <div className="fr-know">
               <p>
-                <b>It&rsquo;s brand new.</b> We&rsquo;re choosing the first members now, so you&rsquo;d be one of the first&nbsp;companies.
+                <b>It&rsquo;s brand new.</b> We&rsquo;re choosing the first members now, and no company has brought a tool&nbsp;yet.
               </p>
               <p>
                 <b>It stays private.</b> The notes go to you, with each leader&rsquo;s name and background. Nothing gets posted on Hiring.Productions.
@@ -66,8 +66,8 @@ export default function Page() {
                 or for 12 months&nbsp;after.
               </p>
               <p>
-                <b>Who runs it?</b> Hiring.Productions does. Its founder, Stephanie Murray, also built RepVera, so we don&rsquo;t take on companies that
-                compete with&nbsp;RepVera.
+                <b>Who runs it?</b> The Front Row is part of Hiring.Productions. Its founder, Stephanie Murray, also built RepVera, so we don&rsquo;t take on
+                companies that compete with&nbsp;RepVera.
               </p>
               <p>
                 <b>Do you only want to be listed?</b> That&rsquo;s free, and it&rsquo;s on the{' '}

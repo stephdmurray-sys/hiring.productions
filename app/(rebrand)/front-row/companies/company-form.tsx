@@ -58,7 +58,7 @@ export function CompanyForm() {
     return (
       <div className="fr-done" ref={thanks} tabIndex={-1} data-clarity-mask="true">
         <h3>
-          Thanks, {firstName(done.name)}. We have {done.tool.trim()}.
+          Thanks, {firstName(done.name)}. We got your form for {done.tool.trim()}.
         </h3>
         <p>
           We&rsquo;ll email {done.email.trim()} to say if it&rsquo;s a fit and what it costs. Nothing is charged until you say&nbsp;yes.

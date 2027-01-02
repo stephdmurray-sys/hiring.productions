@@ -111,7 +111,7 @@ export default function Page() {
           </p>
           <p>
             <b>A company that pays for this can&rsquo;t be scored, ranked or recommended on this site during the work or for 12 months&nbsp;after.</b>{' '}
-            The Front Row doesn&rsquo;t take on companies that compete with&nbsp;RepVera, which our founder&nbsp;built.
+            The Front Row doesn&rsquo;t take on companies that compete with RepVera, because our founder built&nbsp;it.
           </p>
         </div>
       </section>

@@ -9,6 +9,7 @@ import { emailHtml, MAILING_ADDRESS } from '@/lib/email-layout'
 import { FRONT_ROW, firstName, initials } from '@/lib/front-row-options'
 
 const SIGN_OFF: [string, string] = [FRONT_ROW, 'Hiring.Productions']
+const OWNER = 'Stephanie Murray founded Hiring.Productions and also built RepVera. We never share your email with any vendor.'
 
 /** Who these emails come from: Hiring.Productions, at the address replies already go to. Any other domain keeps its own address. */
 export function frontRowSender(from: string): string {
@@ -41,9 +42,9 @@ export function decisionEmail(
   const subject = yes ? 'You’re in' : `Your application to ${FRONT_ROW}`
   const body = yes
     ? [
-        `Welcome to ${FRONT_ROW}. We read your application, and we’d like you to join.`,
+        `We read your application, and we’d love to have you in ${FRONT_ROW}.`,
         own,
-        'When a company brings a tool that fits your background, we’ll email you what it is, how long it takes and what it pays. You can say no to any of them. If you say yes, the company sees your name, title and background with your notes.',
+        'When a company brings a tool that fits your background, we’ll email you what it is, how long it takes and what it pays. You can say no to any of them. If you say yes, the company sees your name, title and a few lines about your background with your notes.',
         'No company has brought one yet, so we can’t give you a date. You’ll hear from us when one fits your background.',
         person.employer === 'I work for myself'
           ? ''
@@ -60,6 +61,6 @@ export function decisionEmail(
   return {
     subject,
     text: `${text}\n\n${SIGN_OFF.join('\n')}\n\n${MAILING_ADDRESS}`,
-    html: emailHtml({ subject, text, ...(yes ? { art: passHtml(person.name, person.level) } : {}) }, null, { signOff: SIGN_OFF }),
+    html: emailHtml({ subject, text, ...(yes ? { art: passHtml(person.name, person.level) } : {}) }, null, { signOff: SIGN_OFF, owner: OWNER }),
   }
 }

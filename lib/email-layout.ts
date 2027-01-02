@@ -187,7 +187,7 @@ function bodyHtml(text: string, feature?: string): string {
  * The whole branded email. `unsubscribeUrl` is the one-click link; with none
  * (a sign-in link nobody subscribed to), the footer leaves it out.
  */
-export function emailHtml({ subject, text, feature, art }: EmailParts, unsubscribeUrl: string | null, opts: { signOff?: boolean | [name: string, under: string]; footer?: boolean } = {}): string {
+export function emailHtml({ subject, text, feature, art }: EmailParts, unsubscribeUrl: string | null, opts: { signOff?: boolean | [name: string, under: string]; footer?: boolean; owner?: string } = {}): string {
   const signOff = opts.signOff ?? true
   const [signName, signUnder] = Array.isArray(signOff) ? signOff : ['Stephanie', 'Founder, hiring.productions']
   const footer = opts.footer ?? true
@@ -230,7 +230,7 @@ ${signOff ? `<p style="margin:26px 0 0;padding-top:20px;border-top:1px solid ${C
 ${
   footer
     ? `<tr><td style="padding:22px 6px 0;">
-<p style="${small}">${esc(keepLast(OWNERSHIP_DISCLOSURE))}</p>
+<p style="${small}">${esc(keepLast(opts.owner ?? OWNERSHIP_DISCLOSURE))}</p>
 ${unsubscribeUrl ? `<p style="${small}">You’re getting this because you asked for it on hiring.productions. <a href="${esc(unsubscribeUrl)}" style="color:${C.ink3};text-decoration:underline;">Unsubscribe</a></p>` : ''}
 <p style="${small}">${esc(keepLast(MAILING_ADDRESS))}</p>
 </td></tr>`
